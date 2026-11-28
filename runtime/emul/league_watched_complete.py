@@ -25,6 +25,7 @@ match = prefix.match
 ROOT = prefix.ROOT
 RUNS = ROOT / 'runs/T124'
 INDEX = ROOT / 'traces/T124/index.json'
+SUMMARY = RUNS / 'summary-r0001.json'
 CHUNK_TICKS = 64
 STATE_SHA = '3abfd6b00f8024900b93a20d1ff1eec60cfd2d570e927a00eca495d7f7b1d1c8'
 STATE_PATH = '.cache/T100/states/league-preparation-0001.sav'
@@ -74,6 +75,20 @@ def reference():
             't117_trace': str(T117_TRACE.relative_to(ROOT)),
             't102_week': str(T102_WEEK.relative_to(ROOT)),
             'state_sha256': STATE_SHA}
+
+
+def summary_from(actions, finish):
+    """The manifest's score/scorer/substitution/action summary, derived from the record."""
+    goals = [{'minute': a['minute'], 'player': a['player'], 'club': a['club'], 'side': a['side']}
+             for a in actions if a['code'] == 38]
+    substitutions = [{'minute': a['minute'], 'player': a['player'],
+                      'secondary': a['secondary'], 'club': a['club'], 'side': a['side']}
+                     for a in actions if a['code'] == 0]
+    return {'schema': 'watched-league-summary/1',
+            'score': finish['final']['scores'], 'elapsed': finish['final']['elapsed'],
+            'ticks': finish['ticks'], 'draws': finish['draws'], 'actions': finish['actions'],
+            'goals': goals, 'substitutions': substitutions,
+            'return': finish['boundary'], 'intervention': finish['intervention']}
 
 
 def validate_league_start(first):
@@ -136,6 +151,8 @@ def check():
     if (finish['ticks'], finish['draws'], finish['actions']) != (cursor['tick'] - 1, cursor['draw'], cursor['action']):
         raise ValueError('final cursors differ')
     validate_finish(finish['final'], actions)
+    if json.loads(SUMMARY.read_text()) != summary_from(actions, finish):
+        raise ValueError('the score/scorer/substitution summary differs')
     print(f'Complete original watched league match: {finish["ticks"]} ticks/'
           f'{finish["draws"]} draws/{finish["actions"]} actions, score '
           f'{finish["final"]["scores"]}, elapsed {finish["final"]["elapsed"]}, '
@@ -361,11 +378,14 @@ def run(publish=False, max_ticks=10000, max_draws=1000000):
                             'never a native runtime backend.'})
     if status == 'completed':
         chunks = sorted(RUNS.glob('chunk-*.json'))
+        write(SUMMARY, summary_from(all_actions, finish))
         write(INDEX, {'schema': 'complete-original-watched/1',
                       'start': {'path': str(start.relative_to(ROOT)),
                                 'sha256': sha(start.read_bytes())},
                       'finish': {'path': str(finish.relative_to(ROOT)),
                                  'sha256': sha(finish.read_bytes())},
+                      'summary': {'path': str(SUMMARY.relative_to(ROOT)),
+                                  'sha256': sha(SUMMARY.read_bytes())},
                       'chunks': [{'path': str(p.relative_to(ROOT)),
                                   'sha256': sha(p.read_bytes())} for p in chunks]})
         check()

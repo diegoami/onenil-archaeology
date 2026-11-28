@@ -1,0 +1,45 @@
+{
+  "schema": "watched-league-summary/1",
+  "score": [
+    2,
+    1
+  ],
+  "elapsed": 91,
+  "ticks": 3880,
+  "draws": 170933,
+  "actions": 839,
+  "goals": [
+    {
+      "minute": 56,
+      "player": 2584,
+      "club": 130,
+      "side": 0
+    },
+    {
+      "minute": 79,
+      "player": 2426,
+      "club": 122,
+      "side": 1
+    },
+    {
+      "minute": 83,
+      "player": 2436,
+      "club": 122,
+      "side": 1
+    }
+  ],
+  "substitutions": [],
+  "return": "0AB9:EBE2",
+  "intervention": {
+    "watch": {
+      "site": "T100 preparation config+F2",
+      "before": 0,
+      "after": 1
+    },
+    "timer": {
+      "site": "first watched tick PIT divisor",
+      "before": 65536,
+      "after": 1024
+    }
+  }
+}
