@@ -190,13 +190,15 @@ def check(record=None):
     slot = post['blackburn'].index(save_id)
     if slot != 18:
         raise ValueError(f'the id lands in Blackburn slot {slot}, not 18')
+    # unconditional: a record whose two rows are identical must still show
+    # the club move, or a mutated copy would pass whenever the private saves
+    # are absent (what a shallow CI clone sees)
     before, after = observed['row_before'], observed['row_after']
-    if before != after:
-        changed = {k for k in before if before[k] != after[k]}
-        if changed != {'club'}:
-            raise ValueError(f'the purchase changed more than the club byte: {changed}')
-        if (before['club'], after['club']) != (COVENTRY, BLACKBURN):
-            raise ValueError('the club byte did not move Coventry -> Blackburn')
+    changed = {k for k in before if before[k] != after[k]}
+    if changed - {'club'}:
+        raise ValueError(f'the purchase changed more than the club byte: {changed}')
+    if (before['club'], after['club']) != (COVENTRY, BLACKBURN):
+        raise ValueError('the club byte did not move Coventry -> Blackburn')
     if after['age'] != 26 or after['current_position'] != 0:
         raise ValueError('the row is not the 26-year-old goalkeeper the screen shows')
     if post['coventry'][17] == base['coventry'][17]:
