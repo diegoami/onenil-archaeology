@@ -104,6 +104,12 @@ opened the week's cash flow. It showed gate38761, player salaries57320,
 staff salaries4236, ground maintenance7750 and Contracts29928; other displayed
 rows0. Total in38761, total out99234, club funds391527 and overdraft2920000.
 
+[confirmed:T125 `runs/T125/session-r0004`] The same week in a session that has
+**not** hired staff shows staff salaries4200, so the 4236 here is the hire's
+weekly cost, not a baseline; and a completed transfer purchase posts its fee as
+**Players bought** and its signing-on fee as **Contracts** at the same
+week-completion point (370,000 and 37,000 in F125's run).
+
 ![Weekly accounts](../../runs/T52/session-r0001/step-0066.png)
 
 [derived] For this displayed period,452000+38761−99234=391527. The Contracts

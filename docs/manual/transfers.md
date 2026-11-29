@@ -66,6 +66,14 @@ value370,000 and club total0 games/0 goals. This establishes the visible squad
 change. Fee/signing deductions and their timing require the accounts/weekly
 chapter; unchanged displayed money must not be described as an immediate debit.
 
+[confirmed:T125 `runs/T125/session-r0004`, F125] The deductions land at the
+**week's completion**, not at the contract. The statement after the purchase
+week reads **Players bought 370,000** (the accepted fee) and **Contracts
+37,000** (the signing-on fee), with Player salaries rising by the new player's
+740 (57,320 → 58,060); the totals reconcile to club funds 13,751 from 452,000.
+The signing-on fee shares the **Contracts** row with staff contract charges
+(T52's scout hire), so that row is a category, not a transfer-only row.
+
 ![Main-menu money after purchase](../../runs/T50/session-r0001/step-0026.png)
 ![New player at Blackburn](../../runs/T50/session-r0001/step-0031.png)
 
