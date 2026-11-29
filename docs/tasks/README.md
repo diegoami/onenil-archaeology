@@ -181,3 +181,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T124 The league fixture's original watched match stream](T124.md) (#283).
 
 - [T125 The transfer purchase's charge posting](T125.md) (#285).
+
+- [T126 The purchased player's original identity](T126.md) (#287).
