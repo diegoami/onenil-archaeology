@@ -1,0 +1,140 @@
+{
+ "schema": "purchased-identity/1",
+ "source": {
+  "task": "T126",
+  "issue": 287,
+  "capture": "runs/T126/session-r0001",
+  "league_data": "records/T03/leagues.json",
+  "club_name_binding": "onenil campaign/fixtures/league-table.json (T104 captured table): 106 Coventry City, 130 Blackburn R"
+ },
+ "identity": {
+  "pool_block_size": 26073,
+  "pool_players": 3920,
+  "pool_clubs": 196,
+  "names_per_club": 20,
+  "name": "Gould",
+  "pool_index": 2117,
+  "save_id": 2118,
+  "club": 106,
+  "slot": 17,
+  "unique_in_pool": true,
+  "surname_order_rule": "save_id = names_per_club*(club-1) + slot + 1"
+ },
+ "observed": {
+  "baseline": {
+   "sha256": "6ef61bcf78af17a78cbbdc50b68839be169552464b4f2ee9eec5ea9b3740bc36",
+   "coventry": [
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110,
+    2111,
+    2112,
+    2113,
+    2114,
+    2115,
+    2116,
+    2117,
+    2118,
+    0,
+    0
+   ],
+   "blackburn": [
+    2581,
+    2582,
+    2583,
+    2584,
+    2585,
+    2586,
+    2587,
+    2588,
+    2589,
+    2590,
+    2591,
+    2592,
+    2593,
+    2594,
+    2595,
+    2596,
+    2597,
+    2598,
+    0,
+    0
+   ]
+  },
+  "post_purchase": {
+   "sha256": "1cadc3741a5f489844eae3e64e5c950ea9be002cc2d9617624e6fc102d478ced",
+   "coventry": [
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110,
+    2111,
+    2112,
+    2113,
+    2114,
+    2115,
+    2116,
+    2117,
+    3455,
+    0,
+    0
+   ],
+   "blackburn": [
+    2581,
+    2582,
+    2583,
+    2584,
+    2585,
+    2586,
+    2587,
+    2588,
+    2589,
+    2590,
+    2591,
+    2592,
+    2593,
+    2594,
+    2595,
+    2596,
+    2597,
+    2598,
+    2118,
+    0
+   ]
+  },
+  "coventry_only_change": {
+   "slot": 17,
+   "before": 2118,
+   "after": 3455
+  }
+ },
+ "refill": {
+  "club": 106,
+  "slot": 17,
+  "id": 3455,
+  "note": "the original replaces the vacated reserve slot with this id, which appears in no club roster of the baseline save; the mechanism is not observed and is not modelled"
+ },
+ "screen_binding": {
+  "record": "runs/T50/session-r0001/step-0015.json",
+  "fields": {
+   "name": "J Gould",
+   "age": 26,
+   "club": "Coventry City--",
+   "wage": 740,
+   "value": 370000
+  }
+ }
+}
