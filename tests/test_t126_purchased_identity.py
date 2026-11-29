@@ -34,7 +34,7 @@ def test_identity_is_the_pool_rule():
 
 
 @pytest.mark.parametrize('change', ['save_id', 'pool_index', 'baseline_missing',
-                                    'post_missing', 'slot', 'refill'])
+                                    'post_missing', 'slot', 'refill', 'row_age', 'row_club'])
 def test_check_rejects_mutated_record(change):
     data = copy.deepcopy(record())
     if change == 'save_id':
@@ -48,6 +48,10 @@ def test_check_rejects_mutated_record(change):
     elif change == 'slot':
         row = data['observed']['post_purchase']['blackburn']
         row[17], row[18] = row[18], row[17]
+    elif change == 'row_age':
+        data['observed']['row_after']['age'] = 27
+    elif change == 'row_club':
+        data['observed']['row_after']['club'] = 106
     elif change == 'refill':
         data['observed']['post_purchase']['coventry'][17] = \
             data['observed']['baseline']['coventry'][17]

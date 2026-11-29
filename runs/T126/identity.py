@@ -79,12 +79,38 @@ def identity():
     }
 
 
-def _rosters(path):
+def _roster_module():
     import importlib.util
     spec = importlib.util.spec_from_file_location(
         'saved_roster', ROOT/'runtime/driver/saved_roster.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
+
+
+def _player_row(path, identifier):
+    """The campaign's row fields, from the accepted 8- and 15-byte layouts:
+    club/age at p8+0/+1, positions at +6/+7, condition/instructions/status at
+    p15+8/+10/+11 (saved_roster.py, T80)."""
+    module = _roster_module()
+    data = path.read_bytes()
+    off = module.block_offsets()
+    p8 = off['[DS:D7BA]'][0]
+    p15 = off['[DS:D7BE]'][0]
+    return {
+        'id': identifier,
+        'club': data[p8 + 8*identifier + 0],
+        'age': data[p8 + 8*identifier + 1],
+        'current_position': data[p8 + 8*identifier + 6],
+        'club_position': data[p8 + 8*identifier + 7],
+        'condition_signed': data[p15 + 15*identifier + 8],
+        'individual_instructions': data[p15 + 15*identifier + 10],
+        'status_bits': data[p15 + 15*identifier + 11],
+    }
+
+
+def _rosters(path):
+    module = _roster_module()
     data = path.read_bytes()
     at = module.block_offsets()['[DS:D7C2]'][0]
     return data, {c: list(struct.unpack_from('<20H', data, at + (c - 1) * 62))
@@ -99,6 +125,8 @@ def decode():
                      'blackburn': base[BLACKBURN]},
         'post_purchase': {'sha256': sha(post_data), 'coventry': post[COVENTRY],
                           'blackburn': post[BLACKBURN]},
+        'row_before': _player_row(BASELINE, 2118),
+        'row_after': _player_row(POST, 2118),
         'coventry_only_change': {
             'slot': 17,
             'before': base[COVENTRY][17],
@@ -162,6 +190,15 @@ def check(record=None):
     slot = post['blackburn'].index(save_id)
     if slot != 18:
         raise ValueError(f'the id lands in Blackburn slot {slot}, not 18')
+    before, after = observed['row_before'], observed['row_after']
+    if before != after:
+        changed = {k for k in before if before[k] != after[k]}
+        if changed != {'club'}:
+            raise ValueError(f'the purchase changed more than the club byte: {changed}')
+        if (before['club'], after['club']) != (COVENTRY, BLACKBURN):
+            raise ValueError('the club byte did not move Coventry -> Blackburn')
+    if after['age'] != 26 or after['current_position'] != 0:
+        raise ValueError('the row is not the 26-year-old goalkeeper the screen shows')
     if post['coventry'][17] == base['coventry'][17]:
         raise ValueError('the vacated slot is unchanged: the refill was not observed')
     if BASELINE.exists() and POST.exists():
