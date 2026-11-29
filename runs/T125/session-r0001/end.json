@@ -1,0 +1,354 @@
+{
+  "status": "aborted",
+  "processes_exited": true,
+  "error": "BrokenPipeError: [Errno 32] Broken pipe",
+  "steps": 18,
+  "last_step": "c57e8107f2595876ef057c2372668358d810be68692cb79bb0730f055a4b9a5c",
+  "events": [
+    [
+      0.017,
+      "mapper file (written), sha256 7b2f6f958fdb0a0b6a68e12611c3e3ab8554f0872c048ab8a8a05da2fff73a23: savestate on Scroll_Lock, load on Print"
+    ],
+    [
+      0.149,
+      "Xvfb poll: answered after 2 polls of 0.1s"
+    ],
+    [
+      0.149,
+      "Xvfb :356 answering"
+    ],
+    [
+      0.165,
+      "dosbox-x started"
+    ],
+    [
+      0.287,
+      "window found after 2 polls of 0.1s"
+    ],
+    [
+      3.287,
+      "manual: waited 3 seconds after window appeared before first savestate"
+    ],
+    [
+      3.292,
+      "window focused"
+    ],
+    [
+      3.815,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      3.819,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      3.851,
+      "title screen: matched after 1 savestate polls"
+    ],
+    [
+      3.851,
+      "DOS clock read back: '11/29/2026\\n7:04:47'"
+    ],
+    [
+      4.373,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      6.1,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      6.101,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      6.65,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      6.933,
+      "key y held 0.08s (raw keycode 29)"
+    ],
+    [
+      10.456,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      10.458,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      10.999,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      14.733,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      14.734,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      15.275,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      15.566,
+      "key Down held 0.08s (raw keycode 116)"
+    ],
+    [
+      17.09,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      17.091,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      17.626,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      17.917,
+      "key Down held 0.08s (raw keycode 116)"
+    ],
+    [
+      19.441,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      19.442,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      19.983,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      20.274,
+      "key Down held 0.08s (raw keycode 116)"
+    ],
+    [
+      21.797,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      21.799,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      22.335,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      22.625,
+      "key Return held 0.08s (raw keycode 36)"
+    ],
+    [
+      24.148,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      24.15,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      24.685,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      24.991,
+      "key Insert held 0.08s (raw keycode 118)"
+    ],
+    [
+      26.514,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      26.515,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      27.051,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      27.34,
+      "key Right held 0.08s (raw keycode 114)"
+    ],
+    [
+      28.863,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      28.865,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      29.399,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      29.69,
+      "key Left held 0.08s (raw keycode 113)"
+    ],
+    [
+      31.212,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      31.214,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      31.752,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      32.044,
+      "key Return held 0.08s (raw keycode 36)"
+    ],
+    [
+      33.568,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      33.569,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      34.104,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      34.394,
+      "key Escape held 0.08s (raw keycode 9)"
+    ],
+    [
+      35.917,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      35.918,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      36.453,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      36.742,
+      "key Return held 0.08s (raw keycode 36)"
+    ],
+    [
+      38.266,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      38.267,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      38.802,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      39.091,
+      "key End held 0.08s (raw keycode 115)"
+    ],
+    [
+      39.172,
+      "key End held 0.08s (raw keycode 115)"
+    ],
+    [
+      39.254,
+      "key End held 0.08s (raw keycode 115)"
+    ],
+    [
+      40.776,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      40.778,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      41.315,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      41.605,
+      "key Return held 0.08s (raw keycode 36)"
+    ],
+    [
+      44.128,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      44.129,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      44.672,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      44.962,
+      "key Home held 0.08s (raw keycode 110)"
+    ],
+    [
+      45.043,
+      "key Home held 0.08s (raw keycode 110)"
+    ],
+    [
+      45.125,
+      "key Home held 0.08s (raw keycode 110)"
+    ],
+    [
+      46.647,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      46.649,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      47.184,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      47.474,
+      "key Return held 0.08s (raw keycode 36)"
+    ],
+    [
+      49.997,
+      "emulator key Scroll_Lock (for host+s) held 0.52s (raw keycode 78)"
+    ],
+    [
+      49.999,
+      "savestate complete after 1 polls of 0.05s"
+    ],
+    [
+      50.535,
+      "emulator key Pause (for host+p) held 0.52s (raw keycode 127)"
+    ],
+    [
+      51.244,
+      "dosbox-x pid 167494 alive 0.5s after SIGTERM (grace 0.5s): SIGKILL to its group"
+    ],
+    [
+      51.252,
+      "dosbox-x pid 167494 ended by SIGKILL 0.508s after the first signal"
+    ],
+    [
+      51.259,
+      "Xvfb pid 167487 ended by SIGTERM 0.007s after the first signal"
+    ],
+    [
+      51.259,
+      "terminated"
+    ]
+  ],
+  "ended": "2026-11-29T06:05:39.580Z"
+}
