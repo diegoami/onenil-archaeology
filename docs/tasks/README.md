@@ -183,3 +183,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T125 The transfer purchase's charge posting](T125.md) (#285).
 
 - [T126 The purchased player's original identity](T126.md) (#287).
+
+- [T132 The market's full domestic scroll and the scouts' full list](T132.md) (#289).
