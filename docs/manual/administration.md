@@ -131,8 +131,11 @@ F7 saved. This game's saved state is separate from the fresh stadium-order save.
 | --- | --- | --- |
 | Cash flow | Initial/weekly fields, posting arithmetic and exits | Other income/expense events and periods |
 | Stadium | Quote adjustment, abort, actual order accepted/deferred | Completion months, limits, further orders and final charge |
-| Staff | Three role lists, refusals, hire cancel/accept and changed club role | Other role hires and willingness rules |
+| Staff | Three role lists, refusals, hire cancel/accept and changed club role; the Scouts pool walked to its end: 200 candidates (A Cuccureddu…D Harmon), Szulc row 50, incumbent Parkes row 38 with the `SACK Parkes` footer offer (T132/F128) | The Assistants and Physios pools' extents; other role hires and willingness rules |
 | Staff dismissal | Confirmation and N cancellation | Affirmative dismissal and any costs |
 | Persistence | F7 on each final main menu | Fresh-process reload of these administration changes |
 
-[designed] #141/#142 retain the remaining conditional and seasonal cases.
+[designed] #141/#142 retain the remaining conditional and seasonal cases. The
+role keys' six witnessed edges (T132/F128) fit no single cycle and the footer's
+advertisement does not match the bottom-of-list outcomes; a rule would need
+more pressed keys at more cursor positions.

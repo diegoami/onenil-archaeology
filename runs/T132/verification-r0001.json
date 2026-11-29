@@ -1,0 +1,54 @@
+{
+  "schema": "list-expansions-verification/1",
+  "task": "T132",
+  "issue": 289,
+  "capture": "runs/T132/session-r0003",
+  "abandoned_attempts": [
+    "runs/T132/session-r0001 (the market-open check fired on a trailing read)",
+    "runs/T132/session-r0002 (text-only clamp test false-fired on unchanged-text highlight moves)"
+  ],
+  "source": {
+    "route": "supplied",
+    "supplied_save_sha256": "6ef61bcf78af17a78cbbdc50b68839be169552464b4f2ee9eec5ea9b3740bc36",
+    "alignment": "runs/T50/session-r0001/step-0001 text_sha256",
+    "first_market_viewport": "runs/T50/session-r0001/step-0005"
+  },
+  "market": {
+    "tab": "DOMESTIC",
+    "rows": 77,
+    "visible_rows": 20,
+    "first_row": "J Gould",
+    "last_row": "P Rideout",
+    "clamp": "S020-market-down-77..79 record the identical final viewport",
+    "up_walk": "S030-market-up-77 returns to the first viewport"
+  },
+  "scouts": {
+    "entries": 200,
+    "visible_rows": 20,
+    "first_row": "A Cuccureddu",
+    "last_row": "D Harmon",
+    "szulc_row": 50,
+    "salvioni_row": 11,
+    "parkes_row": 38,
+    "sack_advertisement": "the footer reads '<- SACK Parkes' on the incumbent's own row (S054-scouts-down-37)"
+  },
+  "role_keys": {
+    "insert": [
+      {"from": "Assistants", "to": "Physios", "steps": ["T52 session-r0001 command-0024", "T132 S052-physios"]},
+      {"from": "Physios", "to": "Scouts", "steps": ["T132 S053-scouts", "T132 S056-scouts"]},
+      {"from": "Scouts", "to": "Assistants", "steps": ["T52 session-r0001 command-0027"]}
+    ],
+    "delete": [
+      {"from": "Physios", "to": "Scouts", "steps": ["T52 session-r0001 command-0025"]},
+      {"from": "Scouts", "to": "Physios", "steps": ["T132 S055-scouts-delete"]}
+    ],
+    "footer_from_scouts_top": "INS- Assistants   DEL- Physios   <- Hire <name>",
+    "rule": "no single cycle fits the six witnessed edges, and the footer's advertisement does not match the bottom-of-list outcomes; the edges are recorded, not generalized"
+  },
+  "read_only": {
+    "no_offer_screen": true,
+    "no_hire_or_sack_question": true,
+    "cash": "452,000 on every management screen",
+    "steps": 380
+  }
+}
