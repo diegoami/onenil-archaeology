@@ -102,7 +102,18 @@ def _validator():
 
 def check():
     validator = _validator()
-    steps = validator.validate(SESSION)
+    # the producer identity is the session's own code_commit; a shallow CI
+    # clone may not carry that commit, so it is required when reachable and
+    # reported when not, never silently dropped
+    import subprocess
+    header = json.loads((SESSION/'session.json').read_text())
+    reachable = subprocess.run(
+        ['git', '-C', str(ROOT), 'cat-file', '-e', header['code_commit']],
+        capture_output=True).returncode == 0
+    steps = validator.validate(SESSION, source=reachable)
+    if not reachable:
+        print(f'producer {header["code_commit"][:12]} not in this clone: '
+              f'chain and digests checked, source identity skipped')
     by_id = {}
     for step in steps:
         by_id.setdefault(step['id'], []).append(step)
