@@ -243,6 +243,17 @@ def main():
         walked2 = walk_down('DIVONE', 'S031-club', MAX_CLUB_WALK)
         if walked2 is None:
             return 1
+        # the sampled reverse of the division switch: Left is probed once and
+        # the outcome recorded as the steps show, then Right restores Division
+        # One for the overlay samples
+        step, mine = issue(dict(id='S032-division-left-probe', keys=['Left'], wait=2),
+                           stabilize=True)
+        log(f'DIVISION: after the Left probe the screen shows {hl_labels(mine)!r} / '
+            f'{mine["text"][:70]!r}')
+        step, mine = issue(dict(id='S033-division-right-restore', keys=['Right'], wait=2),
+                           stabilize=True)
+        log(f'DIVISION: after the Right restore the screen shows {hl_labels(mine)!r} / '
+            f'{mine["text"][:70]!r}')
 
         # --- the sampled overlay routes, last ---
         # the witnessed skills route: Space opens a club's squad skills list

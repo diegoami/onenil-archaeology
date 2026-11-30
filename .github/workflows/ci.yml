@@ -22,3 +22,10 @@ jobs:
       # inventory and embed checks run where .cache/ holds it.
       - run: python3 tools/check_originals.py
       - run: python3 -m pytest -q tests
+      # The run checkers authenticate the committed sessions they verify (added per review
+      # finding #301: a checker whose session is missing from git must fail the build, not
+      # pass silently — pytest never executed them).
+      - run: |
+          python3 runs/T132/check.py --check
+          python3 runs/T137/check.py --check
+          python3 runs/T139/check.py --check
