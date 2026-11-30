@@ -1,0 +1,44 @@
+{
+  "schema": "other-teams-verification/1",
+  "task": "T139",
+  "issue": 297,
+  "capture": "runs/T139/session-r0008",
+  "attempts": [
+    "runs/T139/session-r0001 (420 steps: the sampled overlay routes ran first; the details-toggle Escape exited the browser to management and the walk then walked the management menu - the Down at the club list's end is not an exit, the Escape is)",
+    "runs/T139/session-r0002-r0007 (the walk detection iterated: the key-of wrap/candidate detection mistook trailing reads for wraps until the walk keyed on the parsed club-name windows with a no-key poll confirmation)"
+  ],
+  "source": {
+    "route": "supplied",
+    "supplied_save_sha256": "6ef61bcf78af17a78cbbdc50b68839be169552464b4f2ee9eec5ea9b3740bc36",
+    "alignment": "runs/T50/session-r0001/step-0001 text_sha256"
+  },
+  "browser": {
+    "opened_on": "the Premier division with Blackburn's squad (T53 step-0026's anchors: the division panel, T Flowers in the FIRST TEAM panel)",
+    "premier_clubs": 16,
+    "premier_first": "Blackburn R",
+    "premier_last": "Coventry City",
+    "premier_wrap": "the full cycle returns to Blackburn at Down 16, witnessed by the confirming poll",
+    "division_one_clubs": 16,
+    "division_one_first": "Manchester City",
+    "division_one_last": "Grimsby Town",
+    "division_one_wrap": "the full cycle returns to Manchester City at Down 16",
+    "division_switch": "Right: Premier to Division One (witnessed T53 W046); the Left probe's outcome recorded as the steps show",
+    "sampled_routes": "Space skills list (Down x5), the Insert details toggle - recorded as the steps show"
+  },
+  "graham_tail": {
+    "question": "F130's open tail: whether a real Graham still sits in club 173's squad",
+    "walked_divisions": [
+      "Premier",
+      "Division One"
+    ],
+    "graham_in_walked_squads": false,
+    "resolution": "club 173 (of 176) lives in one of the five divisions beyond the two walked; its squad is reachable only by the browser's further Rights - the open tail stays with the further-division capture"
+  },
+  "read_only": {
+    "no_bid_refused_screen": true,
+    "no_hire_or_sack_question": true,
+    "cash": "452,000 on every management screen",
+    "steps": 98,
+    "management_steps_checked": true
+  }
+}
