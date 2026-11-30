@@ -72,3 +72,9 @@ routine	1B55:0CF2	save-load	"Do you want to load a saved game" (the start-up que
 routine	1B55:0DE2	save-load	the save loop over 1B55:0C3A
 routine	1B55:0E40	save-load	"Are you sure you want to quit", "Do you want to save this game"
 routine	1B55:7BDE	save-load	"save1.1-0", "Type install to install to hard disk"
+routine	01EF:4D08	season	the week advance: increments byte 0 of [DS:D7D2], calls the matchday loop 0AB9:EAB6 and the weekly finance aggregation 06E8:067E (T134)
+routine	06E8:067E	finance	the weekly finance aggregation: per club the record DS:DCC4+(club-1)*0x5e holds the cashflow categories, staff salaries written from 06E8:021A, interest computed, TOTAL IN at +0x56 and TOTAL OUT at +0x5a; the cashflow screen 1B55:38EF prints its fields (T134)
+routine	06E8:021A	finance	the weekly staff salaries: sums 06E8:01DF over the club staff roster slots 1..4 (T134/F129)
+routine	06E8:01DF	finance	a staff member's cost-per-game value: role table byte at DS:0x2dc+roster_slot x the staff entry's multiplier byte (DCC8+id*4 entries 2/3); the staff browser panel displays it (01EF:2FF3 row 0xf) and the weekly staff salaries charge sums it (T134/F129)
+routine	1B55:38EF	finance	the cashflow screen: Cash in/Cash out columns and TOTAL IN/OUT read from the finance record; the weekly statement is this screen on the full-time board (T134)
+routine	01EF:311D	staff	the hire's contract charge: adds f_01EF_2D98 (the signing bonus) to the finance record's Contracts field (T125/T129/F129)
