@@ -186,4 +186,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 
 - [T132 The market's full domestic scroll and the scouts' full list](T132.md) (#289).
 
-- [T134 The static staff weekly charge (the 516-vs-36 question)](T134.md) (#291)..
+- [T134 The static staff weekly charge (the 516-vs-36 question)](T134.md) (#291).
+
+- [T136 The sold player's vacated slot refill (id 3455)](T136.md) (#293)..
