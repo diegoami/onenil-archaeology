@@ -190,4 +190,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 
 - [T136 The sold player's vacated slot refill (id 3455)](T136.md) (#293).
 
+- [T139 The Other-teams browser walked](T139.md) (#297).
+
 - [T137 The FOREIGN market tab and the Assistants and Physios pools walked to their clamps](T137.md) (#294)..
