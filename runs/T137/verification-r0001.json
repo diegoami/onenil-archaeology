@@ -1,0 +1,37 @@
+{
+  "schema": "list-extents-verification/1",
+  "task": "T137",
+  "issue": 294,
+  "capture": "runs/T137/session-r0003",
+  "attempts": [
+    "runs/T137/session-r0001 (420 steps: the second run reused the first run's session dir, so it holds the first run's 8 opening steps merged with the second run's walk; its Physios walk false-clamped at the carried slot cursor - the role switch preserves the slot index, witnessed here and recorded in F128's edge map)",
+    "runs/T137/session-r0002 (1019 steps: the key-matched up walk never matched the first-row key - highlight OCR noise - so the session ends mid-up-walk)"
+  ],
+  "source": {
+    "route": "supplied",
+    "supplied_save_sha256": "6ef61bcf78af17a78cbbdc50b68839be169552464b4f2ee9eec5ea9b3740bc36",
+    "alignment": "runs/T50/session-r0001/step-0001 text_sha256"
+  },
+  "market_foreign": {
+    "entered_by": "Right (witnessed T50 step-0007)",
+    "rows": 94,
+    "visible_rows": 20,
+    "first_row": "M Lipcak",
+    "last_row": "P V Hooydonk",
+    "first_viewport_source": "runs/T50/session-r0001/step-0007",
+    "clamp": "the final down viewports are identical; the up walk returns to the recorded first viewport",
+    "exited_by": "Left back to DOMESTIC (witnessed), then Escape"
+  },
+  "staff_pools": {
+    "assistants": {"entries": 200, "first_row": "N Pezzotti", "last_row": "M Tero"},
+    "physios": {"entries": 200, "first_row": "S Giunta", "last_row": "A Marshall"},
+    "scouts": {"entries": 200, "first_row": "A Cuccureddu", "last_row": "D Harmon",
+               "note": "walked by T132; this session re-confirms the recorded first row at the role switch"}
+  },
+  "read_only": {
+    "no_offer_screen": true,
+    "no_hire_or_sack_question": true,
+    "cash": "452,000 on every management screen",
+    "steps": 1031
+  }
+}

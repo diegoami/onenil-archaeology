@@ -141,7 +141,7 @@ the full combinations and empty-results branch remain unvisited.
 
 | Branch | Observed | Remaining |
 | --- | --- | --- |
-| Market | Domestic/foreign, skills/details, bid cancel; the DOMESTIC list walked to its end: 77 rows (J Gould…P Rideout), one row per Down, clamped (T132/F127) | FOREIGN tab's extent; every league/list paging boundary |
+| Market | Domestic/foreign, skills/details, bid cancel; the DOMESTIC list walked to its end: 77 rows (J Gould…P Rideout), clamped (T132/F127); the FOREIGN list walked to its end: 94 rows (M Lipcak…P V Hooydonk), entered and exited by the witnessed Right/Left (T137/F131) | Every league/list paging boundary |
 | Sold-player refill | The vacated slot is refilled at the week advance by a generated player, position-matched to the sold player and named from the pool by his record index — id 3455 "Graham" after Gould's sale (T136/F130) | Whether the generated player simultaneously leaves his source block is unwitnessed; a capture of the selling club's roster would show it |
 | Fee negotiation |70,000 refused;370,000 advanced for J Gould | Insufficient funds and other counteroffers |
 | Purchase | Contract acceptance, acknowledgements, squad change | Accounting timing; all negotiation variants |
