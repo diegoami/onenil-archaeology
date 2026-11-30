@@ -188,4 +188,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 
 - [T134 The static staff weekly charge (the 516-vs-36 question)](T134.md) (#291).
 
-- [T136 The sold player's vacated slot refill (id 3455)](T136.md) (#293)..
+- [T136 The sold player's vacated slot refill (id 3455)](T136.md) (#293).
+
+- [T137 The FOREIGN market tab and the Assistants and Physios pools walked to their clamps](T137.md) (#294)..
