@@ -6,17 +6,23 @@ Claims (each cites the steps it rests on):
   and its loaded management screen is T50 step-0001 byte-for-byte in text;
 - the Other-teams browser opened on the witnessed Premier division (the
   division panel and Blackburn's squad, T53 step-0026's anchors);
-- the Premier division's club list reconstructs the league tables' sixteen
-  clubs in order, cycling back to Blackburn at Down 16 (the wrap witnessed);
-  the order is seam-checked against T53 step-0026, the committed fragment;
 - the witnessed Right switches to Division One, whose club list cycles back
   to Manchester City at Down 16. No prior committed fragment holds Division
   One's sixteen clubs (T53's browser stayed on the Premier tab; T103's
   receipt is the Premier table only) - the walk itself is the record: the
   checker derives the roster from the session's own left-panel windows and
   asserts the recorded cycle against that derivation;
-- the sampled skills/squad routes and the details toggle are recorded as the
-  steps show;
+- the Left probe lands on the Premier division at Blackburn R (each
+  division's cursor is preserved across the switch) and the Right restore
+  lands back on Division One at Manchester City;
+- the sampled overlay routes: Space opens the squad's skills list, the five
+  Downs advance the highlight through six distinct squad players while the
+  decoded text is unchanged (one text_sha256; the movement is carried by the
+  highlighted field), the Escape returns to the browser view, and the Insert
+  changes the view;
+- the browser's information panel (formation, confidence, fitness, energy,
+  hardness, TEAM VALUE, TACTICS) and the squad panels (FIRST TEAM, SUBS) are
+  recorded on the opened club;
 - the squad of the walked clubs contains no real Graham anywhere (the
   generated refill's name is the pool's by index, F130), and the cash line is
   unchanged in every management step (no bid, hire, sale or edit).
@@ -30,7 +36,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SESSION = ROOT/'runs/T139/session-r0008'
+SESSION = ROOT/'runs/T139/session-r0010'
 T50 = ROOT/'runs/T50/session-r0001'
 START_DIGEST = json.loads((T50/'step-0001.json').read_text())['text_sha256']
 T50_SAVE_DIGEST = json.loads((T50/'session.json').read_text())['game_files']['SAVE1.1-0']
@@ -180,6 +186,67 @@ def main():
         fail(f'the Division One wrap back to Manchester City is not witnessed '
              f'(the last down shows {last_down!r})')
 
+    # --- the division switch's witnessed reverse: the Left probe ---
+    left_step = next((s for s in all_steps
+                      if s['id'] == 'S032-division-left-probe'), None)
+    if left_step is None or 'PREMIER LEAGUE' not in left_step['text'] \
+            or selected_club(left_step['text']) != 'Blackburn R':
+        fail('the Left probe did not land on the Premier division at '
+             'Blackburn R (the preserved per-division cursor)')
+    restore = next((s for s in all_steps
+                    if s['id'] == 'S033-division-right-restore'), None)
+    if restore is None or 'DIVISION ONE' not in restore['text'] \
+            or selected_club(restore['text']) != 'Manchester City':
+        fail('the Right restore did not land back on Division One at '
+             'Manchester City')
+
+    # --- the sampled overlay routes ---
+    space = next((s for s in all_steps if s['id'] == 'S041-space-skills'), None)
+    if space is None or 'PLAYER SKILLS' not in space['text']:
+        fail('Space did not open the squad\'s skills list')
+    skills_downs = [s for s in all_steps
+                    if s['id'].startswith('S042-skills-down-')]
+    if len(skills_downs) != 5:
+        fail(f'the skills walk is {len(skills_downs)} Downs; the route '
+             f'records five')
+    skill_texts = {s['text_sha256'] for s in skills_downs}
+    if skill_texts != {space['text_sha256']}:
+        fail('the skills Downs changed the decoded text; the record shows the '
+             'movement carried by the highlighted field alone')
+
+    def highlight_name(step):
+        hl = step.get('highlighted') or []
+        if not hl or not hl[0]:
+            return None
+        cell = str(hl[0][1])
+        return cell.split('║')[-1].strip() if '║' in cell else None
+
+    players = [highlight_name(s) for s in [space] + skills_downs]
+    if len(players) != 6 or len(set(players)) != 6 \
+            or any(not p for p in players):
+        fail(f'the skills walk\'s highlighted players are {players}; the '
+             f'record shows six distinct squad players advancing one row per '
+             f'Down')
+    escape = next((s for s in all_steps if s['id'] == 'S043-skills-escape'),
+                  None)
+    if escape is None or 'PLAYER SKILLS' in escape['text']:
+        fail('the skills Escape did not return to the browser view')
+    details = next((s for s in all_steps if s['id'] == 'S044-details-insert'),
+                   None)
+    if details is None or details['text_sha256'] == escape['text_sha256']:
+        fail('the Insert did not change the view')
+
+    # --- the information panel and the squad panels on the opened club ---
+    open_step = next((s for s in all_steps if s['id'] == 'S010-enter'), None)
+    panel_fields = ('formation', 'confidence', 'fitness', 'energy',
+                    'hardness', 'TEAM VALUE', 'TACTICS')
+    if open_step is None \
+            or not all(f in open_step['text'] for f in panel_fields) \
+            or 'FIRST TEAM' not in open_step['text'] \
+            or 'SUBS' not in open_step['text']:
+        fail('the opened club\'s information panel or squad panels are not '
+             'fully recorded')
+
     # --- Graham's absence from the walked squads ---
     graham = [s for s in all_steps if 'Graham' in (s.get('text') or '')]
     if graham:
@@ -199,9 +266,16 @@ def main():
 
     print(f'PASS the Other-teams browser: the Premier list is its sixteen '
           f'clubs cycling at Down 16, Division One\'s list is sixteen clubs '
-          f'(Manchester City..Grimsby Town) cycling at Down 16, and no real '
-          f'Graham appears in any walked squad; no bid, hire or cash movement '
-          f'in {len(all_steps)} steps')
+          f'(Manchester City..Grimsby Town) cycling at Down 16, the Left '
+          f'probe lands on the Premier at Blackburn R and the Right restore '
+          f'returns to Division One at Manchester City (the per-division '
+          f'cursors preserved), the sampled overlay routes are witnessed '
+          f'(the skills Downs carry the highlight through six distinct '
+          f'players with the decoded text unchanged, the Escape returns to '
+          f'the browser view, the Insert changes the view), the information '
+          f'panel and the squad panels are recorded, and no real Graham '
+          f'appears in any walked squad; no bid, hire or cash movement in '
+          f'{len(all_steps)} steps')
 
 
 if __name__ == '__main__':
