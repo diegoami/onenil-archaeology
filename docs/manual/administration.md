@@ -131,7 +131,7 @@ F7 saved. This game's saved state is separate from the fresh stadium-order save.
 | --- | --- | --- |
 | Cash flow | Initial/weekly fields, posting arithmetic and exits; the staff salaries line is the sum of the four staff members' cost-per-game values (T134/F129) | Other income/expense events and periods |
 | Stadium | Quote adjustment, abort, actual order accepted/deferred | Completion months, limits, further orders and final charge |
-| Staff | Three role lists, refusals, hire cancel/accept and changed club role; the Scouts pool walked to its end: 200 candidates (A Cuccureddu…D Harmon), Szulc row 50, incumbent Parkes row 38 with the `SACK Parkes` footer offer (T132/F128) | The Assistants and Physios pools' extents; other role hires and willingness rules |
+| Staff | Three role lists, refusals, hire cancel/accept and changed club role; all three pools walked to their ends: Scouts 200 candidates (A Cuccureddu…D Harmon, Szulc row 50, incumbent Parkes row 38 with the `SACK Parkes` footer offer, T132/F128), Assistants 200 (N Pezzotti…M Tero), Physios 200 (S Giunta…A Marshall) (T137/F131); the role switch carries the slot cursor across roles | Other role hires and willingness rules |
 | Staff dismissal | Confirmation and N cancellation | Affirmative dismissal and any costs |
 | Persistence | F7 on each final main menu | Fresh-process reload of these administration changes |
 
