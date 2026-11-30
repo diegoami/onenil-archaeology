@@ -8,8 +8,13 @@ Claims (each cites the steps it rests on):
   division panel and Blackburn's squad, T53 step-0026's anchors);
 - the Premier division's club list reconstructs the league tables' sixteen
   clubs in order, cycling back to Blackburn at Down 16 (the wrap witnessed);
-- the witnessed Right switches to Division One, whose club list reconstructs
-  its sixteen clubs in order, cycling back to Manchester City at Down 16;
+  the order is seam-checked against T53 step-0026, the committed fragment;
+- the witnessed Right switches to Division One, whose club list cycles back
+  to Manchester City at Down 16. No prior committed fragment holds Division
+  One's sixteen clubs (T53's browser stayed on the Premier tab; T103's
+  receipt is the Premier table only) - the walk itself is the record: the
+  checker derives the roster from the session's own left-panel windows and
+  asserts the recorded cycle against that derivation;
 - the sampled skills/squad routes and the details toggle are recorded as the
   steps show;
 - the squad of the walked clubs contains no real Graham anywhere (the
@@ -63,30 +68,23 @@ def premier_clubs_from_t53():
     return clubs
 
 
-def division_one_clubs_from_t53():
-    """The committed T53 fragment: Division One's sixteen clubs, read from
-    the session's Division One browser step (the one whose panel names
-    Aston Villa's neighbours after the witnessed Right)."""
-    session_dir = T50.parent
-    for f in sorted(os.listdir(session_dir)):
-        if not (f.startswith('step-') and f.endswith('.json')):
-            continue
-        step = json.loads((session_dir/f).read_text())
+def division_one_roster_from_session(all_steps):
+    """Division One's sixteen clubs, derived from the capture's own left
+    panels: the union of the names columns across the Division One walk's
+    steps, minus the division titles. No prior committed fragment holds this
+    list, so the derivation is the session's, not an external source's."""
+    names = set()
+    for step in all_steps:
         text = step.get('text') or ''
         if 'DIVISION ONE' not in text or 'FIRST TEAM' not in text:
             continue
-        clubs = []
         for line in text.splitlines():
-            m = re.match(r'^│ ([A-Z][^│]*?) │', line)
-            if not m:
-                continue
-            name = m.group(1).strip(' -')
-            if name == 'DIVISION ONE' or name in clubs:
-                continue
-            clubs.append(name)
-        if len(clubs) >= 16:
-            return clubs
-    return []
+            m = CLUB_LINE.match(line)
+            if m:
+                name = m.group(1).strip().strip(' -')
+                if name not in ('PREMIER LEAGUE', 'DIVISION ONE'):
+                    names.add(name)
+    return sorted(names)
 
 
 def main():
@@ -169,6 +167,13 @@ def main():
         fail(f'the Division One list is {len(walked_clubs)} clubs ending in '
              f'{walked_clubs[-1]!r}; the recorded claim is 16 ending in '
              f'Grimsby Town')
+    # the recorded cycle must equal the roster derived from the session's own
+    # panels: the walked order is the recorded claim, the membership and the
+    # count are the session's derivation, not bare literals
+    roster = division_one_roster_from_session(all_steps)
+    if len(roster) != 16 or set(roster) != set(walked_clubs):
+        fail(f'the session\'s own Division One panels derive {len(roster)} '
+             f'clubs {roster}; the walked cycle is {walked_clubs}')
     downs = [s for s in all_steps if s['id'].startswith('S031-club-down-')]
     last_down = selected_club(downs[-1]['text']) if downs else None
     if last_down != 'Manchester City':
