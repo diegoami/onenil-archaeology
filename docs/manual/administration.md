@@ -129,7 +129,7 @@ F7 saved. This game's saved state is separate from the fresh stadium-order save.
 
 | Route | Observed | Remaining |
 | --- | --- | --- |
-| Cash flow | Initial/weekly fields, posting arithmetic and exits | Other income/expense events and periods |
+| Cash flow | Initial/weekly fields, posting arithmetic and exits; the staff salaries line is the sum of the four staff members' cost-per-game values (T134/F129) | Other income/expense events and periods |
 | Stadium | Quote adjustment, abort, actual order accepted/deferred | Completion months, limits, further orders and final charge |
 | Staff | Three role lists, refusals, hire cancel/accept and changed club role; the Scouts pool walked to its end: 200 candidates (A Cuccureddu…D Harmon), Szulc row 50, incumbent Parkes row 38 with the `SACK Parkes` footer offer (T132/F128) | The Assistants and Physios pools' extents; other role hires and willingness rules |
 | Staff dismissal | Confirmation and N cancellation | Affirmative dismissal and any costs |
@@ -139,3 +139,9 @@ F7 saved. This game's saved state is separate from the fresh stadium-order save.
 role keys' six witnessed edges (T132/F128) fit no single cycle and the footer's
 advertisement does not match the bottom-of-list outcomes; a rule would need
 more pressed keys at more cursor positions.
+
+[confirmed: T134/F129] The weekly staff salaries charge is the sum of the four
+staff members' **cost-per-game** values — the same value the browser panel
+displays — so Szulc's hire week moved the line by 516 − 480 (Parkes, the
+replaced scout, whose own panel the T132 capture shows), not by 516: the
+"cost per game" is charged weekly in full.
