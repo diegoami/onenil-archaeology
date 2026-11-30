@@ -1,0 +1,47 @@
+{
+  "schema": "other-teams-verification/1",
+  "task": "T139",
+  "issue": 297,
+  "capture": "runs/T139/session-r0010",
+  "attempts": [
+    "runs/T139/session-r0001..r0007 (the walk-detection iterations, untracked scratch; verification-r0001.json's attempts field narrates them)",
+    "runs/T139/session-r0008 (98 steps: the complete route WITHOUT the scope's Left probe - the rebuild dropped it; committed as the earlier capture, its lists corroborated by r0010)",
+    "runs/T139/session-r0009 (partial: the driver read a savestate mid-write at S020-club-down-16 - zipfile.BadZipFile - while the native test suite ran concurrently on the same machine; capture retried cleanly with nothing else running; untracked scratch)"
+  ],
+  "corrections": [
+    "2026-11-30 (#303): this record replaces verification-r0001.json as the capture record; the r0001 file's division_switch and sampled_routes fields were corrected to what session-r0008's steps show",
+    "2026-11-30 (#303): the Left probe the task scope required is witnessed in this session (S032/S033)"
+  ],
+  "source": {
+    "route": "supplied",
+    "supplied_save_sha256": "6ef61bcf78af17a78cbbdc50b68839be169552464b4f2ee9eec5ea9b3740bc36",
+    "alignment": "runs/T50/session-r0001/step-0001 text_sha256"
+  },
+  "browser": {
+    "opened_on": "the Premier division with Blackburn's squad (T53 step-0026's anchors: the division panel, T Flowers in the FIRST TEAM panel)",
+    "premier_clubs": 16,
+    "premier_first": "Blackburn R",
+    "premier_last": "Coventry City",
+    "premier_wrap": "the full cycle returns to Blackburn at Down 16, witnessed by the confirming no-key poll",
+    "division_one_clubs": 16,
+    "division_one_first": "Manchester City",
+    "division_one_last": "Grimsby Town",
+    "division_one_wrap": "the full cycle returns to Manchester City at Down 16",
+    "division_switch": "Right: Premier to Division One; Left: Division One back to the Premier (S032 lands at Blackburn R) - each division's cursor is preserved across the switch; the Right restore (S033) lands back on Division One at Manchester City",
+    "sampled_routes": "Space opens the squad's skills list; the five Downs advance the highlight through six distinct squad players (T Coton, T Phelan, K Curle, M Vonk, I Brightwell, P Beagrie) with the decoded text unchanged - one text_sha256 across the six steps, the movement carried by the highlighted field; the Escape returns to the browser view (PLAYER SKILLS absent from the step's text); the Insert changes the view",
+    "information_panel": "formation, confidence, fitness, energy, hardness, RATINGS, TEAM VALUE, TACTICS recorded per selection; FIRST TEAM and SUBS panels on the opened club"
+  },
+  "graham_tail": {
+    "question": "F130's open tail: whether a real Graham still sits in club 173's squad",
+    "walked_divisions": ["Premier", "Division One"],
+    "graham_in_walked_squads": false,
+    "resolution": "club 173 (of 176) lives in one of the five divisions beyond the two walked; its squad is reachable only by the browser's further Rights - the open tail stays with the further-division capture"
+  },
+  "read_only": {
+    "no_bid_refused_screen": true,
+    "no_hire_or_sack_question": true,
+    "cash": "452,000 on every management screen",
+    "steps": 100,
+    "savestate_references": "none: every step's savestate/savestate_sha256 fields are None"
+  }
+}
