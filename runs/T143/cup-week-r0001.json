@@ -1,0 +1,82 @@
+{
+  "schema": "cup-week/1",
+  "task": "T143",
+  "capture": "runs/T54/session-r0001",
+  "source": {
+    "task": "T54",
+    "edition": "96",
+    "note": "the original's own league campaign, played in the T54 session; this record pins its League Cup Round 1 fixture for the native campaign's path to the statistics unlock"
+  },
+  "fixture": {
+    "competition": "League Cup R#1",
+    "home": "Blackburn R",
+    "away": "Portsmouth",
+    "venue": "home",
+    "score": [
+      3,
+      0
+    ],
+    "attendance": 27912,
+    "scorers": [
+      {
+        "name": "T Gale",
+        "minute": 6
+      },
+      {
+        "name": "M Atkins",
+        "minute": 13
+      },
+      {
+        "name": "T Sherwood",
+        "minute": 47
+      }
+    ]
+  },
+  "round_results": [
+    "Liverpool 5v0 Swansea City",
+    "Charlton Ath 2v3 Chelsea",
+    "Q.P.R 5v4 Watford",
+    "Southend Utd 2v0 Shrewsbury Town"
+  ],
+  "statistics_unlock": {
+    "condition_witnessed": "the statistics screen opened after three league weeks AND this cup match - the four played fixtures; the W043 prerequisite message names 'league match #4' but the T54 witness counts played fixtures including the cup",
+    "cited": "runs/T54/session-r0001/step-0124.json (the populated PREMIER LEAGUE statistics, T54's step-0124, W056)"
+  },
+  "cited_steps": {
+    "step-0094.json": {
+      "id": "S393-cup-one-preparation",
+      "text_sha256": "3851296411ecd676b2597f20647518f8e2831d23a288e3eb0dd098984b3863ce",
+      "screenshot_sha256": "3d4d7604ad93ba06508e52b0ecf3dae5c9406198815e74f675e34a97954211cb"
+    },
+    "step-0107.json": {
+      "id": "S406-cup-second-half",
+      "text_sha256": "e57b0a91e801613621a0887909db22b524655abfba80413f3c1a7b1c438d3cda",
+      "screenshot_sha256": "b30bc58820f61a6b73d8c0a0d5a10d17bb9ac332a80b2a1e1a8327b4fd3758e5"
+    },
+    "step-0108.json": {
+      "id": "S407-cup-post-result",
+      "text_sha256": "320df3009111c36ff0741e9199f6249f73b025d00fc02b3fd03922ce78435065",
+      "screenshot_sha256": "ca51deec088b0821c9e1ed675450b9f310f3af51c5b375ac3a6cdea4db3c9929"
+    },
+    "step-0124.json": {
+      "id": "S423-populated-statistics",
+      "text_sha256": "5b387fb7fd0310953dec46a00a58837821a1496803ff0a2b3533239f62ff183b",
+      "screenshot_sha256": "97c88c9247b8d354c411c3f33e961d04882af15b8d07aa792209abde23eb40d8"
+    },
+    "step-0118.json": {
+      "id": "S417-league-four-table",
+      "text_sha256": "4532d6051ea89e1a9a1c6a111c5df6b1d7e7b64b7a457f26b244f4cbfbe88aa1",
+      "screenshot_sha256": "0ba19c4e73fcd8e05765ccde6767e2952a3c0abc588d48ddf7a3725213c3db86"
+    }
+  },
+  "identity": {
+    "cited_texts_sha256": {
+      "step-0094.json": "3851296411ecd676b2597f20647518f8e2831d23a288e3eb0dd098984b3863ce",
+      "step-0107.json": "e57b0a91e801613621a0887909db22b524655abfba80413f3c1a7b1c438d3cda",
+      "step-0108.json": "320df3009111c36ff0741e9199f6249f73b025d00fc02b3fd03922ce78435065",
+      "step-0124.json": "5b387fb7fd0310953dec46a00a58837821a1496803ff0a2b3533239f62ff183b",
+      "step-0118.json": "4532d6051ea89e1a9a1c6a111c5df6b1d7e7b64b7a457f26b244f4cbfbe88aa1"
+    },
+    "record_sha256": "e030c776b438eb5da5c8dadfb225b29a01e35823688c91b26b915af50f477ba2"
+  }
+}
