@@ -67,6 +67,17 @@ def main():
     digest = hashlib.sha256(canonical).hexdigest()
     if digest != claimed:
         fail(f'the record digest differs ({digest} vs {claimed})')
+
+    # --- the league matches: the scorers as the full-time rows show them ---
+    for match_record in record.get('league_matches', []):
+        step_path = match_record['cited'].split(' ')[0]
+        step = json.loads((SESSION/step_path).read_text())
+        for scorer in match_record['blackburn_scorers'] \
+                + match_record['opponent_scorers']:
+            if scorer['name'] not in step['text']:
+                fail(f'{step_path}: the scorer {scorer["name"]} is not in the '
+                     f'step')
+
     print('PASS the cup-week record: the fixture, the 3-0 score, the three '
           'scorers, the attendance, the round results and the statistics '
           'unlock all verify against the committed T54 session')
