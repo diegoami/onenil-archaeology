@@ -4,8 +4,8 @@
   "issue": 289,
   "capture": "runs/T132/session-r0003",
   "abandoned_attempts": [
-    "runs/T132/session-r0001 (the market-open check fired on a trailing read)",
-    "runs/T132/session-r0002 (text-only clamp test false-fired on unchanged-text highlight moves)"
+    "runs/T132/session-r0001 - untracked scratch, per the superseded-runs policy (the market-open check fired on a trailing read)",
+    "runs/T132/session-r0002 - untracked scratch, per the superseded-runs policy (text-only clamp test false-fired on unchanged-text highlight moves)"
   ],
   "source": {
     "route": "supplied",
@@ -34,13 +34,45 @@
   },
   "role_keys": {
     "insert": [
-      {"from": "Assistants", "to": "Physios", "steps": ["T52 session-r0001 command-0024", "T132 S052-physios"]},
-      {"from": "Physios", "to": "Scouts", "steps": ["T132 S053-scouts", "T132 S056-scouts"]},
-      {"from": "Scouts", "to": "Assistants", "steps": ["T52 session-r0001 command-0027"]}
+      {
+        "from": "Assistants",
+        "to": "Physios",
+        "steps": [
+          "T52 session-r0001 command-0024",
+          "T132 S052-physios"
+        ]
+      },
+      {
+        "from": "Physios",
+        "to": "Scouts",
+        "steps": [
+          "T132 S053-scouts",
+          "T132 S056-scouts"
+        ]
+      },
+      {
+        "from": "Scouts",
+        "to": "Assistants",
+        "steps": [
+          "T52 session-r0001 command-0027"
+        ]
+      }
     ],
     "delete": [
-      {"from": "Physios", "to": "Scouts", "steps": ["T52 session-r0001 command-0025"]},
-      {"from": "Scouts", "to": "Physios", "steps": ["T132 S055-scouts-delete"]}
+      {
+        "from": "Physios",
+        "to": "Scouts",
+        "steps": [
+          "T52 session-r0001 command-0025"
+        ]
+      },
+      {
+        "from": "Scouts",
+        "to": "Physios",
+        "steps": [
+          "T132 S055-scouts-delete"
+        ]
+      }
     ],
     "footer_from_scouts_top": "INS- Assistants   DEL- Physios   <- Hire <name>",
     "rule": "no single cycle fits the six witnessed edges, and the footer's advertisement does not match the bottom-of-list outcomes; the edges are recorded, not generalized"
@@ -50,5 +82,8 @@
     "no_hire_or_sack_question": true,
     "cash": "452,000 on every management screen",
     "steps": 380
-  }
+  },
+  "corrections": [
+    "2026-11-30 (#305/#306 settlement): the attempt citations now state their untracked-scratch status explicitly - the committed evidence is session-r0003 alone"
+  ]
 }

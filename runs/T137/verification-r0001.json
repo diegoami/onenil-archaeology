@@ -4,8 +4,8 @@
   "issue": 294,
   "capture": "runs/T137/session-r0003",
   "attempts": [
-    "runs/T137/session-r0001 (420 steps: the second run reused the first run's session dir, so it holds the first run's 8 opening steps merged with the second run's walk; its Physios walk false-clamped at the carried slot cursor - the role switch preserves the slot index, witnessed here and recorded in F128's edge map)",
-    "runs/T137/session-r0002 (1019 steps: the key-matched up walk never matched the first-row key - highlight OCR noise - so the session ends mid-up-walk)"
+    "runs/T137/session-r0001 - COMMITTED 2026-11-30 per review finding #305: the carried-cursor session whose S053-insert lands Physios at the carried end (A Marshall), the quirk's witness; runs/T137/check.py asserts it",
+    "runs/T137/session-r0002 (the documented abandoned attempt: the second run reused the first run's session dir, so it holds the first run's 8 opening steps merged with the second run's walk)"
   ],
   "source": {
     "route": "supplied",
@@ -23,15 +23,30 @@
     "exited_by": "Left back to DOMESTIC (witnessed), then Escape"
   },
   "staff_pools": {
-    "assistants": {"entries": 200, "first_row": "N Pezzotti", "last_row": "M Tero"},
-    "physios": {"entries": 200, "first_row": "S Giunta", "last_row": "A Marshall"},
-    "scouts": {"entries": 200, "first_row": "A Cuccureddu", "last_row": "D Harmon",
-               "note": "walked by T132; this session re-confirms the recorded first row at the role switch"}
+    "assistants": {
+      "entries": 200,
+      "first_row": "N Pezzotti",
+      "last_row": "M Tero"
+    },
+    "physios": {
+      "entries": 200,
+      "first_row": "S Giunta",
+      "last_row": "A Marshall"
+    },
+    "scouts": {
+      "entries": 200,
+      "first_row": "A Cuccureddu",
+      "last_row": "D Harmon",
+      "note": "walked by T132; this session re-confirms the recorded first row at the role switch"
+    }
   },
   "read_only": {
     "no_offer_screen": true,
     "no_hire_or_sack_question": true,
     "cash": "452,000 on every management screen",
     "steps": 1031
-  }
+  },
+  "corrections": [
+    "2026-11-30 (#305): session-r0001 - formerly untracked scratch - is committed as the role-switch quirk's witness, and runs/T137/check.py asserts its landing position against this session's contrast"
+  ]
 }
