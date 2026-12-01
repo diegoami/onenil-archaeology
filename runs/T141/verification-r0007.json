@@ -1,0 +1,68 @@
+{
+  "schema": "further-divisions-verification/1",
+  "task": "T141",
+  "issue": 299,
+  "capture": "runs/T141/session-r0007",
+  "attempts": [
+    "runs/T141/session-r0001 (untracked scratch: the route's decision frame lagged - the recorded step showed the DIVISION TWO switch while the loop read a stale DIVISION ONE frame and misfired the refusal)",
+    "runs/T141/session-r0002 (untracked scratch: the poll-frame decision reached DIVISION TWO, DIVISION THREE, NON-LEAGUE and EUROPEAN, but EUROPEAN's walk false-wrapped at Down 16 - the next Right exposed Brondby, an unwalked club, and the loop treated it as the refusal)",
+    "runs/T141/session-r0003..r0006 (untracked scratch: the continuation-aware loop's intermediate iterations - the helper-hoisting and walked-set plumbing fixed between runs; the last of them walked EUROPEAN's pages with the loop still miscounting the same-division continuations)",
+    "runs/T141/session-r0007 (the committed capture: the continuation-aware loop with the walked-set memory walked every division the switch reaches to its recorded extent)"
+  ],
+  "source": {
+    "route": "supplied",
+    "supplied_save_sha256": "6ef61bcf78af17a78cbbdc50b68839be169552464b4f2ee9eec5ea9b3740bc36",
+    "alignment": "runs/T50/session-r0001/step-0001 text_sha256"
+  },
+  "browser": {
+    "divisions": ["PREMIER LEAGUE", "DIVISION ONE", "DIVISION TWO",
+                  "DIVISION THREE", "NON-LEAGUE", "EUROPEAN", "SUPER LEAGUE"],
+    "division_extents": {
+      "PREMIER LEAGUE": 16, "DIVISION ONE": 16, "DIVISION TWO": 16,
+      "DIVISION THREE": 15, "NON-LEAGUE": 16, "SUPER LEAGUE": 16,
+      "EUROPEAN": "five sixteen-club pages (80 clubs), paginated"
+    },
+    "wraps": "every non-EUROPEAN division's list cycles back to its first club at the Down-16 wrap (Division Three at Down 15 - the recorded fifteen-club extent); EUROPEAN's sixteenth Down is a PAGE FLIP, not a wrap",
+    "pagination": {
+      "discovery": "EUROPEAN's Down-16 wrap false-fired twice (the lagged echo held through two no-key polls); the next Right revealed Brondby - an unwalked club under the EUROPEAN title - so the wrap was a page flip",
+      "pages": ["Tirane", "Brondby", "PAOK Salonika", "PSV Eindhoven", "Celtic"],
+      "mechanism": "the Right at a page's sixteenth club flips to the next page's first club; five pages x 16 = 80 clubs recorded under the EUROPEAN title"
+    },
+    "cycle": "the Right at SUPER LEAGUE lands back on the Premier at Blackburn R - the switch cycles through the seven divisions"
+  },
+  "graham_tail": {
+    "question": "F130's open tail: whether a real Graham sits in club 173's squad",
+    "pool_decode": {
+      "provenance": "the pool names decoded from the owner's private cache via runs/T126/identity.py's pool() (3920 names, 196 blocks of 20); only the derived facts are recorded here - no private byte enters git",
+      "graham_occurrences": [
+        {"block": 109, "slot": 14, "name": "Graham"},
+        {"block": 147, "slot": 3, "name": "Graham"},
+        {"block": 173, "slot": 15, "name": "Graham"},
+        {"block": 180, "slot": 2, "name": "Graham"}
+      ],
+      "block_173_bank": ["Williams", "Perry", "Baddeley", "Searle", "Brazil",
+                          "Richardson", "Griffith", "Fereday", "Dale", "Millar",
+                          "Bird", "Aizlewood", "Oatway", "Wigg", "Graham",
+                          "Humphrey", "Harrison", "Cook", "Rafferty", "Arnott"]
+    },
+    "resolution": {
+      "block_173_club": "Cardiff City (NON-LEAGUE): its witnessed roster matches block 173's bank 14/14 surnames (D Williams, J Perry, L Baddeley, D Searle, D Brazil, N Richardson, C Griffith, W Fereday, C Dale, P Millar, A Bird, M Aizlewood, C Oatway, N Wigg) - the bank's first fourteen names, each with its initial",
+      "graham_in_block_173_squad": false,
+      "explanation": "the club drafted only the bank's first fourteen names; slots 15-20 (Graham, Humphrey, Harrison, Cook, Rafferty, Arnott) were never drafted - the refill's name (block 173 slot 15) is a name-bank entry, not a rostered player",
+      "other_real_grahams": [
+        {"club": "Oldham Ath", "division": "DIVISION TWO", "block": 109,
+         "bank_slot": 14, "roster_letter": "C-glyph (goalkeeper)"},
+        {"club": "Hull City", "division": "DIVISION THREE", "block": 147,
+         "bank_slot": 3, "roster_letter": "C (first team)"}
+      ],
+      "verification": "each identified club's roster matches its own block's bank (Oldham 16/16, Hull 15/15 surnames), and the session's Graham-bearing steps are exactly the four recorded Oldham/Hull steps"
+    }
+  },
+  "read_only": {
+    "no_bid_refused_screen": true,
+    "no_hire_or_sack_question": true,
+    "cash": "452,000 on every management screen",
+    "steps": 420,
+    "savestate_references": "none: every step's savestate fields are None"
+  }
+}
