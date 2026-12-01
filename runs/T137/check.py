@@ -177,9 +177,59 @@ def main():
         if 'PLAY NEXT GAME' in text and 'MONEY' in text and '452,000' not in text:
             fail(f'step {step["number"]} shows a changed cash line')
 
+    # --- the role switch's carried cursor, witnessed by the committed first
+    # session (review finding #305): there, the Assistants walk ended at the
+    # pool's carried end, so the Insert into Physios opened Physios at THAT
+    # position - not at its start. The contrast with this session's switch
+    # (r0003, whose walks ended at each pool's first row) is the quirk's
+    # evidence: the same key lands differently because the slot cursor is
+    # carried across the role switch.
+    quirk_session = ROOT/'runs/T137/session-r0001'
+    quirk_meta = json.loads((quirk_session/'session.json').read_text())
+    if quirk_meta['schema'] != 'original-ui-session/1' \
+            or quirk_meta['edition'] != '96':
+        fail('the carried-cursor session\'s schema or edition differs')
+    if quirk_meta['game_files']['SAVE1.1-0'] != T50_SAVE_DIGEST:
+        fail('the carried-cursor session did not boot the supplied SAVE1')
+    quirk_steps = []
+    for f in sorted(os.listdir(quirk_session)):
+        if f.startswith('step-') and f.endswith('.json'):
+            quirk_steps.append(json.loads((quirk_session/f).read_text()))
+    for index, step in enumerate(quirk_steps):
+        if step['number'] != index:
+            fail(f'the carried-cursor session\'s numbering breaks at '
+                 f'{step["number"]}')
+        png = quirk_session/f'step-{index:04d}.png'
+        if not png.exists():
+            fail(f'carried-cursor step {index} has no screenshot')
+        if hashlib.sha256(png.read_bytes()).hexdigest() != step['screenshot_sha256']:
+            fail(f'carried-cursor step {index} screenshot digest differs')
+    insert = next((s for s in quirk_steps if s['id'] == 'S053-insert'), None)
+    if insert is None:
+        fail('the carried-cursor session has no S053-insert step')
+    hl = insert.get('highlighted') or []
+    carried_role = next((str(cell[1]).strip() for cell in hl
+                         if str(cell[1]).strip() in ('Assistants', 'Physios',
+                                                     'Scouts')), None)
+    carried_name = next((str(cell[1]).strip() for cell in hl
+                         if str(cell[1]).strip() not in ('Assistants',
+                                                         'Physios', 'Scouts')
+                         and str(cell[1]).strip()), None)
+    if carried_role != 'Physios' or carried_name != 'A Marshall':
+        fail(f'the role switch in the carried-cursor session lands at '
+             f'{carried_role!r}/{carried_name!r}; the quirk\'s record is '
+             f'Physios at the carried end (A Marshall)')
+    this_insert = next((s for s in all_steps if s['id'] == 'S053-insert'), None)
+    if this_insert is None or 'S Giunta' not in this_insert['text']:
+        fail('this session\'s S053-insert (the contrast: the switch lands at '
+             'Physios\' start) is not recorded')
+
     print(f'PASS the FOREIGN tab is 94 rows (M Lipcak..P V Hooydonk), the '
           f'Assistants pool is 200 entries (N Pezzotti..M Tero), the Physios '
-          f'pool is 200 entries (S Giunta..A Marshall); no bid, hire or cash '
+          f'pool is 200 entries (S Giunta..A Marshall); the role switch\'s '
+          f'carried cursor is witnessed (the committed first session lands '
+          f'Physios at A Marshall, this session lands it at S Giunta); no '
+          f'bid, hire or cash '
           f'movement in {len(all_steps)} steps')
 
 
