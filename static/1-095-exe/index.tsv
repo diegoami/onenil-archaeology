@@ -1,5 +1,5 @@
 ; the area of every routine (tools/static/index.py; method in its docstring); anchors in static/areas.tsv
-; counts: program 11, runtime 111, library 132, match 294, tactics 4, squad 44, transfers 24, staff 8, finance 29, competitions 31, season 68, career 11, save-load 20, unknown 152
+; counts: program 11, runtime 111, library 132, match 293, tactics 4, squad 44, transfers 24, staff 8, finance 29, competitions 33, season 68, career 11, save-load 20, unknown 151
 routine	area	basis
 0000:0000	program	96 pair: 0000:0000 changed
 0005:0002	program	96 pair: 0006:0002 same
@@ -570,7 +570,7 @@ routine	area	basis
 1B51:2011	squad	96 pair: 1B55:20B1 moved
 1B51:206F	squad	96 pair: 1B55:210F moved
 1B51:219F	squad	96 pair: 1B55:223F moved
-1B51:2261	match	96 pair: 1B55:2301 moved
+1B51:2261	competitions	96 pair: 1B55:2301 moved
 1B51:2423	match	96 pair: 1B55:24C3 moved
 1B51:25BB	unknown	96 pair: 1B55:265B moved
 1B51:261D	unknown	96 pair: 1B55:26BD moved
@@ -607,7 +607,7 @@ routine	area	basis
 1B51:3F79	season	96 pair: 1B55:4019 moved
 1B51:403F	unknown	96 pair: 1B55:40DF moved
 1B51:4079	unknown	96 pair: 1B55:4119 moved
-1B51:417A	unknown	96 pair: 1B55:421A moved
+1B51:417A	competitions	96 pair: 1B55:421A moved
 1B51:4237	season	96 pair: 1B55:42D7 operands
 1B51:443C	squad	96 pair: 1B55:44DC moved
 1B51:449D	squad	96 pair: 1B55:453D moved

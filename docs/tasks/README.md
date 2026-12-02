@@ -211,3 +211,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T156 The world loader: every player and club read from a save, verified across the season corpus](T156.md) (#327).
 
 - [T157 The week's call graph: every routine the week reaches, by system and read status](T157.md) (#332).
+
+- [T158 The form panel's tie order: the matchday's fixture order, home before away](T158.md) (#334).
