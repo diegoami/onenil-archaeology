@@ -47,6 +47,16 @@ Finding space, Shooting power, Shooting accuracy, Heading power, Heading accurac
 Penalty taking and Free kick taking. The bars do not display numeric skill values
 on these captured screens.
 
+[confirmed: F146, `runs/T146/check.py --check`] The bars' values are nonetheless decoded, not
+measured by eye: the draw (1B55:478C) reads an 8-byte per-player record at `D7BA` — byte 4 is
+the scale, byte 7 selects a row→slot table (DS:0x957D), byte 5 selects a slot→value profile
+(DS:0x96B1) — and fills `(value * (byte4+1)) >> 8` bytes per row. The two witnessed screens
+resolve to unique table pairs (T Flowers: A group 0 / B group 9, scale ≈ 200; I Pearce: A
+group 2 / B group 1, scale ≈ 176), and the decoded bars carry the players' football shapes
+(the goalkeeper's shot stopping leads; the centre back's tackling and marking lead). The
+record bytes come from the save's squad block, whose decode is not yet established — a native
+rendering of other players' bars waits on it.
+
 [confirmed] PLAYER DETAILS displays name, Age, Team, Pos., 1st pos, Country,
 Height, Wage, Confidence, Fitness, Energy, Hardness, preferred foot and leadership.
 It also shows Contract status, Games remaining, Value; individual Positioning,

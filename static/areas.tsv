@@ -81,3 +81,8 @@ routine	01EF:311D	staff	the hire's contract charge: adds f_01EF_2D98 (the signin
 routine	1B55:6170	finance	the generated-player creation: free record index via 1B55:5B7E, roster slot written as a word with the new index, position code inherited into record bytes 6/7, club set, fitness/age/contract rolled, name from the pool table by index (T136/F130)
 routine	06E8:2DC6	finance	the sale refill: after f_06E8_2BA1 picks the replacement context, clears the sold player's slot and calls 1B55:6170 to create the position-matched generated replacement when the club is below the role capacity (f_06E8_2D45) (T136/F130)
 routine	06E8:2BA1	finance	the replacement source-club selection for transfer-listed players: random(176) draw, capacity and league guards, 1-in-10 roll, position-matched candidate via f_06E8_2B23 (T136/F130)
+routine	1B55:478C	squad	the skills draw: 8-byte player records at D7BA (bytes 4/5/7), rows 1..22 through tables A (DS:0x957D, byte 7) and B (DS:0x96B1, byte 5), scaled (byte4+1)>>8, filled by 24BC:034B at byte 42 of each 160-byte row (T146/F146)
+routine	24BC:034B	squad	the bar fill: cx bytes of colour al at es:di+1 via stosb (T146/F146)
+routine	1B55:5EFD	squad	writes the skills record's byte 7 (the A-table group selector) (T146/F146)
+routine	1B55:6348	squad	writes the skills record's byte 5 (the B-table group selector) (T146/F146)
+routine	06E8:3180	squad	zeroes the skills record's byte 4 (the bar scale byte) (T146/F146)
