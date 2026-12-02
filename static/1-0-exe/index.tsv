@@ -1,5 +1,5 @@
 ; the area of every routine (tools/static/index.py; method in its docstring); anchors in static/areas.tsv
-; counts: program 12, runtime 111, library 132, match 294, tactics 4, squad 44, transfers 24, staff 8, finance 29, competitions 31, season 68, career 11, save-load 20, unknown 152
+; counts: program 12, runtime 111, library 132, match 293, tactics 4, squad 44, transfers 24, staff 8, finance 29, competitions 33, season 68, career 11, save-load 20, unknown 151
 routine	area	basis
 0000:0000	program	anchor
 0006:0002	program	callers: 0006:0AA0
@@ -571,7 +571,7 @@ routine	area	basis
 1B55:20B1	squad	anchor
 1B55:210F	squad	anchor
 1B55:223F	squad	anchor
-1B55:2301	match	callers: 0AB9:E679
+1B55:2301	competitions	anchor
 1B55:24C3	match	callers: 0AB9:E679
 1B55:265B	unknown	unknown
 1B55:26BD	unknown	unknown
@@ -608,7 +608,7 @@ routine	area	basis
 1B55:4019	season	callers: 01EF:2CD1
 1B55:40DF	unknown	unknown
 1B55:4119	unknown	unknown
-1B55:421A	unknown	unknown
+1B55:421A	competitions	anchor
 1B55:42D7	season	callers: 0006:1B52
 1B55:44DC	squad	anchor
 1B55:453D	squad	anchor
