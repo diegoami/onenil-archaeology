@@ -89,3 +89,11 @@ explicit so the next Rust slice can be bounded by an observed contract before fu
 screens and workflows with rendered screenshots, audit native gaps, then decide
 UI technology using representative spikes before implementing the management
 week and season. Milestone135 and its linked backlog own live progress.
+
+## The world's data at runtime
+
+[designed: owner, 2026-12-02] Iteration 1 of the playable game reads the player's own original
+files at runtime (CLAUDE.md rule 20): the decoded layouts here (F03's league and save blocks,
+F05's confirmed file-to-memory map, and the records' field decodes) are the loader's
+specification, verified against every save the artifacts hold, not only against witnessed
+screens. Iteration 2 drops the original files; its data source is decided at that point.
