@@ -97,3 +97,10 @@ files at runtime (CLAUDE.md rule 20): the decoded layouts here (F03's league and
 F05's confirmed file-to-memory map, and the records' field decodes) are the loader's
 specification, verified against every save the artifacts hold, not only against witnessed
 screens. Iteration 2 drops the original files; its data source is decided at that point.
+
+## Like the original, everywhere
+
+[designed: owner, 2026-12-02] The rebuild implements the original's general rules for every state,
+checked by the differential oracle, and no longer refuses states no capture witnessed (CLAUDE.md
+rule 21). Three departures follow the faithful game: more substitutions, the centre forward bug
+fixed, and international duty as tiredness instead of absence. Each is read here first.

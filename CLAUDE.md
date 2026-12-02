@@ -101,6 +101,17 @@ rclone remote `onenildrive` ([docs/artifacts.md](docs/artifacts.md)). They never
     onenil runs without the original's files; where its data then comes from is the owner's
     decision when iteration 1 is complete.
 
+21. [designed: owner, 2026-12-02] **Like the original, everywhere; three departures later.**
+    onenil plays every state the original plays: each system is the original's general rule,
+    read here and checked against runs of the original on many states (the differential
+    oracle), never limited to witnessed states; captures are anchors, not gates. After the
+    faithful game, the owner will depart from the original in three places: (1) substitution
+    rules allowing more substitutions; (2) the centre forward bug (the owner reports that he
+    never scores); (3) players on international duty are tired, not absent. Until then the
+    original's behaviour, the bug included, is what is read and reproduced. This repository
+    reads all three rules first (the bug as a finding: confirmed, with its cause) so each
+    departure is made against a confirmed reading.
+
 [designed: owner, 2026-11-05, explicit manual-workflow clarification] Readable decoded UI
 text may coincide with literal executable menu strings. The original-byte scanner may exclude
 only the bounded display text field of a completed, authenticated original manual-session step:
