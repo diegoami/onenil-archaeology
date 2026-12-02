@@ -18,7 +18,8 @@ names, so the state of the recorded table (step-0118) and top scorers
   3. the human club, player by player: every member's count is the number of
      its witnessed scorer rows (league matches 1-4, the cup tie); the
      goalkeeper's count is the goals conceded in those matches;
-and the shipped save resolves T152's 18 Blackburn names (initial + surname by
+on the new-season save (T61-r0004's F7 after its reset table, step-0030)
+every club's members sum to the table's F; and the shipped save resolves T152's 18 Blackburn names (initial + surname by
 id) and T150's M Bosnich.
 
 --mutation perturbs in memory a squad-list word, a count byte and a name
@@ -180,6 +181,31 @@ def anchors(w, before, league):
     return out, errors
 
 
+RESET = ROOT / 'runs/T61/session-r0004'
+
+
+def reset_anchor(by_sha):
+    """T61-r0004: the new season's reset table (step-0030) and the F7 save of
+    the same state (step-0034, named by step-0035's restart): every recorded
+    club's members' counts sum to its F."""
+    first = json.loads((RESET / 'step-0035.json').read_text())
+    digest = first['restart']['saved_files']['SAVE1.1-0']
+    if digest not in by_sha:
+        return 'skipped: the new-season save is not in the cache', []
+    w, errors, sums = by_sha[digest], [], {}
+    names = {w.league.club_name(c): c for c in range(1, world.CLUBS + 1)}
+    for m in TABLE_ROW.finditer(json.loads((RESET / 'step-0030.json').read_text())['text']):
+        club = m.group(1).strip('-').strip()
+        f = int([c.strip() for c in m.group(2).split('│')][7])
+        total = sum(w.count(p) for p in w.members(names[club]) if w.group(p) != 0)
+        sums[club] = [total, f]
+        if total != f:
+            errors.append(f'reset table {club}: members {total}, F {f}')
+    if len(sums) != 16:
+        errors.append(f'reset table: {len(sums)} rows parsed, not 16')
+    return {'clubs': len(sums), 'save_sha256': digest}, errors
+
+
 def shipped_anchors(w):
     errors = []
     t152 = json.loads(T152.read_text())['players']
@@ -226,7 +252,9 @@ def build(mutate=None):
         errors += e
     else:
         rec['t54'] = 'skipped: the T54 saves are not in the cache'
-    return rec, errors
+    reset, e = reset_anchor(by_sha)
+    errors += e
+    return rec, errors, reset
 
 
 def mutations():
@@ -256,8 +284,7 @@ def main():
         print('T156 skipped: no 96 saves under .cache (the original is private, rule 14); '
               'the loader verifies on an artifact-equipped checkout')
         return
-    built = build()
-    rec, errors = built
+    rec, errors, reset = build()
     if errors:
         raise SystemExit('T156 FAILED:\n  ' + '\n  '.join(errors))
     if a.record:
@@ -277,10 +304,10 @@ def main():
         if isinstance(want.get('t54'), dict) and rec['t54'] != want['t54']:
             raise SystemExit('T156 FAILED: the T54 anchors differ from the record')
         print(f'T156 ok: {len(rec["saves"])} saves; membership exact; the T54 top-20, club sums '
-              f'and human club reproduced; T152/T150 names resolved')
+              f'and human club reproduced; the reset table: {reset if isinstance(reset, str) else str(reset["clubs"]) + " clubs"}; T152/T150 names resolved')
     if a.mutation:
         for label, m in mutations():
-            _, errs = build(m)
+            _, errs, _ = build(m)
             if not errs:
                 raise SystemExit(f'mutation NOT refused: {label}')
             print(f'mutation refused ({label}): {errs[0]}')
