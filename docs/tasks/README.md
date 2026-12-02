@@ -199,3 +199,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T147 The statistics panels' computation and the original's tie rule (G12/G14)](T147.md) (issue opened with the task).
 
 - [T149 The skills records are the save's squad block: the pointer, the offsets, the witnessed bytes](T149.md) (issue opened with the task).
+
+- [T150 Manchester City's skills list decoded: the witnessed screen, the save entries](T150.md) (issue opened with the task).
