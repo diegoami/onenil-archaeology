@@ -214,3 +214,13 @@ F7 checkpoint.
 
 [designed] Autumn/winter traversal and a completed-season boundary remain #142;
 this early-season checkpoint does not close the manual milestone.
+
+[confirmed: F153, `runs/T153/check.py --check`] The current-form panel's rows are decoded:
+each match updates the two clubs' form counters (the winner's consecutive-wins and
+games-without-defeat increment, its defeats and winless run reset; the loser mirrored), the
+round end keeps the four season-best maxima and sets the panel's state rows when a club's
+counter exceeds the stored count (strictly — ties keep the incumbent). The four recorded
+rows (Consecutive wins Liverpool 4, Consecutive defeats Arsenal 3, Games without a win
+Arsenal 4, Games without defeat Liverpool 4) re-derive exactly from the results grids
+above. Open: the draw path's exact sibling routine, the season-best bytes' display surface,
+the state's season-start initialisation.
