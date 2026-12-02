@@ -100,5 +100,12 @@ in these captures. Transfer bids are documented separately in transfers.md.
 | Seasonal history | Full-season prerequisite and dismissal | Completed-season view/rollover |
 | Other teams | Club/division, information panels (formation, confidence, fitness, energy, hardness, ratings, team value, tactics), the sampled squads (32 walked clubs' FIRST TEAM/SUBS panels and the skills-list players), exits; both walked divisions' club lists held sixteen clubs each, wrapping at the list end (the Down at the last club returns to the first); the Right/Left division switch preserves each division's cursor (Left from Division One lands on the Premier at Blackburn R); and no real Graham appears in any walked squad (T139/F132) | Buy-player shortcut, the four divisions beyond the two walked, and the clubs' paging limits |
 
+[confirmed: F150, `runs/T150/check.py --check`] The skills-list screen's values are decoded:
+M Bosnich's witnessed bars measure whole bytes at F146's geometry and the consistency solve
+admits exactly one triple (A-group 0, B-group 3, scale 145 — the goalkeeper's shape), whose
+save entry sits in City's squad region at `0x46AB` (the shipped save; a second goalkeeper
+and empty slots around it). The route's further player selection is unwitnessed and a native
+slice refuses beyond the witnessed screen.
+
 [designed] These seasonal prerequisites stay in #142 and the final coverage
 audit; an unavailable early-season screen is not marked complete coverage.
