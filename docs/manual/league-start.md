@@ -157,6 +157,19 @@ changes to Division One, Delete returns to Premier. Escape exits to management.
 No player-detail selection or sorting control is advertised on this screen.
 The rendered role glyphs are more reliable than their decoded text substitutes.
 
+[confirmed: F147, `runs/T147/check.py --check`] The team-statistics rows are
+decoded, not fitted: the panel walks the division's clubs in the roster-slot
+order — which the re-derivation proves is the league table's position order —
+reading the 12-byte league records (home/away wins and losses, goals for and
+against) and keeping each category's extreme under **strict** comparisons, so
+on a tie the first-encountered club holds the row. The recorded Worst attack
+(Sheffield Wed 2 over Arsenal's 2, 14th vs 16th) and Most away defeats
+(Sheffield Wed 2 over Arsenal's 2) are exactly that rule; all eight recorded
+rows re-derive from the automatic table below. The gate (the prerequisite
+before the fourth played fixture) keys on byte 0 of the state record at
+`[0xD7D2]`, reset each week advance; what the counter counts between resets
+stays open.
+
 ![Division One statistics](../../runs/T54/session-r0001/step-0125.png)
 ![Premier statistics restored](../../runs/T54/session-r0001/step-0128.png)
 

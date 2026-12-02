@@ -1,0 +1,900 @@
+{
+ "derived": {
+  "Best attack": {
+   "club": "Liverpool",
+   "count": 13
+  },
+  "Best defence": {
+   "club": "Liverpool",
+   "count": 2
+  },
+  "Most away defeats": {
+   "club": "Sheffield Wed",
+   "count": 2
+  },
+  "Most away wins": {
+   "club": "Liverpool",
+   "count": 2
+  },
+  "Most home defeats": {
+   "club": "Everton",
+   "count": 2
+  },
+  "Most home wins": {
+   "club": "Liverpool",
+   "count": 2
+  },
+  "Worst attack": {
+   "club": "Sheffield Wed",
+   "count": 2
+  },
+  "Worst defence": {
+   "club": "West Ham Utd",
+   "count": 13
+  }
+ },
+ "recorded": {
+  "Best attack": {
+   "club": "Liverpool",
+   "count": 13
+  },
+  "Best defence": {
+   "club": "Liverpool",
+   "count": 2
+  },
+  "Most away defeats": {
+   "club": "Sheffield Wed",
+   "count": 2
+  },
+  "Most away wins": {
+   "club": "Liverpool",
+   "count": 2
+  },
+  "Most home defeats": {
+   "club": "Everton",
+   "count": 2
+  },
+  "Most home wins": {
+   "club": "Liverpool",
+   "count": 2
+  },
+  "Worst attack": {
+   "club": "Sheffield Wed",
+   "count": 2
+  },
+  "Worst defence": {
+   "club": "West Ham Utd",
+   "count": 13
+  }
+ },
+ "schema": "stats-panels/1",
+ "sources": {
+  "panel_step": {
+   "path": "runs/T54/session-r0001/step-0124.json",
+   "sha256": "3a971d4e5ed2140f39e79a4d985f9fcbfa98d28c8885784f57ec64125027c2f9"
+  },
+  "session": "runs/T54/session-r0001 (the original's own league campaign)",
+  "table_step": {
+   "path": "runs/T54/session-r0001/step-0118.json",
+   "sha256": "e5a9cadb9dc714f9506a0c694b858a11f0977ef3cc90e4eef66e784ebafd611e"
+  }
+ },
+ "table": [
+  {
+   "A": 2,
+   "ADR": 0,
+   "AL": 0,
+   "AW": 2,
+   "F": 13,
+   "HDR": 0,
+   "HL": 0,
+   "HW": 2,
+   "P": 4,
+   "PTS": 8,
+   "name": "Liverpool",
+   "position": 1
+  },
+  {
+   "A": 3,
+   "ADR": 0,
+   "AL": 0,
+   "AW": 2,
+   "F": 8,
+   "HDR": 0,
+   "HL": 0,
+   "HW": 2,
+   "P": 4,
+   "PTS": 8,
+   "name": "Q.P.R",
+   "position": 2
+  },
+  {
+   "A": 6,
+   "ADR": 0,
+   "AL": 0,
+   "AW": 2,
+   "F": 13,
+   "HDR": 1,
+   "HL": 0,
+   "HW": 1,
+   "P": 4,
+   "PTS": 7,
+   "name": "Manchester Utd",
+   "position": 3
+  },
+  {
+   "A": 5,
+   "ADR": 0,
+   "AL": 1,
+   "AW": 1,
+   "F": 12,
+   "HDR": 0,
+   "HL": 0,
+   "HW": 2,
+   "P": 4,
+   "PTS": 6,
+   "name": "Newcastle Utd",
+   "position": 4
+  },
+  {
+   "A": 5,
+   "ADR": 1,
+   "AL": 0,
+   "AW": 0,
+   "F": 10,
+   "HDR": 0,
+   "HL": 1,
+   "HW": 2,
+   "P": 4,
+   "PTS": 5,
+   "name": "Leeds Utd",
+   "position": 5
+  },
+  {
+   "A": 3,
+   "ADR": 1,
+   "AL": 1,
+   "AW": 0,
+   "F": 5,
+   "HDR": 1,
+   "HL": 0,
+   "HW": 1,
+   "P": 4,
+   "PTS": 4,
+   "name": "Wimbledon",
+   "position": 6
+  },
+  {
+   "A": 3,
+   "ADR": 2,
+   "AL": 1,
+   "AW": 0,
+   "F": 4,
+   "HDR": 0,
+   "HL": 0,
+   "HW": 1,
+   "P": 4,
+   "PTS": 4,
+   "name": "Nottingham F",
+   "position": 7
+  },
+  {
+   "A": 8,
+   "ADR": 1,
+   "AL": 1,
+   "AW": 0,
+   "F": 5,
+   "HDR": 1,
+   "HL": 0,
+   "HW": 1,
+   "P": 4,
+   "PTS": 4,
+   "name": "Coventry City",
+   "position": 8
+  },
+  {
+   "A": 7,
+   "ADR": 1,
+   "AL": 1,
+   "AW": 0,
+   "F": 6,
+   "HDR": 0,
+   "HL": 1,
+   "HW": 1,
+   "P": 4,
+   "PTS": 3,
+   "name": "Tottenham H",
+   "position": 9
+  },
+  {
+   "A": 6,
+   "ADR": 0,
+   "AL": 1,
+   "AW": 1,
+   "F": 4,
+   "HDR": 1,
+   "HL": 1,
+   "HW": 0,
+   "P": 4,
+   "PTS": 3,
+   "name": "Blackburn R",
+   "position": 10
+  },
+  {
+   "A": 5,
+   "ADR": 0,
+   "AL": 1,
+   "AW": 1,
+   "F": 3,
+   "HDR": 1,
+   "HL": 1,
+   "HW": 0,
+   "P": 4,
+   "PTS": 3,
+   "name": "Southampton",
+   "position": 11
+  },
+  {
+   "A": 9,
+   "ADR": 1,
+   "AL": 1,
+   "AW": 0,
+   "F": 5,
+   "HDR": 2,
+   "HL": 0,
+   "HW": 0,
+   "P": 4,
+   "PTS": 3,
+   "name": "Chelsea",
+   "position": 12
+  },
+  {
+   "A": 9,
+   "ADR": 0,
+   "AL": 1,
+   "AW": 1,
+   "F": 7,
+   "HDR": 0,
+   "HL": 2,
+   "HW": 0,
+   "P": 4,
+   "PTS": 2,
+   "name": "Everton",
+   "position": 13
+  },
+  {
+   "A": 10,
+   "ADR": 0,
+   "AL": 2,
+   "AW": 0,
+   "F": 2,
+   "HDR": 0,
+   "HL": 1,
+   "HW": 1,
+   "P": 4,
+   "PTS": 2,
+   "name": "Sheffield Wed",
+   "position": 14
+  },
+  {
+   "A": 13,
+   "ADR": 1,
+   "AL": 1,
+   "AW": 0,
+   "F": 6,
+   "HDR": 0,
+   "HL": 2,
+   "HW": 0,
+   "P": 4,
+   "PTS": 1,
+   "name": "West Ham Utd",
+   "position": 15
+  },
+  {
+   "A": 11,
+   "ADR": 0,
+   "AL": 2,
+   "AW": 0,
+   "F": 2,
+   "HDR": 1,
+   "HL": 1,
+   "HW": 0,
+   "P": 4,
+   "PTS": 1,
+   "name": "Arsenal",
+   "position": 16
+  }
+ ],
+ "tie_sets": {
+  "Best attack": [
+   {
+    "clubs": [
+     {
+      "club": "Sheffield Wed",
+      "position": 14
+     },
+     {
+      "club": "Arsenal",
+      "position": 16
+     }
+    ],
+    "count": 2
+   },
+   {
+    "clubs": [
+     {
+      "club": "Nottingham F",
+      "position": 7
+     },
+     {
+      "club": "Blackburn R",
+      "position": 10
+     }
+    ],
+    "count": 4
+   },
+   {
+    "clubs": [
+     {
+      "club": "Wimbledon",
+      "position": 6
+     },
+     {
+      "club": "Coventry City",
+      "position": 8
+     },
+     {
+      "club": "Chelsea",
+      "position": 12
+     }
+    ],
+    "count": 5
+   },
+   {
+    "clubs": [
+     {
+      "club": "Tottenham H",
+      "position": 9
+     },
+     {
+      "club": "West Ham Utd",
+      "position": 15
+     }
+    ],
+    "count": 6
+   },
+   {
+    "clubs": [
+     {
+      "club": "Liverpool",
+      "position": 1
+     },
+     {
+      "club": "Manchester Utd",
+      "position": 3
+     }
+    ],
+    "count": 13
+   }
+  ],
+  "Best defence": [
+   {
+    "clubs": [
+     {
+      "club": "Q.P.R",
+      "position": 2
+     },
+     {
+      "club": "Wimbledon",
+      "position": 6
+     },
+     {
+      "club": "Nottingham F",
+      "position": 7
+     }
+    ],
+    "count": 3
+   },
+   {
+    "clubs": [
+     {
+      "club": "Newcastle Utd",
+      "position": 4
+     },
+     {
+      "club": "Leeds Utd",
+      "position": 5
+     },
+     {
+      "club": "Southampton",
+      "position": 11
+     }
+    ],
+    "count": 5
+   },
+   {
+    "clubs": [
+     {
+      "club": "Manchester Utd",
+      "position": 3
+     },
+     {
+      "club": "Blackburn R",
+      "position": 10
+     }
+    ],
+    "count": 6
+   },
+   {
+    "clubs": [
+     {
+      "club": "Chelsea",
+      "position": 12
+     },
+     {
+      "club": "Everton",
+      "position": 13
+     }
+    ],
+    "count": 9
+   }
+  ],
+  "Most away defeats": [
+   {
+    "clubs": [
+     {
+      "club": "Liverpool",
+      "position": 1
+     },
+     {
+      "club": "Q.P.R",
+      "position": 2
+     },
+     {
+      "club": "Manchester Utd",
+      "position": 3
+     },
+     {
+      "club": "Leeds Utd",
+      "position": 5
+     }
+    ],
+    "count": 0
+   },
+   {
+    "clubs": [
+     {
+      "club": "Newcastle Utd",
+      "position": 4
+     },
+     {
+      "club": "Wimbledon",
+      "position": 6
+     },
+     {
+      "club": "Nottingham F",
+      "position": 7
+     },
+     {
+      "club": "Coventry City",
+      "position": 8
+     },
+     {
+      "club": "Tottenham H",
+      "position": 9
+     },
+     {
+      "club": "Blackburn R",
+      "position": 10
+     },
+     {
+      "club": "Southampton",
+      "position": 11
+     },
+     {
+      "club": "Chelsea",
+      "position": 12
+     },
+     {
+      "club": "Everton",
+      "position": 13
+     },
+     {
+      "club": "West Ham Utd",
+      "position": 15
+     }
+    ],
+    "count": 1
+   },
+   {
+    "clubs": [
+     {
+      "club": "Sheffield Wed",
+      "position": 14
+     },
+     {
+      "club": "Arsenal",
+      "position": 16
+     }
+    ],
+    "count": 2
+   }
+  ],
+  "Most away wins": [
+   {
+    "clubs": [
+     {
+      "club": "Leeds Utd",
+      "position": 5
+     },
+     {
+      "club": "Wimbledon",
+      "position": 6
+     },
+     {
+      "club": "Nottingham F",
+      "position": 7
+     },
+     {
+      "club": "Coventry City",
+      "position": 8
+     },
+     {
+      "club": "Tottenham H",
+      "position": 9
+     },
+     {
+      "club": "Chelsea",
+      "position": 12
+     },
+     {
+      "club": "Sheffield Wed",
+      "position": 14
+     },
+     {
+      "club": "West Ham Utd",
+      "position": 15
+     },
+     {
+      "club": "Arsenal",
+      "position": 16
+     }
+    ],
+    "count": 0
+   },
+   {
+    "clubs": [
+     {
+      "club": "Newcastle Utd",
+      "position": 4
+     },
+     {
+      "club": "Blackburn R",
+      "position": 10
+     },
+     {
+      "club": "Southampton",
+      "position": 11
+     },
+     {
+      "club": "Everton",
+      "position": 13
+     }
+    ],
+    "count": 1
+   },
+   {
+    "clubs": [
+     {
+      "club": "Liverpool",
+      "position": 1
+     },
+     {
+      "club": "Q.P.R",
+      "position": 2
+     },
+     {
+      "club": "Manchester Utd",
+      "position": 3
+     }
+    ],
+    "count": 2
+   }
+  ],
+  "Most home defeats": [
+   {
+    "clubs": [
+     {
+      "club": "Liverpool",
+      "position": 1
+     },
+     {
+      "club": "Q.P.R",
+      "position": 2
+     },
+     {
+      "club": "Manchester Utd",
+      "position": 3
+     },
+     {
+      "club": "Newcastle Utd",
+      "position": 4
+     },
+     {
+      "club": "Wimbledon",
+      "position": 6
+     },
+     {
+      "club": "Nottingham F",
+      "position": 7
+     },
+     {
+      "club": "Coventry City",
+      "position": 8
+     },
+     {
+      "club": "Chelsea",
+      "position": 12
+     }
+    ],
+    "count": 0
+   },
+   {
+    "clubs": [
+     {
+      "club": "Leeds Utd",
+      "position": 5
+     },
+     {
+      "club": "Tottenham H",
+      "position": 9
+     },
+     {
+      "club": "Blackburn R",
+      "position": 10
+     },
+     {
+      "club": "Southampton",
+      "position": 11
+     },
+     {
+      "club": "Sheffield Wed",
+      "position": 14
+     },
+     {
+      "club": "Arsenal",
+      "position": 16
+     }
+    ],
+    "count": 1
+   },
+   {
+    "clubs": [
+     {
+      "club": "Everton",
+      "position": 13
+     },
+     {
+      "club": "West Ham Utd",
+      "position": 15
+     }
+    ],
+    "count": 2
+   }
+  ],
+  "Most home wins": [
+   {
+    "clubs": [
+     {
+      "club": "Blackburn R",
+      "position": 10
+     },
+     {
+      "club": "Southampton",
+      "position": 11
+     },
+     {
+      "club": "Chelsea",
+      "position": 12
+     },
+     {
+      "club": "Everton",
+      "position": 13
+     },
+     {
+      "club": "West Ham Utd",
+      "position": 15
+     },
+     {
+      "club": "Arsenal",
+      "position": 16
+     }
+    ],
+    "count": 0
+   },
+   {
+    "clubs": [
+     {
+      "club": "Manchester Utd",
+      "position": 3
+     },
+     {
+      "club": "Wimbledon",
+      "position": 6
+     },
+     {
+      "club": "Nottingham F",
+      "position": 7
+     },
+     {
+      "club": "Coventry City",
+      "position": 8
+     },
+     {
+      "club": "Tottenham H",
+      "position": 9
+     },
+     {
+      "club": "Sheffield Wed",
+      "position": 14
+     }
+    ],
+    "count": 1
+   },
+   {
+    "clubs": [
+     {
+      "club": "Liverpool",
+      "position": 1
+     },
+     {
+      "club": "Q.P.R",
+      "position": 2
+     },
+     {
+      "club": "Newcastle Utd",
+      "position": 4
+     },
+     {
+      "club": "Leeds Utd",
+      "position": 5
+     }
+    ],
+    "count": 2
+   }
+  ],
+  "Worst attack": [
+   {
+    "clubs": [
+     {
+      "club": "Sheffield Wed",
+      "position": 14
+     },
+     {
+      "club": "Arsenal",
+      "position": 16
+     }
+    ],
+    "count": 2
+   },
+   {
+    "clubs": [
+     {
+      "club": "Nottingham F",
+      "position": 7
+     },
+     {
+      "club": "Blackburn R",
+      "position": 10
+     }
+    ],
+    "count": 4
+   },
+   {
+    "clubs": [
+     {
+      "club": "Wimbledon",
+      "position": 6
+     },
+     {
+      "club": "Coventry City",
+      "position": 8
+     },
+     {
+      "club": "Chelsea",
+      "position": 12
+     }
+    ],
+    "count": 5
+   },
+   {
+    "clubs": [
+     {
+      "club": "Tottenham H",
+      "position": 9
+     },
+     {
+      "club": "West Ham Utd",
+      "position": 15
+     }
+    ],
+    "count": 6
+   },
+   {
+    "clubs": [
+     {
+      "club": "Liverpool",
+      "position": 1
+     },
+     {
+      "club": "Manchester Utd",
+      "position": 3
+     }
+    ],
+    "count": 13
+   }
+  ],
+  "Worst defence": [
+   {
+    "clubs": [
+     {
+      "club": "Q.P.R",
+      "position": 2
+     },
+     {
+      "club": "Wimbledon",
+      "position": 6
+     },
+     {
+      "club": "Nottingham F",
+      "position": 7
+     }
+    ],
+    "count": 3
+   },
+   {
+    "clubs": [
+     {
+      "club": "Newcastle Utd",
+      "position": 4
+     },
+     {
+      "club": "Leeds Utd",
+      "position": 5
+     },
+     {
+      "club": "Southampton",
+      "position": 11
+     }
+    ],
+    "count": 5
+   },
+   {
+    "clubs": [
+     {
+      "club": "Manchester Utd",
+      "position": 3
+     },
+     {
+      "club": "Blackburn R",
+      "position": 10
+     }
+    ],
+    "count": 6
+   },
+   {
+    "clubs": [
+     {
+      "club": "Chelsea",
+      "position": 12
+     },
+     {
+      "club": "Everton",
+      "position": 13
+     }
+    ],
+    "count": 9
+   }
+  ]
+ }
+}
