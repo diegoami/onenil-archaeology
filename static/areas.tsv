@@ -102,4 +102,4 @@ routine	1B55:4694	squad	the top-scorers table builder per division: for the sixt
 routine	1B55:463B	squad	pushes a 20-word player list's nonzero ids whose position group (8-byte record byte 7) is not 0 - goalkeepers excluded - through 1B55:453D (T156/F156)
 routine	1B55:453D	squad	appends one word to the DS:D1DA list (1-based, the count at [DS:D686], at most 400) (T156/F156)
 routine	1B55:455D	squad	the quicksort of the D1DA list, descending on byte +5 of the 15-byte player record: Hoare partition on the middle element, strict comparisons, recursion left then right (T156/F156)
-routine	0AB9:50A5	match	the goal's statistics: when [DS:D6DD] is set, the scorer's 15-byte record gains byte +5 and word +2 if the scorer is not a goalkeeper, and the conceding club's first-listed player gains the same if he is a goalkeeper (goals conceded) (T156/F156)
+routine	0AB9:5083	match	a goal's statistics (at 50AA-5185): when [DS:D6DD] is set, the scorer's 15-byte record gains byte +5 and word +2 if the scorer is not a goalkeeper, and the conceding club's first-listed player gains the same if he is a goalkeeper (goals conceded) (T156/F156)
