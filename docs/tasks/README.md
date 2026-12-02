@@ -209,3 +209,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T155 The top-scorers panel's records decoded: the goals array, the division tables, the witnessed top-20](T155.md) (issue opened with the task).
 
 - [T156 The world loader: every player and club read from a save, verified across the season corpus](T156.md) (#327).
+
+- [T157 The week's call graph: every routine the week reaches, by system and read status](T157.md) (#332).
