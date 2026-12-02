@@ -205,3 +205,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T152 Blackburn's squad block decoded: the witnessed list order, the position groups, the full table](T152.md) (issue opened with the task).
 
 - [T153 The current-form panel's computation decoded (the statistics screens' completion)](T153.md) (issue opened with the task).
+
+- [T155 The top-scorers panel's records decoded: the goals array, the division tables, the witnessed top-20](T155.md) (issue opened with the task).
