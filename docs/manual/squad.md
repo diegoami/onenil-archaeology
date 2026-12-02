@@ -51,11 +51,16 @@ on these captured screens.
 measured by eye: the draw (1B55:478C) reads an 8-byte per-player record at `D7BA` — byte 4 is
 the scale, byte 7 selects a row→slot table (DS:0x957D), byte 5 selects a slot→value profile
 (DS:0x96B1) — and fills `(value * (byte4+1)) >> 8` bytes per row. The two witnessed screens
-resolve to unique table pairs (T Flowers: A group 0 / B group 9, scale ≈ 200; I Pearce: A
-group 2 / B group 1, scale ≈ 176), and the decoded bars carry the players' football shapes
-(the goalkeeper's shot stopping leads; the centre back's tackling and marking lead). The
-record bytes come from the save's squad block, whose decode is not yet established — a native
-rendering of other players' bars waits on it.
+resolve to unique table pairs (T Flowers: A group 0 / B group 9, scale 203; I Pearce: A
+group 2 / B group 1, scale 176), and the decoded bars carry the players' football shapes
+(the goalkeeper's shot stopping leads; the centre back's tackling and marking lead).
+
+[confirmed: F149, `runs/T149/check.py --check`] The records are the save's own bytes: the
+initializer points `[0xD7BA]` into the loaded save image, and the shipped save holds the two
+witnessed players' entries adjacent at `0x50AB`/`0x50B3` — their scale and group bytes
+through F146's chain reproduce every measured bar exactly, the scale bytes pinning the
+solve's ranges to single values (203 and 176). A native rendering of any player's bars needs
+only the save's squad block through its own loader.
 
 [confirmed] PLAYER DETAILS displays name, Age, Team, Pos., 1st pos, Country,
 Height, Wage, Confidence, Fitness, Energy, Hardness, preferred foot and leadership.

@@ -91,3 +91,5 @@ routine	01EF:19B7	squad	the team-statistics panel: walks the division's clubs in
 routine	01EF:198E	squad	the statistics extreme update: stores the value and the holding club into the caller's category slots (T147/F147)
 routine	01EF:2CD1	season	the week advance's state head: resets the statistics gate byte 0 to 0 and increments byte 1 (the week counter) (T147/F147)
 routine	1B55:7991	squad	decrements the statistics gate byte (byte 0 of the D7D2 record) (T147/F147)
+routine	24BC:1485	squad	the save-block pointer: bounds-checks the offset against the loaded save image and stores a far pointer into the save data at the destination - the skills records' [0xD7BA] points into the save (T149/F149)
+routine	2317:0000	squad	the structure map: D7BA from the loader's internal offset 0x7A88 (the skills block; the witnessed file offsets are 0x50AB/0x50B3 for the T45 save), D7C6 from 0x840 (the 176 x 12 league records), D7D2 from 0xF7 (the week-state record) (T147/T149/F147/F149)
