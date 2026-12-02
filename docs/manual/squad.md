@@ -62,6 +62,13 @@ through F146's chain reproduce every measured bar exactly, the scale bytes pinni
 solve's ranges to single values (203 and 176). A native rendering of any player's bars needs
 only the save's squad block through its own loader.
 
+[confirmed: F152, `runs/T152/check.py --check`] The whole witnessed squad is decoded: the
+list's 18 names map in order to the entries at `0x50AB + n*8`, and **byte 7 is the player's
+position group** — goalkeepers 0, centre backs 2, backs 3/4, defensive mids 5/6, wingers
+10/11, strikers 12/13 — matching every witnessed role glyph. The full 18 × 22 skill table
+(the squad's values) is recorded in the checker's record; the block beyond the 18 names and
+the other clubs' regions stay unwitnessed.
+
 [confirmed] PLAYER DETAILS displays name, Age, Team, Pos., 1st pos, Country,
 Height, Wage, Confidence, Fitness, Energy, Hardness, preferred foot and leadership.
 It also shows Contract status, Games remaining, Value; individual Positioning,
