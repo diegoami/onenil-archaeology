@@ -201,3 +201,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T149 The skills records are the save's squad block: the pointer, the offsets, the witnessed bytes](T149.md) (issue opened with the task).
 
 - [T150 Manchester City's skills list decoded: the witnessed screen, the save entries](T150.md) (issue opened with the task).
+
+- [T152 Blackburn's squad block decoded: the witnessed list order, the position groups, the full table](T152.md) (issue opened with the task).
