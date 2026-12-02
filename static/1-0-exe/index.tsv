@@ -1,5 +1,5 @@
 ; the area of every routine (tools/static/index.py; method in its docstring); anchors in static/areas.tsv
-; counts: program 12, runtime 111, library 135, match 299, tactics 4, squad 16, transfers 21, staff 6, finance 7, competitions 8, season 88, career 2, save-load 20, unknown 211
+; counts: program 12, runtime 111, library 132, match 294, tactics 4, squad 44, transfers 24, staff 8, finance 29, competitions 31, season 68, career 11, save-load 20, unknown 152
 routine	area	basis
 0000:0000	program	anchor
 0006:0002	program	callers: 0006:0AA0
@@ -28,8 +28,8 @@ routine	area	basis
 0006:1A67	season	anchor
 0006:1B52	season	anchor
 0006:1E82	program	callers: 0000:0000
-01EF:0000	season	callers: 01EF:01B2
-01EF:01B2	season	callers: 01EF:4D08
+01EF:0000	transfers	callers: 01EF:01B2
+01EF:01B2	transfers	anchor
 01EF:03BD	season	callers: 01EF:0572
 01EF:04A4	season	callers: 01EF:0572
 01EF:0572	season	callers: 01EF:0E7D
@@ -52,99 +52,99 @@ routine	area	basis
 01EF:1324	transfers	callers: 01EF:13BD
 01EF:13BD	transfers	callers: 01EF:1569
 01EF:1569	transfers	anchor
-01EF:198E	season	callers: 01EF:19B7
-01EF:19B7	season	callers: 01EF:1D7A
-01EF:1C5B	season	callers: 01EF:1D7A
-01EF:1D7A	season	callers: 0006:14E2 0006:1B52
-01EF:1EAA	unknown	unknown
-01EF:1FF2	unknown	unknown
-01EF:2142	unknown	unknown
-01EF:21F0	unknown	unknown
-01EF:22CE	unknown	unknown
-01EF:232F	unknown	unknown
+01EF:198E	squad	anchor
+01EF:19B7	squad	anchor
+01EF:1C5B	squad	anchor
+01EF:1D7A	squad	anchor
+01EF:1EAA	season	callers: 01EF:2142
+01EF:1FF2	season	callers: 01EF:2142
+01EF:2142	season	callers: 01EF:2CD1
+01EF:21F0	season	callers: 01EF:22CE
+01EF:22CE	season	callers: 01EF:25FD
+01EF:232F	season	callers: 01EF:2CD1
 01EF:23B9	unknown	unknown
-01EF:24E4	unknown	unknown
-01EF:25BC	unknown	unknown
-01EF:25FD	unknown	unknown
+01EF:24E4	season	callers: 01EF:2CD1
+01EF:25BC	season	callers: 01EF:25FD
+01EF:25FD	season	anchor
 01EF:27E1	unknown	unknown
 01EF:28E1	unknown	unknown
 01EF:291E	unknown	unknown
-01EF:29CE	season	callers: 01EF:4D08
-01EF:2AB4	unknown	unknown
-01EF:2B18	unknown	unknown
-01EF:2CD1	unknown	unknown
-01EF:2D98	unknown	unknown
+01EF:29CE	career	anchor
+01EF:2AB4	season	callers: 01EF:2CD1
+01EF:2B18	season	callers: 01EF:2CD1
+01EF:2CD1	season	anchor
+01EF:2D98	staff	callers: 01EF:2FF3 01EF:311D
 01EF:2DDA	unknown	unknown
 01EF:2E1C	unknown	unknown
 01EF:2E68	unknown	unknown
 01EF:2EFA	season	callers: 01EF:3524
 01EF:2FF3	staff	anchor
-01EF:311D	transfers	anchor
+01EF:311D	staff	anchor
 01EF:32DE	staff	anchor
 01EF:3332	staff	callers: 01EF:3377
 01EF:3352	staff	callers: 01EF:3377
 01EF:3377	staff	anchor
 01EF:3524	season	callers: 0006:1B52
-01EF:3622	season	callers: 01EF:3A66
+01EF:3622	career	callers: 01EF:3A66
 01EF:368A	unknown	unknown
 01EF:36E5	staff	anchor
-01EF:37A6	season	callers: 01EF:4D08
-01EF:38C0	unknown	unknown
-01EF:3930	season	callers: 01EF:39F7 01EF:3A21
-01EF:39F7	season	callers: 01EF:3A66
-01EF:3A21	season	callers: 01EF:3A66
-01EF:3A66	season	callers: 01EF:4D08
+01EF:37A6	career	anchor
+01EF:38C0	career	callers: 0006:01D0 01EF:3A66
+01EF:3930	career	callers: 01EF:39F7 01EF:3A21
+01EF:39F7	career	callers: 01EF:3A66
+01EF:3A21	career	callers: 01EF:3A66
+01EF:3A66	career	anchor
 01EF:3B5C	program	callers: 01EF:3CB1
 01EF:3CB1	program	callers: 01EF:3CDA
 01EF:3CDA	program	callers: 0000:0000
 01EF:3DD9	competitions	callers: 01EF:3EE3
 01EF:3EE3	competitions	anchor
-01EF:3FC3	season	callers: 01EF:41EC
-01EF:40A1	season	callers: 01EF:41EC
-01EF:41EC	season	callers: 01EF:4ACD
-01EF:4227	season	callers: 01EF:4450
-01EF:4305	season	callers: 01EF:4450
-01EF:4450	season	callers: 01EF:4ACD
-01EF:44D1	season	callers: 01EF:467A 01EF:47EE
-01EF:467A	season	callers: 01EF:4743
-01EF:4743	season	callers: 0006:14E2 0006:1B52 01EF:4ACD
-01EF:47EE	season	callers: 01EF:487C
-01EF:487C	season	callers: 01EF:48DB 01EF:4ACD
+01EF:3FC3	competitions	callers: 01EF:41EC
+01EF:40A1	competitions	callers: 01EF:41EC
+01EF:41EC	competitions	callers: 01EF:4ACD
+01EF:4227	competitions	callers: 01EF:4450
+01EF:4305	competitions	callers: 01EF:4450
+01EF:4450	competitions	callers: 01EF:4ACD
+01EF:44D1	unknown	unknown
+01EF:467A	unknown	unknown
+01EF:4743	unknown	unknown
+01EF:47EE	unknown	unknown
+01EF:487C	unknown	unknown
 01EF:48DB	season	callers: 0006:14E2 0006:1B52
 01EF:49EE	unknown	unknown
-01EF:4A8F	season	callers: 01EF:4D08
-01EF:4ACD	season	callers: 01EF:4D08
+01EF:4A8F	competitions	anchor
+01EF:4ACD	competitions	anchor
 01EF:4D08	season	anchor
 06E8:0000	unknown	unknown
-06E8:0030	season	callers: 06E8:067E
-06E8:01DF	unknown	unknown
-06E8:021A	season	callers: 06E8:067E
-06E8:0278	season	callers: 06E8:067E
-06E8:0380	season	callers: 06E8:067E
-06E8:04DB	season	callers: 06E8:067E
-06E8:051B	season	callers: 06E8:067E
-06E8:0596	season	callers: 06E8:067E
-06E8:0657	season	callers: 06E8:067E
-06E8:067E	season	callers: 01EF:4D08
+06E8:0030	finance	callers: 06E8:067E
+06E8:01DF	finance	anchor
+06E8:021A	finance	anchor
+06E8:0278	finance	callers: 06E8:067E
+06E8:0380	finance	callers: 06E8:067E
+06E8:04DB	finance	callers: 06E8:067E
+06E8:051B	finance	callers: 06E8:067E
+06E8:0596	finance	callers: 06E8:067E
+06E8:0657	finance	callers: 06E8:067E
+06E8:067E	finance	anchor
 06E8:08A3	unknown	unknown
-06E8:0926	unknown	unknown
-06E8:09AE	unknown	unknown
-06E8:0A44	unknown	unknown
-06E8:0AD1	unknown	unknown
-06E8:0C23	unknown	unknown
-06E8:0C68	unknown	unknown
-06E8:0CD0	unknown	unknown
-06E8:0DCC	unknown	unknown
-06E8:0E75	unknown	unknown
-06E8:102E	season	callers: 06E8:1384
-06E8:106A	season	callers: 01EF:4D08
-06E8:1081	season	callers: 06E8:1384
-06E8:117C	season	callers: 06E8:1384
-06E8:120B	season	callers: 06E8:1384
-06E8:1384	season	callers: 01EF:4A8F 01EF:4D08
-06E8:14E6	season	callers: 06E8:15E2 06E8:1615
-06E8:15E2	season	callers: 01EF:48DB 01EF:4ACD
-06E8:1615	season	callers: 01EF:48DB 01EF:4ACD
+06E8:0926	competitions	callers: 06E8:0AD1
+06E8:09AE	competitions	callers: 06E8:0A44
+06E8:0A44	competitions	callers: 06E8:0AD1
+06E8:0AD1	competitions	anchor
+06E8:0C23	season	callers: 06E8:0C68 06E8:0CD0 06E8:0E75
+06E8:0C68	season	callers: 06E8:0DCC
+06E8:0CD0	season	callers: 06E8:0DCC
+06E8:0DCC	season	callers: 06E8:0E75
+06E8:0E75	season	callers: 01EF:2CD1
+06E8:102E	competitions	callers: 06E8:1384
+06E8:106A	competitions	anchor
+06E8:1081	competitions	callers: 06E8:1384
+06E8:117C	competitions	callers: 06E8:1384
+06E8:120B	competitions	callers: 06E8:1384
+06E8:1384	competitions	anchor
+06E8:14E6	unknown	unknown
+06E8:15E2	unknown	unknown
+06E8:1615	unknown	unknown
 06E8:1650	unknown	unknown
 06E8:16EF	unknown	unknown
 06E8:1746	unknown	unknown
@@ -153,44 +153,44 @@ routine	area	basis
 06E8:19F3	unknown	unknown
 06E8:1AAA	unknown	unknown
 06E8:1B31	unknown	unknown
-06E8:1BB4	unknown	unknown
-06E8:1BEE	unknown	unknown
-06E8:1C24	unknown	unknown
-06E8:1C86	unknown	unknown
+06E8:1BB4	season	callers: 06E8:1C86
+06E8:1BEE	season	callers: 06E8:1C24
+06E8:1C24	season	callers: 06E8:1C86
+06E8:1C86	season	callers: 06E8:2B01
 06E8:1D4F	unknown	unknown
 06E8:1D94	unknown	unknown
 06E8:1E05	unknown	unknown
 06E8:1E98	unknown	unknown
-06E8:2207	unknown	unknown
-06E8:246E	unknown	unknown
-06E8:24E9	unknown	unknown
-06E8:2593	unknown	unknown
-06E8:25E7	unknown	unknown
-06E8:26C3	unknown	unknown
-06E8:27AA	unknown	unknown
-06E8:2836	unknown	unknown
-06E8:28E5	unknown	unknown
-06E8:2956	unknown	unknown
-06E8:29E7	unknown	unknown
-06E8:2A76	unknown	unknown
-06E8:2B01	unknown	unknown
-06E8:2B23	season	callers: 06E8:2BA1
-06E8:2BA1	season	callers: 06E8:3A1D
+06E8:2207	season	callers: 06E8:26C3
+06E8:246E	season	callers: 06E8:26C3
+06E8:24E9	season	callers: 06E8:26C3
+06E8:2593	season	callers: 06E8:25E7
+06E8:25E7	season	callers: 06E8:26C3
+06E8:26C3	season	callers: 01EF:2CD1
+06E8:27AA	season	callers: 06E8:2836
+06E8:2836	season	callers: 06E8:2B01
+06E8:28E5	season	callers: 06E8:2A76
+06E8:2956	season	callers: 06E8:2A76
+06E8:29E7	season	callers: 06E8:2A76
+06E8:2A76	season	callers: 06E8:2B01
+06E8:2B01	season	callers: 01EF:2CD1
+06E8:2B23	finance	callers: 06E8:2BA1
+06E8:2BA1	finance	anchor
 06E8:2CEA	unknown	unknown
-06E8:2D45	unknown	unknown
-06E8:2DC6	unknown	unknown
+06E8:2D45	finance	callers: 06E8:2DC6
+06E8:2DC6	finance	anchor
 06E8:2FB1	unknown	unknown
 06E8:3082	unknown	unknown
-06E8:30CB	unknown	unknown
-06E8:3123	unknown	unknown
-06E8:32E3	unknown	unknown
+06E8:30CB	squad	callers: 06E8:3123
+06E8:3123	squad	anchor
+06E8:32E3	season	callers: 01EF:2CD1
 06E8:3378	unknown	unknown
 06E8:342F	unknown	unknown
 06E8:346F	unknown	unknown
 06E8:3576	unknown	unknown
 06E8:35FB	finance	callers: 06E8:36EA
 06E8:36EA	finance	anchor
-06E8:3A1D	season	callers: 01EF:4D08
+06E8:3A1D	transfers	anchor
 06E8:3B6B	finance	anchor
 0AB9:0000	match	anchor
 0AB9:0020	match	callers: 0AB9:0060
@@ -309,7 +309,7 @@ routine	area	basis
 0AB9:4E5C	match	roots: 0AB9:7A02 0AB9:DBC6
 0AB9:4EAA	match	roots: 0AB9:7A02 0AB9:DBC6
 0AB9:4F95	match	callers: 0AB9:5267 0AB9:7CD4
-0AB9:5083	match	callers: 0AB9:53D7 0AB9:DD02
+0AB9:5083	match	anchor
 0AB9:5267	match	callers: 0AB9:52B6
 0AB9:52B6	match	callers: 0AB9:53D7 0AB9:DD02
 0AB9:537C	match	callers: 0AB9:54E2
@@ -509,12 +509,12 @@ routine	area	basis
 1998:13F9	unknown	unknown
 1998:14A5	unknown	unknown
 1998:154E	unknown	unknown
-1998:15FA	season	callers: 01EF:4D08
-1998:16B1	season	callers: 01EF:4D08
+1998:15FA	squad	anchor
+1998:16B1	squad	anchor
 1998:186C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...
 1998:1897	match	callers: 0AB9:E679 0AB9:EAB6
 1998:1B99	match	callers: 0AB9:973E 0AB9:EAB6 1998:1126
-1B55:0000	unknown	unknown
+1B55:0000	season	callers: 01EF:25FD
 1B55:0055	save-load	anchor
 1B55:00C1	unknown	unknown
 1B55:013C	save-load	anchor
@@ -543,7 +543,7 @@ routine	area	basis
 1B55:101E	unknown	unknown
 1B55:10AF	unknown	unknown
 1B55:11C2	competitions	anchor
-1B55:12B1	unknown	unknown
+1B55:12B1	competitions	anchor
 1B55:1334	competitions	anchor
 1B55:142B	unknown	unknown
 1B55:1542	unknown	unknown
@@ -568,9 +568,9 @@ routine	area	basis
 1B55:1EF4	unknown	unknown
 1B55:1F46	unknown	unknown
 1B55:1FF1	unknown	unknown
-1B55:20B1	match	callers: 1B55:210F
-1B55:210F	match	callers: 1B55:2301
-1B55:223F	match	callers: 1B55:2301
+1B55:20B1	squad	anchor
+1B55:210F	squad	anchor
+1B55:223F	squad	anchor
 1B55:2301	match	callers: 0AB9:E679
 1B55:24C3	match	callers: 0AB9:E679
 1B55:265B	unknown	unknown
@@ -578,7 +578,7 @@ routine	area	basis
 1B55:2700	unknown	unknown
 1B55:2735	match	callers: 1B55:284E
 1B55:284E	match	callers: 0AB9:E1F2
-1B55:2A7C	unknown	unknown
+1B55:2A7C	season	callers: 01EF:2CD1
 1B55:2ACF	finance	callers: 1B55:2DB9
 1B55:2B43	finance	anchor
 1B55:2DB9	finance	anchor
@@ -592,31 +592,31 @@ routine	area	basis
 1B55:357B	unknown	unknown
 1B55:35F5	unknown	unknown
 1B55:364E	unknown	unknown
-1B55:3673	unknown	unknown
-1B55:36B5	unknown	unknown
-1B55:3714	season	callers: 1B55:378A
-1B55:378A	season	callers: 01EF:4D08
+1B55:3673	finance	callers: 1B55:2B43 1B55:2DB9 1B55:36B5 1B55:3875
+1B55:36B5	finance	anchor
+1B55:3714	finance	callers: 1B55:378A
+1B55:378A	finance	anchor
 1B55:3875	finance	anchor
-1B55:38CA	season	callers: 06E8:0380
-1B55:38EF	season	callers: 0006:1B52 06E8:067E
+1B55:38CA	finance	callers: 06E8:0380
+1B55:38EF	finance	anchor
 1B55:3B02	unknown	unknown
 1B55:3B99	unknown	unknown
 1B55:3C82	unknown	unknown
-1B55:3CE5	unknown	unknown
-1B55:3D6D	unknown	unknown
-1B55:3F0F	unknown	unknown
-1B55:4019	unknown	unknown
+1B55:3CE5	competitions	callers: 1B55:3D6D
+1B55:3D6D	competitions	anchor
+1B55:3F0F	season	callers: 1B55:4019
+1B55:4019	season	callers: 01EF:2CD1
 1B55:40DF	unknown	unknown
 1B55:4119	unknown	unknown
 1B55:421A	unknown	unknown
 1B55:42D7	season	callers: 0006:1B52
-1B55:44DC	unknown	unknown
-1B55:453D	unknown	unknown
-1B55:455D	season	callers: 1B55:4694
-1B55:463B	season	callers: 1B55:4694
-1B55:4694	season	callers: 01EF:1D7A
+1B55:44DC	squad	anchor
+1B55:453D	squad	anchor
+1B55:455D	squad	anchor
+1B55:463B	squad	anchor
+1B55:4694	squad	anchor
 1B55:4759	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...
-1B55:478C	unknown	unknown
+1B55:478C	squad	anchor
 1B55:483C	unknown	unknown
 1B55:485D	unknown	unknown
 1B55:49D7	unknown	unknown
@@ -639,14 +639,14 @@ routine	area	basis
 1B55:53C6	unknown	unknown
 1B55:53FB	unknown	unknown
 1B55:54A6	unknown	unknown
-1B55:5516	unknown	unknown
+1B55:5516	season	callers: 1B55:56E7
 1B55:5634	unknown	unknown
-1B55:56E7	unknown	unknown
+1B55:56E7	season	callers: 1B55:6284
 1B55:5975	squad	callers: 1B55:59C1
 1B55:59C1	squad	callers: 1B55:5A60
 1B55:5A60	squad	anchor
-1B55:5B3C	match	callers: 1B55:5E79
-1B55:5B7E	unknown	unknown
+1B55:5B3C	squad	callers: 1B55:5E79
+1B55:5B7E	finance	callers: 1B55:6170
 1B55:5C2F	unknown	unknown
 1B55:5C6E	unknown	unknown
 1B55:5CA9	unknown	unknown
@@ -654,10 +654,10 @@ routine	area	basis
 1B55:5D5D	transfers	callers: 1B55:5DC7
 1B55:5DC7	transfers	callers: 01EF:0D49
 1B55:5E5C	unknown	unknown
-1B55:5E79	match	callers: 0AB9:CBF0
-1B55:6170	unknown	unknown
-1B55:6284	unknown	unknown
-1B55:6308	unknown	unknown
+1B55:5E79	squad	anchor
+1B55:6170	finance	anchor
+1B55:6284	season	callers: 01EF:2CD1
+1B55:6308	squad	anchor
 1B55:6350	unknown	unknown
 1B55:6447	unknown	unknown
 1B55:6507	unknown	unknown
@@ -669,34 +669,34 @@ routine	area	basis
 1B55:680B	unknown	unknown
 1B55:6835	unknown	unknown
 1B55:68EB	unknown	unknown
-1B55:6C6B	unknown	unknown
-1B55:6D04	season	callers: 1B55:6E40
-1B55:6DE4	season	callers: 1B55:6E40
-1B55:6E40	season	callers: 1B55:6E74
-1B55:6E74	season	callers: 01EF:4D08
+1B55:6C6B	career	callers: 0006:01D0 01EF:3622
+1B55:6D04	squad	callers: 1B55:6E40
+1B55:6DE4	squad	callers: 1B55:6E40
+1B55:6E40	squad	callers: 1B55:6E74
+1B55:6E74	squad	anchor
 1B55:6EDF	competitions	callers: 1B55:6F7F
 1B55:6F7F	competitions	anchor
-1B55:7090	season	callers: 1B55:7164
-1B55:7164	season	callers: 01EF:4D08
+1B55:7090	competitions	callers: 1B55:7164
+1B55:7164	competitions	anchor
 1B55:724A	unknown	unknown
 1B55:72D6	match	callers: 1B55:73D5
 1B55:73D5	match	callers: 0AB9:E87A
-1B55:7432	unknown	unknown
-1B55:7478	unknown	unknown
-1B55:74AF	unknown	unknown
+1B55:7432	season	callers: 1B55:74AF
+1B55:7478	season	callers: 1B55:74AF
+1B55:74AF	season	callers: 06E8:0E75
 1B55:7541	unknown	unknown
 1B55:7688	unknown	unknown
 1B55:7777	unknown	unknown
 1B55:7826	unknown	unknown
 1B55:791E	unknown	unknown
-1B55:795A	season	callers: 0006:14E2 0006:1A67 0006:1B52 1B55:7991
-1B55:7991	season	callers: 01EF:4D08
+1B55:795A	unknown	unknown
+1B55:7991	squad	anchor
 1B55:7A5D	season	callers: 0006:14E2
 1B55:7B19	transfers	callers: 0AB9:BAF6
-1B55:7B63	season	callers: 01EF:01B2
+1B55:7B63	transfers	callers: 01EF:01B2
 1B55:7BDE	save-load	anchor
 2316:0000	runtime	segment
-2317:0000	library	segment
+2317:0000	squad	anchor
 232A:0008	library	segment
 232A:005E	library	segment
 232A:0085	library	segment
@@ -774,7 +774,7 @@ routine	area	basis
 24BC:0277	library	segment
 24BC:0294	library	segment
 24BC:02B2	library	segment
-24BC:034B	library	segment
+24BC:034B	squad	anchor
 24BC:036D	library	segment
 24BC:039D	library	segment
 24BC:03D9	library	segment
@@ -823,7 +823,7 @@ routine	area	basis
 24BC:1389	library	segment
 24BC:13FA	library	segment
 24BC:141F	library	segment
-24BC:1485	library	segment
+24BC:1485	squad	anchor
 24BC:14EE	library	segment
 24BC:18FF	library	segment
 24BC:194F	library	segment

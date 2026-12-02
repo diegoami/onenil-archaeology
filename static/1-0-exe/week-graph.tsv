@@ -1,0 +1,824 @@
+; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
+; game routines (not runtime/library): anchored 101, cited 68, uncited 502
+routine	depth	first_caller	area	basis	draw_sites	status
+0006:1B52	0	-	season	anchor	0	anchored
+0006:07A1	1	0006:1B52	unknown	unknown	0	uncited
+0006:0F7B	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	uncited
+0006:10BF	1	0006:1B52	season	callers: 0006:1B52	0	uncited
+0006:1197	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	uncited
+0006:144B	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	uncited
+0006:1A67	1	0006:1B52	season	anchor	0	anchored
+01EF:0EA4	1	0006:1B52	season	callers: 0006:1B52	0	uncited
+01EF:1569	1	0006:1B52	transfers	anchor	0	anchored
+01EF:1D7A	1	0006:1B52	squad	anchor	0	anchored
+01EF:3524	1	0006:1B52	season	callers: 0006:1B52	0	uncited
+01EF:3EE3	1	0006:1B52	competitions	anchor	0	anchored
+01EF:4743	1	0006:1B52	unknown	unknown	0	uncited
+01EF:48DB	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	uncited
+01EF:4D08	1	0006:1B52	season	anchor	0	anchored
+0AB9:966F	1	0006:1B52	unknown	unknown	0	uncited
+0AB9:CBF0	1	0006:1B52	match	anchor	0	anchored
+1B55:0DE2	1	0006:1B52	save-load	anchor	0	anchored
+1B55:0E40	1	0006:1B52	save-load	anchor	0	anchored
+1B55:3108	1	0006:1B52	unknown	unknown	0	uncited
+1B55:345A	1	0006:1B52	unknown	unknown	0	uncited
+1B55:38EF	1	0006:1B52	finance	anchor	0	anchored
+1B55:40DF	1	0006:1B52	unknown	unknown	0	uncited
+1B55:42D7	1	0006:1B52	season	callers: 0006:1B52	0	uncited
+1B55:795A	1	0006:1B52	unknown	unknown	0	uncited
+232A:0098	1	0006:1B52	library	segment	0	anchored
+232A:0203	1	0006:1B52	library	segment	0	anchored
+232A:041B	1	0006:1B52	library	segment	0	anchored
+232A:052F	1	0006:1B52	library	segment	0	anchored
+232A:0783	1	0006:1B52	library	segment	0	anchored
+232A:0F8B	1	0006:1B52	library	segment	0	anchored
+26C9:1986	1	0006:1B52	runtime	segment	0	anchored
+0006:0112	2	0006:07A1	unknown	unknown	0	uncited
+0006:0149	2	0006:07A1	career	anchor	0	anchored
+0006:01D0	2	0006:07A1	career	anchor	0	anchored
+0006:02CA	2	0006:07A1	unknown	unknown	0	uncited
+0006:060F	2	0006:07A1	unknown	unknown	0	cited
+0006:0645	2	0006:07A1	unknown	unknown	0	uncited
+0006:0685	2	0006:07A1	unknown	unknown	0	uncited
+0006:075D	2	0006:07A1	unknown	unknown	0	uncited
+0006:0C1E	2	0006:0F7B	season	callers: 0006:0F7B	0	cited
+0006:108F	2	0006:10BF	season	callers: 0006:10BF	0	uncited
+0006:14E2	2	0006:1A67	season	anchor	0	anchored
+0006:17DC	2	0006:1A67	season	callers: 0006:1A67	0	uncited
+01EF:01B2	2	01EF:4D08	transfers	anchor	1	anchored
+01EF:0D49	2	01EF:0EA4	transfers	anchor	0	anchored
+01EF:0DB2	2	01EF:0EA4	unknown	unknown	0	uncited
+01EF:0E7D	2	01EF:0EA4	season	callers: 01EF:0EA4	0	uncited
+01EF:0F98	2	0006:07A1	unknown	unknown	0	uncited
+01EF:13BD	2	01EF:1569	transfers	callers: 01EF:1569	0	uncited
+01EF:19B7	2	01EF:1D7A	squad	anchor	0	anchored
+01EF:1C5B	2	01EF:1D7A	squad	anchor	0	anchored
+01EF:25FD	2	01EF:4D08	season	anchor	0	anchored
+01EF:29CE	2	01EF:4D08	career	anchor	0	anchored
+01EF:2CD1	2	01EF:4D08	season	anchor	0	anchored
+01EF:2EFA	2	01EF:3524	season	callers: 01EF:3524	0	uncited
+01EF:2FF3	2	01EF:3524	staff	anchor	0	anchored
+01EF:311D	2	01EF:3524	staff	anchor	0	anchored
+01EF:32DE	2	01EF:3524	staff	anchor	0	anchored
+01EF:3377	2	01EF:3524	staff	anchor	0	anchored
+01EF:37A6	2	01EF:4D08	career	anchor	0	anchored
+01EF:3A66	2	01EF:4D08	career	anchor	0	anchored
+01EF:3DD9	2	01EF:3EE3	competitions	callers: 01EF:3EE3	0	uncited
+01EF:467A	2	01EF:4743	unknown	unknown	0	uncited
+01EF:487C	2	01EF:48DB	unknown	unknown	0	uncited
+01EF:49EE	2	0006:07A1	unknown	unknown	0	uncited
+01EF:4A8F	2	01EF:4D08	competitions	anchor	0	anchored
+01EF:4ACD	2	01EF:4D08	competitions	anchor	0	anchored
+06E8:0000	2	01EF:3EE3	unknown	unknown	0	uncited
+06E8:067E	2	01EF:4D08	finance	anchor	0	anchored
+06E8:0AD1	2	01EF:4D08	competitions	anchor	0	anchored
+06E8:106A	2	01EF:4D08	competitions	anchor	0	anchored
+06E8:1384	2	01EF:4D08	competitions	anchor	0	anchored
+06E8:15E2	2	01EF:48DB	unknown	unknown	0	uncited
+06E8:1615	2	01EF:48DB	unknown	unknown	0	uncited
+06E8:1B31	2	01EF:48DB	unknown	unknown	0	uncited
+06E8:1E98	2	0006:07A1	unknown	unknown	0	uncited
+06E8:3A1D	2	01EF:4D08	transfers	anchor	0	anchored
+0AB9:10B9	2	0AB9:966F	unknown	unknown	0	cited
+0AB9:95D1	2	0AB9:CBF0	match	callers: 0AB9:CBF0	0	uncited
+0AB9:9702	2	0006:07A1	unknown	unknown	0	uncited
+0AB9:A0A4	2	0AB9:CBF0	squad	anchor	0	anchored
+0AB9:ABD9	2	0AB9:CBF0	tactics	anchor	0	anchored
+0AB9:AC52	2	0AB9:CBF0	match	callers: 0AB9:C4CD 0AB9:CBF0	0	uncited
+0AB9:AC87	2	0AB9:CBF0	unknown	unknown	0	uncited
+0AB9:AD43	2	0006:07A1	unknown	unknown	0	uncited
+0AB9:B271	2	0AB9:CBF0	match	callers: 0AB9:C4CD 0AB9:CBF0	0	uncited
+0AB9:C0A3	2	0AB9:CBF0	squad	anchor	0	anchored
+0AB9:C358	2	0AB9:CBF0	match	callers: 0AB9:C4CD 0AB9:CBF0	0	uncited
+0AB9:C3C6	2	0AB9:CBF0	match	callers: 0AB9:CBF0	0	uncited
+0AB9:C4CD	2	0AB9:CBF0	match	callers: 0AB9:CBF0	0	cited
+0AB9:C866	2	0AB9:CBF0	match	anchor	0	anchored
+0AB9:EAB6	2	01EF:4D08	match	anchor	0	anchored
+1998:0B76	2	0AB9:CBF0	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+1998:15FA	2	01EF:4D08	squad	anchor	0	anchored
+1998:16B1	2	01EF:4D08	squad	anchor	0	anchored
+1B55:00C1	2	0006:1197	unknown	unknown	0	cited
+1B55:0C3A	2	1B55:0DE2	save-load	anchor	0	anchored
+1B55:0E7A	2	0006:07A1	unknown	unknown	0	cited
+1B55:0EE3	2	0006:1197	unknown	unknown	0	cited
+1B55:0F95	2	0006:1197	unknown	unknown	0	uncited
+1B55:101E	2	1B55:38EF	unknown	unknown	0	uncited
+1B55:142B	2	0006:1197	unknown	unknown	0	uncited
+1B55:167D	2	1B55:42D7	unknown	unknown	0	uncited
+1B55:1F46	2	1B55:345A	unknown	unknown	0	uncited
+1B55:2DB9	2	1B55:38EF	finance	anchor	0	anchored
+1B55:2EFA	2	1B55:345A	unknown	unknown	0	uncited
+1B55:3323	2	0AB9:966F	unknown	unknown	0	uncited
+1B55:364E	2	1B55:38EF	unknown	unknown	0	uncited
+1B55:36B5	2	01EF:4D08	finance	anchor	0	anchored
+1B55:378A	2	01EF:4D08	finance	anchor	0	anchored
+1B55:4119	2	0006:07A1	unknown	unknown	0	uncited
+1B55:421A	2	1B55:42D7	unknown	unknown	0	uncited
+1B55:4694	2	01EF:1D7A	squad	anchor	0	anchored
+1B55:4759	2	0AB9:CBF0	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+1B55:5E79	2	0AB9:CBF0	squad	anchor	0	anchored
+1B55:66EE	2	0AB9:CBF0	transfers	anchor	0	anchored
+1B55:6E74	2	01EF:4D08	squad	anchor	0	anchored
+1B55:7164	2	01EF:4D08	competitions	anchor	0	anchored
+1B55:7777	2	0AB9:CBF0	unknown	unknown	0	uncited
+1B55:791E	2	01EF:3EE3	unknown	unknown	0	uncited
+1B55:7991	2	01EF:4D08	squad	anchor	0	anchored
+232A:0085	2	01EF:1D7A	library	segment	0	anchored
+232A:0144	2	0AB9:966F	library	segment	0	anchored
+232A:0167	2	1B55:42D7	library	segment	0	anchored
+232A:0283	2	0006:1197	library	segment	0	anchored
+232A:030C	2	0006:1197	library	segment	0	anchored
+232A:039D	2	0006:1197	library	segment	0	anchored
+232A:06E5	2	01EF:4D08	library	segment	0	anchored
+232A:07C9	2	0006:1197	library	segment	0	anchored
+232A:099B	2	0006:07A1	library	segment	0	anchored
+232A:0E60	2	0006:1A67	library	segment	0	anchored
+232A:0EC4	2	0006:07A1	library	segment	0	anchored
+232A:0F16	2	0006:0F7B	library	segment	0	anchored
+232A:0FD7	2	01EF:0EA4	library	segment	0	anchored
+232A:1194	2	1B55:0DE2	library	segment	0	anchored
+24BC:0000	2	232A:052F	library	segment	0	anchored
+24BC:01C2	2	0006:07A1	library	segment	0	anchored
+24BC:0222	2	01EF:4D08	library	segment	0	anchored
+24BC:0277	2	232A:041B	library	segment	0	anchored
+24BC:034B	2	0AB9:CBF0	squad	anchor	0	anchored
+24BC:04C0	2	0006:0F7B	library	segment	0	anchored
+24BC:0702	2	232A:0098	library	segment	0	anchored
+24BC:0C81	2	232A:0783	library	segment	0	anchored
+26C9:0116	2	1B55:0E40	runtime	segment	0	anchored
+26C9:0A12	2	0006:07A1	runtime	segment	0	anchored
+26C9:0B6D	2	1B55:795A	runtime	segment	0	anchored
+26C9:0B91	2	1B55:795A	runtime	segment	0	anchored
+26C9:0BD2	2	0006:1197	runtime	segment	0	anchored
+26C9:0BFE	2	1B55:795A	runtime	segment	0	anchored
+26C9:0C6F	2	01EF:1569	runtime	segment	0	anchored
+26C9:0E1F	2	01EF:4D08	runtime	segment	0	anchored
+0006:0540	3	0006:060F	unknown	unknown	0	cited
+0006:16B7	3	0006:17DC	season	callers: 0006:17DC	0	uncited
+0006:175A	3	0006:17DC	season	callers: 0006:17DC	0	uncited
+01EF:0000	3	01EF:01B2	transfers	callers: 01EF:01B2	0	uncited
+01EF:0572	3	01EF:0E7D	season	callers: 01EF:0E7D	0	uncited
+01EF:0626	3	01EF:0DB2	unknown	unknown	0	uncited
+01EF:06A2	3	01EF:0D49	transfers	callers: 01EF:0D49	0	uncited
+01EF:0B1F	3	01EF:0D49	transfers	callers: 01EF:0D49	0	uncited
+01EF:1324	3	01EF:13BD	transfers	callers: 01EF:13BD	0	uncited
+01EF:198E	3	01EF:19B7	squad	anchor	0	anchored
+01EF:2142	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+01EF:22CE	3	01EF:25FD	season	callers: 01EF:25FD	0	uncited
+01EF:232F	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+01EF:24E4	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+01EF:25BC	3	01EF:25FD	season	callers: 01EF:25FD	0	uncited
+01EF:28E1	3	01EF:2FF3	unknown	unknown	0	uncited
+01EF:291E	3	01EF:29CE	unknown	unknown	0	uncited
+01EF:2AB4	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+01EF:2B18	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+01EF:2D98	3	01EF:2FF3	staff	callers: 01EF:2FF3 01EF:311D	0	uncited
+01EF:2DDA	3	01EF:311D	unknown	unknown	0	uncited
+01EF:2E1C	3	01EF:311D	unknown	unknown	0	uncited
+01EF:2E68	3	01EF:311D	unknown	unknown	0	uncited
+01EF:3332	3	01EF:3377	staff	callers: 01EF:3377	0	uncited
+01EF:3352	3	01EF:3377	staff	callers: 01EF:3377	0	uncited
+01EF:3622	3	01EF:3A66	career	callers: 01EF:3A66	0	uncited
+01EF:36E5	3	01EF:37A6	staff	anchor	0	anchored
+01EF:38C0	3	0006:01D0	career	callers: 0006:01D0 01EF:3A66	0	uncited
+01EF:39F7	3	01EF:3A66	career	callers: 01EF:3A66	0	uncited
+01EF:3A21	3	01EF:3A66	career	callers: 01EF:3A66	0	uncited
+01EF:41EC	3	01EF:4ACD	competitions	callers: 01EF:4ACD	0	uncited
+01EF:4450	3	01EF:4ACD	competitions	callers: 01EF:4ACD	0	cited
+01EF:44D1	3	01EF:467A	unknown	unknown	0	uncited
+01EF:47EE	3	01EF:487C	unknown	unknown	0	uncited
+06E8:0030	3	06E8:067E	finance	callers: 06E8:067E	0	uncited
+06E8:01DF	3	01EF:2FF3	finance	anchor	0	anchored
+06E8:021A	3	06E8:067E	finance	anchor	0	anchored
+06E8:0278	3	06E8:067E	finance	callers: 06E8:067E	0	uncited
+06E8:0380	3	06E8:067E	finance	callers: 06E8:067E	0	cited
+06E8:04DB	3	06E8:067E	finance	callers: 06E8:067E	0	uncited
+06E8:051B	3	06E8:067E	finance	callers: 06E8:067E	0	uncited
+06E8:0596	3	06E8:067E	finance	callers: 06E8:067E	0	uncited
+06E8:0657	3	06E8:067E	finance	callers: 06E8:067E	0	uncited
+06E8:08A3	3	06E8:0AD1	unknown	unknown	0	uncited
+06E8:0926	3	06E8:0AD1	competitions	callers: 06E8:0AD1	0	uncited
+06E8:0A44	3	06E8:0AD1	competitions	callers: 06E8:0AD1	0	uncited
+06E8:0E75	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+06E8:102E	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
+06E8:1081	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
+06E8:117C	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
+06E8:120B	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
+06E8:14E6	3	06E8:15E2	unknown	unknown	0	uncited
+06E8:188E	3	06E8:1B31	unknown	unknown	0	uncited
+06E8:192D	3	06E8:1B31	unknown	unknown	0	uncited
+06E8:1AAA	3	06E8:1B31	unknown	unknown	0	uncited
+06E8:1D4F	3	06E8:1E98	unknown	unknown	0	uncited
+06E8:1D94	3	06E8:1E98	unknown	unknown	0	uncited
+06E8:1E05	3	06E8:1E98	unknown	unknown	0	uncited
+06E8:26C3	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+06E8:2B01	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+06E8:2BA1	3	06E8:3A1D	finance	anchor	2	anchored
+06E8:2DC6	3	06E8:3A1D	finance	anchor	0	anchored
+06E8:32E3	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+06E8:3576	3	06E8:3A1D	unknown	unknown	1	uncited
+06E8:36EA	3	06E8:3A1D	finance	anchor	0	anchored
+0AB9:1000	3	0AB9:10B9	unknown	unknown	0	cited
+0AB9:164F	3	0AB9:C3C6	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:1CA1	3	0AB9:10B9	unknown	unknown	0	cited
+0AB9:95B3	3	01EF:0DB2	unknown	unknown	0	uncited
+0AB9:9840	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	uncited
+0AB9:9CAC	3	0AB9:EAB6	match	callers: 0AB9:E1F2 0AB9:EAB6	0	uncited
+0AB9:9FD0	3	0AB9:9702	unknown	unknown	0	uncited
+0AB9:AEB8	3	0AB9:C866	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:B0F5	3	0AB9:B271	match	callers: 0AB9:B271	0	uncited
+0AB9:BBE2	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
+0AB9:BD5B	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
+0AB9:BEA4	3	0AB9:C0A3	transfers	anchor	0	anchored
+0AB9:C056	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
+0AB9:C4B3	3	0AB9:C4CD	match	callers: 0AB9:C4CD	0	uncited
+0AB9:E1F2	3	0AB9:EAB6	match	anchor	0	anchored
+0AB9:E479	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	cited
+0AB9:E5EF	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	uncited
+0AB9:E679	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	uncited
+0AB9:E87A	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	uncited
+0AB9:E8F3	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	cited
+1998:0B9E	3	0006:0C1E	unknown	unknown	0	uncited
+1998:0D79	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
+1998:0DAE	3	1998:16B1	unknown	unknown	0	uncited
+1998:12BE	3	1998:16B1	unknown	unknown	0	uncited
+1998:13F9	3	1998:15FA	unknown	unknown	0	uncited
+1998:14A5	3	1998:16B1	unknown	unknown	4	uncited
+1998:154E	3	1998:16B1	unknown	unknown	1	uncited
+1998:1897	3	0AB9:EAB6	match	callers: 0AB9:E679 0AB9:EAB6	4	uncited
+1998:1B99	3	0AB9:EAB6	match	callers: 0AB9:973E 0AB9:EAB6 1998:1126	0	cited
+1B55:0000	3	01EF:25FD	season	callers: 01EF:25FD	0	uncited
+1B55:03A5	3	1B55:0C3A	save-load	anchor	0	anchored
+1B55:091D	3	1B55:0C3A	save-load	callers: 1B55:0C3A	0	cited
+1B55:0EA2	3	1B55:0EE3	unknown	unknown	0	uncited
+1B55:0F3B	3	01EF:2FF3	unknown	unknown	0	uncited
+1B55:10AF	3	1B55:3323	unknown	unknown	0	uncited
+1B55:1334	3	1B55:142B	competitions	anchor	0	anchored
+1B55:1542	3	0006:02CA	unknown	unknown	0	uncited
+1B55:15CF	3	1B55:167D	unknown	unknown	0	uncited
+1B55:1798	3	01EF:4ACD	unknown	unknown	0	uncited
+1B55:1B8E	3	0006:060F	unknown	unknown	0	uncited
+1B55:1D7E	3	01EF:2FF3	unknown	unknown	0	uncited
+1B55:1E90	3	01EF:2FF3	unknown	unknown	0	uncited
+1B55:265B	3	01EF:311D	unknown	unknown	0	uncited
+1B55:26BD	3	01EF:29CE	unknown	unknown	0	uncited
+1B55:2700	3	1B55:2EFA	unknown	unknown	0	cited
+1B55:2A7C	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+1B55:2ACF	3	1B55:2DB9	finance	callers: 1B55:2DB9	0	uncited
+1B55:2B43	3	1B55:2DB9	finance	anchor	0	anchored
+1B55:311E	3	1B55:3323	unknown	unknown	0	uncited
+1B55:321F	3	1B55:3323	unknown	unknown	0	cited
+1B55:34B1	3	06E8:0AD1	unknown	unknown	0	uncited
+1B55:357B	3	1B55:2EFA	unknown	unknown	0	uncited
+1B55:35F5	3	1B55:364E	unknown	unknown	0	uncited
+1B55:3673	3	1B55:36B5	finance	callers: 1B55:2B43 1B55:2DB9 1B55:36B5 1B55:3875	0	uncited
+1B55:3714	3	1B55:378A	finance	callers: 1B55:378A	0	uncited
+1B55:3875	3	0AB9:A0A4	finance	anchor	0	anchored
+1B55:3B02	3	0006:02CA	unknown	unknown	0	uncited
+1B55:3B99	3	06E8:1384	unknown	unknown	0	uncited
+1B55:3D6D	3	01EF:4A8F	competitions	anchor	0	anchored
+1B55:4019	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+1B55:44DC	3	0006:0C1E	squad	anchor	0	anchored
+1B55:453D	3	01EF:13BD	squad	anchor	0	anchored
+1B55:455D	3	1B55:4694	squad	anchor	0	anchored
+1B55:463B	3	1B55:4694	squad	anchor	0	anchored
+1B55:483C	3	0AB9:A0A4	unknown	unknown	0	uncited
+1B55:49D7	3	0AB9:C0A3	unknown	unknown	0	uncited
+1B55:4A8F	3	1B55:7164	unknown	unknown	0	uncited
+1B55:4E81	3	1B55:5E79	unknown	unknown	0	cited
+1B55:4F89	3	0AB9:B271	unknown	unknown	0	cited
+1B55:5284	3	1B55:5E79	unknown	unknown	0	uncited
+1B55:535B	3	1B55:5E79	unknown	unknown	0	uncited
+1B55:53FB	3	1B55:5E79	unknown	unknown	0	cited
+1B55:5A60	3	1B55:5E79	squad	anchor	0	anchored
+1B55:5B3C	3	1B55:5E79	squad	callers: 1B55:5E79	0	uncited
+1B55:5C2F	3	1B55:5E79	unknown	unknown	0	uncited
+1B55:5CA9	3	1B55:5E79	unknown	unknown	0	uncited
+1B55:5CFB	3	01EF:0D49	squad	anchor	0	anchored
+1B55:5DC7	3	01EF:0D49	transfers	callers: 01EF:0D49	0	uncited
+1B55:5E5C	3	1B55:5E79	unknown	unknown	0	uncited
+1B55:6284	3	01EF:2CD1	season	callers: 01EF:2CD1	0	uncited
+1B55:6447	3	06E8:3A1D	unknown	unknown	0	uncited
+1B55:6507	3	0AB9:C0A3	unknown	unknown	0	uncited
+1B55:6557	3	01EF:01B2	unknown	unknown	2	uncited
+1B55:67BD	3	0AB9:A0A4	unknown	unknown	0	uncited
+1B55:6C6B	3	0006:01D0	career	callers: 0006:01D0 01EF:3622	0	uncited
+1B55:6E40	3	1B55:6E74	squad	callers: 1B55:6E74	0	uncited
+1B55:7090	3	1B55:7164	competitions	callers: 1B55:7164	0	uncited
+1B55:724A	3	0AB9:C4CD	unknown	unknown	0	uncited
+1B55:7541	3	1B55:7777	unknown	unknown	0	uncited
+1B55:7688	3	1B55:7777	unknown	unknown	0	uncited
+1B55:7826	3	1B55:791E	unknown	unknown	0	uncited
+1B55:7A5D	3	0006:14E2	season	callers: 0006:14E2	0	uncited
+1B55:7B63	3	01EF:01B2	transfers	callers: 01EF:01B2	0	uncited
+232A:00D5	3	0AB9:B271	library	segment	0	anchored
+232A:00F8	3	0AB9:B271	library	segment	0	anchored
+232A:011D	3	0AB9:B271	library	segment	0	anchored
+232A:0507	3	0006:14E2	library	segment	0	anchored
+232A:0555	3	232A:06E5	library	segment	0	anchored
+232A:076D	3	01EF:25FD	library	segment	0	anchored
+232A:0795	3	1B55:378A	library	segment	0	anchored
+232A:0869	3	232A:099B	library	segment	0	anchored
+232A:0FB6	3	232A:0FD7	library	segment	0	anchored
+232A:121C	3	1B55:0C3A	library	segment	0	anchored
+232A:1250	3	0006:14E2	library	segment	0	anchored
+24BC:0203	3	0AB9:C3C6	library	segment	0	anchored
+24BC:0259	3	0AB9:10B9	library	segment	0	anchored
+24BC:0294	3	232A:0283	library	segment	0	anchored
+24BC:048C	3	232A:0EC4	library	segment	0	anchored
+24BC:04FA	3	0006:02CA	library	segment	0	anchored
+24BC:0568	3	232A:06E5	library	segment	0	anchored
+24BC:0598	3	232A:06E5	library	segment	0	anchored
+24BC:0637	3	24BC:0702	library	segment	0	anchored
+24BC:0C17	3	232A:099B	library	segment	0	anchored
+24BC:0C58	3	0AB9:EAB6	library	segment	0	anchored
+24BC:0D1C	3	01EF:01B2	library	segment	0	anchored
+24BC:1054	3	0006:14E2	library	segment	0	anchored
+26C9:01F0	3	26C9:0116	runtime	segment	0	anchored
+26C9:01FE	3	26C9:0116	runtime	segment	0	anchored
+26C9:0218	3	26C9:0116	runtime	segment	0	anchored
+26C9:0232	3	26C9:0116	runtime	segment	0	anchored
+26C9:05C6	3	26C9:0116	runtime	segment	0	anchored
+26C9:0A2A	3	0006:02CA	runtime	segment	0	anchored
+26C9:0A67	3	06E8:067E	runtime	segment	0	anchored
+26C9:0B53	3	0006:01D0	runtime	segment	0	anchored
+26C9:0C9C	3	1B55:0F95	runtime	segment	0	anchored
+26C9:0D94	3	1B55:4119	runtime	segment	0	anchored
+26C9:0DAA	3	1B55:4119	runtime	segment	0	anchored
+26C9:181A	3	01EF:2CD1	runtime	segment	0	anchored
+26C9:190A	3	232A:07C9	runtime	segment	0	anchored
+01EF:03BD	4	01EF:0572	season	callers: 01EF:0572	0	uncited
+01EF:04A4	4	01EF:0572	season	callers: 01EF:0572	0	uncited
+01EF:070C	4	01EF:0B1F	transfers	callers: 01EF:0B1F	0	uncited
+01EF:07CC	4	01EF:0B1F	transfers	anchor	0	anchored
+01EF:1043	4	01EF:1324	transfers	callers: 01EF:1324	0	uncited
+01EF:10B1	4	01EF:1324	transfers	callers: 01EF:1324	0	uncited
+01EF:113B	4	01EF:1324	transfers	callers: 01EF:1324	0	uncited
+01EF:119D	4	01EF:1324	transfers	callers: 01EF:1324	0	uncited
+01EF:1207	4	01EF:1324	transfers	callers: 01EF:1324	0	uncited
+01EF:1278	4	01EF:1324	transfers	callers: 01EF:1324	0	uncited
+01EF:1EAA	4	01EF:2142	season	callers: 01EF:2142	0	uncited
+01EF:1FF2	4	01EF:2142	season	callers: 01EF:2142	0	uncited
+01EF:21F0	4	01EF:22CE	season	callers: 01EF:22CE	0	uncited
+01EF:23B9	4	01EF:38C0	unknown	unknown	0	uncited
+01EF:27E1	4	01EF:38C0	unknown	unknown	0	uncited
+01EF:368A	4	01EF:38C0	unknown	unknown	0	uncited
+01EF:3930	4	01EF:39F7	career	callers: 01EF:39F7 01EF:3A21	0	uncited
+01EF:3FC3	4	01EF:41EC	competitions	callers: 01EF:41EC	0	uncited
+01EF:40A1	4	01EF:41EC	competitions	callers: 01EF:41EC	0	uncited
+01EF:4227	4	01EF:4450	competitions	callers: 01EF:4450	0	cited
+01EF:4305	4	01EF:4450	competitions	callers: 01EF:4450	0	cited
+06E8:09AE	4	06E8:0A44	competitions	callers: 06E8:0A44	0	uncited
+06E8:0C23	4	06E8:0E75	season	callers: 06E8:0C68 06E8:0CD0 06E8:0E75	0	uncited
+06E8:0DCC	4	06E8:0E75	season	callers: 06E8:0E75	0	uncited
+06E8:1746	4	06E8:188E	unknown	unknown	0	uncited
+06E8:19F3	4	06E8:1AAA	unknown	unknown	0	uncited
+06E8:1C86	4	06E8:2B01	season	callers: 06E8:2B01	0	uncited
+06E8:2207	4	06E8:26C3	season	callers: 06E8:26C3	0	uncited
+06E8:246E	4	06E8:26C3	season	callers: 06E8:26C3	0	uncited
+06E8:24E9	4	06E8:26C3	season	callers: 06E8:26C3	0	uncited
+06E8:25E7	4	06E8:26C3	season	callers: 06E8:26C3	0	uncited
+06E8:2836	4	06E8:2B01	season	callers: 06E8:2B01	0	uncited
+06E8:2A76	4	06E8:2B01	season	callers: 06E8:2B01	0	uncited
+06E8:2B23	4	06E8:2BA1	finance	callers: 06E8:2BA1	0	uncited
+06E8:2CEA	4	06E8:3576	unknown	unknown	0	uncited
+06E8:2D45	4	06E8:2DC6	finance	callers: 06E8:2DC6	0	uncited
+06E8:3082	4	01EF:0000	unknown	unknown	0	uncited
+06E8:3123	4	06E8:32E3	squad	anchor	0	anchored
+06E8:3378	4	06E8:3576	unknown	unknown	0	uncited
+06E8:342F	4	01EF:0B1F	unknown	unknown	0	uncited
+06E8:346F	4	06E8:3576	unknown	unknown	0	uncited
+06E8:35FB	4	06E8:36EA	finance	callers: 06E8:36EA	0	uncited
+06E8:3B6B	4	01EF:0000	finance	anchor	0	anchored
+0AB9:03BB	4	0AB9:164F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:0F94	4	0AB9:AEB8	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	cited
+0AB9:1539	4	0AB9:164F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:19CA	4	0AB9:E1F2	match	anchor	1	anchored
+0AB9:21D7	4	0AB9:164F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:3155	4	0AB9:164F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:67D0	4	0AB9:AEB8	match	roots: 0AB9:5083 0AB9:52B6 0AB9:537C 0AB9:53D7 ...	0	uncited
+0AB9:8599	4	0AB9:164F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:8663	4	0AB9:AEB8	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:86E9	4	0AB9:E1F2	match	callers: 0AB9:E1F2	1	cited
+0AB9:88DA	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	uncited
+0AB9:8D6F	4	0AB9:95B3	squad	anchor	0	anchored
+0AB9:97E6	4	0AB9:9840	match	callers: 0AB9:9840	0	uncited
+0AB9:9804	4	0AB9:9840	match	callers: 0AB9:9840	0	uncited
+0AB9:9882	4	06E8:2DC6	unknown	unknown	0	cited
+0AB9:99C4	4	0AB9:9CAC	match	callers: 0AB9:9A67 0AB9:9CAC	0	uncited
+0AB9:9B42	4	0AB9:9CAC	match	callers: 0AB9:9CAC	0	uncited
+0AB9:9EF3	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	uncited
+0AB9:A23C	4	0AB9:E1F2	match	callers: 0AB9:A34D 0AB9:A4F2 0AB9:E1F2	0	uncited
+0AB9:ADD0	4	0AB9:AEB8	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:B570	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	uncited
+0AB9:BAF6	4	0AB9:BEA4	transfers	anchor	0	anchored
+0AB9:BB79	4	0AB9:BBE2	squad	callers: 0AB9:BBE2	0	uncited
+0AB9:BBA8	4	0AB9:BBE2	squad	callers: 0AB9:BBE2	0	uncited
+0AB9:D5D6	4	0AB9:E1F2	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:D904	4	0AB9:E8F3	match	callers: 0AB9:E008 0AB9:E8F3	0	uncited
+0AB9:D983	4	0AB9:E8F3	match	callers: 0AB9:DD02 0AB9:E8F3	6	cited
+0AB9:DA41	4	0AB9:E1F2	match	callers: 0AB9:8434 0AB9:E1F2	0	uncited
+0AB9:DB68	4	0AB9:E1F2	match	callers: 0AB9:78B7 0AB9:E1F2	0	uncited
+0AB9:E008	4	0AB9:E1F2	match	anchor	0	anchored
+0AB9:E532	4	0AB9:E679	match	callers: 0AB9:E679	0	uncited
+1998:00BA	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	cited
+1998:00CD	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	cited
+1998:045C	4	0AB9:E1F2	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+1998:0C7A	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	uncited
+1998:1126	4	0AB9:E679	match	callers: 0AB9:E679	0	uncited
+1998:11EC	4	1998:13F9	unknown	unknown	0	uncited
+1998:186C	4	1998:1897	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+1B55:02A9	4	1B55:03A5	save-load	callers: 1B55:03A5	0	uncited
+1B55:030C	4	1B55:03A5	save-load	anchor	0	anchored
+1B55:08D9	4	1B55:091D	save-load	callers: 1B55:091D	0	cited
+1B55:12B1	4	06E8:14E6	competitions	anchor	0	anchored
+1B55:1735	4	06E8:0030	unknown	unknown	0	uncited
+1B55:18BB	4	06E8:14E6	competitions	anchor	0	anchored
+1B55:1ADA	4	06E8:1081	unknown	unknown	0	uncited
+1B55:1EF4	4	1B55:2ACF	unknown	unknown	0	uncited
+1B55:1FF1	4	0AB9:9FD0	unknown	unknown	0	uncited
+1B55:2301	4	0AB9:E679	match	callers: 0AB9:E679	0	uncited
+1B55:24C3	4	0AB9:E679	match	callers: 0AB9:E679	0	uncited
+1B55:284E	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	cited
+1B55:38CA	4	06E8:0380	finance	callers: 06E8:0380	0	uncited
+1B55:3C82	4	1B55:3D6D	unknown	unknown	0	uncited
+1B55:3CE5	4	1B55:3D6D	competitions	callers: 1B55:3D6D	0	uncited
+1B55:3F0F	4	1B55:4019	season	callers: 1B55:4019	0	uncited
+1B55:478C	4	0AB9:95B3	squad	anchor	0	anchored
+1B55:485D	4	01EF:0B1F	unknown	unknown	0	uncited
+1B55:4B1C	4	06E8:1081	unknown	unknown	0	uncited
+1B55:4B4A	4	0AB9:9CAC	unknown	unknown	0	cited
+1B55:4E0C	4	1B55:311E	unknown	unknown	0	uncited
+1B55:50EB	4	0AB9:E8F3	unknown	unknown	0	cited
+1B55:53C6	4	1B55:53FB	unknown	unknown	0	uncited
+1B55:5634	4	1998:0B9E	unknown	unknown	0	uncited
+1B55:56E7	4	1B55:6284	season	callers: 1B55:6284	0	cited
+1B55:59C1	4	1B55:5A60	squad	callers: 1B55:5A60	0	uncited
+1B55:5C6E	4	06E8:2DC6	unknown	unknown	0	cited
+1B55:5D5D	4	1B55:5DC7	transfers	callers: 1B55:5DC7	0	uncited
+1B55:6170	4	06E8:2DC6	finance	anchor	0	anchored
+1B55:6308	4	1B55:6447	squad	anchor	0	anchored
+1B55:6350	4	1B55:6447	unknown	unknown	0	uncited
+1B55:678A	4	1B55:67BD	unknown	unknown	0	uncited
+1B55:6D04	4	1B55:6E40	squad	callers: 1B55:6E40	0	uncited
+1B55:6DE4	4	1B55:6E40	squad	callers: 1B55:6E40	0	uncited
+1B55:6F7F	4	01EF:2AB4	competitions	anchor	0	anchored
+1B55:73D5	4	0AB9:E87A	match	callers: 0AB9:E87A	0	uncited
+1B55:74AF	4	06E8:0E75	season	callers: 06E8:0E75	0	uncited
+232A:01C5	4	0AB9:E679	library	segment	0	anchored
+232A:01E3	4	1B55:1542	library	segment	0	anchored
+232A:022E	4	0AB9:AEB8	library	segment	0	anchored
+232A:026C	4	0AB9:E1F2	library	segment	0	anchored
+232A:04A1	4	232A:0507	library	segment	0	anchored
+232A:11E3	4	232A:0869	library	segment	0	anchored
+24BC:042B	4	24BC:048C	library	segment	0	anchored
+24BC:05C8	4	24BC:0637	library	segment	0	anchored
+24BC:098F	4	24BC:0C58	library	segment	0	anchored
+24BC:0CDC	4	24BC:0D1C	library	segment	0	anchored
+24BC:0D01	4	232A:076D	library	segment	0	anchored
+24BC:0D3F	4	06E8:3576	library	segment	0	anchored
+24BC:126D	4	232A:0869	library	segment	0	anchored
+24BC:1304	4	232A:121C	library	segment	0	anchored
+24BC:1341	4	232A:1250	library	segment	0	anchored
+26B8:00A7	4	24BC:1054	runtime	segment	0	anchored
+26C9:020A	4	26C9:01FE	runtime	segment	0	anchored
+26C9:021F	4	26C9:0218	runtime	segment	0	anchored
+26C9:0602	4	26C9:05C6	runtime	segment	0	anchored
+26C9:0C44	4	1B55:7826	runtime	segment	0	anchored
+26C9:1827	4	26C9:190A	runtime	segment	0	anchored
+06E8:0C68	5	06E8:0DCC	season	callers: 06E8:0DCC	0	uncited
+06E8:0CD0	5	06E8:0DCC	season	callers: 06E8:0DCC	0	uncited
+06E8:1650	5	06E8:1746	unknown	unknown	0	uncited
+06E8:16EF	5	06E8:1746	unknown	unknown	0	uncited
+06E8:1BB4	5	06E8:1C86	season	callers: 06E8:1C86	0	uncited
+06E8:1C24	5	06E8:1C86	season	callers: 06E8:1C86	0	uncited
+06E8:2593	5	06E8:25E7	season	callers: 06E8:25E7	0	uncited
+06E8:27AA	5	06E8:2836	season	callers: 06E8:2836	0	uncited
+06E8:28E5	5	06E8:2A76	season	callers: 06E8:2A76	0	uncited
+06E8:2956	5	06E8:2A76	season	callers: 06E8:2A76	0	uncited
+06E8:29E7	5	06E8:2A76	season	callers: 06E8:2A76	0	uncited
+06E8:2FB1	5	06E8:3082	unknown	unknown	0	uncited
+06E8:30CB	5	06E8:3123	squad	callers: 06E8:3123	0	uncited
+0AB9:0000	5	0AB9:8663	match	anchor	0	anchored
+0AB9:02D7	5	0AB9:03BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:033E	5	0AB9:03BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:0577	5	0AB9:E008	match	anchor	0	anchored
+0AB9:09BD	5	0AB9:0F94	match	anchor	0	anchored
+0AB9:0B53	5	0AB9:E008	match	callers: 0AB9:78B7 0AB9:E008	0	cited
+0AB9:0E45	5	0AB9:0F94	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
+0AB9:0F42	5	0AB9:0F94	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
+0AB9:13B8	5	0AB9:1539	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:1455	5	0AB9:1539	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:1CBB	5	0AB9:8599	match	anchor	0	anchored
+0AB9:1E9F	5	0AB9:8599	match	roots: 0AB9:4665 0AB9:5083 0AB9:52B6 0AB9:537C ...	0	uncited
+0AB9:1ECC	5	0AB9:21D7	match	roots: 0AB9:4F95 0AB9:537C 0AB9:53D7 0AB9:59B7 ...	0	uncited
+0AB9:577F	5	0AB9:1539	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:7CD4	5	0AB9:E008	match	callers: 0AB9:E008	0	uncited
+0AB9:7D53	5	0AB9:E008	match	callers: 0AB9:E008	0	uncited
+0AB9:7D86	5	0AB9:E008	match	callers: 0AB9:E008	0	cited
+0AB9:7DD3	5	0AB9:E008	match	callers: 0AB9:E008	0	uncited
+0AB9:7E73	5	0AB9:E008	match	callers: 0AB9:E008	0	uncited
+0AB9:7EBE	5	0AB9:E008	match	callers: 0AB9:E008	0	uncited
+0AB9:8434	5	0AB9:E008	match	anchor	0	anchored
+0AB9:8B0B	5	0AB9:8D6F	tactics	anchor	0	anchored
+0AB9:973E	5	0AB9:97E6	match	callers: 0AB9:97E6 0AB9:9804	0	uncited
+0AB9:9A67	5	0AB9:9B42	match	callers: 0AB9:9B42	0	uncited
+0AB9:B42E	5	0AB9:E008	match	callers: 0AB9:E008	0	uncited
+0AB9:B52C	5	0AB9:B570	match	callers: 0AB9:B570	0	uncited
+0AB9:B6BD	5	0AB9:1539	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:D1DD	5	0AB9:D5D6	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:D29E	5	0AB9:D5D6	match	anchor	0	anchored
+0AB9:E4CA	5	0AB9:E532	match	callers: 0AB9:E532	0	uncited
+1998:0058	5	1998:00BA	match	callers: 1998:00AB 1998:00BA	0	uncited
+1998:0085	5	1998:00BA	match	callers: 1998:00BA	0	uncited
+1998:0096	5	1998:00BA	match	callers: 1998:00AB 1998:00BA	0	uncited
+1998:00AB	5	1998:00CD	match	callers: 0AB9:78B7 1998:00CD	0	uncited
+1998:022B	5	0AB9:D904	match	roots: 0AB9:537C 0AB9:53D7 0AB9:54E2 0AB9:59B7 ...	0	uncited
+1998:0273	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:54E2 0AB9:59B7 ...	0	uncited
+1998:02DF	5	0AB9:DA41	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+1998:0338	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+1998:039A	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+1998:03DB	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+1998:0987	5	0AB9:86E9	match	callers: 0AB9:86E9	0	uncited
+1998:09E9	5	0AB9:86E9	match	callers: 0AB9:86E9	0	uncited
+1998:0C23	5	0AB9:A23C	match	callers: 0AB9:A23C 0AB9:A34D 0AB9:A3D6 0AB9:A464 ...	0	uncited
+1998:0F06	5	1998:1126	match	callers: 1998:1126	0	uncited
+1998:10CA	5	1998:1126	match	callers: 1998:1126	0	uncited
+1998:1394	5	0AB9:97E6	match	roots: 0AB9:7A02 0AB9:97E6 0AB9:DBC6	0	uncited
+1B55:0258	5	1B55:02A9	save-load	callers: 1B55:02A9	0	uncited
+1B55:11C2	5	1B55:12B1	competitions	anchor	0	anchored
+1B55:17C2	5	0AB9:D904	match	callers: 0AB9:D904	0	uncited
+1B55:17F9	5	1B55:1ADA	unknown	unknown	0	uncited
+1B55:185D	5	1B55:18BB	competitions	callers: 1B55:18BB	0	uncited
+1B55:1A1C	5	1B55:1ADA	unknown	unknown	0	uncited
+1B55:1A8B	5	1B55:1ADA	unknown	unknown	0	uncited
+1B55:210F	5	1B55:2301	squad	anchor	0	anchored
+1B55:223F	5	1B55:2301	squad	anchor	0	anchored
+1B55:2735	5	1B55:284E	match	callers: 1B55:284E	1	cited
+1B55:4A37	5	1B55:50EB	unknown	unknown	0	cited
+1B55:4C4A	5	0AB9:8D6F	squad	anchor	0	anchored
+1B55:4D0C	5	0AB9:8D6F	squad	callers: 0AB9:8D6F	0	uncited
+1B55:4DC2	5	0AB9:8D6F	squad	callers: 0AB9:8D6F	0	uncited
+1B55:4EBF	5	0AB9:8D6F	unknown	unknown	0	cited
+1B55:4F05	5	0AB9:9B42	unknown	unknown	0	cited
+1B55:500B	5	0AB9:9B42	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+1B55:54A6	5	06E8:3123	unknown	unknown	0	uncited
+1B55:5516	5	1B55:56E7	season	callers: 1B55:56E7	0	cited
+1B55:5975	5	1B55:59C1	squad	callers: 1B55:59C1	0	uncited
+1B55:5B7E	5	1B55:6170	finance	callers: 1B55:6170	0	uncited
+1B55:68EB	5	01EF:368A	unknown	unknown	0	uncited
+1B55:6EDF	5	1B55:6F7F	competitions	callers: 1B55:6F7F	0	uncited
+1B55:72D6	5	1B55:73D5	match	callers: 1B55:73D5	0	uncited
+1B55:7432	5	1B55:74AF	season	callers: 1B55:74AF	0	uncited
+1B55:7478	5	1B55:74AF	season	callers: 1B55:74AF	0	uncited
+1B55:7B19	5	0AB9:BAF6	transfers	callers: 0AB9:BAF6	0	uncited
+232A:1208	5	1B55:08D9	library	segment	0	anchored
+24BC:005A	5	0AB9:DA41	library	segment	0	anchored
+24BC:0098	5	24BC:05C8	library	segment	0	anchored
+24BC:00E4	5	24BC:05C8	library	segment	0	anchored
+24BC:0243	5	232A:026C	library	segment	0	anchored
+24BC:02B2	5	24BC:05C8	library	segment	0	anchored
+24BC:03D9	5	0AB9:67D0	library	segment	0	anchored
+24BC:066F	5	24BC:126D	library	segment	0	anchored
+24BC:08C0	5	24BC:098F	library	segment	0	anchored
+24BC:10A4	5	24BC:1341	library	segment	0	anchored
+24BC:116A	5	232A:11E3	library	segment	0	anchored
+24BC:12CD	5	24BC:1304	library	segment	0	anchored
+24BC:14EE	5	1B55:030C	library	segment	0	anchored
+24BC:19A6	5	0AB9:ADD0	library	segment	0	anchored
+26B8:0000	5	1B55:02A9	runtime	segment	0	anchored
+26B8:003E	5	1B55:02A9	runtime	segment	0	anchored
+26B8:00B2	5	24BC:126D	runtime	segment	0	anchored
+26C9:022A	5	26C9:021F	runtime	segment	0	anchored
+26C9:1843	5	26C9:1827	runtime	segment	0	anchored
+06E8:1BEE	6	06E8:1C24	season	callers: 06E8:1C24	0	uncited
+0AB9:0143	6	0AB9:033E	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:0207	6	0AB9:02D7	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:03E4	6	0AB9:0577	match	anchor	0	anchored
+0AB9:0D7E	6	0AB9:0E45	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
+0AB9:1AE2	6	0AB9:1455	match	roots: 0AB9:537C 0AB9:53D7 0AB9:54E2 0AB9:59B7 ...	0	cited
+0AB9:1C1E	6	0AB9:7CD4	match	roots: 0AB9:7A02 0AB9:7CD4 0AB9:7D53 0AB9:DBC6	0	uncited
+0AB9:1C7E	6	0AB9:7D53	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:1CD6	6	0AB9:7D86	match	roots: 0AB9:4665 0AB9:4F95 0AB9:5083 0AB9:5267 ...	0	uncited
+0AB9:1E14	6	0AB9:7E73	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:1E4E	6	0AB9:7CD4	match	roots: 0AB9:5267 0AB9:52B6 0AB9:7A02 0AB9:7CD4 ...	0	uncited
+0AB9:4F95	6	0AB9:7CD4	match	callers: 0AB9:5267 0AB9:7CD4	0	uncited
+0AB9:57E3	6	0AB9:7CD4	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:7A02	6	0AB9:7CD4	match	callers: 0AB9:7C3F 0AB9:7CD4 0AB9:7D53 0AB9:8354	0	uncited
+0AB9:7C3F	6	0AB9:7D86	match	callers: 0AB9:7D86 0AB9:7DD3 0AB9:7E73 0AB9:7EBE	0	cited
+0AB9:7EF0	6	0AB9:8434	match	callers: 0AB9:8434	0	uncited
+0AB9:8256	6	0AB9:8434	match	callers: 0AB9:8434	0	uncited
+0AB9:8354	6	0AB9:8434	match	callers: 0AB9:8434	0	uncited
+0AB9:8973	6	0AB9:8B0B	unknown	unknown	0	uncited
+0AB9:8A62	6	0AB9:8B0B	tactics	anchor	0	anchored
+1998:0E25	6	1998:0F06	match	callers: 1998:0F06	6	uncited
+1998:0F7E	6	1998:10CA	match	callers: 1998:10CA	0	uncited
+1B55:19CD	6	1B55:1A1C	unknown	unknown	0	uncited
+1B55:20B1	6	1B55:210F	squad	anchor	0	anchored
+1B55:67E6	6	1B55:68EB	unknown	unknown	0	uncited
+1B55:680B	6	1B55:68EB	unknown	unknown	0	uncited
+1B55:6835	6	1B55:68EB	unknown	unknown	0	uncited
+24BC:0534	6	24BC:00E4	library	segment	0	anchored
+24BC:0784	6	24BC:10A4	library	segment	0	anchored
+24BC:082F	6	24BC:14EE	library	segment	0	anchored
+24BC:087E	6	24BC:14EE	library	segment	0	anchored
+24BC:0E82	6	24BC:10A4	library	segment	0	anchored
+24BC:0FD6	6	24BC:10A4	library	segment	0	anchored
+24BC:101C	6	24BC:10A4	library	segment	0	anchored
+24BC:11E1	6	232A:1208	library	segment	0	anchored
+24BC:1CEC	6	24BC:02B2	library	segment	0	anchored
+26B8:0058	6	26B8:0000	runtime	segment	0	anchored
+26B8:007C	6	1998:0085	runtime	segment	0	anchored
+26B8:0094	6	1998:0058	runtime	segment	0	anchored
+26C9:0C81	6	0AB9:0577	runtime	segment	0	anchored
+26C9:0CFB	6	24BC:14EE	runtime	segment	0	anchored
+0AB9:00D6	7	0AB9:8354	match	callers: 0AB9:7B7B 0AB9:8354 0AB9:DD02	0	uncited
+0AB9:19A0	7	0AB9:57E3	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:1D3A	7	0AB9:4F95	match	roots: 0AB9:4F95 0AB9:537C 0AB9:53D7 0AB9:59B7 ...	0	uncited
+0AB9:1F5E	7	0AB9:4F95	match	roots: 0AB9:4F95 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:1FB6	7	0AB9:7A02	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:207F	7	0AB9:7A02	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:215D	7	0AB9:57E3	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:46D4	7	0AB9:7A02	match	callers: 0AB9:7A02	0	uncited
+0AB9:4DFF	7	0AB9:7A02	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6B2F	7	0AB9:7C3F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:72BB	7	0AB9:7A02	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:7423	7	0AB9:7A02	match	callers: 0AB9:7A02	0	uncited
+0AB9:75E5	7	0AB9:7C3F	match	callers: 0AB9:7C3F	0	uncited
+0AB9:760C	7	0AB9:7C3F	match	callers: 0AB9:7C3F	0	uncited
+0AB9:770E	7	0AB9:7C3F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:78B7	7	0AB9:7A02	match	callers: 0AB9:7A02 0AB9:DD02	0	cited
+0AB9:79ED	7	0AB9:7A02	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:7B7B	7	0AB9:7C3F	match	callers: 0AB9:7C3F	0	uncited
+0AB9:8A0F	7	0AB9:8A62	tactics	anchor	0	anchored
+0AB9:9F6E	7	0AB9:1AE2	match	roots: 0AB9:537C 0AB9:53D7 0AB9:54E2 0AB9:59B7 ...	0	uncited
+0AB9:DD02	7	0AB9:7C3F	match	callers: 0AB9:7C3F	2	cited
+1998:093F	7	0AB9:7C3F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
+1998:0A16	7	0AB9:7A02	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+1998:0DD5	7	1998:0E25	match	callers: 1998:0E25 1998:0F7E	0	uncited
+24BC:0802	7	24BC:0E82	library	segment	0	anchored
+24BC:1B83	7	24BC:1CEC	library	segment	0	anchored
+24BC:1B97	7	24BC:1CEC	library	segment	0	anchored
+24BC:1C96	7	24BC:1CEC	library	segment	0	anchored
+0AB9:0060	8	0AB9:00D6	match	callers: 0AB9:00D6	0	uncited
+0AB9:1DE2	8	0AB9:72BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:1F33	8	0AB9:215D	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:448C	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4613	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4665	8	0AB9:46D4	match	callers: 0AB9:46D4	0	uncited
+0AB9:47F1	8	0AB9:4DFF	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4BE5	8	0AB9:4DFF	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4EAA	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5083	8	0AB9:DD02	match	anchor	1	anchored
+0AB9:52B6	8	0AB9:DD02	match	callers: 0AB9:53D7 0AB9:DD02	0	cited
+0AB9:54E2	8	0AB9:7423	match	callers: 0AB9:55EF 0AB9:7423	0	uncited
+0AB9:55EF	8	0AB9:7423	match	callers: 0AB9:7423	0	uncited
+0AB9:561E	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:56EE	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5728	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:59B7	8	0AB9:7423	match	callers: 0AB9:7423	0	uncited
+0AB9:5A06	8	0AB9:7423	match	callers: 0AB9:55EF 0AB9:7423	0	uncited
+0AB9:5A81	8	0AB9:7423	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:5BC2	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5CA1	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5DA3	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5EB3	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:60CA	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6A7A	8	0AB9:6B2F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:6D83	8	0AB9:7423	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:6DC0	8	0AB9:7423	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:6E28	8	0AB9:72BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:6F6E	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:70D5	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:759A	8	0AB9:75E5	match	callers: 0AB9:75E5	0	uncited
+0AB9:A94B	8	0AB9:6B2F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+0AB9:DBC6	8	0AB9:DD02	match	callers: 0AB9:DD02	0	cited
+1998:00D6	8	0AB9:79ED	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
+1998:01E0	8	0AB9:7423	match	roots: 0AB9:52B6 0AB9:537C 0AB9:53D7 0AB9:7423 ...	0	uncited
+1998:081B	8	0AB9:7423	match	callers: 0AB9:7423	0	uncited
+1998:084B	8	0AB9:7423	match	roots: 0AB9:7423 0AB9:7A02 0AB9:DBC6	0	uncited
+1998:087B	8	0AB9:760C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:760C ...	0	uncited
+1998:09A3	8	0AB9:760C	match	roots: 0AB9:760C 0AB9:7A02 0AB9:DBC6	0	uncited
+1998:0B3F	8	0AB9:7423	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+232A:0256	8	0AB9:78B7	library	segment	0	anchored
+24BC:0402	8	0AB9:770E	library	segment	0	anchored
+24BC:1BE8	8	24BC:1C96	library	segment	0	anchored
+0AB9:0020	9	0AB9:0060	match	callers: 0AB9:0060	0	uncited
+0AB9:1A18	9	0AB9:59B7	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:1A4C	9	0AB9:DBC6	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:1BD6	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:1D89	9	0AB9:1DE2	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
+0AB9:1DB7	9	0AB9:4665	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
+0AB9:1E28	9	0AB9:47F1	match	roots: 0AB9:53D7 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:1F0C	9	0AB9:6E28	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:1F99	9	0AB9:4EAA	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:20F5	9	0AB9:47F1	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:2129	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2625	9	0AB9:56EE	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2CB4	9	0AB9:47F1	match	roots: 0AB9:5083 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2ED4	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2EEA	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3070	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:32DA	9	0AB9:4EAA	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:35F8	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3846	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3977	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3B21	9	0AB9:47F1	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3B5A	9	0AB9:47F1	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3D66	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:406A	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4267	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:43D2	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4416	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:474B	9	0AB9:47F1	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4794	9	0AB9:47F1	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4B4C	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4B6B	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4E5C	9	0AB9:4EAA	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5267	9	0AB9:52B6	match	callers: 0AB9:52B6	0	uncited
+0AB9:537C	9	0AB9:54E2	match	callers: 0AB9:54E2	0	uncited
+0AB9:53D7	9	0AB9:54E2	match	callers: 0AB9:54E2	0	uncited
+0AB9:5902	9	0AB9:5A06	match	roots: 0AB9:537C 0AB9:53D7 0AB9:5A06 0AB9:7423 ...	0	uncited
+0AB9:5996	9	0AB9:5A06	match	roots: 0AB9:537C 0AB9:53D7 0AB9:5A06 0AB9:7423 ...	0	uncited
+0AB9:5B21	9	0AB9:6DC0	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:5B52	9	0AB9:5BC2	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5C48	9	0AB9:5CA1	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5D1F	9	0AB9:5DA3	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5E09	9	0AB9:5EB3	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5FAB	9	0AB9:60CA	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6935	9	0AB9:6DC0	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:69B8	9	0AB9:DBC6	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6CCE	9	0AB9:47F1	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6F98	9	0AB9:70D5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:A4F2	9	0AB9:52B6	match	callers: 0AB9:52B6	0	cited
+0AB9:A837	9	0AB9:A94B	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:A8A0	9	0AB9:A94B	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
+1998:015A	9	1998:01E0	match	roots: 0AB9:52B6 0AB9:537C 0AB9:53D7 0AB9:7423 ...	0	uncited
+232A:0240	9	1998:01E0	library	segment	0	anchored
+0AB9:1A38	10	0AB9:5B52	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:1E71	10	0AB9:3846	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:1FD3	10	0AB9:35F8	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2029	10	0AB9:3977	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:20C5	10	0AB9:20F5	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:24EB	10	0AB9:5FAB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2505	10	0AB9:2625	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2BC6	10	0AB9:5D1F	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2C3D	10	0AB9:5B52	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2C84	10	0AB9:3D66	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2CCD	10	0AB9:2ED4	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2E53	10	0AB9:3D66	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2EFE	10	0AB9:3070	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2FAA	10	0AB9:4794	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3098	10	0AB9:3846	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3102	10	0AB9:4267	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:325F	10	0AB9:3977	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:340D	10	0AB9:35F8	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:350C	10	0AB9:35F8	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3663	10	0AB9:3846	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3BCF	10	0AB9:3D66	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3D37	10	0AB9:3D66	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4180	10	0AB9:4267	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4218	10	0AB9:4267	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4AB1	10	0AB9:4B6B	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4B14	10	0AB9:4B6B	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5A56	10	0AB9:6CCE	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:5AB6	10	0AB9:5B21	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:5CC4	10	0AB9:5D1F	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:63E3	10	0AB9:69B8	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6589	10	0AB9:69B8	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6849	10	0AB9:69B8	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:A34D	10	0AB9:A4F2	match	callers: 0AB9:A4F2	1	cited
+0AB9:A3D6	10	0AB9:A4F2	match	callers: 0AB9:A4F2	0	uncited
+0AB9:A464	10	0AB9:A4F2	match	callers: 0AB9:A4F2	0	uncited
+0AB9:A5BE	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:A613	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:A741	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:A7BB	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+1998:0134	10	0AB9:2625	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+26C9:12C6	10	1998:015A	runtime	segment	0	anchored
+26C9:12D8	10	1998:015A	runtime	segment	0	anchored
+26C9:12DE	10	1998:015A	runtime	segment	0	anchored
+26C9:12EC	10	1998:015A	runtime	segment	0	anchored
+26C9:12F8	10	1998:015A	runtime	segment	0	anchored
+26C9:149C	10	1998:015A	runtime	segment	0	anchored
+26C9:1545	10	1998:015A	runtime	segment	0	anchored
+0AB9:1CEC	11	0AB9:2CCD	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2304	11	0AB9:2505	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2327	11	0AB9:24EB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:293A	11	0AB9:4B14	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:2DB4	11	0AB9:2E53	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:3399	11	0AB9:3663	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:40C3	11	0AB9:4180	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6305	11	0AB9:6589	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6489	11	0AB9:6589	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:6549	11	0AB9:6589	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+1998:0100	11	1998:0134	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+26C9:0FB1	11	26C9:1545	runtime	segment	0	anchored
+26C9:0FB5	11	26C9:12C6	runtime	segment	0	anchored
+26C9:1078	11	26C9:12D8	runtime	segment	0	anchored
+26C9:117B	11	26C9:12DE	runtime	segment	0	anchored
+26C9:121C	11	26C9:12EC	runtime	segment	0	anchored
+26C9:1258	11	26C9:12F8	runtime	segment	0	anchored
+26C9:1312	11	26C9:149C	runtime	segment	0	anchored
+26C9:171D	11	26C9:149C	runtime	segment	0	anchored
+26C9:1736	11	26C9:1545	runtime	segment	0	anchored
