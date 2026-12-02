@@ -93,6 +93,14 @@ rclone remote `onenildrive` ([docs/artifacts.md](docs/artifacts.md)). They never
     one task at a time, and stops only for an owner decision, a milestone review, a blocker it
     cannot resolve, or when the named work is done. Report each merge as it lands.
 
+20. [designed: owner, 2026-12-02] **The original's files at runtime, in two iterations.**
+    Iteration 1: onenil reads the player's own original files (the save, the league `.DAT`
+    files) at runtime for the world's data - every club and every player - so the game is
+    not limited to the records committed here. Rule 14 is unchanged: git holds no original
+    byte and no wholesale decoded database; checkers digest-pin what they read. Iteration 2:
+    onenil runs without the original's files; where its data then comes from is the owner's
+    decision when iteration 1 is complete.
+
 [designed: owner, 2026-11-05, explicit manual-workflow clarification] Readable decoded UI
 text may coincide with literal executable menu strings. The original-byte scanner may exclude
 only the bounded display text field of a completed, authenticated original manual-session step:
