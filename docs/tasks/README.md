@@ -195,3 +195,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T137 The FOREIGN market tab and the Assistants and Physios pools walked to their clamps](T137.md) (#294)..
 
 - [T146 The skills screens' bar decode: the values' mechanism, tables and scale, static-first](T146.md) (issue opened with the task).
+
+- [T147 The statistics panels' computation and the original's tie rule (G12/G14)](T147.md) (issue opened with the task).
