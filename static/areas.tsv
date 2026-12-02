@@ -86,3 +86,8 @@ routine	24BC:034B	squad	the bar fill: cx bytes of colour al at es:di+1 via stosb
 routine	1B55:5EFD	squad	writes the skills record's byte 7 (the A-table group selector) (T146/F146)
 routine	1B55:6348	squad	writes the skills record's byte 5 (the B-table group selector) (T146/F146)
 routine	06E8:3180	squad	zeroes the skills record's byte 4 (the bar scale byte) (T146/F146)
+routine	01EF:1D7A	squad	the statistics screen's entry: gates on byte 0 of the record at [0xD7D2] (below 9 the witnessed prerequisite at 01EF:1D50 and exit; at 9+ the populated draw), the division cursor restored through the two-level lookup (T147/F147)
+routine	01EF:19B7	squad	the team-statistics panel: walks the division's clubs in the roster-slot order (DS:0xD7D5+row, the league table's position order), reads the 12-byte league records at D7C6 (+2 home wins, +3 away wins, +6 home losses, +7 away losses, +8 goals for, +0xA goals against), strict extremes via 01EF:198E - on a tie the first-encountered club holds the row (T147/F147)
+routine	01EF:198E	squad	the statistics extreme update: stores the value and the holding club into the caller's category slots (T147/F147)
+routine	01EF:2CD1	season	the week advance's state head: resets the statistics gate byte 0 to 0 and increments byte 1 (the week counter) (T147/F147)
+routine	1B55:7991	squad	decrements the statistics gate byte (byte 0 of the D7D2 record) (T147/F147)
