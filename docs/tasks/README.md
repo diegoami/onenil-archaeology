@@ -215,3 +215,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T158 The form panel's tie order: the matchday's fixture order, home before away](T158.md) (#334).
 
 - [T159 The league state from any save: the table, the results, the form, checked across the corpus](T159.md) (#345).
+
+- [T160 The differential oracle: the original's week from any 96 save, checked byte for byte](T160.md) (#348).
