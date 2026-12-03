@@ -9,11 +9,11 @@ its area, its RNG draw sites and whether a finding has read it. This page gives 
 ## Where the reading stands
 
 <!-- weekgraph:counts -->
-[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the 671 game routines (not runtime or library) the week reaches, 103 are anchored, 74 are cited by a finding or static doc, and 494 are uncited. By area:
+[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the 671 game routines (not runtime or library) the week reaches, 103 are anchored, 75 are cited (the routine's address, segment included, appears in a finding or static doc) and 493 are uncited. By area (a group lists only its areas the week reaches):
 
 | Area | Anchored | Cited | Uncited |
 | --- | --- | --- | --- |
-| match (both engines, from the matchday) | 14 | 41 | 238 |
+| match (both engines, from the matchday) | 14 | 42 | 237 |
 | unknown | 0 | 23 | 127 |
 | season | 6 | 3 | 59 |
 | competitions | 15 | 3 | 15 |
@@ -21,7 +21,7 @@ its area, its RNG draw sites and whether a finding has read it. This page gives 
 | transfers | 8 | 0 | 16 |
 | squad | 27 | 1 | 14 |
 | career | 5 | 0 | 6 |
-| staff, tactics, save-load, program | 14 | 2 | 5 |
+| staff, tactics, save-load | 14 | 2 | 5 |
 <!-- /weekgraph:counts -->
 
 ## The season schedule
@@ -86,15 +86,18 @@ third byte (the venue bits `0x0F` are read at `06E8:1384`).
     is 3, 4 or 6 **and** the next week is 37, 51 or 57 (the League Cup, FA Cup and European
     Cup finals); else 0. The byte selects the matchday's second pass (step 2): the human clubs'
     matches and the finals are the shown ones. [confirmed: `0006:132C–135E`] the next-match
-    panel of the weekly loop also sets it for a club's next-week opponent (when `1B55:40DF`
-    returns 0), and `1B55:41D6–41F6` toggles it for a club whose fixture is not a human
-    club's; [proposed: the saves, review #337] the saved flags are the human club and its next
+    panel of the weekly loop also sets it for the current manager's next-week opponent when
+    `1B55:40DF` returns 0; [confirmed: `1B55:40E3–410F`] `40DF(week, club)` returns 1 when the
+    week is 58 or the club's calendar entry for that week has no opponent, so the opponent is
+    flagged exactly when there is a match next week (the saves of weeks 32 and 47, whose next
+    match is two weeks away, hold no second flagged club); and `1B55:41D6–41F6` toggles it for
+    a club whose fixture is not a human club's; [proposed: the saves, review #337] the saved flags are the human club and its next
     opponent. (Corrected per review #337: this step first read the comparisons inverted.)
 
 ## Open
 
-The callees' own callees (the 502 uncited routines, 241 of them in the match engines). What
-`1B55:6E40` changes, the third calendar byte's other values (its low nibble is the venue, its
-high nibble the status: F158), when `1B55:40DF` and the `1B55:41D6` toggle run, and the weeks
+The callees' own callees (the uncited routines counted above, most of them in the match
+engines). What `1B55:6E40` changes, the third calendar byte's other values (its low nibble is
+the venue, its high nibble the status: F158), when the `1B55:41D6` toggle runs, and the weeks
 the `CS:4CE8` bitset flags. The weekly loop
 `0006:1B52` around the advance (the menus, the substitution screen) is outside this page.
