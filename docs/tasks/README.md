@@ -216,3 +216,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 
 - [T159 The league state from any save: the table, the results, the form, checked across the corpus](T159.md) (#345).
 - [T161 The substitution rule: how many, for whom, where it is enforced](T161.md) (#350).
+- [T162 International duty: who is called up, when, and how the absence is set and cleared](T162.md) (#352).

@@ -9,17 +9,17 @@ its area, its RNG draw sites and whether a finding has read it. This page gives 
 ## Where the reading stands
 
 <!-- weekgraph:counts -->
-[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the 671 game routines (not runtime or library) the week reaches, 103 are anchored, 75 are cited (the routine's address, segment included, appears in a finding or static doc) and 493 are uncited. By area (a group lists only its areas the week reaches):
+[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the 671 game routines (not runtime or library) the week reaches, 103 are anchored, 79 are cited (the routine's address, segment included, appears in a finding or static doc) and 489 are uncited. By area (a group lists only its areas the week reaches):
 
 | Area | Anchored | Cited | Uncited |
 | --- | --- | --- | --- |
 | match (both engines, from the matchday) | 14 | 42 | 237 |
-| unknown | 0 | 23 | 127 |
+| unknown | 0 | 24 | 126 |
 | season | 6 | 3 | 59 |
 | competitions | 15 | 3 | 15 |
 | finance | 14 | 1 | 14 |
 | transfers | 8 | 0 | 16 |
-| squad | 27 | 1 | 14 |
+| squad | 27 | 4 | 11 |
 | career | 5 | 0 | 6 |
 | staff, tactics, save-load | 14 | 2 | 5 |
 <!-- /weekgraph:counts -->
@@ -73,7 +73,8 @@ third byte (the venue bits `0x0F` are read at `06E8:1384`).
 7. **The transfer market of the computer clubs.** `01EF:01B2` lists the week's players (with
    contract counters at +0xC/+0xD); `06E8:3A1D` places them through F130's `06E8:2BA1`.
 8. **Debt.** `1B55:36B5` per human manager; over the limit, the forced sale `1B55:378A`.
-9. **Every sixth week** (week mod 6 = 0): `1B55:6E74` on the human squads (open).
+9. **Every sixth week** (week mod 6 = 0): `1B55:6E74` on the human squads: the international
+   call-up (F162).
 10. **The season end** (week 58): "Do you want to save the full seasonal information"
     (`232A:06E5` on `CS:4CB6`) and `1B55:7991`; the board (`01EF:29CE`) per manager; the
     clubs' new ratings and `01EF:22CE` (`01EF:25FD`); the new season's state head `01EF:2CD1`.
@@ -97,7 +98,7 @@ third byte (the venue bits `0x0F` are read at `06E8:1384`).
 ## Open
 
 The callees' own callees (the uncited routines counted above, most of them in the match
-engines). What `1B55:6E40` changes, the third calendar byte's other values (its low nibble is
-the venue, its high nibble the status: F158), when the `1B55:41D6` toggle runs, and the weeks
+engines). The third calendar byte's other values (its low nibble is the venue, its high
+nibble the status: F158), when the `1B55:41D6` toggle runs, and the weeks
 the `CS:4CE8` bitset flags. The weekly loop
 `0006:1B52` around the advance (the menus, the substitution screen) is outside this page.
