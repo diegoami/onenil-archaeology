@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'data'))
 CROSS_SEASON = [('saves/post-league30/SAVE1.1-0', 'saves/new-season/SAVE1.1-0')]
 IDENTITY = ('saves/interrupted-week-file/SAVE1.1-0', 'saves/league-one-verified/SAVE1.1-0')
 MAX_WEEKS = 62
+WATCH = 144042 + 0xF2          # R32 +0xF2: Watch match
 
 
 def module(name, path):
@@ -116,6 +117,8 @@ def play(ka, kb, saves, mutate=None):
         if not mutate:
             (outdir / f'week-{len(weeks) + 1:02d}-{img[oracle.WEEK]:02d}.1-0').write_bytes(img)
         weeks.append(info)
+        print(f'  {ka} -> {kb}: week {img[oracle.WEEK]} in {info["seconds"]} s, {info["draws"]} draws',
+              file=sys.stderr, flush=True)
         if img[oracle.WEEK] == want_week:
             break
     else:
@@ -207,7 +210,9 @@ def main():
             print(f'{p[0]} (week {saves[p[0]][144042]}) -> {p[1]} (week {saves[p[1]][144042]})')
     if a.run:
         done = {(r['from'], r['to']) for r in recorded()}
-        for p in pairs:                                 # one capture per pair: the lock per pair
+        # A save with Watch match on (game state +0xF2: the two week-0 saves) plays the watched pitch,
+        # about three hours a week under Unicorn: those pairs run last.
+        for p in sorted(pairs, key=lambda p: saves[p[0]][WATCH] != 0):                                 # one capture per pair: the lock per pair
             if p in done:
                 continue
             with locked():
