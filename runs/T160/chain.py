@@ -106,6 +106,7 @@ def play(ka, kb, saves, mutate=None):
     o = oracle.Oracle(bytes(src))
     target, want_week = saves[kb], saves[kb][oracle.WEEK]
     weeks, earlier, img = [], [state(bytes(src))], None
+    earlier[0].key = ka                               # T159's facts name the states it compares
     outdir = IMAGES / sha(saves[ka])[:16]
     outdir.mkdir(parents=True, exist_ok=True)
     stopped = None
