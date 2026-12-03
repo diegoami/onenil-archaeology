@@ -31,7 +31,7 @@ spec.loader.exec_module(t153)
 
 TABLE_ROW = re.compile(r'│\s*(\d+)│ (.+?)-* │')
 HUMAN = 'Blackburn R'        # T54's managed club (step-0112's TEAM screen); byte 0x3A is set for it
-SHOWN = 114                  # round 4's one shown match (Coventry City v Blackburn R)
+SHOWN = 114                  # round 4's one shown match at half time (Coventry City v Blackburn R)
 CATEGORIES = (('Consecutive wins', t153.CONSEC_WINS), ('Consecutive defeats', t153.CONSEC_DEFEATS),
               ('Games without a win', t153.WITHOUT_WIN), ('Games without defeat', t153.WITHOUT_DEFEAT))
 
@@ -110,7 +110,8 @@ def run(mutation=None):
         raise SystemExit(f'the round-3 table holds {len(order)} clubs')
     shown = [r for r in rounds[-1]['results'] if HUMAN in (r['home'], r['away'])]
     text = json.loads((SESSION / f'step-{SHOWN:04d}.json').read_text())['text'].upper()
-    if len(shown) != 1 or not all(c.upper() in text for c in (shown[0]['home'], shown[0]['away'])):
+    if len(shown) != 1 or 'LEAGUE MATCH #4' not in text or '---- HALF TIME ----' not in text or \
+            not all(c.upper() in text for c in (shown[0]['home'], shown[0]['away'])):
         raise SystemExit(f'step-{SHOWN:04d} is not the human club\'s round-4 match {shown}')
     if mutation == 'display order':
         return recorded, rebuild(rounds, order, fixture_order=lambda last: list(last))

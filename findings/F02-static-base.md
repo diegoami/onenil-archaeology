@@ -96,8 +96,8 @@
    > anchor added since (`static/areas.tsv`) reassigns routines, and T157 repaired an index that had
    > not been regenerated since T146 (its commit 3461d9fe changed 143 rows, the repair and its own
    > anchors together, not "about 200"). The current counts are the
-   > `; counts:` header of each `static/*/index.tsv`, which CI regenerates byte for byte; at
-   > `review/m336-fixes` 96 has 789 routines with an area and 151 `unknown`. The rule (every
+   > `; counts:` header of each `static/*/index.tsv`, which CI regenerates byte for byte; at the
+   > merge `6eaf70af` (PR #344) 96 has 789 routines with an area and 151 `unknown`. The rule (every
    > routine has an area; `check_index.py`) stands.
 
 ## 95 → 96
