@@ -175,6 +175,10 @@ class Week:
                 keys = ["Return"]
             elif "(y/n)" in low:
                 keys = ["n"]
+            elif "press esc" in low:
+                # T160: the cup results after a human club's elimination announce "Friendly arranged
+                # for <date> ... Press ESC" (league12-cup-qf -> league16, week 29); ESC is its one key
+                keys = ["Escape"]
             else:
                 ev["action"] = "unknown screen: stop"
                 self.events.append(ev)
