@@ -155,6 +155,68 @@ def offsets():
     return out
 
 
+# A stopped pair: the original refused to play on. [confirmed: static/1-0-exe] before a match
+# 0AB9:D32C-D3CA walks words 1-11 of the human club's 62-byte record (its first eleven) and calls
+# 1B55:4F89 on each; one that can't play shows the refusal (0AB9:D451, the text at 0AB9:D258).
+# 4F89: id 0, signed +8 of the 15-byte record below 1, or bit 8, 6, 2 or 3 of its byte +0xB.
+CITED = [   # (file under static/1-0-exe/code, the listing's line)
+    ('seg_0AB9_20.asm', 'D32C  C7 46 EE 01 00  mov word ptr [bp - 0x12], 1'),
+    ('seg_0AB9_20.asm', 'D342  C4 3E C2 D7     les di, ptr [0xd7c2]'),
+    ('seg_0AB9_20.asm', 'D3B3  9A 89 4F 55 1B  call far 1B55:4F89'),
+    ('seg_0AB9_20.asm', 'D3C6  83 7E EE 0B     cmp word ptr [bp - 0x12], 0xb'),
+    ('seg_0AB9_20.asm', 'D451  BF 58 D2        mov di, 0xd258'),
+    ('seg_0AB9_20.asm', "D258                  pstr ' has an ineligible player in the first team'"),
+    ('seg_1B55_08.asm', '4FA3  26 80 7D 08 01  cmp byte ptr es:[di + 8], 1'),
+]
+R27, R28, HUMANS = 31371, 90186, 144577                         # tools/data/save.py
+CANT_PLAY_BITS = {8: 'suspended', 6: 'sent off', 2: 'international duty', 3: 'substituted'}
+
+
+def listing_errors():
+    return [f'{n}: {line}' for n, line in CITED
+            if line not in (ROOT / 'static/1-0-exe/code' / n).read_text()]
+
+
+def cant_play(b, pid):
+    """1B55:4F89's reasons (F162 item 4), empty when the player can play."""
+    rec = b[R27 + pid * 15:R27 + pid * 15 + 15]
+    why = [f'fitness {rec[8] - 256 if rec[8] > 127 else rec[8]}'] if (rec[8] ^ 0x80) - 0x80 < 1 else []
+    return why + [name for n, name in CANT_PLAY_BITS.items() if rec[0xB] >> (n - 1) & 1]
+
+
+def stop_reasons(b):
+    """For each human club: its first eleven's players who can't play, with 4F89's reasons."""
+    out = {}
+    for club in (c for c in b[HUMANS:HUMANS + 2] if c):
+        eleven = [int.from_bytes(b[R28 + (club - 1) * 62 + 2 * k:R28 + (club - 1) * 62 + 2 * k + 2], 'little')
+                  for k in range(11)]
+        out[club] = {k: (['no player'] if not p else cant_play(b, p)) for k, p in enumerate(eleven)}
+        out[club] = {k: v for k, v in out[club].items() if v}
+    return out
+
+
+def first_eleven(b):
+    return {club: b[R28 + (club - 1) * 62:R28 + (club - 1) * 62 + 22] for club in b[HUMANS:HUMANS + 2] if club}
+
+
+def oracle_week():
+    return 144042                                        # R32 +0: the week (tools/data/save.py)
+
+
+def image(r, n):
+    """The n-th week's image of a recorded pair, checked against its digest."""
+    path = next((IMAGES / r['from_sha256'][:16]).glob(f'week-{n:02d}-*.1-0'))
+    b = path.read_bytes()
+    if sha(b) != r['weeks'][n - 1]['image_sha256']:
+        raise SystemExit(f'T160 FAILED: {path} is not the recorded week image')
+    return b
+
+
+def last_state(r, saves):
+    """The state the stopped week started from: the last image, or the source save."""
+    return image(r, r['weeks_played']) if r['weeks'] else saves[r['from']]
+
+
 def recorded():
     if not RECORD.exists():
         return []
@@ -179,6 +241,7 @@ def check(saves):
     lines = recorded()
     if not lines:
         raise SystemExit('T160: no record')
+    stops, stopped = [], []
     for r in lines:
         for k, key in (('from_sha256', 'from'), ('to_sha256', 'to')):
             if r[key] in saves and sha(saves[r[key]]) != r[k]:
@@ -187,6 +250,11 @@ def check(saves):
             if r['differing_blocks'] or not r.get('stopped', {}).get('screen_line') or \
                     r['final_sha256'] != (r['weeks'][-1]['image_sha256'] if r['weeks'] else r['from_sha256']):
                 raise SystemExit(f'T160 FAILED: the stopped pair {r["from"]} -> {r["to"]} is inconsistent')
+            reasons = stop_reasons(last_state(r, saves))
+            if not any(reasons.values()):
+                raise SystemExit(f'T160 FAILED: {r["from"]} -> {r["to"]} stopped with an eligible first eleven')
+            stops.append((r['stopped']['week'], reasons))
+            stopped.append(r)
             continue
         if r['verdict'] not in ('identical', 'differs') or \
                 (r['verdict'] == 'identical') != (r['final_sha256'] == r['to_sha256']) or \
@@ -206,6 +274,30 @@ def check(saves):
         raise SystemExit('T160 FAILED: the identity pair did not reproduce')
     if bad['verdict'] != 'differs':
         raise SystemExit('mutation NOT refused: one score byte of the input')
+    b = bytearray(last_state(stopped[0], saves))         # mutation: make the stopped first eleven eligible
+    for club, slots in stop_reasons(b).items():
+        for k in slots:
+            pid = int.from_bytes(b[R28 + (club - 1) * 62 + 2 * k:R28 + (club - 1) * 62 + 2 * k + 2], 'little')
+            b[R27 + pid * 15 + 8], b[R27 + pid * 15 + 0xB] = 50, b[R27 + pid * 15 + 0xB] & 0x11
+    if any(stop_reasons(b).values()):
+        raise SystemExit('mutation NOT refused: a stopped pair with an eligible first eleven')
+    for r in lines:
+        if r['verdict'] == 'differs':                     # the oracle never changes a team: the human did
+            print(f'  {r["from"]} -> {r["to"]} differs; the human first eleven: source = oracle\'s '
+                  f'{first_eleven(saves[r["from"]]) == first_eleven(last_state(r, saves))}, '
+                  f'source = target {first_eleven(saves[r["from"]]) == first_eleven(saves[r["to"]])}, '
+                  f'oracle\'s = target {first_eleven(last_state(r, saves)) == first_eleven(saves[r["to"]])}')
+    for r in lines:
+        if (r['from'], r['to']) in CROSS_SEASON:          # F159's question: the form across the season end
+            imgs = [image(r, n + 1) for n in range(r['weeks_played'])]
+            forms = [t159.form_bytes(state(b)) for b in [saves[r['from']]] + imgs]
+            print(f'  across the season end ({r["from"]} -> weeks '
+                  f'{", ".join(str(b[oracle_week()]) for b in imgs)}): the form bytes of all 176 clubs '
+                  f'{"unchanged" if all(f == forms[0] for f in forms) else "CHANGED"} '
+                  f'({sum(any(x) for x in forms[0])} clubs non-zero)')
+    for week, reasons in stops:
+        print(f'  stopped in week {week}: ' + '; '.join(f'club {c} slot {k + 1}: {", ".join(v)}'
+                                                     for c, sl in reasons.items() for k, v in sl.items()))
     print(f'T160 ok: {len(lines)} pairs recorded, {sum(r["verdict"] == "identical" for r in lines)} identical; '
           f'the week-4 -> week-5 pair reproduced byte for byte; the mutated input differs '
           f'({", ".join(d["block"] for d in bad["differing_blocks"])})')
@@ -218,9 +310,14 @@ def main():
     ap.add_argument('--commit', action='store_true')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
+    if a.check:
+        errs = listing_errors()                         # committed: checked with or without .cache
+        if errs:
+            raise SystemExit('T160 FAILED: the listing lacks ' + '; '.join(errs))
     saves = corpus()
     if not saves:
-        print('T160 skipped: no 96 saves under .cache (the original is private, rule 14)')
+        print(f'T160 skipped: no 96 saves under .cache (the original is private, rule 14); '
+              f'the listing\'s {len(CITED)} cited lines are present')
         return
     pairs = plan(saves)
     if a.plan:
