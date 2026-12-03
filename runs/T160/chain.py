@@ -207,17 +207,17 @@ def main():
             print(f'{p[0]} (week {saves[p[0]][144042]}) -> {p[1]} (week {saves[p[1]][144042]})')
     if a.run:
         done = {(r['from'], r['to']) for r in recorded()}
-        with locked():
-            for p in pairs:
-                if p in done:
-                    continue
+        for p in pairs:                                 # one capture per pair: the lock per pair
+            if p in done:
+                continue
+            with locked():
                 r = play(*p, saves)
-                with open(RECORD, 'a') as f:
-                    f.write(json.dumps(r, ensure_ascii=False) + '\n')
+            with open(RECORD, 'a') as f:
+                f.write(json.dumps(r, ensure_ascii=False) + '\n')
                 print(f'{p[0]} -> {p[1]}: {r["verdict"]} after {r["weeks_played"]} weeks '
                       f'{[d["block"] for d in r["differing_blocks"]]}', flush=True)
-                if a.commit:
-                    commit(len(recorded()))
+            if a.commit:
+                commit(len(recorded()))
     if a.check:
         check(saves)
 
