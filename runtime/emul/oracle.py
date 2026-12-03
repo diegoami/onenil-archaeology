@@ -36,6 +36,11 @@ import save  # noqa: E402
 # pre-match screen answers PLAY GAME with this line and returns.
 NEEDS_INPUT = ("has an ineligible player in the first team",)
 
+# match.Week's default of 60 key waits is too few for a match in which an injured player of the
+# human club stays on: the original offers a SUBSTITUTION OPPORTUNITY every few minutes, and the
+# oracle (which does not substitute) answers each with a key (T160: league10's week 24).
+MAX_KEY_WAITS = 600
+
 START = "cf7eb2d04211ba883219dc2418b60410ff0fdd473eeb5d40698288414905779f"   # T04-load-r0001's end
 LEAGUE_HEADER = 3            # R24/R25: the save's first three bytes name the league file (F03, F156)
 WEEK = 144042                # the game state's byte 0 in the file (R32)
@@ -96,7 +101,7 @@ class Oracle:
             for line in text.splitlines():
                 if any(m in line for m in NEEDS_INPUT):
                     raise NeedsInput(line.strip())
-        w.play(on_boundary=stop_on_input)
+        w.play(max_screens=MAX_KEY_WAITS, on_boundary=stop_on_input)
         img = self.image()
         screens = [e for e in w.events[start:] if e["kind"] == "screen"]
         info = {"week": img[WEEK], "draws": w.draws - self.draws_before, "key_waits": len(screens),
