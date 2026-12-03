@@ -213,3 +213,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T157 The week's call graph: every routine the week reaches, by system and read status](T157.md) (#332).
 
 - [T158 The form panel's tie order: the matchday's fixture order, home before away](T158.md) (#334).
+
+- [T159 The league state from any save: the table, the results, the form, checked across the corpus](T159.md) (#345).
