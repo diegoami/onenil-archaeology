@@ -11,7 +11,7 @@ segment	24BC	library	the studio's library ("(c) new era software" at 24BC:1EDA):
 segment	232A	library	the game's helpers over 24BC: loads 1-0.tfn (232A:0008) and 1-0.pal (232A:005E), Y/N prompts, print screen, random(n) 232A:076D
 segment	2317	library	a unit init (2317:0000) storing far pointers through 24BC:1485
 routine	0000:0000	program	the main program: unit inits, then 1B55:7BDE, 1B55:0CF2 ... (seg_0000_01.asm)
-routine	0AB9:EAB6	match	the matchday loop: for each fixture 1..[DS:D686] of the round, 0AB9:E479 then 1998:1B99 (either club managed); called by the week advance 01EF:4D08
+routine	0AB9:EAB6	match	the matchday loop, called by the week advance 01EF:4D08 with the week; builds the fixture list (1B55:421A) and walks it in three passes: (1) for each unplayed fixture (0AB9:E479), 1998:1B99 (byte 0x3A of either club's 62-byte record) marks [DS:D084]; (2) the fixtures with a flagged club, in list order: 0AB9:E5EF(1), the shown match 0AB9:E1F2, the result 0AB9:E679; (3) the remaining unplayed fixtures, in list order: 0AB9:E5EF(0), 0AB9:E8F3, 0AB9:E679 (review #338)
 routine	0AB9:E1F2	match	plays a match: seeds the RNG (0AB9:19CA), calls 1998:00BA/00CD/045C/0C7A and the match screens; its only caller is 0AB9:EAB6
 routine	0AB9:19CA	match	the match seed: RandSeed low word := b0 + 58*b1 of the record at [DS:D7D2], then fills DS:CF72..D070 with random(16)-1 (232A:076D)
 routine	0AB9:E008	match	calls the commentary print 0AB9:0577 and the penalty shoot-out 0AB9:8434
@@ -38,7 +38,6 @@ routine	0AB9:BAF6	transfers	"REJECTED: ", " wants to leave"
 routine	0AB9:BEA4	transfers	"REJECTED: not enough money offered!", "CONTRACT ACCEPTED"
 routine	01EF:07CC	transfers	"Do you accept, "
 routine	01EF:0D49	transfers	"Your chairman thinks you have enough players", " doesn't want to join you"
-routine	01EF:311D	transfers	" is not interested in joining you", " agrees to join you. Okay"
 routine	01EF:1569	transfers	"You don't have a scout", "There are no players fitting these conditions"
 routine	1B55:66EE	transfers	"You can't sell youth players", "has been placed on the transfer market"
 routine	01EF:36E5	staff	": your assistant has joined "
@@ -58,7 +57,6 @@ routine	01EF:3EE3	competitions	"No league results to see"
 routine	0006:14E2	season	"Cannot find seasonal info for this year"
 routine	0006:1A67	season	"No history available until a full season is completed"
 routine	0006:1B52	season	the weekly loop ("No game this week"); calls the week advance 01EF:4D08 and the substitution screen
-routine	01EF:4D08	season	the week advance: increments byte 0 of [DS:D7D2], calls the matchday loop 0AB9:EAB6
 routine	0006:0149	career	"You can't choose the same team"
 routine	0006:01D0	career	" are not interested", " agree to employ you - ok"
 routine	1B55:0055	save-load	"Cannot load file "
@@ -77,7 +75,7 @@ routine	06E8:067E	finance	the weekly finance aggregation: per club the record DS
 routine	06E8:021A	finance	the weekly staff salaries: sums 06E8:01DF over the club staff roster slots 1..4 (T134/F129)
 routine	06E8:01DF	finance	a staff member's cost-per-game value: role table byte at DS:0x2dc+roster_slot x the staff entry's multiplier byte (DCC8+id*4 entries 2/3); the staff browser panel displays it (01EF:2FF3 row 0xf) and the weekly staff salaries charge sums it (T134/F129)
 routine	1B55:38EF	finance	the cashflow screen: Cash in/Cash out columns and TOTAL IN/OUT read from the finance record; the weekly statement is this screen on the full-time board (T134)
-routine	01EF:311D	staff	the hire's contract charge: adds f_01EF_2D98 (the signing bonus) to the finance record's Contracts field (T125/T129/F129)
+routine	01EF:311D	staff	the hire's contract charge: adds f_01EF_2D98 (the signing bonus) to the finance record's Contracts field (T125/T129/F129); its strings " is not interested in joining you", " agrees to join you. Okay" (T02, which had a second row with area transfers; merged per review #342)
 routine	1B55:6170	finance	the generated-player creation: free record index via 1B55:5B7E, roster slot written as a word with the new index, position code inherited into record bytes 6/7, club set, fitness/age/contract rolled, name from the pool table by index (T136/F130)
 routine	06E8:2DC6	finance	the sale refill: after f_06E8_2BA1 picks the replacement context, clears the sold player's slot and calls 1B55:6170 to create the position-matched generated replacement when the club is below the role capacity (f_06E8_2D45) (T136/F130)
 routine	06E8:2BA1	finance	the replacement source-club selection for transfer-listed players: random(176) draw, capacity and league guards, 1-in-10 roll, position-matched candidate via f_06E8_2B23 (T136/F130)
@@ -123,4 +121,4 @@ routine	1B55:7164	competitions	on the weeks flagged in CS:4CE8, a per-division a
 routine	01EF:37A6	career	weeks 10..47 of the flagged ones: three tries of a random pair of clubs from the DS:0x2AD tables; when one manager's rating (DCC8 entry +2) is below the other's, 01EF:36E5 moves them unless a human club is involved (T157)
 routine	1B55:12B1	competitions	names a competition kind: the 16-byte string at DS:0x0F30 + kind*16 (League match, Friendly, Friendly, League Cup, FA Cup, Euro cups, Eurpn Cup, Cup Win., UEFA Cup) (T157)
 routine	1B55:421A	competitions	the matchday's fixture list DS:D4FC (count DS:D686): the clubs in DS:D7D6 order whose calendar entry for the week has venue bits set (the home clubs), each pair once (T158/F158)
-routine	1B55:2301	competitions	a match's result: both clubs' league and form counters (1B55:223F), then 1B55:210F for the home club and the away club; called once per fixture by 0AB9:E679 (T158/F158)
+routine	1B55:2301	competitions	a league match's result (called by 0AB9:E679 for calendar kind 0 only, E81E-E841): the listed club's score string [DS:D7CE] against the opponent's; a win or loss through 1B55:223F, a draw inline at 23D9-24A1; then 1B55:210F for the listed (home) club and then the opponent (T158/F158; review #340)

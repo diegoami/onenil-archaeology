@@ -92,6 +92,14 @@
    staff 6, finance 7, competitions 8, season 88, career 2, save-load 20. 95's index is 96's through
    the delta pairs.
 
+   > **Superseded counts (review #336, #341, 2026-12-03):** the counts above are T02's index. Every
+   > anchor added since (`static/areas.tsv`) reassigns routines, and T157 repaired an index that had
+   > not been regenerated since T146 (its commit 3461d9fe changed 143 rows, the repair and its own
+   > anchors together, not "about 200"). The current counts are the
+   > `; counts:` header of each `static/*/index.tsv`, which CI regenerates byte for byte; at
+   > `review/m336-fixes` 96 has 789 routines with an area and 151 `unknown`. The rule (every
+   > routine has an area; `check_index.py`) stands.
+
 ## 95 → 96
 
 10. `[confirmed]` By routine (delta-95-96.tsv): 746 same, 151 moved, 37 differ only in operands or

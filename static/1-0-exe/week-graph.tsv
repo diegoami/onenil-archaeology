@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 69, uncited 499
+; game routines (not runtime/library): anchored 103, cited 72, uncited 496
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	uncited
@@ -235,7 +235,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:E1F2	3	0AB9:EAB6	match	anchor	0	anchored
 0AB9:E479	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	cited
 0AB9:E5EF	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	uncited
-0AB9:E679	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	cited
+0AB9:E679	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	uncited
 0AB9:E87A	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	uncited
 0AB9:E8F3	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	cited
 1998:0B9E	3	0006:0C1E	unknown	unknown	0	uncited
@@ -291,7 +291,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:535B	3	1B55:5E79	unknown	unknown	0	uncited
 1B55:53FB	3	1B55:5E79	unknown	unknown	0	cited
 1B55:5A60	3	1B55:5E79	squad	anchor	0	anchored
-1B55:5B3C	3	1B55:5E79	squad	callers: 1B55:5E79	0	uncited
+1B55:5B3C	3	1B55:5E79	squad	callers: 1B55:5E79	0	cited
 1B55:5C2F	3	1B55:5E79	unknown	unknown	0	uncited
 1B55:5CA9	3	1B55:5E79	unknown	unknown	0	uncited
 1B55:5CFB	3	01EF:0D49	squad	anchor	0	anchored
@@ -385,7 +385,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:2D45	4	06E8:2DC6	finance	callers: 06E8:2DC6	0	uncited
 06E8:3082	4	01EF:0000	unknown	unknown	0	uncited
 06E8:3123	4	06E8:32E3	squad	anchor	0	anchored
-06E8:3378	4	06E8:3576	unknown	unknown	0	uncited
+06E8:3378	4	06E8:3576	unknown	unknown	0	cited
 06E8:342F	4	01EF:0B1F	unknown	unknown	0	uncited
 06E8:346F	4	06E8:3576	unknown	unknown	0	uncited
 06E8:35FB	4	06E8:36EA	finance	callers: 06E8:36EA	0	uncited
@@ -438,7 +438,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:1EF4	4	1B55:2ACF	unknown	unknown	0	uncited
 1B55:1FF1	4	0AB9:9FD0	unknown	unknown	0	uncited
 1B55:2301	4	0AB9:E679	competitions	anchor	0	anchored
-1B55:24C3	4	0AB9:E679	match	callers: 0AB9:E679	0	uncited
+1B55:24C3	4	0AB9:E679	match	callers: 0AB9:E679	0	cited
 1B55:284E	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	cited
 1B55:38CA	4	06E8:0380	finance	callers: 06E8:0380	0	uncited
 1B55:3C82	4	1B55:3D6D	unknown	unknown	0	uncited
@@ -737,7 +737,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:4E5C	9	0AB9:4EAA	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:5267	9	0AB9:52B6	match	callers: 0AB9:52B6	0	uncited
 0AB9:537C	9	0AB9:54E2	match	callers: 0AB9:54E2	0	uncited
-0AB9:53D7	9	0AB9:54E2	match	callers: 0AB9:54E2	0	uncited
+0AB9:53D7	9	0AB9:54E2	match	callers: 0AB9:54E2	0	cited
 0AB9:5902	9	0AB9:5A06	match	roots: 0AB9:537C 0AB9:53D7 0AB9:5A06 0AB9:7423 ...	0	uncited
 0AB9:5996	9	0AB9:5A06	match	roots: 0AB9:537C 0AB9:53D7 0AB9:5A06 0AB9:7423 ...	0	uncited
 0AB9:5B21	9	0AB9:6DC0	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited

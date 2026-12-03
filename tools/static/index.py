@@ -49,7 +49,11 @@ def anchors():
     for r in rows(os.path.join(STATIC, "areas.tsv")):
         if r["area"] not in AREAS:
             raise SystemExit("index: unknown area %r in static/areas.tsv" % r["area"])
-        (seg if r["scope"] == "segment" else rout)[r["address"]] = r["area"]
+        target = seg if r["scope"] == "segment" else rout
+        if r["address"] in target:  # one row per address: otherwise the last row wins silently (#342)
+            raise SystemExit("index: %s has more than one %s row in static/areas.tsv"
+                             % (r["address"], r["scope"]))
+        target[r["address"]] = r["area"]
     return seg, rout
 
 
