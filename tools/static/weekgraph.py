@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The week's call graph: static/1-0-exe/week-graph.tsv, byte for byte (T157).
 
-    python3 tools/static/weekgraph.py            write the table
-    python3 tools/static/weekgraph.py --check    regenerate in memory and compare; every direct
+    python3 tools/static/weekgraph.py            write the table and week.md's counts
+    python3 tools/static/weekgraph.py --check    regenerate in memory and compare (the table and
+                                                 week.md's counts); every direct
                                                  callee of the week advance anchored; the season
                                                  schedule against the T54 session; mutation-proven
 
@@ -28,6 +29,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 STATIC = os.path.join(ROOT, "static")
 EXE = os.path.join(STATIC, "1-0-exe")
 OUT = os.path.join(EXE, "week-graph.tsv")
+PAGE = os.path.join(EXE, "week.md")
+# week.md's counts are written between these markers, so the page cannot go stale (#341)
+BEGIN, END = "<!-- weekgraph:counts -->", "<!-- /weekgraph:counts -->"
+# the page's table groups the areas thus, in this order
+GROUPS = (("match (both engines, from the matchday)", ("match",)), ("unknown", ("unknown",)),
+          ("season", ("season",)), ("competitions", ("competitions",)), ("finance", ("finance",)),
+          ("transfers", ("transfers",)), ("squad", ("squad",)), ("career", ("career",)),
+          ("staff, tactics, save-load, program", ("staff", "tactics", "save-load", "program")))
+STATUSES = ("anchored", "cited", "uncited")
 ROOTS = ("0006:1B52",)
 ADVANCE = "01EF:4D08"
 SCHEDULE = 0xA26A          # DS offset of the byte per week (01EF:4D2D, 01EF:4ACD)
@@ -106,6 +116,35 @@ def render(g):
     return "\n".join(lines) + "\n"
 
 
+def counts_section(g):
+    """week.md's counts: the game routines (not runtime/library) by status, and by area group."""
+    game = [row for row in g if row[3] not in ("runtime", "library")]
+    total = {k: sum(1 for row in game if row[6] == k) for k in STATUSES}
+    seen = {row[3] for row in game} - {a for _, areas in GROUPS for a in areas}
+    if seen:
+        raise SystemExit("weekgraph: areas outside the page's groups: %s" % sorted(seen))
+    lines = [BEGIN,
+             "[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the %d game routines "
+             "(not runtime or library) the week reaches, %d are anchored, %d are cited by a finding or "
+             "static doc, and %d are uncited. By area:" % (len(game), total["anchored"], total["cited"],
+                                                           total["uncited"]),
+             "",
+             "| Area | Anchored | Cited | Uncited |",
+             "| --- | --- | --- | --- |"]
+    for label, areas in GROUPS:
+        n = [sum(1 for row in game if row[3] in areas and row[6] == k) for k in STATUSES]
+        lines.append("| %s | %d | %d | %d |" % (label, *n))
+    lines.append(END)
+    return "\n".join(lines)
+
+
+def page_with(text, section):
+    a, b = text.find(BEGIN), text.find(END)
+    if a < 0 or b < a:
+        raise SystemExit("weekgraph: week.md has no %s ... %s section" % (BEGIN, END))
+    return text[:a] + section + text[b + len(END):]
+
+
 def schedule():
     """The byte per week at DS:A26A, from the committed data dump of DS."""
     data = {}
@@ -137,6 +176,10 @@ def check():
     with open(OUT) as f:
         if f.read() != render(graph(calls, index, draws, anchors, segments, text)):
             errors.append("week-graph.tsv is not what the generator writes")
+    with open(PAGE) as f:
+        page = f.read()
+    if page_with(page, counts_section(graph(calls, index, draws, anchors, segments, text))) != page:
+        errors.append("week.md's counts are not what the generator writes")
     for c in sorted(calls.get(ADVANCE, ())):
         if status(c, anchors, segments, "") != "anchored":
             errors.append("%s, a direct callee of the week advance, has no anchor" % c)
@@ -162,8 +205,13 @@ def main():
         check()
         return 0
     calls, index, draws, anchors, segments, text = load()
+    g = graph(calls, index, draws, anchors, segments, text)
     with open(OUT, "w", newline="\n") as f:
-        f.write(render(graph(calls, index, draws, anchors, segments, text)))
+        f.write(render(g))
+    with open(PAGE) as f:
+        page = f.read()
+    with open(PAGE, "w", newline="\n") as f:
+        f.write(page_with(page, counts_section(g)))
     return 0
 
 

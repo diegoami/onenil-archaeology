@@ -8,20 +8,21 @@ its area, its RNG draw sites and whether a finding has read it. This page gives 
 
 ## Where the reading stands
 
-[derived: week-graph.tsv] Of the 671 game routines (not runtime or library) the week reaches,
-101 are anchored, 68 are cited by a finding or static doc, and 502 are uncited. By area:
+<!-- weekgraph:counts -->
+[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the 671 game routines (not runtime or library) the week reaches, 103 are anchored, 72 are cited by a finding or static doc, and 496 are uncited. By area:
 
 | Area | Anchored | Cited | Uncited |
 | --- | --- | --- | --- |
-| match (both engines, from the matchday) | 14 | 39 | 241 |
-| unknown | 0 | 20 | 131 |
+| match (both engines, from the matchday) | 14 | 41 | 238 |
+| unknown | 0 | 21 | 129 |
 | season | 6 | 3 | 59 |
-| competitions | 13 | 3 | 15 |
+| competitions | 15 | 3 | 15 |
 | finance | 14 | 1 | 14 |
 | transfers | 8 | 0 | 16 |
-| squad | 27 | 0 | 15 |
+| squad | 27 | 1 | 14 |
 | career | 5 | 0 | 6 |
-| staff, tactics, save-load | 14 | 2 | 5 |
+| staff, tactics, save-load, program | 14 | 2 | 5 |
+<!-- /weekgraph:counts -->
 
 ## The season schedule
 
@@ -55,6 +56,12 @@ third byte (the venue bits `0x0F` are read at `06E8:1384`).
 1. **The week.** `232A:0085` (a screen buffer copy); game state +4 := 1; **byte 0 (the week)
    incremented**. On a league week, the 20 bytes at +0x30 and +0x44 are cleared.
 2. **The matchday.** `0AB9:EAB6(week)` plays every fixture of the week (F07; the engine).
+   [confirmed: `seg_0AB9_22.asm` EAB6–ECD8] it builds the fixture list (`1B55:421A`) and walks
+   it in three passes: (1) `1998:1B99` per unplayed fixture (byte 0x3A of either club, step
+   13) marks `DS:D084`; (2) the fixtures with a flagged club, in list order: `E5EF(1)`, the
+   shown match `E1F2`, the result `E679`; (3) the rest, in list order: `E5EF(0)`, the
+   headless `E8F3`, `E679`. A fixture played in pass 2 is marked played (`E6D7–E73C`), so
+   pass 3 skips it (`E479`: status nibble ≤ 1).
 3. **After the matchday, by kind** (`01EF:4ACD`): the league's round-end through `01EF:4450`
    and each human manager's `3EE3`/`4743`; the cup and European draws for the next rounds.
 4. **Draws on fixed weeks.** Kinds 3/4 (not weeks 37 and 51, the finals): `06E8:106A` then the
@@ -74,13 +81,20 @@ third byte (the venue bits `0x0F` are read at `06E8:1384`).
 11. **Jobs.** `01EF:3A66`: offers to the human managers.
 12. **Flagged weeks** (the bitset at `CS:4CE8`): the per-division award `1B55:7164`, and for
     weeks 10–47 the computer managers' moves `01EF:37A6`.
-13. **Next week's flags.** For every club, byte 0x3A of its 62-byte record := 1 for a human
-    club, or when its next-week calendar kind is 3, 4 or 6 and the next week is not 37, 51 or
-    57; else 0.
+13. **Next week's flags.** [confirmed: `01EF:4F00–4F7D`] for every club, byte 0x3A of its
+    62-byte record := 1 for a human club (`DCBA`/`DCBB`), or when its next-week calendar kind
+    is 3, 4 or 6 **and** the next week is 37, 51 or 57 (the League Cup, FA Cup and European
+    Cup finals); else 0. The byte selects the matchday's second pass (step 2): the human clubs'
+    matches and the finals are the shown ones. [confirmed: `0006:132C–135E`] the next-match
+    panel of the weekly loop also sets it for a club's next-week opponent (when `1B55:40DF`
+    returns 0), and `1B55:41D6–41F6` toggles it for a club whose fixture is not a human
+    club's; [proposed: the saves, review #337] the saved flags are the human club and its next
+    opponent. (Corrected per review #337: this step first read the comparisons inverted.)
 
 ## Open
 
 The callees' own callees (the 502 uncited routines, 241 of them in the match engines). What
-`1B55:6E40` changes, the third calendar byte, the game-state bytes +0x30/+0x44, the meaning of
-the 62-byte flag set in step 13, and the weeks the `CS:4CE8` bitset flags. The weekly loop
+`1B55:6E40` changes, the third calendar byte's other values (its low nibble is the venue, its
+high nibble the status: F158), when `1B55:40DF` and the `1B55:41D6` toggle run, and the weeks
+the `CS:4CE8` bitset flags. The weekly loop
 `0006:1B52` around the advance (the menus, the substitution screen) is outside this page.

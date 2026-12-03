@@ -42,6 +42,14 @@ class IndexTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 index.index_96()
 
+    def test_a_duplicate_anchor_row_is_refused(self):
+        table = ("; header\nscope\taddress\tarea\tevidence\n"
+                 "routine\tA:0001\ttransfers\tx\nroutine\tA:0001\tstaff\ty\n")
+        with mock.patch("builtins.open", mock.mock_open(read_data=table)):
+            with self.assertRaises(SystemExit) as e:
+                index.anchors()
+        self.assertIn("more than one", str(e.exception))
+
 
 if __name__ == "__main__":
     unittest.main()
