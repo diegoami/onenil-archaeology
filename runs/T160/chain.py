@@ -105,12 +105,18 @@ def play(ka, kb, saves, mutate=None):
         mutate(src)
     o = oracle.Oracle(bytes(src))
     target, want_week = saves[kb], saves[kb][oracle.WEEK]
-    weeks, earlier, img = [], [state(src)], None
+    weeks, earlier, img = [], [state(bytes(src))], None
     outdir = IMAGES / sha(saves[ka])[:16]
     outdir.mkdir(parents=True, exist_ok=True)
+    stopped = None
     for _ in range(MAX_WEEKS):
         t = time.monotonic()
-        img, info = o.week()
+        try:
+            img, info = o.week()
+        except oracle.NeedsInput as e:              # the human acted between the saves: a finding
+            stopped = {'week': (img or src)[oracle.WEEK] + 1, 'screen_line': str(e)}
+            print(f'  {ka} -> {kb}: stopped in week {stopped["week"]}: {e}', file=sys.stderr, flush=True)
+            break
         info['seconds'] = round(time.monotonic() - t)
         info['rules'], s = rules(img, earlier)
         earlier.append(s)
@@ -123,6 +129,11 @@ def play(ka, kb, saves, mutate=None):
             break
     else:
         raise SystemExit(f'{ka} -> {kb}: week {want_week} not reached in {MAX_WEEKS} weeks')
+    if stopped:
+        return {'from': ka, 'from_sha256': sha(saves[ka]), 'to': kb, 'to_sha256': sha(target),
+                'weeks_played': len(weeks), 'start_state_sha256': oracle.START, 'weeks': weeks,
+                'final_sha256': sha(img or bytes(src)), 'verdict': 'stopped', 'stopped': stopped,
+                'differing_blocks': []}
     diff = []
     for (dest, size), off in zip(oracle.save.BLOCKS, offsets()):
         n = sum(x != y for x, y in zip(img[off:off + size], target[off:off + size]))
@@ -171,7 +182,13 @@ def check(saves):
         for k, key in (('from_sha256', 'from'), ('to_sha256', 'to')):
             if r[key] in saves and sha(saves[r[key]]) != r[k]:
                 raise SystemExit(f'T160 FAILED: {r[key]} is not the recorded save')
-        if (r['verdict'] == 'identical') != (r['final_sha256'] == r['to_sha256']) or \
+        if r['verdict'] == 'stopped':
+            if r['differing_blocks'] or not r.get('stopped', {}).get('screen_line') or \
+                    r['final_sha256'] != (r['weeks'][-1]['image_sha256'] if r['weeks'] else r['from_sha256']):
+                raise SystemExit(f'T160 FAILED: the stopped pair {r["from"]} -> {r["to"]} is inconsistent')
+            continue
+        if r['verdict'] not in ('identical', 'differs') or \
+                (r['verdict'] == 'identical') != (r['final_sha256'] == r['to_sha256']) or \
                 (r['verdict'] == 'identical') == bool(r['differing_blocks']):
             raise SystemExit(f'T160 FAILED: the verdict of {r["from"]} -> {r["to"]} contradicts its digests')
         if r['weeks'][-1]['image_sha256'] != r['final_sha256']:
@@ -220,7 +237,7 @@ def main():
             with open(RECORD, 'a') as f:
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
                 print(f'{p[0]} -> {p[1]}: {r["verdict"]} after {r["weeks_played"]} weeks '
-                      f'{[d["block"] for d in r["differing_blocks"]]}', flush=True)
+                      f'{[d["block"] for d in r["differing_blocks"]]} {r.get("stopped", "")}', flush=True)
             if a.commit:
                 commit(len(recorded()))
     if a.check:

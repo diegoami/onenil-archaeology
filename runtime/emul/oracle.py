@@ -31,9 +31,18 @@ sys.path.insert(0, str(ROOT / "tools" / "data"))
 import match  # noqa: E402
 import save  # noqa: E402
 
+# Screens on which the original waits for an input match.Week does not give (a team change): the
+# oracle stops there rather than loop. T160's chain: league-one-verified's week 7, where the
+# pre-match screen answers PLAY GAME with this line and returns.
+NEEDS_INPUT = ("has an ineligible player in the first team",)
+
 START = "cf7eb2d04211ba883219dc2418b60410ff0fdd473eeb5d40698288414905779f"   # T04-load-r0001's end
 LEAGUE_HEADER = 3            # R24/R25: the save's first three bytes name the league file (F03, F156)
 WEEK = 144042                # the game state's byte 0 in the file (R32)
+
+
+class NeedsInput(Exception):
+    """The original waits for an input the oracle does not give (NEEDS_INPUT): the human acts here."""
 
 
 def sha(b):
@@ -82,7 +91,12 @@ class Oracle:
         w.board = None
         w.screen_i = w.run_on = 0
         start = len(w.events)
-        w.play()
+        def stop_on_input(week):
+            text = week.g.screen().text()
+            for line in text.splitlines():
+                if any(m in line for m in NEEDS_INPUT):
+                    raise NeedsInput(line.strip())
+        w.play(on_boundary=stop_on_input)
         img = self.image()
         screens = [e for e in w.events[start:] if e["kind"] == "screen"]
         info = {"week": img[WEEK], "draws": w.draws - self.draws_before, "key_waits": len(screens),
