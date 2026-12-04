@@ -96,9 +96,14 @@ def verify(old, record):
     if not selections:
         raise SystemExit(prefix + "no declared selection")
     for selection in selections:
-        if selection["differing_blocks"] != [ts.BLOCK] or selection["draws_delta"] or \
+        blocks = selection["differing_blocks"]
+        if blocks not in ([ts.BLOCK], ["[DS:D7BA]", ts.BLOCK]) or selection["draws_delta"] or \
                 not selection["files_unchanged"] or selection["unsupported_delta"]:
             raise SystemExit(prefix + "a selection changed state outside the team-selection contract")
+        sentinel = selection.get("empty_player_sentinel")
+        if ("[DS:D7BA]" in blocks) != (sentinel is not None) or \
+                (sentinel is not None and sentinel != {"before": 0, "after": 14}):
+            raise SystemExit(prefix + "the original reorder's id-0 sentinel is absent or differs")
         players = {int(pid): value for pid, value in selection["players"].items()}
         planned = ts.plan(selection["roster_before"], players)
         if len(planned) != selection["planned_choices"] or len(planned) != len(selection["choices"]):

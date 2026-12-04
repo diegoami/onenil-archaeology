@@ -224,6 +224,8 @@ def repair(oracle, refusal):
     receipt.update({
         "after_sha256": sha(after), "roster_after": after_roster,
         "final_first_eleven": after_roster[:11], "differing_blocks": differing_blocks(before, after),
+        "empty_player_sentinel": ({"before": before[3 + 6], "after": after[3 + 6]}
+                                  if "[DS:D7BA]" in differing_blocks(before, after) else None),
         "draws_delta": week.draws - receipt["draws_before"],
         "files_unchanged": receipt["files_before"] == {name: sha(data) for name, data in g.files.items()},
         "unsupported_delta": len(g.unsupported) - receipt["unsupported_before"],
