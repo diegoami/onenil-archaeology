@@ -117,8 +117,13 @@ def verify(old, record):
             raise SystemExit(prefix + "the final XI is not occupied and eligible")
         expected_keys = [step["key"] or "space" for step in selection["keys"]]
         delivered = [name for name, _ in selection["keys_delivered"]]
-        if delivered != expected_keys:
-            raise SystemExit(prefix + f"delivered keys {delivered} differ from UI keys {expected_keys}")
+        # Week's keys immediately before the refusal remain in this receipt too.
+        # The repair's own sequence starts with the already-queued Space it consumes.
+        if delivered[-len(expected_keys):] != expected_keys:
+            raise SystemExit(prefix + f"delivered keys {delivered} do not end with UI keys {expected_keys}")
+        context = delivered[:-len(expected_keys)]
+        if any(key not in ("space", "Down", "Return") for key in context):
+            raise SystemExit(prefix + f"unexpected pre-repair Week keys: {context}")
         if any(step["key"] is not None and step["key"] not in
                ("space", "Up", "Down", "Return", "Escape") for step in selection["keys"]):
             raise SystemExit(prefix + "an unsupported UI key is recorded")
