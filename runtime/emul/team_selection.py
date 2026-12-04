@@ -122,7 +122,7 @@ def repair(oracle, refusal):
     if oracle.team_policy != POLICY:
         raise ChoiceError("no declared team-selection policy")
     g, week = oracle.g, oracle.w
-    manager = g.rd(0xD7D2 + 4, 1)
+    manager = g.mem(g.far(0xD7D2) + 4, 1)[0]
     if manager not in (1, 2):
         raise ChoiceError(f"no active human manager: {manager}")
     club = g.rd(0xDCBA + manager - 1, 1)
