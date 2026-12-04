@@ -6,7 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "runtime" / "emul"))
+sys.path.insert(0, str(ROOT / "tools" / "data"))
 import oracle  # noqa: E402
+import save  # noqa: E402
 import team_selection as ts  # noqa: E402
 
 
@@ -60,6 +62,28 @@ class PolicyTests(unittest.TestCase):
         self.assertIsNone(inspect.signature(oracle.Oracle).parameters["team_policy"].default)
         self.assertNotIn(".put(", (ROOT / "runtime/emul/team_selection.py").read_text())
         self.assertNotIn("set_reg(", (ROOT / "runtime/emul/team_selection.py").read_text())
+
+    def images(self):
+        before = bytearray(save.SIZE)
+        roster = list(range(1, 21))
+        at = ts.R28
+        for slot, pid in enumerate(roster):
+            before[at + 2 * slot:at + 2 * slot + 2] = pid.to_bytes(2, "little")
+        after = bytearray(before)
+        after[at:at + 2], after[at + 2:at + 4] = after[at + 2:at + 4], after[at:at + 2]
+        return before, after, roster, [2, 1, *range(3, 21)]
+
+    def test_only_the_original_reorders_empty_player_sentinel_is_allowed(self):
+        before, after, roster_before, roster_after = self.images()
+        after[3 + 6] = 14
+        ts.verify_images(before, after, 1, roster_before, roster_after)
+
+    def test_real_player_writes_and_wrong_sentinel_transitions_are_refused(self):
+        for player, byte, value in ((1, 6, 14), (0, 6, 13), (0, 7, 14), (3920, 0, 1)):
+            before, after, roster_before, roster_after = self.images()
+            after[3 + 8 * player + byte] = value
+            with self.assertRaisesRegex(ts.ChoiceError, "sentinel|unrelated"):
+                ts.verify_images(before, after, 1, roster_before, roster_after)
 
 
 if __name__ == "__main__":

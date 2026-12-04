@@ -101,9 +101,10 @@ def differing_blocks(before, after):
 def verify_images(before, after, club, before_roster, after_roster):
     """Only team selection may differ: this club's 20 words and its recomputed +0x32 count."""
     blocks = differing_blocks(before, after)
-    if blocks != [BLOCK]:
+    player_block = "[DS:D7BA]"
+    if blocks not in ([BLOCK], [player_block, BLOCK]):
         details = []
-        if "[DS:D7BA]" in blocks:
+        if player_block in blocks:
             for player in range(3921):
                 for byte in range(8):
                     at = 3 + 8 * player + byte
@@ -111,6 +112,12 @@ def verify_images(before, after, club, before_roster, after_roster):
                         details.append(f"player {player} +{byte}: {before[at]}->{after[at]}")
         raise ChoiceError(f"team selection changed unrelated save blocks: {blocks}; "
                           f"player changes: {details[:40]}")
+    if player_block in blocks:
+        changed = [at for at in range(3, 3 + 3921 * 8) if before[at] != after[at]]
+        # 1B55:7777 normalises the empty id-0 record's current-position sentinel.
+        # This is not a player record; no actual player's byte may change.
+        if changed != [3 + 6] or before[3 + 6] != 0 or after[3 + 6] != 14:
+            raise ChoiceError(f"team selection changed real player bytes or a wrong sentinel: {changed[:40]}")
     offset = R28
     for other in range(176):
         a = before[offset + 62 * other:offset + 62 * (other + 1)]
