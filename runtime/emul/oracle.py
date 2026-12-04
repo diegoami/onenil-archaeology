@@ -55,7 +55,10 @@ def sha(b):
 
 
 class Oracle:
-    def __init__(self, save_bytes, start=None):
+    def __init__(self, save_bytes, start=None, team_policy=None):
+        if team_policy not in (None, "first-eligible-remaining-v1"):
+            raise ValueError(f"unknown declared team policy: {team_policy}")
+        self.team_policy = team_policy
         if len(save_bytes) != save.SIZE:
             raise ValueError(f"a 96 save is {save.SIZE} bytes, not {len(save_bytes)}")
         path, data = match.find_state(START)
@@ -101,12 +104,22 @@ class Oracle:
             for line in text.splitlines():
                 if any(m in line for m in NEEDS_INPUT):
                     raise NeedsInput(line.strip())
-        w.play(max_screens=MAX_KEY_WAITS, on_boundary=stop_on_input)
+        selections = []
+        while True:
+            try:
+                w.play(max_screens=MAX_KEY_WAITS, on_boundary=stop_on_input)
+                break
+            except NeedsInput as error:
+                if self.team_policy is None:
+                    raise
+                import team_selection
+                selections.append(team_selection.repair(self, str(error)))
         img = self.image()
         screens = [e for e in w.events[start:] if e["kind"] == "screen"]
         info = {"week": img[WEEK], "draws": w.draws - self.draws_before, "key_waits": len(screens),
                 "actions": [e.get("action") for e in screens],
                 "result": match.result(w.board) if w.board else None,
-                "unsupported": len(self.g.unsupported), "image_sha256": sha(img)}
+                "unsupported": len(self.g.unsupported), "image_sha256": sha(img),
+                "team_selections": selections}
         self.draws_before = w.draws
         return img, info
