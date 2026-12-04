@@ -102,7 +102,15 @@ def verify_images(before, after, club, before_roster, after_roster):
     """Only team selection may differ: this club's 20 words and its recomputed +0x32 count."""
     blocks = differing_blocks(before, after)
     if blocks != [BLOCK]:
-        raise ChoiceError(f"team selection changed unrelated save blocks: {blocks}")
+        details = []
+        if "[DS:D7BA]" in blocks:
+            for player in range(3921):
+                for byte in range(8):
+                    at = 3 + 8 * player + byte
+                    if before[at] != after[at]:
+                        details.append(f"player {player} +{byte}: {before[at]}->{after[at]}")
+        raise ChoiceError(f"team selection changed unrelated save blocks: {blocks}; "
+                          f"player changes: {details[:40]}")
     offset = R28
     for other in range(176):
         a = before[offset + 62 * other:offset + 62 * (other + 1)]
