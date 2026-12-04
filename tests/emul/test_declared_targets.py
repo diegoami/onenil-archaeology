@@ -1,0 +1,85 @@
+"""T166: public declared-target row invariants; no original artifacts required."""
+import copy
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "runtime" / "emul"))
+import team_selection as ts  # noqa: E402
+
+SPEC = importlib.util.spec_from_file_location("declared_targets", ROOT / "runs/T166/target.py")
+target = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(target)
+
+
+class TargetRecordTests(unittest.TestCase):
+    def setUp(self):
+        self.old = {
+            "from": "source", "from_sha256": "source-digest",
+            "to": "target", "to_sha256": "same-final",
+            "stopped": {"week": 55, "screen_line": "ineligible"},
+        }
+        self.prefix = {"from": "source", "to": "target", "final_sha256": "same-final"}
+        self.row = {
+            "schema": target.SCHEMA, "rule": ts.POLICY,
+            "from": "source", "from_sha256": "source-digest",
+            "to": "target", "to_sha256": "same-final", "stopped": self.old["stopped"],
+            "t163_record_sha256": ts.sha(target.encoded(self.prefix)),
+            "start_week": 55, "target_week": 55, "start_sha256": "same-final",
+            "weeks": [], "final_sha256": "same-final",
+            "verdict": "identical", "differing_blocks": [],
+        }
+
+    def verify(self, row=None, target_week=None):
+        row = self.row if row is None else row
+        old = {**self.old, "to_sha256": row["to_sha256"]}
+        target.verify(old, self.prefix, row, target_week)
+
+    def test_zero_week_identical_target_and_prefix_binding(self):
+        self.verify(target_week=55)
+
+    def test_zero_week_difference_is_not_an_identity(self):
+        row = copy.deepcopy(self.row)
+        row["to_sha256"] = "human-target"
+        row["verdict"] = "differs"
+        row["differing_blocks"] = [{"block": "[DS:D7C2]", "bytes_differing": 2, "size": 10912}]
+        self.verify(row, target_week=55)
+
+    def test_a_completed_suffix_binds_its_last_image_and_rules(self):
+        row = copy.deepcopy(self.row)
+        row["target_week"] = 56
+        row["weeks"] = [{"week": 56, "image_sha256": "week-56", "rules": {"errors": []},
+                         "team_selections": []}]
+        row["final_sha256"] = row["to_sha256"] = "week-56"
+        self.verify(row, target_week=56)
+        row["weeks"][0]["rules"]["errors"] = ["mutated rule"]
+        with self.assertRaisesRegex(SystemExit, "rule errors"):
+            self.verify(row, target_week=56)
+
+    def test_mutations_of_the_prefix_verdict_weeks_and_final_are_refused(self):
+        mutations = []
+        row = copy.deepcopy(self.row)
+        row["t163_record_sha256"] = "wrong-prefix"
+        mutations.append((row, "prefix binding"))
+        row = copy.deepcopy(self.row)
+        row["verdict"] = "differs"
+        mutations.append((row, "verdict/digests"))
+        row = copy.deepcopy(self.row)
+        row["final_sha256"] = "wrong-final"
+        mutations.append((row, "final image"))
+        row = copy.deepcopy(self.row)
+        row["target_week"] = 54
+        mutations.append((row, "precedes"))
+        row = copy.deepcopy(self.row)
+        row["weeks"] = [{"week": 56, "image_sha256": "unexpected", "rules": {"errors": []},
+                         "team_selections": []}]
+        mutations.append((row, "suffix weeks"))
+        for row, message in mutations:
+            with self.subTest(message=message), self.assertRaisesRegex(SystemExit, message):
+                self.verify(row)
+
+
+if __name__ == "__main__":
+    unittest.main()
