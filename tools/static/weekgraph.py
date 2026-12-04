@@ -125,13 +125,16 @@ def counts_section(g):
         raise SystemExit("weekgraph: areas outside the page's groups: %s" % sorted(seen))
     lines = [BEGIN,
              "[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the %d game routines "
-             "(not runtime or library) the week reaches, %d are anchored, %d are cited by a finding or "
-             "static doc, and %d are uncited. By area:" % (len(game), total["anchored"], total["cited"],
+             "(not runtime or library) the week reaches, %d are anchored, %d are cited (the routine's "
+             "address, segment included, appears in a finding or static doc) and %d are uncited. By "
+             "area (a group lists only its areas the week reaches):" % (len(game), total["anchored"], total["cited"],
                                                            total["uncited"]),
              "",
              "| Area | Anchored | Cited | Uncited |",
              "| --- | --- | --- | --- |"]
     for label, areas in GROUPS:
+        if len(areas) > 1:
+            label = ", ".join(a for a in areas if any(row[3] == a for row in game))
         n = [sum(1 for row in game if row[3] in areas and row[6] == k) for k in STATUSES]
         lines.append("| %s | %d | %d | %d |" % (label, *n))
     lines.append(END)
