@@ -35,6 +35,9 @@ chain = t163.chain
 RECORD = HERE / "targets-r0001.jsonl"
 IMAGES = ROOT / ".cache/oracle/T166"
 SCHEMA = "declared-xi-target/1"
+# Declining repeated substitution opportunities can exceed T160's 600 waits (week 52 did).
+# This is only match.Week's loop bound; original behavior and team policy are unchanged.
+KEY_WAITS = 5000
 
 
 def encoded(row):
@@ -79,6 +82,7 @@ def difference(image, target):
 
 def run_pair(old, prefix, saves):
     import oracle
+    oracle.MAX_KEY_WAITS = KEY_WAITS
     pair = (old["from"], old["to"])
     if ts.sha(saves[old["from"]]) != old["from_sha256"] or ts.sha(saves[old["to"]]) != old["to_sha256"]:
         raise SystemExit(f"T166 FAILED: {pair}: a T160 source/target digest differs")
