@@ -286,7 +286,9 @@ def check(saves):
             print(f'  {r["from"]} -> {r["to"]} differs; the human first eleven: source = oracle\'s '
                   f'{first_eleven(saves[r["from"]]) == first_eleven(last_state(r, saves))}, '
                   f'source = target {first_eleven(saves[r["from"]]) == first_eleven(saves[r["to"]])}, '
-                  f'oracle\'s = target {first_eleven(last_state(r, saves)) == first_eleven(saves[r["to"]])}')
+                  f'oracle\'s = target {first_eleven(last_state(r, saves)) == first_eleven(saves[r["to"]])}; '
+                  f'Watch match source/oracle/target {saves[r["from"]][WATCH]}/{last_state(r, saves)[WATCH]}/'
+                  f'{saves[r["to"]][WATCH]}')
     for r in lines:
         if (r['from'], r['to']) in CROSS_SEASON:          # F159's question: the form across the season end
             imgs = [image(r, n + 1) for n in range(r['weeks_played'])]
