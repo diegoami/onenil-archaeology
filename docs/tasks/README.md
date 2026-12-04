@@ -215,5 +215,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T158 The form panel's tie order: the matchday's fixture order, home before away](T158.md) (#334).
 
 - [T159 The league state from any save: the table, the results, the form, checked across the corpus](T159.md) (#345).
+
+- [T160 The differential oracle: the original's week from any 96 save, checked byte for byte](T160.md) (#348).
 - [T161 The substitution rule: how many, for whom, where it is enforced](T161.md) (#350).
 - [T162 International duty: who is called up, when, and how the absence is set and cleared](T162.md) (#352).

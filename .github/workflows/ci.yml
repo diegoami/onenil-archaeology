@@ -48,5 +48,6 @@ jobs:
           python3 runs/T156/check.py --check
           python3 runs/T158/check.py --check
           python3 runs/T159/check.py --check
+          python3 runs/T160/chain.py --check
           python3 runs/T161/check.py --check --mutation
           python3 runs/T162/check.py --check
