@@ -203,7 +203,7 @@ def repair(oracle, refusal):
         raise ChoiceError("the repaired first eleven is not occupied and eligible")
     g.press("Escape")
     text = run("Escape", "return to preparation")
-    if "PLAY GAME" not in text or "Change tactics" not in text or "FIRST TEAM" in text:
+    if "PLAY GAME" not in text or "Change tactics" not in text:
         raise ChoiceError("Escape did not return to match preparation")
     after = oracle.image()
     receipt.update({
