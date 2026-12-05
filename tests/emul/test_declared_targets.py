@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "runtime" / "emul"))
 import team_selection as ts  # noqa: E402
+import match  # noqa: E402
+import savestate  # noqa: E402
 
 SPEC = importlib.util.spec_from_file_location("declared_targets", ROOT / "runs/T166/target.py")
 target = importlib.util.module_from_spec(SPEC)
@@ -88,6 +90,36 @@ class TargetRecordTests(unittest.TestCase):
         for row, message in mutations:
             with self.subTest(message=message), self.assertRaisesRegex(SystemExit, message):
                 self.verify(row)
+
+    def test_an_ordinary_screen_compacts_only_the_diagnostic_service_log(self):
+        chars = bytearray(b" " * 2000)
+        attrs = bytearray(2000)
+        line = b"GAME NAME                         PLAY NEXT GAME"
+        chars[:len(line)] = line
+        screen = savestate.Screen(chars, attrs)
+
+        class FakeGuest:
+            wait_caller = match.guest.READKEY_LOOP
+            services = [(0x21, 0x2500, "one"), (0x21, 0x2501, "duplicate-function"),
+                        (0x21, 0x2500, "duplicate"), (0x33, 1, "mouse-one"), (0x33, 2, "mouse-two")]
+
+            def run(self, max_steps):
+                return True
+
+            def screen(self):
+                return screen
+
+        week = match.Week.__new__(match.Week)
+        week.g = FakeGuest()
+        week.events, week.draws = [], 0
+        week.started, week.finished = True, False
+        week.board = None
+        week.screen_i = week.run_on = 0
+        self.assertIs(week.play(), screen)
+        self.assertTrue(week.finished)
+        self.assertEqual(week.g.services, [(0x21, 0x2500, "one"), (0x33, 1, "mouse-one"),
+                                           (0x33, 2, "mouse-two")])
+        self.assertEqual(week.events[0]["action"], "main menu after the week: stop")
 
 
 if __name__ == "__main__":

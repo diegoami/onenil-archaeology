@@ -148,6 +148,9 @@ class Week:
                 if self.run_on > max_run_on:
                     raise guest.GuestError(f"the watched pitch still running after {max_run_on} stops")
                 continue
+            # T166: repeated no-substitution prompts can exceed 600 ordinary screens.
+            # Compact the same diagnostic-only service set as the watched path above.
+            compact_services(g)
             ev = {"kind": "screen", "i": self.screen_i, "digest": sc.digest(), "draws": self.draws}
             self.screen_i += 1
             hi = [t for _, t in screens.highlighted(sc)]
