@@ -34,7 +34,7 @@ import save  # noqa: E402
 # Screens on which the original waits for an input match.Week does not give (a team change): the
 # oracle stops there rather than loop. T160's chain: league-one-verified's week 7, where the
 # pre-match screen answers PLAY GAME with this line and returns.
-NEEDS_INPUT = ("has an ineligible player in the first team",)
+NEEDS_INPUT = ("has an ineligible player in the first team", "has insufficient players")
 
 # match.Week's default of 60 key waits is too few for a match in which an injured player of the
 # human club stays on: the original offers a SUBSTITUTION OPPORTUNITY every few minutes, and the
@@ -56,7 +56,7 @@ def sha(b):
 
 class Oracle:
     def __init__(self, save_bytes, start=None, team_policy=None):
-        if team_policy not in (None, "first-eligible-remaining-v1"):
+        if team_policy not in (None, "first-eligible-remaining-v1", "first-eligible-remaining-v2"):
             raise ValueError(f"unknown declared team policy: {team_policy}")
         self.team_policy = team_policy
         if len(save_bytes) != save.SIZE:

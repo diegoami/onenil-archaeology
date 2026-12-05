@@ -1,11 +1,13 @@
-"""T163: the oracle's declared first-eligible-remaining-v1 team input.
+"""T163/T166: declared first-eligible-remaining team inputs through the original UI.
 
 The original, not this module, changes the team. Keys enter through Guest.press/run. Eligibility is
 1B55:4F89: an occupied id, signed player15+8 at least 1, and no 0xA6 bit in player15+11.
+V1 refuses an empty XI; v2 additionally fills its first empty starter.
 """
 import hashlib
 
 POLICY = "first-eligible-remaining-v1"
+POLICY_V2 = "first-eligible-remaining-v2"
 CANT_PLAY = 0xA6
 R28 = 90186                         # save.py: 176 club records of 62 bytes
 R32 = 144042                        # the game state's save offset
@@ -36,8 +38,8 @@ def eligible(player):
     return player != 0 and not player["reasons"]
 
 
-def choose(roster, players):
-    """The first ineligible occupied starter and first eligible remaining player (zero-based)."""
+def choose(roster, players, fill_empty=False):
+    """The declared outgoing/incoming slots; v2 also admits an empty outgoing starter."""
     for outgoing in range(11):
         pid = roster[outgoing]
         if pid and not eligible(players[pid]):
@@ -46,16 +48,24 @@ def choose(roster, players):
                 if candidate and eligible(players[candidate]):
                     return outgoing, incoming
             raise ChoiceError("no eligible player remains in slots 11-19")
+    if fill_empty:
+        for outgoing in range(11):
+            if not roster[outgoing]:
+                for incoming in range(11, 20):
+                    candidate = roster[incoming]
+                    if candidate and eligible(players[candidate]):
+                        return outgoing, incoming
+                raise ChoiceError("no eligible player remains in slots 11-19 for an empty starter")
     raise ChoiceError("no occupied ineligible starter; an empty XI is a different refusal")
 
 
-def plan(roster, players):
+def plan(roster, players, fill_empty=False):
     """The rule's choices without the original's reorder (also the UI preflight)."""
     roster = list(roster)
     out = []
     while True:
         try:
-            a, b = choose(roster, players)
+            a, b = choose(roster, players, fill_empty=fill_empty)
         except ChoiceError as error:
             if str(error).startswith("no eligible"):
                 raise
@@ -133,9 +143,11 @@ def verify_images(before, after, club, before_roster, after_roster):
 
 
 def repair(oracle, refusal):
-    """Consume Week's queued Space, apply POLICY through the original UI, return its public receipt."""
-    if oracle.team_policy != POLICY:
+    """Consume Week's queued Space and apply the selected declared policy through the original UI."""
+    policy = oracle.team_policy
+    if policy not in (POLICY, POLICY_V2):
         raise ChoiceError("no declared team-selection policy")
+    fill_empty = policy == POLICY_V2
     g, week = oracle.g, oracle.w
     manager = g.mem(g.far(0xD7D2) + 4, 1)[0]
     if manager not in (1, 2):
@@ -146,8 +158,8 @@ def repair(oracle, refusal):
     before = oracle.image()
     before_roster = roster(g, club)
     players = player_values(g, before_roster)
-    planned = plan(before_roster, players)       # refuse before touching the UI when no rule exists
-    receipt = {"rule": POLICY, "manager": manager, "club": club, "refusal": refusal,
+    planned = plan(before_roster, players, fill_empty=fill_empty)  # preflight before touching the UI
+    receipt = {"rule": policy, "manager": manager, "club": club, "refusal": refusal,
                "before_sha256": sha(before), "roster_before": before_roster,
                "players": {str(k): v for k, v in players.items()}, "planned_choices": len(planned),
                "keys": [], "choices": [], "rosters": [], "draws_before": week.draws,
@@ -167,7 +179,8 @@ def repair(oracle, refusal):
         return screen.text()
 
     text = run(None, "consume Week's already-queued Space")
-    if "PLAY GAME" not in text or "Change tactics" not in text or "ineligible player" in text:
+    if "PLAY GAME" not in text or "Change tactics" not in text or \
+            "ineligible player" in text or "insufficient players" in text:
         raise ChoiceError("the queued Space did not return to match preparation")
     g.press("space")
     text = run("space", "open Players from preparation")
@@ -190,20 +203,26 @@ def repair(oracle, refusal):
         current = roster(g, club)
         values = player_values(g, current)
         try:
-            outgoing, incoming = choose(current, values)
+            outgoing, incoming = choose(current, values, fill_empty=fill_empty)
         except ChoiceError as error:
             if str(error).startswith("no eligible"):
                 raise
             break
         out_id, in_id = current[outgoing], current[incoming]
-        go(outgoing, "select ineligible starter")
+        # The original rejects Return on an empty source. For a v2 fill, pick the
+        # occupied eligible bench player and place him into the empty starter.
+        source, destination = (incoming, outgoing) if not out_id else (outgoing, incoming)
+        source_note = "select first eligible remaining player" if not out_id else "select ineligible starter"
+        destination_note = "place into the empty starter" if not out_id else \
+                           "select first eligible remaining player"
+        go(source, source_note)
         g.press("Return")
-        text = run("Return", "pick the starter")
-        if "PUT HERE" not in text or selected(g) != outgoing + 1:
-            raise ChoiceError("Return did not begin PUT HERE at the declared starter")
-        go(incoming, "select first eligible remaining player")
+        text = run("Return", "pick the declared source")
+        if "PUT HERE" not in text or selected(g) != source + 1:
+            raise ChoiceError("Return did not begin PUT HERE at the declared source")
+        go(destination, destination_note)
         g.press("Return")
-        text = run("Return", "place the eligible player")
+        text = run("Return", "place at the declared destination")
         if "PUT HERE" in text:
             raise ChoiceError("Return did not complete the declared exchange")
         after = roster(g, club)

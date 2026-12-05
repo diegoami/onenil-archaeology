@@ -58,6 +58,22 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ts.ChoiceError, "no eligible"):
             ts.choose(list(range(1, 21)), players(bad=(1, *range(11, 21))))
 
+    def test_v2_fills_the_first_empty_slot_but_v1_still_refuses_it(self):
+        roster = list(range(1, 21))
+        roster[10] = 0
+        with self.assertRaisesRegex(ts.ChoiceError, "no occupied"):
+            ts.choose(roster, players())
+        self.assertEqual(ts.choose(roster, players(), fill_empty=True), (10, 11))
+        self.assertEqual(ts.plan(roster, players(), fill_empty=True), [(10, 11, 0, 12)])
+
+    def test_v2_applies_ineligible_exchanges_before_empty_slots_and_requires_a_candidate(self):
+        roster = list(range(1, 21))
+        roster[10] = 0
+        values = players(bad=(2, 12))
+        self.assertEqual(ts.choose(roster, values, fill_empty=True), (1, 12))
+        with self.assertRaisesRegex(ts.ChoiceError, "no eligible"):
+            ts.choose(roster, players(bad=range(12, 21)), fill_empty=True)
+
     def test_the_oracle_is_opt_out_by_default_and_the_ui_has_no_direct_write(self):
         self.assertIsNone(inspect.signature(oracle.Oracle).parameters["team_policy"].default)
         self.assertNotIn(".put(", (ROOT / "runtime/emul/team_selection.py").read_text())
