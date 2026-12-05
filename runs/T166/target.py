@@ -94,7 +94,7 @@ def run_pair(old, prefix, saves):
         raise SystemExit(f"T166 FAILED: {pair}: invalid stopped/target weeks {start_week}/{target_week}")
     weeks = []
     if target_week > start_week:
-        o = oracle.Oracle(raw, team_policy=ts.POLICY)
+        o = oracle.Oracle(raw, team_policy=ts.POLICY_V2)
         earlier = [chain.state(saves[old["from"]])]
         earlier[0].key = old["from"]
         for number, image in enumerate(prior, 1):
@@ -123,7 +123,7 @@ def run_pair(old, prefix, saves):
             raise SystemExit(f"T166 FAILED: {pair}: target week {target_week} not reached")
     diff = difference(raw, target)
     return {
-        "schema": SCHEMA, "rule": ts.POLICY,
+        "schema": SCHEMA, "rule": ts.POLICY_V2,
         "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "from": old["from"], "from_sha256": old["from_sha256"],
         "to": old["to"], "to_sha256": old["to_sha256"], "stopped": old["stopped"],
@@ -136,7 +136,7 @@ def run_pair(old, prefix, saves):
 
 def verify(old, prefix, record, target_week=None):
     prefix_text = f"T166 FAILED: {record.get('from')}: "
-    if record["schema"] != SCHEMA or record["rule"] != ts.POLICY:
+    if record["schema"] != SCHEMA or record["rule"] not in (ts.POLICY, ts.POLICY_V2):
         raise SystemExit(prefix_text + "schema/rule differs")
     for key in ("from", "from_sha256", "to", "to_sha256", "stopped"):
         if record[key] != old[key]:
@@ -167,7 +167,7 @@ def verify(old, prefix, record, target_week=None):
         suffix_old = copy.deepcopy(old)
         suffix_old["stopped"] = {"week": record["target_week"]}
         t163.verify(suffix_old, {
-            "schema": "declared-xi-repair/1", "rule": ts.POLICY,
+            "schema": "declared-xi-repair/1", "rule": record["rule"],
             "from": record["from"], "from_sha256": record["from_sha256"],
             "to": record["to"], "to_sha256": record["to_sha256"], "stopped": suffix_old["stopped"],
             "weeks": record["weeks"], "final_sha256": record["final_sha256"],

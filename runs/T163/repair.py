@@ -82,8 +82,9 @@ def run_pair(old, saves):
 
 def verify(old, record):
     prefix = f"T163 FAILED: {record.get('from')}: "
-    if record["schema"] != "declared-xi-repair/1" or record["rule"] != ts.POLICY:
+    if record["schema"] != "declared-xi-repair/1" or record["rule"] not in (ts.POLICY, ts.POLICY_V2):
         raise SystemExit(prefix + "schema/rule differs")
+    fill_empty = record["rule"] == ts.POLICY_V2
     for key in ("from", "from_sha256", "to", "to_sha256", "stopped"):
         if record[key] != old[key]:
             raise SystemExit(prefix + f"{key} differs from T160")
@@ -105,12 +106,14 @@ def verify(old, record):
                 (sentinel is not None and sentinel != {"before": 0, "after": 14}):
             raise SystemExit(prefix + "the original reorder's id-0 sentinel is absent or differs")
         players = {int(pid): value for pid, value in selection["players"].items()}
-        planned = ts.plan(selection["roster_before"], players)
+        if selection["rule"] != record["rule"]:
+            raise SystemExit(prefix + "a selection's rule differs from its week")
+        planned = ts.plan(selection["roster_before"], players, fill_empty=fill_empty)
         if len(planned) != selection["planned_choices"] or len(planned) != len(selection["choices"]):
             raise SystemExit(prefix + "the preflight and delivered choice counts differ")
         current = selection["roster_on_entry"]
         for choice in selection["choices"]:
-            outgoing, incoming = ts.choose(current, players)
+            outgoing, incoming = ts.choose(current, players, fill_empty=fill_empty)
             if [choice["outgoing_slot"], choice["incoming_slot"]] != [outgoing, incoming] or \
                     [choice["outgoing_player"], choice["incoming_player"]] != [current[outgoing], current[incoming]]:
                 raise SystemExit(prefix + "a choice did not follow the rule after the original's reorder")
