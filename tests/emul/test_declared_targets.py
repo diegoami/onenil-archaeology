@@ -11,7 +11,16 @@ import team_selection as ts  # noqa: E402
 
 SPEC = importlib.util.spec_from_file_location("declared_targets", ROOT / "runs/T166/target.py")
 target = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(target)
+# Other tests may already have imported tools/data/league.py under this name.
+# T159's loader needs its sibling league.py; retain that object in the target's
+# dependency chain without changing the rest of the pytest process's binding.
+previous_league = sys.modules.pop("league", None)
+try:
+    SPEC.loader.exec_module(target)
+finally:
+    sys.modules.pop("league", None)
+    if previous_league is not None:
+        sys.modules["league"] = previous_league
 
 
 class TargetRecordTests(unittest.TestCase):
