@@ -52,3 +52,4 @@ jobs:
           python3 runs/T161/check.py --check --mutation
           python3 runs/T162/check.py --check
           python3 runs/T163/repair.py --check
+          python3 runs/T166/target.py --check
