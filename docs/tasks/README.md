@@ -226,3 +226,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T169 The season-end squad hole and the Players visit](T169.md) (#365).
 - [T170 The squad reorder rule, 1B55:7777](T170.md) (#367).
 - [T171 The season-end ageing and retirement, 06E8:3123](T171.md) (#369).
+- [T172 The season end's player helpers, 1B55:54A6 and 1B55:5284](T172.md) (#371).
