@@ -9,9 +9,9 @@ national team: squads, transfers, finances, leagues and cups).
 
 ## The original game
 
-The binaries are in the owner's private Google Drive folder **`1-0`** (My Drive; on the owner's
-Windows machine `G:\Meine Ablage\1-0`;
-[link](https://drive.google.com/drive/folders/1IyIUQBE_Clkv6aBizULKIymRzHBLd4U8)): `One-Nil95/`
+The binaries are in the private Google Drive folder **`1-0`** of a Google account the owner keeps
+for this work alone ([designed: owner, 2026-12-06]; My Drive;
+[link](https://drive.google.com/drive/folders/1e8GNGG5W3XQXqm9-wh1r2dmaj_A92Ndw)): `One-Nil95/`
 (`1-095.EXE`) and `One-Nil96/` (`1-0.EXE`), each with `ALTER.EXE`, `INSTALL.EXE`, the league data
 (`ENGL-94.DAT`, `ENGL-95.DAT`, `SCOT-94.DAT`; `ITAL-94.DAT` in 96), `1-0.PAL`, `1-0.TFN` and a save
 `SAVE1.1-0`. `python3 tools/artifacts.py pull` copies them into the git-ignored `.cache/` through the
