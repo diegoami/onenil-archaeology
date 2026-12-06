@@ -228,3 +228,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T171 The season-end ageing and retirement, 06E8:3123](T171.md) (#369).
 - [T172 The season end's player helpers, 1B55:54A6 and 1B55:5284](T172.md) (#371).
 - [T173 The new-season club ratings: 01EF:232F, 1B55:2A7C, 01EF:24E4](T173.md) (#373).
+- [T174 The per-club bytes +0x3B..+0x3D: 01EF:2B18 and 1B55:1B8E](T174.md) (#375).
