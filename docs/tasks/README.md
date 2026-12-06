@@ -227,3 +227,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T170 The squad reorder rule, 1B55:7777](T170.md) (#367).
 - [T171 The season-end ageing and retirement, 06E8:3123](T171.md) (#369).
 - [T172 The season end's player helpers, 1B55:54A6 and 1B55:5284](T172.md) (#371).
+- [T173 The new-season club ratings: 01EF:232F, 1B55:2A7C, 01EF:24E4](T173.md) (#373).
