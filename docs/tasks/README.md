@@ -224,3 +224,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T167 The Watch match setting as a declared oracle input, through the original UI](T167.md) (#361).
 - [T168 The complete all-pairs declared-input chain](T168.md) (#363).
 - [T169 The season-end squad hole and the Players visit](T169.md) (#365).
+- [T170 The squad reorder rule, 1B55:7777](T170.md) (issue not yet opened).
