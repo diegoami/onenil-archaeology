@@ -222,3 +222,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T163 The oracle's declared first-eligible XI: play past the original's eligibility stops](T163.md) (#355).
 - [T166 Continue the declared-XI oracle from each repaired stop to its target](T166.md) (#357).
 - [T167 The Watch match setting as a declared oracle input, through the original UI](T167.md) (#361).
+- [T168 The complete all-pairs declared-input chain](T168.md) (#363).
