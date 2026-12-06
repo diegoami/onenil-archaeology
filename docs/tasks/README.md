@@ -223,3 +223,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T166 Continue the declared-XI oracle from each repaired stop to its target](T166.md) (#357).
 - [T167 The Watch match setting as a declared oracle input, through the original UI](T167.md) (#361).
 - [T168 The complete all-pairs declared-input chain](T168.md) (#363).
+- [T169 The season-end squad hole and the Players visit](T169.md) (#365).
