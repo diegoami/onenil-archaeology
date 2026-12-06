@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CODE = ROOT / "static/1-0-exe/code"
-LINE = re.compile(r"^([0-9A-F]{4})  ((?:[0-9A-F]{2} ?)+?)\s{2,}(.+?)\s*$")
+LINE = re.compile(r"^([0-9A-F]{4})  ((?:[0-9A-F]{2} )+)\s*([a-z].*?)\s*$")   # hex pairs are upper case, mnemonics lower
 
 
 def listing(name):
