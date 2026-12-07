@@ -231,3 +231,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T174 The per-club bytes +0x3B..+0x3D: 01EF:2B18 and 1B55:1B8E](T174.md) (#375).
 - [T175 Review #377 fixes: random(n) is 1…n, and what rests on it](T175.md) (#387).
 - [T176 Review #377 fixes, second part: the cache opt-out and the evidence tags](T176.md) (#389).
+- [T177 Where F171's stray decrement lands: staff entry 315](T177.md) (#391).
