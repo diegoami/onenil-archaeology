@@ -13,7 +13,7 @@
       6) and while his club has played no fixture since it (the flag is cleared after its match);
    b. he is in a human club's 20-player squad, at most 5 per human manager;
    c. he is a capped international (bit 1 of +0xB), fit (signed +8 > 0), his 8-byte record's
-      byte +4 exceeds 180, and his nationality ([DS:D7AE], the league file) is not his club's
+      byte +4 exceeds 181 (the rule is rating > 180 + random(100), the draw 1..100: F175), and his nationality ([DS:D7AE], the league file) is not his club's
       country ([DS:D7B6]).
    The per-manager lists at game state +0x58 and +0x80 are empty in every state.
 Records hold digests and counts. Skips the states without .cache (rule 14).
@@ -34,6 +34,9 @@ R26, R27, R28, R30, R32, HUMANS = 3, 31371, 90186, 103210, 144042, 144577   # to
 NATIONALITY, COUNTRY = (54137, 3921), (2934, 176)                    # league file R15, R07
 DUTY, CAPPED = 2, 1
 MAX_PER_MANAGER = 5
+# 1B55:6D8B-6DA2: rating > 180 + random(100), and random(n) is 1..n (F175): 181 is never called and
+# 182 is the first rating that can be, so the rule is rating > 181.
+CALLUP_MIN = 181
 
 CITED = [   # (file under static/1-0-exe/code, the listing's line)
     ('seg_01EF_07.asm', '4E66  B9 06 00        mov cx, 6'),
@@ -124,7 +127,7 @@ def facts(b, lf):
     candidates = {}                       # every club's players the rule would consider
     for p, c in club_of.items():
         q = player(b, lf, p, c)
-        if q['status'] & CAPPED and q['fit'] and q['foreign'] and q['rating'] > 180:
+        if q['status'] & CAPPED and q['fit'] and q['foreign'] and q['rating'] > CALLUP_MIN:
             candidates[p] = (c, q['rating'])
     return {'week': week, 'humans': humans, 'flagged': flagged, 'club_of': club_of,
             'lists_empty': all(not any(x) for x in lists), 'candidates': candidates}
@@ -155,7 +158,7 @@ def rule_errors(label, f, lf, b, nationality_equal=False, period=6):
             errs.append(f'{label}: player {p} of computer club {c} flagged')
         q = player(b, lf, p, c)
         foreign = q['foreign'] if not nationality_equal else not q['foreign']
-        if not (q['status'] & CAPPED and q['fit'] and q['rating'] > 180 and foreign):
+        if not (q['status'] & CAPPED and q['fit'] and q['rating'] > CALLUP_MIN and foreign):
             errs.append(f'{label}: player {p} flagged outside the rule {q}')
     errs += [f'{label}: {n} flagged at club {c}' for c, n in per.items() if n > MAX_PER_MANAGER]
     return errs
@@ -163,11 +166,11 @@ def rule_errors(label, f, lf, b, nationality_equal=False, period=6):
 
 def ai_zero_probability(f):
     """If computer clubs were called up too: the chance that none of their candidates is
-    (each called with probability (rating - 180) / 100 at most, before the five-per-club cap)."""
+    (each called with probability (rating - 181) / 100 at most, before the five-per-club cap)."""
     logp = 0.0
     for p, (c, rating) in f['candidates'].items():
         if c not in f['humans']:
-            logp += math.log(max(1e-12, 1 - min(1.0, (rating - 180) / 100)))
+            logp += math.log(max(1e-12, 1 - min(1.0, (rating - CALLUP_MIN) / 100)))
     return math.exp(logp)
 
 
