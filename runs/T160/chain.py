@@ -8,7 +8,10 @@ save of the same career, compared byte for byte (F160).
                                                          (append-only; --commit pushes after each)
     .cache/venv/bin/python runs/T160/chain.py --check    the record's consistency, the week-4 ->
                                                          week-5 pair re-run byte for byte, and its
-                                                         mutation (one score byte of the input)
+                                                         mutation (one score byte of the input).
+                                                         The receipt (the JSONL) is validated with or
+                                                         without .cache; only the identity pair is
+                                                         replayed (review #377, issue #386)
 
 Runs boot the emulator: they take .cache/capture.lock (CLAUDE.md rule 18) themselves.
 
@@ -52,6 +55,7 @@ def module(name, path):
     return m
 
 
+receipt = module('t160receipt', 'runs/T160/receipt.py')
 t159 = module('t159check', 'runs/T159/check.py')
 t156 = module('t156check', 'runs/T156/check.py')
 league, world = t159.league, t159.world
@@ -301,7 +305,9 @@ def check(saves):
         print(f'  stopped in week {week}: ' + '; '.join(f'club {c} slot {k + 1}: {", ".join(v)}'
                                                      for c, sl in reasons.items() for k, v in sl.items()))
     print(f'T160 ok: {len(lines)} pairs recorded, {sum(r["verdict"] == "identical" for r in lines)} identical; '
-          f'the week-4 -> week-5 pair reproduced byte for byte; the mutated input differs '
+          f'replayed: only the identity pair {IDENTITY[0]} -> {IDENTITY[1]} (byte for byte) and its mutation; '
+          f'the other {len(lines) - 1} pairs were checked against the receipt, not replayed; '
+          f'the mutated input differs '
           f'({", ".join(d["block"] for d in bad["differing_blocks"])})')
 
 
@@ -316,9 +322,13 @@ def main():
         errs = listing_errors()                         # committed: checked with or without .cache
         if errs:
             raise SystemExit('T160 FAILED: the listing lacks ' + '; '.join(errs))
+        errs = receipt.receipt_errors(recorded(), IDENTITY)               # committed: the receipt, with or without .cache
+        if errs:
+            raise SystemExit('T160 FAILED: the receipt: ' + '; '.join(errs))
     saves = corpus()
     if not saves:
-        print(f'T160 skipped: no 96 saves under .cache (the original is private, rule 14); '
+        print(f'T160 receipt ok: {len(recorded())} pairs, shape and verdicts against their own digests; '
+              f'nothing replayed (no 96 saves under .cache, the original is private, rule 14); '
               f'the listing\'s {len(CITED)} cited lines are present')
         return
     pairs = plan(saves)

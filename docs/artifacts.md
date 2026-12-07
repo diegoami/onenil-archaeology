@@ -74,7 +74,9 @@ At each session start, `.claude/settings.json`'s SessionStart hook runs `tools/c
 Locally it does nothing; in the cloud it pulls `.cache` from the folder when missing (and, in
 archaeology, builds `.cache/venv` from `requirements.txt`). Repository hooks run only in a session
 opened on **one** repository. In a two-repository session, run `bash tools/cloud-setup.sh` in each
-by hand, with `CLAUDE_CODE_REMOTE=true`. onenil's tests that read the originals use
+by hand, with `CLAUDE_CODE_REMOTE=true`. [designed: review #377, issue #382] Set `ONENIL_NO_CACHE=1`
+in the session's environment (a review preset: the review prompt for committed evidence only says
+so) and the hook restores nothing: no pull, no venv. onenil's tests that read the originals use
 `ONENIL_ORIGINALS`, or else the repository's own `.cache`.
 
 rclone's shared Google Drive client_id is being retired during 2026: give the remote its own
