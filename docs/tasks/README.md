@@ -232,3 +232,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T175 Review #377 fixes: random(n) is 1…n, and what rests on it](T175.md) (#387).
 - [T176 Review #377 fixes, second part: the cache opt-out and the evidence tags](T176.md) (#389).
 - [T177 Where F171's stray decrement lands: staff entry 315](T177.md) (#391).
+- [T178 F170–F174 against the original's week-56 and week-0 saves](T178.md) (#393).
