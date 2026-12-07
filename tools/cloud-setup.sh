@@ -5,8 +5,14 @@
 # emulator's venv, each only when missing. The cloud environment provides rclone and
 # python3-venv (its setup script) and the RCLONE_CONFIG_ONENILDRIVE_* variables (the remote).
 # It always exits 0, so a failure never stops the session from starting: read its messages.
+# [designed: review #377, issue #382] ONENIL_NO_CACHE=1 (a review preset) skips the restore and the
+# venv: a review that must read the committed evidence only never sees the private cache.
 set -u
 [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
+if [ "${ONENIL_NO_CACHE:-}" = "1" ]; then
+    echo "cloud-setup: ONENIL_NO_CACHE=1: the private cache is not restored (docs/artifacts.md)"
+    exit 0
+fi
 cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/..}" || exit 0
 say() { echo "cloud-setup: $*"; }
 if ! command -v rclone >/dev/null; then

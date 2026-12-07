@@ -230,3 +230,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T173 The new-season club ratings: 01EF:232F, 1B55:2A7C, 01EF:24E4](T173.md) (#373).
 - [T174 The per-club bytes +0x3B..+0x3D: 01EF:2B18 and 1B55:1B8E](T174.md) (#375).
 - [T175 Review #377 fixes: random(n) is 1…n, and what rests on it](T175.md) (#387).
+- [T176 Review #377 fixes, second part: the cache opt-out and the evidence tags](T176.md) (#389).
