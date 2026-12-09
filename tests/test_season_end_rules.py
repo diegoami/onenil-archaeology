@@ -35,6 +35,14 @@ def test_the_rules_see_an_unaged_unrated_image():
     assert res["F174 club bytes +0x3B..+0x3D: a club of the same country"][1]
 
 
+def test_the_second_record_adds_the_human_squad_rules():
+    rec = json.loads((ROOT / "runs/T178/season-end-r0002.json").read_text())
+    assert len(rec["rules"]) == 15 and check.RECORD.name == "season-end-r0002.json"
+    assert rec["rules"]["F171 human retiree: gone from his club's squad"] == 1
+    old = json.loads((ROOT / "runs/T178/season-end-r0001.json").read_text())
+    assert {k: v for k, v in rec["rules"].items() if k in old["rules"]} == old["rules"]
+
+
 def test_the_record_agrees():
     rec = json.loads((ROOT / "runs/T178/season-end-r0001.json").read_text())
     assert (rec["source"], rec["target"]) == ("post-league30", "new-season")

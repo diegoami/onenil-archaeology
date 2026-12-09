@@ -34,10 +34,32 @@ def test_the_tables_are_the_committed_dump():
 def test_the_rules_see_a_wrong_image():
     n = check.save.SIZE
     res = check.rules(bytes(n), bytes(60000))      # all zero: no club carries its formation
-    assert len(res["slots 1..11 hold the role row of A"][1]) == 176 and len(res["rec[0x39] = tab[A]"][1]) == 176
+    assert len(res["rec[0x39] = tab[A]"][1]) == 176
+    assert res["skipped: an empty slot among slots 1..11"][0] == 176 and res["slots 1..11 hold the role row of A"][0] == 0
 
 
 def test_the_record_agrees():
     rec = json.loads((ROOT / "runs/T179/roles-r0001.json").read_text())
     assert set(rec["states"]) == {"post-league30", "new-season"}
     assert all(v["computer_clubs"] == 175 for v in rec["states"].values())
+
+
+def test_a_club_with_an_empty_slot_is_skipped_not_failed():
+    # an image whose club 1 has all eleven slots filled with a record of the right role, and club 2 an empty slot
+    n = check.save.SIZE
+    img = bytearray(n)
+    lf = bytearray(60000)
+    for c in (1, 2):
+        lf[check.CLUB_BLOCK_C + c - 1] = 2                                  # formation 2 for both
+        base = check.CLUB + (c - 1) * 62
+        img[base + 0x39] = check.tab(2)
+    for k in range(11):                                                      # club 1: eleven players, roles of row 2
+        pid = 10 + k
+        img[check.CLUB + 2 * k:check.CLUB + 2 * k + 2] = pid.to_bytes(2, "little")
+        img[check.P8 + 8 * pid + 6] = check.role_row(2)[k]
+    res = check.rules(bytes(img), bytes(lf))
+    assert res["slots 1..11 hold the role row of A"] == (1, [])            # club 1 checked, and holds
+    assert res["skipped: an empty slot among slots 1..11"][0] == 175        # the other 175 have empty slots
+    # a wrong role in club 1's first eleven fails it
+    img[check.P8 + 8 * 10 + 6] ^= 1
+    assert check.rules(bytes(img), bytes(lf))["slots 1..11 hold the role row of A"][1] == [1]

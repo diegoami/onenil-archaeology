@@ -8,8 +8,10 @@
 1. The listing (committed under static/): the instructions F176 cites are present, and the allocation
    sequence of routine 2317:0000 is read from it (each `mov di, <pointer>; push <size>; call 24BC:1485`).
    The heap manager (26C9) hands out 8-byte-granular blocks one after another from the heap top.
-2. The arithmetic: `dec byte ptr es:[di - 0xc]` with di = the offset of [DS:D7C2] (0 or 8) wraps at 64 KB,
-   so it writes 0x10000 - 12 bytes past the first byte of the [DS:D7C2] block, whatever di is.
+2. The arithmetic: the heap's pointers are flat (26C9:03D6-03DB: add al, 0xf0 / adc dx, 0 / and al, 0xf keep
+   the offset below 16 and carry the paragraphs into the segment), so with 8-byte blocks the offset of
+   [DS:D7C2] is 0 or 8, and `dec byte ptr es:[di - 0xc]` wraps at 64 KB: it writes 0x10000 - 12 bytes
+   past the first byte of the [DS:D7C2] block, whatever di is.
 3. The states (private, .cache): the shipped week-56 save (post-league30) and the week-0 save
    (new-season) around the human club's retirement at the season end: in the staff table [DS:DCC8]
    (a saved block, R42), the only byte other than +2 that differs is the predicted one, lowered by 1.
@@ -41,6 +43,9 @@ CITED = [   # (file under static/1-0-exe/code, the listing's line)
     ('seg_26C9_01.asm', '04DC  05 07 00        add ax, 7'),
     ('seg_26C9_01.asm', '04E9  25 08 00        and ax, 8'),
     ('seg_26C9_01.asm', '03D2  03 C7           add ax, di'),
+    ('seg_26C9_01.asm', '03D6  04 F0           add al, 0xf0'),
+    ('seg_26C9_01.asm', '03D8  83 D2 00        adc dx, 0'),
+    ('seg_26C9_01.asm', '03DB  24 0F           and al, 0xf'),
     ('seg_26C9_01.asm', '03F1  A3 F8 A4        mov word ptr [0xa4f8], ax'),
     ('seg_24BC_03.asm', '14BE  9A 8A 02 C9 26  call far 26C9:028A'),
 ]

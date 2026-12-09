@@ -102,16 +102,21 @@ def role_row(a):
 def rules(img, lf):
     """{rule: (checked, failing clubs)} on one save."""
     humans = {c for c in img[HUMANS:HUMANS + 2] if c}
-    out = {'rec[0x39] = tab[A]': [0, []], 'slots 1..11 hold the role row of A': [0, []]}
+    out = {'rec[0x39] = tab[A]': [0, []], 'slots 1..11 hold the role row of A': [0, []],
+           'skipped: an empty slot among slots 1..11': [0, []]}
     for c in range(1, 177):
         if c in humans:
             continue
         a = lf[CLUB_BLOCK_C + c - 1]
         rec = img[CLUB + (c - 1) * 62:CLUB + c * 62]
         words = [int.from_bytes(rec[2 * k:2 * k + 2], 'little') for k in range(11)]
-        keys = [img[P8 + 8 * p + 6] if p else 14 for p in words]
-        for rule, ok in (('rec[0x39] = tab[A]', rec[0x39] == tab(a)),
-                         ('slots 1..11 hold the role row of A', keys == role_row(a))):
+        checks = [('rec[0x39] = tab[A]', rec[0x39] == tab(a))]
+        if all(words):                  # an empty slot writes its role into record 0 (F178): not attributable
+            keys = [img[P8 + 8 * p + 6] for p in words]
+            checks.append(('slots 1..11 hold the role row of A', keys == role_row(a)))
+        else:
+            out['skipped: an empty slot among slots 1..11'][0] += 1
+        for rule, ok in checks:
             out[rule][0] += 1
             if not ok:
                 out[rule][1].append(c)
@@ -144,6 +149,8 @@ def main():
         bad = {k: (len(v[1]), v[1][:5]) for k, v in res.items() if v[1]}
         if bad:
             raise SystemExit(f'T179 FAILED: {n}: {bad}')
+        if res['skipped: an empty slot among slots 1..11'][0]:
+            print(f'  {n}: {res["skipped: an empty slot among slots 1..11"][0]} clubs skipped (an empty slot)')
         m = bytearray(img)                          # mutation: one role byte of a computer club's first eleven
         c0 = next(c for c in range(1, 177) if c not in {x for x in img[HUMANS:HUMANS + 2] if x})
         w = int.from_bytes(img[CLUB + (c0 - 1) * 62 + 4:CLUB + (c0 - 1) * 62 + 6], 'little')
