@@ -237,3 +237,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T180 Review #397 fixes](T180.md) (#405).
 - [T181 The season end assigns each club its division level from its list position (01EF:2142)](T181.md) (#407).
 - [T182 The season-end club score (+0x34) and its rank (+0x33): 01EF:25FD and 22CE](T182.md) (#409).
+- [T183 The new-season calendar: 1B55:4019 with 3F0F, 3C82 and 3B99](T183.md) (#411).
