@@ -1,0 +1,14 @@
+{
+ "task": "T184",
+ "source_sha256": "b246c62ff3b39c1e0bec42b30eb192a712bea01f8ee38035699424e1c2b7aa12",
+ "target_sha256": "9a027f4b5d3a8e9c119bec42fe01a547dd972cfb48ff2aa02868bf7338a27549",
+ "checked": {
+  "R1 the history block shifts by one record": 1,
+  "R2 +0x27 = season counter + year": 1,
+  "R3 the first three clubs of each division": 5,
+  "R4 title counters +0..+4": 880,
+  "R5 best points and goals": 176,
+  "R6 the human managers' entries": 1,
+  "R7 the cup clubs: division codes and counters +5..+8": 714
+ }
+}
