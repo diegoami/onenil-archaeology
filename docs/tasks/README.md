@@ -235,3 +235,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T178 F170–F174 against the original's week-56 and week-0 saves](T178.md) (#393).
 - [T179 A computer club's match preparation: the formation's roles overwrite byte +6](T179.md) (#395).
 - [T180 Review #397 fixes](T180.md) (#405).
+- [T181 The season end assigns each club its division level from its list position (01EF:2142)](T181.md) (#407).
