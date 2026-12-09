@@ -2,7 +2,7 @@
 """T178: F170-F174's season-end rules against the original's own week-56 and week-0 saves (F177).
 
     python3 runs/T178/check.py --check       the rules on the pair, with .cache (skips without it)
-    python3 runs/T178/check.py --record      write season-end-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T178/check.py --record      write season-end-r0002.json (append-only: refuses to overwrite)
 
 The pair is the T61 session's `post-league30` (week 56, before the season end) and `new-season` (week 0,
 after it). Each rule is a prediction of F171-F174 from the week-56 image (plus the week-0 values of the
@@ -24,7 +24,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'data'))
 import save  # noqa: E402
 
-RECORD = HERE / 'season-end-r0001.json'
+RECORD = HERE / 'season-end-r0002.json'
 SAVES = ROOT / '.cache/saves'
 LEAGUE = ROOT / '.cache/One-Nil96/ENGL-95.DAT'
 SOURCE, TARGET = 'post-league30', 'new-season'
@@ -115,6 +115,13 @@ def rules(a, b, lf):
                 tick('F171 retiree: the aged player is gone from his id', gone, (c, pid))
                 if c in humans:
                     tick('F171 human retiree: both records zero', not any(pb) and not any(p15(b, pid)), (c, pid))
+                    tick('F171 human retiree: gone from his club\'s squad', pid not in sb[c], (c, pid))
+    for c in humans:                                                    # F169: the saved squad is the visited one
+        words = sb[c]
+        retirees = sum(1 for pid in sa[c] if pid and p8(a, pid)[1] + 1 >= p8(a, pid)[2] + 6)
+        tick('F169 human squad: one word fewer per retiree, +0x32 = the occupied count (the Players visit)',
+             sum(1 for w in words if w) == sum(1 for w in sa[c] if w) - retirees and
+             club(b, c)[0x32] == sum(1 for w in words if w), (c,))
     g = [lf[COUNTRY + c - 1] for c in range(1, 177)]
     for c in range(1, 177):
         rec = club(b, c)
@@ -146,12 +153,8 @@ def sha(x):
     return hashlib.sha256(x).hexdigest()
 
 
-MUTATED = ('F171 stayer: age + 1', 'F171 stayer: p15[4], p15[5] = 0', 'F172 fitness', 'F172 computer stayer',
-           'F173 +0x38 = 10', 'F173 232F', 'F173 2A7C')     # the rules the mutation probe changes a cell of
-
-
 def mutations(a, b, lf):
-    """Each change to a copy of b must make its rule fail."""
+    """Each change to a copy of b must make its rule fail: returns the rules it was tried on and those NOT refused."""
     sa = squads(a)
     humans = {c for c in a[HUMANS:HUMANS + 2] if c}
     c0 = next(c for c in range(1, 177) if c not in humans)
@@ -161,13 +164,29 @@ def mutations(a, b, lf):
              ('F172 computer stayer: p8[4] aged from p8[3], p15[9] = p8[4]', P15 + 15 * pid + 9),
              ('F173 +0x38 = 10', CLUB + (c0 - 1) * 62 + 0x38), ('F173 232F: the blend', D935 + c0),
              ('F173 2A7C: the step of 5', D9E5 + c0)]
-    bad = []
+    h = sorted(humans)[0]
+    retiree = next(p for p in sa[h] if p and p8(a, p)[1] + 1 >= p8(a, p)[2] + 6)
+    visited = 'F169 human squad: one word fewer per retiree, +0x32 = the occupied count (the Players visit)'
+    cases += [(visited, CLUB + (h - 1) * 62 + 0x32),                                   # the count
+              ('F171 human retiree: both records zero', P8 + 8 * retiree + 1)]         # his record
+    bad, tried = [], [r for r, _ in cases]
     for rule, pos in cases:
         m = bytearray(b)
         m[pos] ^= 0x40
         if not rules(a, bytes(m), lf)[rule][1]:
             bad.append(rule)
-    return bad
+    m = bytearray(b)                                                                    # the retiree put back
+    m[CLUB + (h - 1) * 62:CLUB + (h - 1) * 62 + 2] = retiree.to_bytes(2, 'little')
+    rule = 'F171 human retiree: gone from his club\'s squad'
+    tried.append(rule + ' (retiree back in slot 1)')
+    if not rules(a, bytes(m), lf)[rule][1]:
+        bad.append(rule + ' (retiree back in slot 1)')
+    m = bytearray(b)                                                                    # a word fewer than predicted
+    m[CLUB + (h - 1) * 62:CLUB + (h - 1) * 62 + 2] = bytes(2)
+    tried.append(visited + ' (slot 1 emptied)')
+    if not rules(a, bytes(m), lf)[visited][1]:
+        bad.append(visited + ' (slot 1 emptied)')
+    return tried, bad
 
 
 def main():
@@ -184,14 +203,16 @@ def main():
     errs = [f'{k}: {len(v[1])} of {v[0]} fail, e.g. {v[1][:3]}' for k, v in sorted(res.items()) if v[1]]
     if errs or not res:
         raise SystemExit('T178 FAILED:\n  ' + '\n  '.join(errs))
-    bad = mutations(sb, tb, lf)
+    tried, bad = mutations(sb, tb, lf)
     if bad:
         raise SystemExit('mutation NOT refused: ' + '; '.join(bad))
     for k, v in sorted(res.items()):
         print(f'  {k}: {v[0]} checked, all hold')
     row = {'source': SOURCE, 'source_sha256': sha(sb), 'target': TARGET, 'target_sha256': sha(tb),
            'league_sha256': sha(lf), 'rules': {k: v[0] for k, v in sorted(res.items())}}
-    print(f'T178 ok: {len(res)} rules hold on {SOURCE} -> {TARGET}; {len(MUTATED)} mutations refused')
+    print(f'T178 ok: {len(res)} rules hold on {SOURCE} -> {TARGET}; {len(tried)} mutations refused:')
+    for t in tried:
+        print(f'    {t}')
     if RECORD.exists():
         if json.loads(RECORD.read_text()) != {'task': 'T178', **row}:
             raise SystemExit('T178 FAILED: differs from the record')

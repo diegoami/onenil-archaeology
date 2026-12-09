@@ -1,0 +1,25 @@
+{
+ "task": "T178",
+ "source": "post-league30",
+ "source_sha256": "b246c62ff3b39c1e0bec42b30eb192a712bea01f8ee38035699424e1c2b7aa12",
+ "target": "new-season",
+ "target_sha256": "9a027f4b5d3a8e9c119bec42fe01a547dd972cfb48ff2aa02868bf7338a27549",
+ "league_sha256": "fc4bfa045b71ddede9692f40d6a4c0e3b29cc7334c1ec6e910c275f63f714352",
+ "rules": {
+  "F169 human squad: one word fewer per retiree, +0x32 = the occupied count (the Players visit)": 1,
+  "F171 human retiree: both records zero": 1,
+  "F171 human retiree: gone from his club's squad": 1,
+  "F171 retiree: the aged player is gone from his id": 343,
+  "F171 stayer: age + 1": 2694,
+  "F171 stayer: p15[4], p15[5] = 0": 2694,
+  "F171 stayer: p15[6] in 1..32": 2694,
+  "F172 computer stayer: p8[4] aged from p8[3], p15[9] = p8[4]": 2680,
+  "F172 fitness: p15[7] = p15[8] in 1..25 / 1..32, p15[0xE] = 0": 2694,
+  "F173 +0x38 = 10": 176,
+  "F173 232F: the blend": 176,
+  "F173 24E4 pass 1: the stronger staff entry first": 175,
+  "F173 24E4 pass 2: rating = base + d2 - d1 within 31": 176,
+  "F173 2A7C: the step of 5": 176,
+  "F174 club bytes +0x3B..+0x3D: a club of the same country": 528
+ }
+}
