@@ -1,0 +1,76 @@
+{
+ "counts": {
+  "saves": [
+   "8d326ad475b8904aa153d994ee921b78f22317af1938960d3315c3f15864fbe7",
+   "d17a7abbb72d6810dd4b23cb93b90419a9f47ecee5ce17e9830533c10d8bfd5d",
+   "abad4b6945c6c9b6bb6f6045cc12df5d3dc79193ccee889355fe21c2acc7f93c",
+   "d230502014be76245cf174f793672a94dafdef129364838dbe47a25ad5989f0d",
+   "c43fd8ffc31a17e5fc460541cbb6ef5448689830a4b0cc8b1933c5f423edddb0",
+   "92fd2aa2f3e8b3c5eac76e63585b9fbfc2fd6df68d2c4679c56f3f2bdff6f4e6",
+   "5983cd6197e80bacecd99ae1f22827da13e7d0fb86866b4b3bf1dfbf91217859",
+   "ad72e56978cb06dc7a1d687ad6a8782f8b7cfd180de17054600f8d6db3692c09",
+   "83ca2bc3761302dbdb86dc9833102d7bc9edf35b53a7e67424bbc22b1ef9ee07",
+   "b246c62ff3b39c1e0bec42b30eb192a712bea01f8ee38035699424e1c2b7aa12"
+  ],
+  "screens": {
+   "mutations": {
+    "divisor_4": 26,
+    "divisor_6": 26
+   },
+   "nonzero": 26,
+   "ok": 61,
+   "salaries": [
+    0,
+    50900,
+    52820,
+    55670,
+    57170,
+    57320,
+    58060
+   ],
+   "statements": 61
+  },
+  "season": {
+   "bill_mismatch": [
+    [
+     5,
+     57170,
+     57320
+    ]
+   ],
+   "bill_ok": 9,
+   "bonus_mutations_contradicted": {
+    "any_match": 4,
+    "cups_excluded": 2,
+    "divisor_4": 5,
+    "divisor_6": 5,
+    "friendly_counts": 1
+   },
+   "bonus_ok": 10,
+   "codes_changed": {
+    "2596": [
+     217,
+     215
+    ]
+   },
+   "mutations": {
+    "no_first_team": 10,
+    "no_reserves": 1,
+    "scale_1": 10,
+    "scale_3": 10
+   },
+   "reserves_nonzero": 0,
+   "same_first_team": 1,
+   "saves": 10,
+   "week5_statement_is_week4_bill": 1,
+   "wins": [
+    16,
+    25,
+    37,
+    47,
+    56
+   ]
+  }
+ },
+ "task": "T206"
+}

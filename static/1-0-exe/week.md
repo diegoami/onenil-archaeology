@@ -9,15 +9,15 @@ its area, its RNG draw sites and whether a finding has read it. This page gives 
 ## Where the reading stands
 
 <!-- weekgraph:counts -->
-[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the 671 game routines (not runtime or library) the week reaches, 103 are anchored, 132 are cited (the routine's address, segment included, appears in a finding or static doc) and 436 are uncited. By area (a group lists only its areas the week reaches):
+[derived: week-graph.tsv, written by `tools/static/weekgraph.py`] Of the 671 game routines (not runtime or library) the week reaches, 103 are anchored, 134 are cited (the routine's address, segment included, appears in a finding or static doc) and 434 are uncited. By area (a group lists only its areas the week reaches):
 
 | Area | Anchored | Cited | Uncited |
 | --- | --- | --- | --- |
 | match (both engines, from the matchday) | 14 | 53 | 226 |
-| unknown | 0 | 47 | 103 |
+| unknown | 0 | 48 | 102 |
 | season | 6 | 18 | 44 |
 | competitions | 15 | 5 | 13 |
-| finance | 14 | 1 | 14 |
+| finance | 14 | 2 | 13 |
 | transfers | 8 | 1 | 15 |
 | squad | 27 | 5 | 10 |
 | career | 5 | 0 | 6 |
