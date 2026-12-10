@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 123, uncited 445
+; game routines (not runtime/library): anchored 103, cited 127, uncited 441
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	uncited
@@ -202,8 +202,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:0E75	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
 06E8:102E	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
 06E8:1081	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
-06E8:117C	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
-06E8:120B	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
+06E8:117C	3	06E8:1384	competitions	callers: 06E8:1384	0	cited
+06E8:120B	3	06E8:1384	competitions	callers: 06E8:1384	0	cited
 06E8:14E6	3	06E8:15E2	unknown	unknown	0	uncited
 06E8:188E	3	06E8:1B31	unknown	unknown	0	uncited
 06E8:192D	3	06E8:1B31	unknown	unknown	0	uncited
@@ -434,7 +434,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:12B1	4	06E8:14E6	competitions	anchor	0	anchored
 1B55:1735	4	06E8:0030	unknown	unknown	0	cited
 1B55:18BB	4	06E8:14E6	competitions	anchor	0	anchored
-1B55:1ADA	4	06E8:1081	unknown	unknown	0	uncited
+1B55:1ADA	4	06E8:1081	unknown	unknown	0	cited
 1B55:1EF4	4	1B55:2ACF	unknown	unknown	0	uncited
 1B55:1FF1	4	0AB9:9FD0	unknown	unknown	0	uncited
 1B55:2301	4	0AB9:E679	competitions	anchor	0	anchored
@@ -446,7 +446,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:3F0F	4	1B55:4019	season	callers: 1B55:4019	0	uncited
 1B55:478C	4	0AB9:95B3	squad	anchor	0	anchored
 1B55:485D	4	01EF:0B1F	unknown	unknown	0	uncited
-1B55:4B1C	4	06E8:1081	unknown	unknown	0	uncited
+1B55:4B1C	4	06E8:1081	unknown	unknown	0	cited
 1B55:4B4A	4	0AB9:9CAC	unknown	unknown	0	cited
 1B55:4E0C	4	1B55:311E	unknown	unknown	0	cited
 1B55:50EB	4	0AB9:E8F3	unknown	unknown	0	cited
