@@ -252,3 +252,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T195 The arrival of a computer club's purchase: 06E8:3576 with 2CEA, 3378 and 346F](T195.md) (#435).
 - [T196 The computer clubs' weekly contract pass and market list: 01EF:01B2 with 7B63](T196.md) (#437).
 - [T197 The weekly fitness and injury step: 1998:14A5, 13F9 and the clamp 11EC](T197.md) (#439).
+- [T198 The post-match squad pass: 1998:1897 with 186C, 12BE, 0DAE and 154E](T198.md) (#441).
