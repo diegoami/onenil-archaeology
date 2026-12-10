@@ -259,3 +259,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T202 The league week's tail: the random events of 0AB9:9840 and the dummy results of the clubs without a league (0AB9:ECD8–ED8C)](T202.md) (#449).
 - [T203 The computer clubs' team selection: 0AB9:9CAC with 99C4, 9A67, 9B42, 9882 and 1B55:500B, 4B4A, 4E81, 4F05, 4F89](T203.md) (#451).
 - [T204 The weekly statement of a human manager's club: 06E8:067E with 0657, and the CASH FLOW screen 1B55:38EF](T204.md) (#453).
+- [T205 The TV, radio, sponsorship, ground-maintenance and prize rows of the weekly statement: 06E8:0278, 0596, 04DB with 1B55:2700, 051B](T205.md) (#455).
