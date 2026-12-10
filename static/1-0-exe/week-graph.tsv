@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 127, uncited 441
+; game routines (not runtime/library): anchored 103, cited 129, uncited 439
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	uncited
@@ -256,7 +256,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:1334	3	1B55:142B	competitions	anchor	0	anchored
 1B55:1542	3	0006:02CA	unknown	unknown	0	uncited
 1B55:15CF	3	1B55:167D	unknown	unknown	0	uncited
-1B55:1798	3	01EF:4ACD	unknown	unknown	0	uncited
+1B55:1798	3	01EF:4ACD	unknown	unknown	0	cited
 1B55:1B8E	3	0006:060F	unknown	unknown	0	cited
 1B55:1D7E	3	01EF:2FF3	unknown	unknown	0	uncited
 1B55:1E90	3	01EF:2FF3	unknown	unknown	0	uncited
@@ -284,7 +284,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:463B	3	1B55:4694	squad	anchor	0	anchored
 1B55:483C	3	0AB9:A0A4	unknown	unknown	0	uncited
 1B55:49D7	3	0AB9:C0A3	unknown	unknown	0	uncited
-1B55:4A8F	3	1B55:7164	unknown	unknown	0	uncited
+1B55:4A8F	3	1B55:7164	unknown	unknown	0	cited
 1B55:4E81	3	1B55:5E79	unknown	unknown	0	cited
 1B55:4F89	3	0AB9:B271	unknown	unknown	0	cited
 1B55:5284	3	1B55:5E79	unknown	unknown	0	cited
