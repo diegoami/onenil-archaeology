@@ -269,3 +269,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T212 The human manager's transfer log (1B55:6350, the screen 0006:0C1E) and the squad bookkeeping of a purchase and a sale (01EF:09B2, 06E8:3943)](T212.md) (#469).
 - [T213 The scout's search: the conditions record, the filter 01EF:1324 and the walk 01EF:13BD](T213.md) (#471).
 - [T214 The scout's screens: the conditions cursor and keys, the result list, and the bid-entry gates](T214.md) (#473).
+- [T215 The PLAYER DETAILS panel's upper half (0AB9:8D6F): the header, the four condition words, the contract and the value](T215.md) (#475).
