@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 162, uncited 406
+; game routines (not runtime/library): anchored 103, cited 176, uncited 392
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	uncited
@@ -74,9 +74,9 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:0AD1	2	01EF:4D08	competitions	anchor	0	anchored
 06E8:106A	2	01EF:4D08	competitions	anchor	0	anchored
 06E8:1384	2	01EF:4D08	competitions	anchor	0	anchored
-06E8:15E2	2	01EF:48DB	unknown	unknown	0	uncited
+06E8:15E2	2	01EF:48DB	unknown	unknown	0	cited
 06E8:1615	2	01EF:48DB	unknown	unknown	0	uncited
-06E8:1B31	2	01EF:48DB	unknown	unknown	0	uncited
+06E8:1B31	2	01EF:48DB	unknown	unknown	0	cited
 06E8:1E98	2	0006:07A1	unknown	unknown	0	cited
 06E8:3A1D	2	01EF:4D08	transfers	anchor	0	anchored
 0AB9:10B9	2	0AB9:966F	unknown	unknown	0	cited
@@ -104,7 +104,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:0F95	2	0006:1197	unknown	unknown	0	cited
 1B55:101E	2	1B55:38EF	unknown	unknown	0	uncited
 1B55:142B	2	0006:1197	unknown	unknown	0	uncited
-1B55:167D	2	1B55:42D7	unknown	unknown	0	uncited
+1B55:167D	2	1B55:42D7	unknown	unknown	0	cited
 1B55:1F46	2	1B55:345A	unknown	unknown	0	uncited
 1B55:2DB9	2	1B55:38EF	finance	anchor	0	anchored
 1B55:2EFA	2	1B55:345A	unknown	unknown	0	uncited
@@ -204,10 +204,10 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:1081	3	06E8:1384	competitions	callers: 06E8:1384	0	uncited
 06E8:117C	3	06E8:1384	competitions	callers: 06E8:1384	0	cited
 06E8:120B	3	06E8:1384	competitions	callers: 06E8:1384	0	cited
-06E8:14E6	3	06E8:15E2	unknown	unknown	0	uncited
-06E8:188E	3	06E8:1B31	unknown	unknown	0	uncited
-06E8:192D	3	06E8:1B31	unknown	unknown	0	uncited
-06E8:1AAA	3	06E8:1B31	unknown	unknown	0	uncited
+06E8:14E6	3	06E8:15E2	unknown	unknown	0	cited
+06E8:188E	3	06E8:1B31	unknown	unknown	0	cited
+06E8:192D	3	06E8:1B31	unknown	unknown	0	cited
+06E8:1AAA	3	06E8:1B31	unknown	unknown	0	cited
 06E8:1D4F	3	06E8:1E98	unknown	unknown	0	cited
 06E8:1D94	3	06E8:1E98	unknown	unknown	0	uncited
 06E8:1E05	3	06E8:1E98	unknown	unknown	0	uncited
@@ -254,8 +254,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:0F3B	3	01EF:2FF3	unknown	unknown	0	uncited
 1B55:10AF	3	1B55:3323	unknown	unknown	0	uncited
 1B55:1334	3	1B55:142B	competitions	anchor	0	anchored
-1B55:1542	3	0006:02CA	unknown	unknown	0	uncited
-1B55:15CF	3	1B55:167D	unknown	unknown	0	uncited
+1B55:1542	3	0006:02CA	unknown	unknown	0	cited
+1B55:15CF	3	1B55:167D	unknown	unknown	0	cited
 1B55:1798	3	01EF:4ACD	unknown	unknown	0	cited
 1B55:1B8E	3	0006:060F	unknown	unknown	0	cited
 1B55:1D7E	3	01EF:2FF3	unknown	unknown	0	uncited
@@ -371,8 +371,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:09AE	4	06E8:0A44	competitions	callers: 06E8:0A44	0	uncited
 06E8:0C23	4	06E8:0E75	season	callers: 06E8:0C68 06E8:0CD0 06E8:0E75	0	uncited
 06E8:0DCC	4	06E8:0E75	season	callers: 06E8:0E75	0	uncited
-06E8:1746	4	06E8:188E	unknown	unknown	0	uncited
-06E8:19F3	4	06E8:1AAA	unknown	unknown	0	uncited
+06E8:1746	4	06E8:188E	unknown	unknown	0	cited
+06E8:19F3	4	06E8:1AAA	unknown	unknown	0	cited
 06E8:1C86	4	06E8:2B01	season	callers: 06E8:2B01	0	uncited
 06E8:2207	4	06E8:26C3	season	callers: 06E8:26C3	0	uncited
 06E8:246E	4	06E8:26C3	season	callers: 06E8:26C3	0	uncited
@@ -489,7 +489,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:0C68	5	06E8:0DCC	season	callers: 06E8:0DCC	0	uncited
 06E8:0CD0	5	06E8:0DCC	season	callers: 06E8:0DCC	0	uncited
 06E8:1650	5	06E8:1746	unknown	unknown	0	uncited
-06E8:16EF	5	06E8:1746	unknown	unknown	0	uncited
+06E8:16EF	5	06E8:1746	unknown	unknown	0	cited
 06E8:1BB4	5	06E8:1C86	season	callers: 06E8:1C86	0	uncited
 06E8:1C24	5	06E8:1C86	season	callers: 06E8:1C86	0	uncited
 06E8:2593	5	06E8:25E7	season	callers: 06E8:25E7	0	uncited
@@ -548,8 +548,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:0258	5	1B55:02A9	save-load	callers: 1B55:02A9	0	uncited
 1B55:11C2	5	1B55:12B1	competitions	anchor	0	anchored
 1B55:17C2	5	0AB9:D904	match	callers: 0AB9:D904	0	cited
-1B55:17F9	5	1B55:1ADA	unknown	unknown	0	uncited
-1B55:185D	5	1B55:18BB	competitions	callers: 1B55:18BB	0	uncited
+1B55:17F9	5	1B55:1ADA	unknown	unknown	0	cited
+1B55:185D	5	1B55:18BB	competitions	callers: 1B55:18BB	0	cited
 1B55:1A1C	5	1B55:1ADA	unknown	unknown	0	cited
 1B55:1A8B	5	1B55:1ADA	unknown	unknown	0	uncited
 1B55:210F	5	1B55:2301	squad	anchor	0	anchored
