@@ -250,3 +250,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T193 The computer clubs' buyer search: 06E8:2BA1 with 2B23, and the attempt loop of 06E8:3A1D](T193.md) (#431).
 - [T194 The club's best-player records: 1B55:6447 with 6308](T194.md) (#433).
 - [T195 The arrival of a computer club's purchase: 06E8:3576 with 2CEA, 3378 and 346F](T195.md) (#435).
+- [T196 The computer clubs' weekly contract pass and market list: 01EF:01B2 with 7B63](T196.md) (#437).
