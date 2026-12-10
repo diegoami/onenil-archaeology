@@ -262,3 +262,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T205 The TV, radio, sponsorship, ground-maintenance and prize rows of the weekly statement: 06E8:0278, 0596, 04DB with 1B55:2700, 051B](T205.md) (#455).
 - [T206 The player salaries and win bonuses of the weekly statement: 06E8:0030 with 1B55:483C and 1B55:1735](T206.md) (#457).
 - [T207 The sundries and the directors' hand-out of the weekly statement: 06E8:0380 with 1B55:35F5, 364E, 38CA, 265B and 24BC:04C0](T207.md) (#459).
+- [T208 The gate receipts and the attendance of a shown match: 1B55:284E with 2735 and 2700](T208.md) (#461).
