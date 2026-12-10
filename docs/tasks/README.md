@@ -248,3 +248,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T191 The slot refill: 1B55:6170 with 5B7E, 5E5C and 5C2F](T191.md) (#427).
 - [T192 When a squad slot is refilled or closed: 06E8:2DC6 with 2D45 and 1B55:5C6E](T192.md) (#429).
 - [T193 The computer clubs' buyer search: 06E8:2BA1 with 2B23, and the attempt loop of 06E8:3A1D](T193.md) (#431).
+- [T194 The club's best-player records: 1B55:6447 with 6308](T194.md) (#433).
