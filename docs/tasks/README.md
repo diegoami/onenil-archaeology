@@ -261,3 +261,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T204 The weekly statement of a human manager's club: 06E8:067E with 0657, and the CASH FLOW screen 1B55:38EF](T204.md) (#453).
 - [T205 The TV, radio, sponsorship, ground-maintenance and prize rows of the weekly statement: 06E8:0278, 0596, 04DB with 1B55:2700, 051B](T205.md) (#455).
 - [T206 The player salaries and win bonuses of the weekly statement: 06E8:0030 with 1B55:483C and 1B55:1735](T206.md) (#457).
+- [T207 The sundries and the directors' hand-out of the weekly statement: 06E8:0380 with 1B55:35F5, 364E, 38CA, 265B and 24BC:04C0](T207.md) (#459).
