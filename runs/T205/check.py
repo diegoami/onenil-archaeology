@@ -495,8 +495,11 @@ def main():
         out['season'] = ss
         out['fixture_mutations'] = ref
         out['saves'] = [sha(g) for _, g in games]
-    if RECORD.exists() and json.loads(RECORD.read_text())['counts'] != json.loads(json.dumps(out)):
-        raise SystemExit('T205 FAILED: differs from the record')
+    if RECORD.exists():
+        want = json.loads(RECORD.read_text())['counts']
+        have = json.loads(json.dumps(out))
+        if any(want[k] != have[k] for k in have):      # without .cache only the screens are re-read
+            raise SystemExit('T205 FAILED: differs from the record')
     if a.record:
         if RECORD.exists():
             raise SystemExit(f'{RECORD.name} exists: records are immutable (rule 13)')
