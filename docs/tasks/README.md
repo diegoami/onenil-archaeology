@@ -271,3 +271,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T214 The scout's screens: the conditions cursor and keys, the result list, and the bid-entry gates](T214.md) (#473).
 - [T215 The PLAYER DETAILS panel's upper half (0AB9:8D6F): the header, the four condition words, the contract and the value](T215.md) (#475).
 - [T216 The PLAYER DETAILS panel's lower half (0AB9:8D6F rows 13 … 24): the instruction rows, the games and goals table, the status ticks and the rating](T216.md) (#477).
+- [T217 The bars of the PLAYER DETAILS panel (0AB9:8D6F): lengths and colours, measured on the committed screenshots](T217.md) (#479).
