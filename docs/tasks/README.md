@@ -255,3 +255,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T198 The post-match squad pass: 1998:1897 with 186C, 12BE, 0DAE and 154E](T198.md) (#441).
 - [T199 The quick result of a computer fixture: 0AB9:E8F3 with D983, D904 and 17C2](T199.md) (#443).
 - [T200 The European cups' advance test and the European Cup's group stage: 1B55:1ADA, 06E8:120B, 24C3 and 3B99](T200.md) (#445).
+- [T201 The European cups' later rounds and the group table's order: 06E8:1384 with 1081, 102E and 117C; 01EF:41EC with 3FC3 and 40A1](T201.md) (#447).
