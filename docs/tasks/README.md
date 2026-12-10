@@ -266,3 +266,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T209 The cup appearance money of the weekly statement: 1B55:34B1 with DS:108A, posted by the cup draws 06E8:0AD1 and 1384 and the final's winner 1B55:72D6](T209.md) (#463).
 - [T210 The contract postings of the weekly statement: the signing fee of 0AB9:C0A3, the release pay-off of 0AB9:A0A4 and the staff hire's bonus of 01EF:31EF, behind 1B55:3875](T210.md) (#465).
 - [T211 The transfer postings of the weekly statement: the player's value 1B55:485D, the human's bid 01EF:0B1F with the club's answer 070C/07CC, and the sale offer 06E8:36EA](T211.md) (#467).
+- [T212 The human manager's transfer log (1B55:6350, the screen 0006:0C1E) and the squad bookkeeping of a purchase and a sale (01EF:09B2, 06E8:3943)](T212.md) (#469).

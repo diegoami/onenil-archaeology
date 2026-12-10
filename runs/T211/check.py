@@ -9,7 +9,7 @@
    and the bid steps DS:00EC are pinned by digest.
 3. The records (committed, `runs/T50/session-r0001/step-*.json`, `runs/*/session-*/step-*.json`): the bid screen of T50 offers 370,000 for the goalkeeper J Gould (age 26, Wage 740), which the value rule gives exactly; three End
    keys take it to 70,000 and three Home keys back (the bid steps); in the 61 distinct CASH FLOW statements Players bought is 0 or 370,000 and Players sold 0 or three values, each 1000 times a word of the table.
-4. The saves (private, .cache/saves; rule 14): the ten saves hold no pending purchase or sale and no printed one (no transfer was made).
+4. The saves (private, .cache/saves; rule 14): the ten saves hold no pending purchase or sale and no printed one (the statement has moved the three sales on; the log of F209 holds them).
 Records hold decoded numbers and digests (rule 13, 14).
 """
 import argparse
@@ -1383,7 +1383,7 @@ def main():
         ss = season_survey(games)
         if (ss['saves'], ss['quiet']) != (10, 10):
             raise SystemExit(f'T211 FAILED: {ss}')
-        print(f"T211 ok: {ss['saves']} saves: no pending or printed purchase or sale in {ss['quiet']} (no transfer was made)")
+        print(f"T211 ok: {ss['saves']} saves: no pending or printed purchase or sale in {ss['quiet']} (the three sales of the season are in F209's log)")
         out['season'] = json.loads(json.dumps(ss))
         out['saves'] = [sha(g) for _, g in games]
     if RECORD.exists():
