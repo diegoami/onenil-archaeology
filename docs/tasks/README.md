@@ -243,3 +243,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T186 The new season's cup entrants: 06E8:0E75 with 1B55:74AF](T186.md) (#417).
 - [T187 The new season's club-list reorder: 06E8:2B01 and its passes](T187.md) (#419).
 - [T188 The domestic cups of the kinds 3 and 4: 06E8:0AD1 with 0926, 0A44, 09AE and 1B55:1735](T188.md) (#421).
+- [T189 A new game's players: 1B55:6284 and 56E7 with 535B, 6557 and 5516](T189.md) (#423).
