@@ -240,3 +240,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T183 The new-season calendar: 1B55:4019 with 3F0F, 3C82 and 3B99](T183.md) (#411).
 - [T184 The season-history record: 06E8:26C3 with 246E, 24E9, 2207 and 25E7](T184.md) (#413).
 - [T185 A new game's staff table: 01EF:3CB1 and 3B5C](T185.md) (#415).
+- [T186 The new season's cup entrants: 06E8:0E75 with 1B55:74AF](T186.md) (#417).
