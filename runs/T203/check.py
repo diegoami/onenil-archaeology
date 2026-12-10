@@ -461,7 +461,7 @@ def main():
         raise SystemExit(f'T203 FAILED: the data refuse {refused}, not {sorted(DATA_REFUSED)}')
     unwitnessed = sorted(set(MUTATIONS) - set(refused))
     print(f'T203 ok: the saved squads refuse {len(refused)} changed readings ({", ".join(refused)});')
-    print(f'  not witnessed in the one-week window, read statically and pinned by tests/static/test_team_selection.py: {", ".join(unwitnessed)}')
+    print(f'  not witnessed in the one-week window, read statically and pinned by tests/static/test_computer_selection.py: {", ".join(unwitnessed)}')
     rec = {'task': 'T203', 'counts': res, 'refused': refused, 'unwitnessed': unwitnessed, 'game4': sha(by[4]), 'game5': sha(by[5])}
     if RECORD.exists() and json.loads(RECORD.read_text())['counts'] != res:
         raise SystemExit('T203 FAILED: differs from the record')
