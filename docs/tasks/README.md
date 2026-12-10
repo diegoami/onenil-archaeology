@@ -246,3 +246,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T189 A new game's players: 1B55:6284 and 56E7 with 535B, 6557 and 5516](T189.md) (#423).
 - [T190 The new game's formation row is the league file's club_block_c byte](T190.md) (#425).
 - [T191 The slot refill: 1B55:6170 with 5B7E, 5E5C and 5C2F](T191.md) (#427).
+- [T192 When a squad slot is refilled or closed: 06E8:2DC6 with 2D45 and 1B55:5C6E](T192.md) (#429).
