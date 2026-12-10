@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""T210: the contract postings of the weekly statement: the signing fee of the contract screen 0AB9:C0A3 and the pay-off of a release 0AB9:A0A4, both into the pending contracts R+0x3A, behind the affordability test 1B55:3875 (F207).
+"""T210: the contract postings of the weekly statement: the signing fee of the contract screen 0AB9:C0A3, the pay-off of a release 0AB9:A0A4 and the bonus of a staff hire 01EF:31EF, all into the pending contracts R+0x3A, behind the affordability test 1B55:3875 (F207).
 
     python3 runs/T210/check.py --check       the listing and the tables (committed), the committed screens, then (with .cache) the ten saves
-    python3 runs/T210/check.py --record      write contract-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T210/check.py --record      write contract-r0002.json (append-only: refuses to overwrite)
 
 1. The listing (committed under static/): the instructions F207 cites are present.
 2. The tables (committed, static data dump): the wage words DS:9828 (F203) and the fee-step words DS:0CB2 are pinned by digest.
 3. The screens (committed, `runs/*/session-*/step-*.json`): in the 61 distinct CASH FLOW statements the Contracts row is 0 (57) or one of four values; three are 100 times a wage word (the signing fee), the
-   fourth (29,928) is no fee: it is a wage times a number of weeks (the pay-off).
+   fourth (29,928) is no fee: it is 58 times 516, the cost per game of the scout hired in T52 (F125, F129), the staff hire's bonus.
 4. The saves (private, .cache/saves; rule 14): in the ten saves the human squad's contract counters (15-byte byte +0xC) fall by one a week and rise to 58 exactly twice (a renewal of the length 1); the wage code of a
    renewed player is his 8-byte byte +4 at that time, the pending contracts of the renewal's week are 100 times that code's wage word (190,000), and the affordability test holds.
 Records hold decoded numbers and digests (rule 13, 14).
@@ -36,7 +36,7 @@ T208, T207, T206, T205, T204 = T209.T208, T209.T207, T209.T206, T209.T205, T209.
 T201, T193, T189 = T209.T201, T209.T193, T209.T189
 T197 = T206.T197
 DS, GAME, HUMAN = T189.DS, T189.GAME, T189.HUMAN
-RECORD = HERE / 'contract-r0001.json'
+RECORD = HERE / 'contract-r0002.json'
 TABLE_SHAS = {
     (0x9828, 512): '42c09d00a85bb2f60c2aa6222849933ce8c8d849138482b25f6cfe8ac57455f5',
     (0xCB2, 32): '55251900c320b2abe9465206df424a83f1c4c2d4d4781cb3c01388f8c03b5a84',
@@ -48,6 +48,8 @@ WEEKS_PER_YEAR = 0x3A       # the term unit: the length index times 58 (C301, BF
 FEE_MAX = 1_000_000         # BE32-BE43: the fee is clamped to 0 ... 0xF4240
 LIMIT_EXTRA = 20_000        # 3875 (388E): the overdraft facility plus 20,000
 DEMAND_SHARE = 4            # BF2A: the demand's fee counts a quarter
+HIRE_WEEKS = 0x3A           # 01EF:2DC0: a staff hire's bonus is 58 times the new staff's cost per game
+SCOUT_COST_PER_GAME = 516   # F129: Z Szulc's cost per game, T52's hire (the 4,236 statement)
 
 CITED = [   # (file, address, the listing's text)
     ('seg_0AB9_18.asm', 'C0A3', 'enter 0x118, 0'),
@@ -978,6 +980,62 @@ CITED = [   # (file, address, the listing's text)
     ('seg_06E8_05.asm', '311A', 'mov byte ptr es:[di + 0xd], 2'),
     ('seg_06E8_05.asm', '311F', 'leave'),
     ('seg_06E8_05.asm', '3120', 'ret 0xa'),
+    ('seg_01EF_05.asm', '31EF', 'push word ptr [bp + 6]'),
+    ('seg_01EF_05.asm', '31F2', 'call 0x2d98'),
+    ('seg_01EF_05.asm', '31F5', 'mov cx, ax'),
+    ('seg_01EF_05.asm', '31F7', 'mov bx, dx'),
+    ('seg_01EF_05.asm', '31F9', 'les di, ptr [bp - 6]'),
+    ('seg_01EF_05.asm', '31FC', 'mov al, byte ptr es:[di + 4]'),
+    ('seg_01EF_05.asm', '3200', 'xor ah, ah'),
+    ('seg_01EF_05.asm', '3202', 'imul ax, ax, 0x5e'),
+    ('seg_01EF_05.asm', '3205', 'les di, ptr [0xdcc4]'),
+    ('seg_01EF_05.asm', '3209', 'add di, ax'),
+    ('seg_01EF_05.asm', '320B', 'add word ptr es:[di - 0x24], cx'),
+    ('seg_01EF_05.asm', '320F', 'adc word ptr es:[di - 0x22], bx'),
+    ('seg_01EF_05.asm', '3213', 'mov ax, word ptr [bp + 6]'),
+    ('seg_01EF_04.asm', '2D98', 'enter 8, 0'),
+    ('seg_01EF_04.asm', '2D9C', 'mov ax, word ptr [bp + 4]'),
+    ('seg_01EF_04.asm', '2D9F', 'shl ax, 2'),
+    ('seg_01EF_04.asm', '2DA2', 'les di, ptr [0xdcc8]'),
+    ('seg_01EF_04.asm', '2DA6', 'add di, ax'),
+    ('seg_01EF_04.asm', '2DA8', 'cmp byte ptr es:[di], 0'),
+    ('seg_01EF_04.asm', '2DAC', 'jne 0x2db8'),
+    ('seg_01EF_04.asm', '2DAE', 'xor ax, ax'),
+    ('seg_01EF_04.asm', '2DB0', 'mov word ptr [bp - 4], ax'),
+    ('seg_01EF_04.asm', '2DB3', 'mov word ptr [bp - 2], ax'),
+    ('seg_01EF_04.asm', '2DB6', 'jmp 0x2dd0'),
+    ('seg_01EF_04.asm', '2DB8', 'push word ptr [bp + 4]'),
+    ('seg_01EF_04.asm', '2DBB', 'call far 06E8:01DF'),
+    ('seg_01EF_04.asm', '2DC0', 'mov cx, 0x3a'),
+    ('seg_01EF_04.asm', '2DC3', 'xor bx, bx'),
+    ('seg_01EF_04.asm', '2DC5', 'call far 26C9:0A2A'),
+    ('seg_01EF_04.asm', '2DCA', 'mov word ptr [bp - 4], ax'),
+    ('seg_01EF_04.asm', '2DCD', 'mov word ptr [bp - 2], dx'),
+    ('seg_01EF_04.asm', '2DD0', 'mov ax, word ptr [bp - 4]'),
+    ('seg_01EF_04.asm', '2DD3', 'mov dx, word ptr [bp - 2]'),
+    ('seg_01EF_04.asm', '2DD6', 'leave'),
+    ('seg_01EF_04.asm', '2DD7', 'ret 2'),
+    ('seg_06E8_01.asm', '01DF', 'enter 0xa, 0'),
+    ('seg_06E8_01.asm', '01E3', 'mov ax, word ptr [bp + 6]'),
+    ('seg_06E8_01.asm', '01E6', 'shl ax, 2'),
+    ('seg_06E8_01.asm', '01E9', 'les di, ptr [0xdcc8]'),
+    ('seg_06E8_01.asm', '01ED', 'add di, ax'),
+    ('seg_06E8_01.asm', '01EF', 'mov al, byte ptr es:[di + 2]'),
+    ('seg_06E8_01.asm', '01F3', 'xor ah, ah'),
+    ('seg_06E8_01.asm', '01F5', 'mov word ptr [bp - 6], ax'),
+    ('seg_06E8_01.asm', '01F8', 'mov al, byte ptr es:[di + 3]'),
+    ('seg_06E8_01.asm', '01FC', 'cwde'),
+    ('seg_06E8_01.asm', '01FD', 'mov di, ax'),
+    ('seg_06E8_01.asm', '01FF', 'mov al, byte ptr [di + 0x2dc]'),
+    ('seg_06E8_01.asm', '0203', 'xor ah, ah'),
+    ('seg_06E8_01.asm', '0205', 'mul word ptr [bp - 6]'),
+    ('seg_06E8_01.asm', '0208', 'xor dx, dx'),
+    ('seg_06E8_01.asm', '020A', 'mov word ptr [bp - 4], ax'),
+    ('seg_06E8_01.asm', '020D', 'mov word ptr [bp - 2], dx'),
+    ('seg_06E8_01.asm', '0210', 'mov ax, word ptr [bp - 4]'),
+    ('seg_06E8_01.asm', '0213', 'mov dx, word ptr [bp - 2]'),
+    ('seg_06E8_01.asm', '0216', 'leave'),
+    ('seg_06E8_01.asm', '0217', 'retf 2'),
 ]
 
 
@@ -1081,6 +1139,16 @@ def posting(pending, offered_fee, accepted):
     return w32(pending + offered_fee) if accepted else pending
 
 
+def staff_cost(role_byte, rating):
+    """06E8:01DF (01EF-0210): the role table byte DS:02DC[slot] times the staff entry's rating byte, an unsigned word product (the high word is dropped, 0208)."""
+    return (role_byte * rating) & 0xFFFF
+
+
+def staff_bonus(cost_per_game, hired=True):
+    """01EF:2D98 (2DA8-2DCD): 58 times the cost per game, 0 for an empty entry; posted at 31EF-320F when the human confirms the hire."""
+    return w32(cost_per_game * HIRE_WEEKS) if hired else 0
+
+
 def squad_players(img):
     f, r = T206.squad_ids(img)
     return [p for p in f + r if p]
@@ -1143,12 +1211,12 @@ def screen_survey(seen, words=None, factor=FEE_FACTOR):
     for key in seen:
         v = dict(key)['Contracts']
         values[v] = values.get(v, 0) + 1
-    out = dict(statements=len(seen), values=dict(sorted(values.items())), as_fee={}, as_payoff={})
+    out = dict(statements=len(seen), values=dict(sorted(values.items())), as_fee={}, as_hire={})
     for v in sorted(values):
         if v == 0:
             continue
         out['as_fee'][v] = [c for c in range(256) if fee(c, words, factor) == v]
-        out['as_payoff'][v] = [(c, k) for c in range(256) for k in range(1, 256) if payoff(c, k, words) == v][:6]
+        out['as_hire'][v] = v // HIRE_WEEKS if v % HIRE_WEEKS == 0 else None
     return out
 
 
@@ -1175,10 +1243,12 @@ def main():
         raise SystemExit(f'T210 FAILED: the screens: {sc}')
     if sc['as_fee'][190000] != [215] or sc['as_fee'][75000] != [176] or sc['as_fee'][37000] != [141]:
         raise SystemExit(f'T210 FAILED: the fee codes: {sc["as_fee"]}')
-    if (112, 87) not in sc['as_payoff'][29928]:
-        raise SystemExit(f'T210 FAILED: the pay-off of 29,928: {sc["as_payoff"]}')
+    if wage(141) != 740:                       # F125: the purchase of T125 showed Wage 740 beside the Signing-on fee 37,000
+        raise SystemExit(f'T210 FAILED: the wage of code 141 is {wage(141)}, T125 saw 740')
+    if sc['as_hire'][29928] != SCOUT_COST_PER_GAME:
+        raise SystemExit(f'T210 FAILED: the hire bonus of 29,928: {sc["as_hire"]}')
     sc['fee_factor_50_refuted_values'] = refused
-    print(f"T210 screens ok: {sc['statements']} statements, Contracts {sc['values']}: 37,000, 75,000 and 190,000 are 100 times the wage words of the codes 141, 176 and 215; 29,928 is no fee, a wage times weeks (code 112, 87 weeks); factor 50 leaves {refused} values undecodable")
+    print(f"T210 screens ok: {sc['statements']} statements, Contracts {sc['values']}: 37,000, 75,000 and 190,000 are 100 times the wage words of the codes 141, 176 and 215; 29,928 is no fee, it is 58 x 516, the scout hire's bonus; factor 50 leaves {refused} values undecodable")
     out = {'screens': json.loads(json.dumps(sc, default=str))}
     path = T189.SAVES / 'post-league30/SAVE1.1-0'
     if not path.exists():

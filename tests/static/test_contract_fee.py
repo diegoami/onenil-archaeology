@@ -1,4 +1,4 @@
-"""T210 (F207): the contract postings of the weekly statement: the signing fee of 0AB9:C0A3 and the release pay-off of 0AB9:A0A4 into the pending contracts, behind 1B55:3875."""
+"""T210 (F207): the contract postings of the weekly statement: the signing fee of 0AB9:C0A3, the release pay-off of 0AB9:A0A4 and the staff hire's bonus of 01EF:31EF into the pending contracts, behind 1B55:3875."""
 import importlib.util
 import sys
 from pathlib import Path
@@ -29,6 +29,7 @@ def test_the_wage_is_twice_the_word_and_the_fee_is_the_word_times_100():
     assert check.wage(2, WORDS) == 3800 and check.fee(2, WORDS) == 190000 and check.fee(1, WORDS) == 700
     assert check.fee(3, WORDS) == 0x7FFF * 100                                       # a word, zero-extended (0D79: xor dx, dx)
     assert check.fee(2, WORDS, factor=50) == 95000
+    assert check.wage(141) == 740 and check.fee(141) == 50 * check.wage(141)                         # T125's contract screen: Wage 740, Signing-on fee 37,000
 
 
 def test_a_player_with_a_year_left_of_the_human_club_costs_no_fee():
@@ -87,6 +88,13 @@ def test_the_money_available_is_funds_less_purchases_and_contracts_plus_sales():
     assert check.available(0, 7, 0, 0) == -7 and check.available(0, 0, 7, 0) == -7 and check.available(0, 0, 0, 7) == 7
 
 
+def test_a_staff_hire_pays_58_times_the_cost_per_game_and_an_empty_entry_nothing():
+    assert check.staff_bonus(516) == 29928 and check.staff_bonus(1) == 58 and check.staff_bonus(516, hired=False) == 0
+    assert check.staff_bonus(0xFFFF) == 0xFFFF * 58
+    assert check.staff_cost(4, 129) == 516 and check.staff_cost(16, 255) == 4080 and check.staff_cost(255, 255) == 65025 and check.staff_cost(0, 99) == 0
+    assert check.staff_cost(300, 300) == 90000 & 0xFFFF                                              # the high word of the product is dropped
+
+
 def test_the_chairman_refuses_below_minus_the_overdraft_and_20000():
     assert not check.unaffordable(0, 0, 0, 0, 0, 0) and not check.unaffordable(20000, 0, 0, 0, 0, 0) and check.unaffordable(20001, 0, 0, 0, 0, 0)
     assert not check.unaffordable(120000, 0, 0, 0, 0, 100000) and check.unaffordable(120001, 0, 0, 0, 0, 100000)
@@ -105,10 +113,10 @@ def test_an_accepted_contract_adds_the_fee_alone_to_the_pending_contracts():
     assert check.posting(0x7FFFFFF0, 0x20, True) == check.w32(0x80000010)             # a long, wrapping
 
 
-def test_the_screens_hold_one_pay_off_and_three_fees():
+def test_the_screens_hold_one_staff_bonus_and_three_fees():
     sc = check.screen_survey(check.T205.screens())
     assert sc['statements'] >= 61 and sc['values'][0] == 57 and sorted(sc['values']) == [0, 29928, 37000, 75000, 190000]
-    assert sc['as_fee'] == {29928: [], 37000: [141], 75000: [176], 190000: [215]} and (112, 87) in sc['as_payoff'][29928]
+    assert sc['as_fee'] == {29928: [], 37000: [141], 75000: [176], 190000: [215]} and sc['as_hire'][29928] == check.SCOUT_COST_PER_GAME == 516 and sc['as_hire'][37000] is None
     f50 = check.screen_survey(check.T205.screens(), factor=50)['as_fee']                              # a factor of 50 would leave 37,000 undecodable and move the codes of the others
     assert f50 == {29928: [], 37000: [], 75000: [205], 190000: [236]}
 
