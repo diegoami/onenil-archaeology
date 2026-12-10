@@ -274,3 +274,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T217 The bars of the PLAYER DETAILS panel (0AB9:8D6F): lengths and colours, measured on the committed screenshots](T217.md) (#479).
 - [T218 The PLAYER SKILLS view (1B55:478C): the template and the 22 bars, measured on the committed screenshots](T218.md) (#481).
 - [T219 The cup draw and results screens (06E8:1B31): the title, the blocks and the fixture lines, against the committed screens](T219.md) (#484).
+- [T220 The league table and the group tables screens (01EF:467A, 44D1, 4743, 47EE, 487C): the stored screens, the rows and the ten columns, against the committed screens](T220.md) (#486).
