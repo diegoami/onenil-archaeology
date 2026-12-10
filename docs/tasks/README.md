@@ -254,3 +254,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T197 The weekly fitness and injury step: 1998:14A5, 13F9 and the clamp 11EC](T197.md) (#439).
 - [T198 The post-match squad pass: 1998:1897 with 186C, 12BE, 0DAE and 154E](T198.md) (#441).
 - [T199 The quick result of a computer fixture: 0AB9:E8F3 with D983, D904 and 17C2](T199.md) (#443).
+- [T200 The European cups' advance test and the European Cup's group stage: 1B55:1ADA, 06E8:120B, 24C3 and 3B99](T200.md) (#445).
