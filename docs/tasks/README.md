@@ -249,3 +249,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T192 When a squad slot is refilled or closed: 06E8:2DC6 with 2D45 and 1B55:5C6E](T192.md) (#429).
 - [T193 The computer clubs' buyer search: 06E8:2BA1 with 2B23, and the attempt loop of 06E8:3A1D](T193.md) (#431).
 - [T194 The club's best-player records: 1B55:6447 with 6308](T194.md) (#433).
+- [T195 The arrival of a computer club's purchase: 06E8:3576 with 2CEA, 3378 and 346F](T195.md) (#435).
