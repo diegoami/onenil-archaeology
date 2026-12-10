@@ -24,6 +24,17 @@ taking a new T-number. The record keeps its own file and checker; the task stays
    their choice. No session starts a review.
 4. Merge pinned to the checked head (`gh pr merge <pr> --match-head-commit <sha>`).
 
+[designed: main session, 2026-12-10, from T205 to T218] **The checks of a reading task** (a finding with
+a checker), all run locally before the push, in CI's configuration:
+- `python3 runs/T<nn>/check.py --check` (the instructions it cites are pinned one by one against the listing, the tables by digest;
+  without `.cache` it skips the saves and still runs the committed half, as CI does: verify that run with
+  `mv .cache .cache.hold; ...; mv .cache.hold .cache; ls .cache`); `--record` only before the record's first commit (records are immutable once committed).
+- `python3 -B tools/static/weekgraph.py` then `--check` (add `week-graph.tsv` and `week.md` to the commit when they change), `python3 -B tools/check_originals.py`,
+  `python3 -B -m pytest -q tests/static -p no:cacheprovider` (about 2.5 minutes: run it in the background and wait on its PID) and `pytest --collect-only -q tests` (test basenames are unique).
+- **Mutation probes**: a scratch script copies the checker aside, replaces one pattern of it at a time (a constant, an index, a comparison, a branch), runs the task's own tests with `-x`
+  and restores the checker, verified with `cmp`. A survivor gets a test that kills it, or is reported in the finding as equivalent with the reason; the finding states the probe count.
+- `git add` names every path (rule 17); the PR carries the gates it ran; CI's `checks` job takes about half an hour; merge with a merge commit pinned to the head sha, reset the branch to `origin/main`, and post the checkpoint on issue #1.
+
 [designed: owner, 2026-11-24, rule 19] The loop continues from one merged ticket to the next
 candidate without asking at the boundary; a session stops only for an owner decision, a milestone
 review, a blocker it cannot resolve, or the end of the named work.
