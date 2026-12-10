@@ -239,3 +239,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T182 The season-end club score (+0x34) and its rank (+0x33): 01EF:25FD and 22CE](T182.md) (#409).
 - [T183 The new-season calendar: 1B55:4019 with 3F0F, 3C82 and 3B99](T183.md) (#411).
 - [T184 The season-history record: 06E8:26C3 with 246E, 24E9, 2207 and 25E7](T184.md) (#413).
+- [T185 A new game's staff table: 01EF:3CB1 and 3B5C](T185.md) (#415).
