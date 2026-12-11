@@ -290,3 +290,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T233 The tactics screen of a match (0AB9:966F, 232A:0144): the eight tactics' bits, the selected row, the help box and the keys, against the committed screens and sessions](T233.md) (#512).
 - [T234 The club's fixture list (0006:02CA, 1B55:3B02, 1B55:1542, 0006:075D): the weeks, the attendance or the date, the opponent, the venue, the label and the score, against the committed screens, sessions and saved games](T234.md) (#514).
 - [T235 The club HISTORY + STATS screen (06E8:1E98, 1D94, 1E05, 1D4F): the titles, the cups, the record win and defeat, the league bests and the form, the three player records raised by the squad, against the committed screens and the saved games](T235.md) (#516).
+- [T236 The line editor of the new-game prompts (232A:0C5C, 0A60, 09BF, 0BBA; 1B55:0AE5, 0006:0002): the keys, the field and the cursor, against the committed screens and the league files](T236.md) (#518).
