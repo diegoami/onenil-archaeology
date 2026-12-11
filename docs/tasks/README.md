@@ -287,3 +287,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T230 The main screen's middle panel, view 1 (1B55:2EFA, 357B, 2700, 0F3B): the club's name, country, league, place, stadium, support, squad size, cash and overdraft, against the committed screens and the saved games](T230.md) (#506).
 - [T231 The fixtures of a game week (1B55:42D7, 421A, 791E, 7826, 167D): the stored screens, the list of matches, the rows and the paging, against the committed screens and the saved games](T231.md) (#508).
 - [T232 The game configuration box (0006:10BF, 108F, 232A:0F8B): the five settings, their ticks, the selected row and the keys, against the committed screens, the committed sessions and the saved games](T232.md) (#510).
+- [T233 The tactics screen of a match (0AB9:966F, 232A:0144): the eight tactics' bits, the selected row, the help box and the keys, against the committed screens and sessions](T233.md) (#512).
