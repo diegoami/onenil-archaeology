@@ -1,8 +1,8 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 215, uncited 353
+; game routines (not runtime/library): anchored 103, cited 220, uncited 348
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
-0006:07A1	1	0006:1B52	unknown	unknown	0	uncited
+0006:07A1	1	0006:1B52	unknown	unknown	0	cited
 0006:0F7B	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	cited
 0006:10BF	1	0006:1B52	season	callers: 0006:1B52	0	cited
 0006:1197	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	cited
@@ -36,11 +36,11 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0006:0112	2	0006:07A1	unknown	unknown	0	uncited
 0006:0149	2	0006:07A1	career	anchor	0	anchored
 0006:01D0	2	0006:07A1	career	anchor	0	anchored
-0006:02CA	2	0006:07A1	unknown	unknown	0	uncited
+0006:02CA	2	0006:07A1	unknown	unknown	0	cited
 0006:060F	2	0006:07A1	unknown	unknown	0	cited
 0006:0645	2	0006:07A1	unknown	unknown	0	uncited
 0006:0685	2	0006:07A1	unknown	unknown	0	uncited
-0006:075D	2	0006:07A1	unknown	unknown	0	uncited
+0006:075D	2	0006:07A1	unknown	unknown	0	cited
 0006:0C1E	2	0006:0F7B	season	callers: 0006:0F7B	0	cited
 0006:108F	2	0006:10BF	season	callers: 0006:10BF	0	cited
 0006:14E2	2	0006:1A67	season	anchor	0	anchored
@@ -66,7 +66,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 01EF:3DD9	2	01EF:3EE3	competitions	callers: 01EF:3EE3	0	cited
 01EF:467A	2	01EF:4743	unknown	unknown	0	cited
 01EF:487C	2	01EF:48DB	unknown	unknown	0	cited
-01EF:49EE	2	0006:07A1	unknown	unknown	0	uncited
+01EF:49EE	2	0006:07A1	unknown	unknown	0	cited
 01EF:4A8F	2	01EF:4D08	competitions	anchor	0	anchored
 01EF:4ACD	2	01EF:4D08	competitions	anchor	0	anchored
 06E8:0000	2	01EF:3EE3	unknown	unknown	0	cited
@@ -274,7 +274,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:3673	3	1B55:36B5	finance	callers: 1B55:2B43 1B55:2DB9 1B55:36B5 1B55:3875	0	uncited
 1B55:3714	3	1B55:378A	finance	callers: 1B55:378A	0	uncited
 1B55:3875	3	0AB9:A0A4	finance	anchor	0	anchored
-1B55:3B02	3	0006:02CA	unknown	unknown	0	uncited
+1B55:3B02	3	0006:02CA	unknown	unknown	0	cited
 1B55:3B99	3	06E8:1384	unknown	unknown	0	cited
 1B55:3D6D	3	01EF:4A8F	competitions	anchor	0	anchored
 1B55:4019	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
