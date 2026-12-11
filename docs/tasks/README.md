@@ -278,3 +278,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T221 The staff browser screens (01EF:3524, 3377, 2FF3, 3332, 3352): the stored screen, the list, the panel, the footer and the message bars, against the committed screens](T221.md) (#488).
 - [T222 The LEAGUE RESULTS screen (01EF:3EE3, 3DD9): the stored screen, the label, the matches and the double round robin, against the committed screens](T222.md) (#490).
 - [T223 The TRANSFER NEWS screen (06E8:346F, 3576, 3A1D): the stored screen, the lines of the week's computer transfers and the dialogs drawn over it, against the committed screens](T223.md) (#492).
+- [T224 The MANAGER OF THE MONTH award (1B55:7164, 7090, 4A8F; 01EF:4EC5): the weeks, the winner of each league, his reward and the box, against the committed screens](T224.md) (#494).
