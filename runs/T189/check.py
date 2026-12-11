@@ -132,11 +132,22 @@ def listing_errors():
 def ds_bytes():
     out = {}
     for f in sorted((ROOT / 'static/1-0-exe/data').glob('ds_2864_0*.hex')):
+        prev = None                                 # the last row read: (its address, its bytes); a line '*' repeats it until the next row
+        repeat = False
         for line in f.read_text().splitlines():
             m = re.match(r'^([0-9A-F]{4})  ((?:[0-9A-F]{2} )+)', line)
-            if m and not line.startswith(';'):
-                for i, b in enumerate(m.group(2).split()):
-                    out[int(m.group(1), 16) + i] = int(b, 16)
+            if line == '*' and prev is not None:
+                repeat = True
+            elif m and not line.startswith(';'):
+                at = int(m.group(1), 16)
+                row = [int(b, 16) for b in m.group(2).split()]
+                if repeat:
+                    for a in range(prev[0] + len(prev[1]), at):
+                        out[a] = prev[1][(a - prev[0]) % len(prev[1])]
+                    repeat = False
+                for i, b in enumerate(row):
+                    out[at + i] = b
+                prev = (at, row)
     return out
 
 

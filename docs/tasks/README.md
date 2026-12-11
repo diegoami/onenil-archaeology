@@ -294,3 +294,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T237 The starting-season list of a new game (1B55:05D8, 0541, 04BB, 050B, 00C1, 013C; 232A:0FD7, 0FB6): the files, the rows, the keys and the choice, against the committed screens and the league files](T237.md) (#520).
 - [T238 The number-of-players prompt of a new game (1B55:0BA1, 232A:0F8B, 0EC4, 0E60; the box DS:7B96): the screen, the keys and the stored count, against the committed screens and sessions](T238.md) (#522).
 - [T239 The opening question of the game (1B55:0CF2 with 232A:06E5, 0555, 0795, 0098; the title DS:6AE8): the message row, the accepted keys and the branch, against the committed screens and sessions](T239.md) (#524).
+- [T240 The manager's nationality list of a new game (0006:0AA0, 0B57; 1B55:1BB2, 1BFB, 1C99; the box DS:7076 and the names DS:9A2C): the page, the bar, the keys and the default, against the committed screens and sessions](T240.md) (#526).
