@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 194, uncited 374
+; game routines (not runtime/library): anchored 103, cited 198, uncited 370
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	uncited
@@ -173,9 +173,9 @@ routine	depth	first_caller	area	basis	draw_sites	status
 01EF:2AB4	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
 01EF:2B18	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
 01EF:2D98	3	01EF:2FF3	staff	callers: 01EF:2FF3 01EF:311D	0	cited
-01EF:2DDA	3	01EF:311D	unknown	unknown	0	uncited
-01EF:2E1C	3	01EF:311D	unknown	unknown	0	uncited
-01EF:2E68	3	01EF:311D	unknown	unknown	0	uncited
+01EF:2DDA	3	01EF:311D	unknown	unknown	0	cited
+01EF:2E1C	3	01EF:311D	unknown	unknown	0	cited
+01EF:2E68	3	01EF:311D	unknown	unknown	0	cited
 01EF:3332	3	01EF:3377	staff	callers: 01EF:3377	0	cited
 01EF:3352	3	01EF:3377	staff	callers: 01EF:3377	0	cited
 01EF:3622	3	01EF:3A66	career	callers: 01EF:3A66	0	uncited
@@ -360,7 +360,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 01EF:1EAA	4	01EF:2142	season	callers: 01EF:2142	0	uncited
 01EF:1FF2	4	01EF:2142	season	callers: 01EF:2142	0	uncited
 01EF:21F0	4	01EF:22CE	season	callers: 01EF:22CE	0	uncited
-01EF:23B9	4	01EF:38C0	unknown	unknown	0	uncited
+01EF:23B9	4	01EF:38C0	unknown	unknown	0	cited
 01EF:27E1	4	01EF:38C0	unknown	unknown	0	uncited
 01EF:368A	4	01EF:38C0	unknown	unknown	0	uncited
 01EF:3930	4	01EF:39F7	career	callers: 01EF:39F7 01EF:3A21	0	uncited

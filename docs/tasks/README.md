@@ -279,3 +279,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T222 The LEAGUE RESULTS screen (01EF:3EE3, 3DD9): the stored screen, the label, the matches and the double round robin, against the committed screens](T222.md) (#490).
 - [T223 The TRANSFER NEWS screen (06E8:346F, 3576, 3A1D): the stored screen, the lines of the week's computer transfers and the dialogs drawn over it, against the committed screens](T223.md) (#492).
 - [T224 The MANAGER OF THE MONTH award (1B55:7164, 7090, 4A8F; 01EF:4EC5): the weeks, the winner of each league, his reward and the box, against the committed screens](T224.md) (#494).
+- [T225 The staff exchange between neighbouring leagues (01EF:37A6, 36E5, 2DDA, 2E1C, 2E68, 23B9): the weeks, the attempts, the event and the order of a club's two, against the saved games](T225.md) (#496).
