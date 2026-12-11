@@ -292,3 +292,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T235 The club HISTORY + STATS screen (06E8:1E98, 1D94, 1E05, 1D4F): the titles, the cups, the record win and defeat, the league bests and the form, the three player records raised by the squad, against the committed screens and the saved games](T235.md) (#516).
 - [T236 The line editor of the new-game prompts (232A:0C5C, 0A60, 09BF, 0BBA; 1B55:0AE5, 0006:0002): the keys, the field and the cursor, against the committed screens and the league files](T236.md) (#518).
 - [T237 The starting-season list of a new game (1B55:05D8, 0541, 04BB, 050B, 00C1, 013C; 232A:0FD7, 0FB6): the files, the rows, the keys and the choice, against the committed screens and the league files](T237.md) (#520).
+- [T238 The number-of-players prompt of a new game (1B55:0BA1, 232A:0F8B, 0EC4, 0E60; the box DS:7B96): the screen, the keys and the stored count, against the committed screens and sessions](T238.md) (#522).
