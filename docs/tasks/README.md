@@ -281,3 +281,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T224 The MANAGER OF THE MONTH award (1B55:7164, 7090, 4A8F; 01EF:4EC5): the weeks, the winner of each league, his reward and the box, against the committed screens](T224.md) (#494).
 - [T225 The staff exchange between neighbouring leagues (01EF:37A6, 36E5, 2DDA, 2E1C, 2E68, 23B9): the weeks, the attempts, the event and the order of a club's two, against the saved games](T225.md) (#496).
 - [T226 What a match result does to the staff ratings of both clubs (1998:1126, 1B55:265B, 1B55:4A8F): the value gap, the margin and the clamp, against the saved games](T226.md) (#498).
+- [T227 The main screen's left panel (0006:1197, 1B55:0F95, 00C1, 142B, 1334, 40DF): the club, the manager, the money, the place, the season, the next opponent, the competition and the venue, against the committed screens and the saved games](T227.md) (#500).
