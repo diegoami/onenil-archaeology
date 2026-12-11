@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 203, uncited 365
+; game routines (not runtime/library): anchored 103, cited 207, uncited 361
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	uncited
@@ -21,7 +21,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:0DE2	1	0006:1B52	save-load	anchor	0	anchored
 1B55:0E40	1	0006:1B52	save-load	anchor	0	anchored
 1B55:3108	1	0006:1B52	unknown	unknown	0	uncited
-1B55:345A	1	0006:1B52	unknown	unknown	0	uncited
+1B55:345A	1	0006:1B52	unknown	unknown	0	cited
 1B55:38EF	1	0006:1B52	finance	anchor	0	anchored
 1B55:40DF	1	0006:1B52	unknown	unknown	0	cited
 1B55:42D7	1	0006:1B52	season	callers: 0006:1B52	0	uncited
@@ -108,7 +108,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:1F46	2	1B55:345A	unknown	unknown	0	uncited
 1B55:2DB9	2	1B55:38EF	finance	anchor	0	anchored
 1B55:2EFA	2	1B55:345A	unknown	unknown	0	uncited
-1B55:3323	2	0AB9:966F	unknown	unknown	0	uncited
+1B55:3323	2	0AB9:966F	unknown	unknown	0	cited
 1B55:364E	2	1B55:38EF	unknown	unknown	0	uncited
 1B55:36B5	2	01EF:4D08	finance	anchor	0	anchored
 1B55:378A	2	01EF:4D08	finance	anchor	0	anchored
@@ -252,7 +252,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:091D	3	1B55:0C3A	save-load	callers: 1B55:0C3A	0	cited
 1B55:0EA2	3	1B55:0EE3	unknown	unknown	0	uncited
 1B55:0F3B	3	01EF:2FF3	unknown	unknown	0	cited
-1B55:10AF	3	1B55:3323	unknown	unknown	0	uncited
+1B55:10AF	3	1B55:3323	unknown	unknown	0	cited
 1B55:1334	3	1B55:142B	competitions	anchor	0	anchored
 1B55:1542	3	0006:02CA	unknown	unknown	0	cited
 1B55:15CF	3	1B55:167D	unknown	unknown	0	cited
@@ -266,7 +266,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:2A7C	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
 1B55:2ACF	3	1B55:2DB9	finance	callers: 1B55:2DB9	0	uncited
 1B55:2B43	3	1B55:2DB9	finance	anchor	0	anchored
-1B55:311E	3	1B55:3323	unknown	unknown	0	uncited
+1B55:311E	3	1B55:3323	unknown	unknown	0	cited
 1B55:321F	3	1B55:3323	unknown	unknown	0	cited
 1B55:34B1	3	06E8:0AD1	unknown	unknown	0	cited
 1B55:357B	3	1B55:2EFA	unknown	unknown	0	uncited
