@@ -37,7 +37,8 @@ A saved game is 194,426 bytes in 28 blocks (`tools/data/save.py`). Byte 0 of the
 - T251 (F247, issue #548): the 30-record limit: with a block of thirty crafted records (`runs/T251/spec.py`, years 1996 ... 1967) and the week byte `0x39`, the first season's end (`06E8:26C3`) leaves the block with the new record first (year 1997 = season counter 2 + `DS:DCDA`, 1995) and the old records 1 ... 29 one place on; the thirtieth is gone (digests read from the emulator's memory through the far pointer `DS:DCBC`); the list shows them at positions 1, 2, 29, 30 and stops at 30. `runs/T251/run.py <save> <out>`.
 - Tools learned: `runs/T246/run.py` reads the files of the game directory at every step (`d.game_dir`, sizes, digests, change times) and can edit one on the host between two keys; `runs/T246/check.py` has a PNG reader (`pixels`, `differing_cells`) to compare two screenshots by text cell. The emulator-run records keep digests, week/season bytes and change times, never save bytes.
 - Open: the viewer's six menu routines (unread); who writes `SAVE1.1-0` at the first Escape after the new season's screens (T246 limits); the DOS layer's `0802` (number text), `0784` (drive question), `26B8:00A7` (the DOS call).
-- The next issue or PR number after #549 (T251's PR) is #550 (one counter).
+- Milestones awaiting the owner's review (each issue lists its PRs and ends with the review prompt): #550 (T180-T195: the new-season head, the computer clubs' squads and market), #551 (T196-T214: the weekly play, the statement, the scout), #552 (T215-T241: the screens and the new-game prompts), #553 (T242-T251: the seasonal save and history). #377 and #397 are reviewed (their findings #378-#386, #398-#404 are closed).
+- The next issue or PR number after #553 is #554 (one counter).
 
 ## The task loop (every task)
 
