@@ -228,11 +228,10 @@ def saves_after_the_advance(rec):
 
 GAME, SEASONAL = 'SAVE1.1-0', 'SAVE1.95'
 RUNS = ['auto0-1', 'auto0-2', 'auto1-1', 'auto1-2']       # the setting `Auto save game` (+0xF4) of the crafted game, and the number of the run
-SEASONAL_STEP, LIST_STEP, VIEWER_STEP = 'step004-y', 'step027-Return', 'step029-Return'      # `y` (the seasonal save), Return on `Seasonal history`, Return on the list (the viewer)
+FIRST_STEP, SEASONAL_STEP, LIST_STEP, VIEWER_STEP = 'step000-y', 'step004-y', 'step027-Return', 'step029-Return'      # the first key `y` (the load), `y` (the seasonal save), Return on `Seasonal history`, Return on the list (the viewer)
 ADVANCE_STEPS = ['step005-space', 'step006-space', 'step007-space', 'step008-space', 'step009-space', 'step010-Escape', 'step011-Escape', 'step012-Escape', 'step013-']
 SHOTS = ['01-history-list', '02-viewer']
 CRAFTED_WEEK, NEW_WEEK, FIRST_SEASON, NEW_SEASON = 0x39, 0, 1, 2     # F240: the week byte 0x39 is the week before the season's end; the new season's game: week 0, season 2 (F242)
-SAVE_SIZE = 194426
 
 
 def expected_events(auto, humans, manager):
@@ -240,7 +239,7 @@ def expected_events(auto, humans, manager):
     steps after it when the model says so, the viewer's own save at its Return."""
     rec = bytearray(RECORD_MIN)
     rec[HUMANS_AT], rec[MANAGER_AT], rec[AUTO_AT] = humans, manager, auto
-    out = [(GAME, None, CRAFTED_WEEK, FIRST_SEASON), (SEASONAL, SEASONAL_STEP, CRAFTED_WEEK, FIRST_SEASON)]
+    out = [(GAME, FIRST_STEP, CRAFTED_WEEK, FIRST_SEASON), (SEASONAL, SEASONAL_STEP, CRAFTED_WEEK, FIRST_SEASON)]
     if saves_after_the_advance(rec):
         out.append((GAME, ADVANCE_STEPS, NEW_WEEK, NEW_SEASON))
     out.append((GAME, VIEWER_STEP, NEW_WEEK, NEW_SEASON))
@@ -260,11 +259,10 @@ def event_errors(name, run):
         where = f'{name} write {n}'
         if e['file'] != file or (e['week'], e['season']) != (week, season) or e['auto'] != auto:
             errs.append(f'{where}: file, week, season or setting')
-        if step is None:
-            if e['step'] != 'launch' or e['at'] != 0.0 or e['sha256'] != run['crafted_save_sha256']:
-                errs.append(f'{where}: the crafted game')
-        elif (e['step'] not in step) if isinstance(step, list) else (e['step'] != step):
+        if (e['step'] not in step) if isinstance(step, list) else (e['step'] != step):
             errs.append(f'{where}: the step {e["step"]}')
+        if n == 0 and (e['at'] != 0.0 or e['sha256'] != run['crafted_save_sha256']):
+            errs.append(f'{where}: the crafted game')
     if sorted(e['at'] for e in events) != [e['at'] for e in events]:
         errs.append(f'{name}: the times')
     if len({e['sha256'] for e in events if e['file'] == GAME}) != len([e for e in events if e['file'] == GAME]):
@@ -290,7 +288,7 @@ def run_errors(rec, directory):
         errs.append('the crafted games')
     for shot in SHOTS:
         png = directory / f'{shot}.png'
-        if not png.exists() or hashlib.sha256(png.read_bytes()).hexdigest() != runs[RUNS[0]]['shots'].get(shot):
+        if not png.exists() or {hashlib.sha256(png.read_bytes()).hexdigest()} != {r['shots'].get(shot) for r in runs.values()}:
             errs.append(f'{shot}.png: digest')
     return errs
 
