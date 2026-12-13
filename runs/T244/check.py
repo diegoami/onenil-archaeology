@@ -1015,10 +1015,10 @@ def viewer_events(opens, presses):
     return events + ['keys cleared', 'close', 'load D731', 'close', 'view off']
 
 
-def loads(name):
-    """7A5D(name) copies the name into DS:D731 (7AA4 ... 7AB0) and loads the file D73E = D6EC + D731 (7AB5 ... 7AD6); it restores D6EC and D73E only (7AF2 ... 7B10), not D731. The files the viewer loads: the one 14E2 names, then the one DS:D731 names (169F ... 16A4), which is the same."""
-    first = T243.clip(name, NAME_LIMIT)
-    return [first, first]
+def loads(name, current):
+    """7A5D(name) copies the name into DS:D731 (7AA4 ... 7AB0) and loads the file D73E = D6EC + D731 (7AB5 ... 7AD6); it puts D6EC back (7AF2 ... 7AFE: 82 bytes, with DS:D731 inside it, F242) and D73E.
+    The files the viewer loads: the one 14E2 names, then the one DS:D731 names (169F ... 16A4), which is the current game's, as it was before the first load. (T244 read this wrongly: `DS:D731` was taken as not put back; T245's run showed the current game and T246 read why.)"""
+    return [T243.clip(name, NAME_LIMIT), T243.clip(current, NAME_LIMIT)]
 
 
 def season_of(lines):

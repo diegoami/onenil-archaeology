@@ -143,9 +143,9 @@ def state(**kw):
 def test_the_seasonal_save_writes_the_game_one_week_back_under_the_new_name():
     written, week, after = check.seasonal_save(state(), 1995)
     assert written == 'C:\\ONE\\SAVE1.95' and week == 0x39
-    assert after == state(part='SAVE1.95')
+    assert after == state()      # DS:D731 is inside the 82 bytes put back (F242): the game's name part stays
     written, week, after = check.seasonal_save(state(season=2, part='MANUAL.1-0'), 1995)
-    assert written == 'C:\\ONE\\MANUAL.96' and after['part'] == 'MANUAL.96' and after['file'] == 'C:\\ONE\\SAVE1.1-0'
+    assert written == 'C:\\ONE\\MANUAL.96' and after['part'] == 'MANUAL.1-0' and after['file'] == 'C:\\ONE\\SAVE1.1-0'
 
 
 def test_the_week_byte_is_put_back_as_the_constant_not_as_it_was():
@@ -158,7 +158,7 @@ def test_the_path_and_the_file_name_are_kept_by_the_save():
     st = state(path='D:\\GAMES\\ONE-NIL\\', file='D:\\GAMES\\ONE-NIL\\X.1-0')
     written, week, after = check.seasonal_save(st, 1995)
     assert written == 'D:\\GAMES\\ONE-NIL\\SAVE1.95' and after['path'] == st['path'] and after['file'] == st['file']
-    assert after['part'] == 'SAVE1.95'
+    assert after['part'] == st['part']
     long = state(path='P' * 80)
     assert check.seasonal_save(long, 1995)[0] == 'P' * 80
     assert check.seasonal_save(state(path='P' * 75), 1995)[0] == 'P' * 75 + 'SAVE1'
