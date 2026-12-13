@@ -30,9 +30,10 @@ A saved game is 194,426 bytes in 28 blocks (`tools/data/save.py`). Byte 0 of the
 ## State of the project (end of this session)
 
 - Merged: T243 (F240), T244 (F241), T245 (a run: the viewer returns to the current game), T246 (F242): **why** it returns: `DS:D731` lies inside the 82-byte path record `DS:D6EC` that `1B55:7A5D` and `1B55:7991` put back; the viewer saves the current game over its own file when it opens (`0DE2`) and loads that file when it ends; an edited run (the season byte of `SAVE1.1-0` changed on the host after the viewer opened) shows the final load reading that file. F240 item 3.9 and F241 item 6 were corrected (T243's and T244's models too).
+- T247 (F243): on a missing seasonal file (the answer `n`) the open goes `232A:1250` -> `24BC:1341` -> `10A4` (DOS 3Dh, mode 2); a failure other than `0x98` prints the red bar `ERROR: SAVE1.95 not found` (`0E82`, `066F`, attribute `0x4F`, a key), then F241's notice (a second key), and the key code left in `DS:DE88` decides the list: Escape ends it, any other key redraws it. Table of 12 DOS error texts read.
 - Tools learned: `runs/T246/run.py` reads the files of the game directory at every step (`d.game_dir`, sizes, digests, change times) and can edit one on the host between two keys; `runs/T246/check.py` has a PNG reader (`pixels`, `differing_cells`) to compare two screenshots by text cell. The emulator-run records keep digests, week/season bytes and change times, never save bytes.
-- Open: the viewer's six menu routines (unread); who writes `SAVE1.1-0` at the first Escape after the new season's screens (T246 limits); the DOS layer under the file open (`24BC:10A4` ...).
-- The next issue or PR number after #538 is #539 (one counter).
+- Open: the viewer's six menu routines (unread); who writes `SAVE1.1-0` at the first Escape after the new season's screens (T246 limits); the DOS layer's `0802` (number text), `0784` (drive question), `26B8:00A7` (the DOS call).
+- The next issue or PR number after #540 is #541 (one counter).
 
 ## The task loop (every task)
 
@@ -49,7 +50,7 @@ Rules that bite: rule 14 (no original game bytes in git: records hold digests, c
 ## Candidates, now that runs are possible
 
 1. The viewer's items (League tables, Cup results, Fixture list, Statistics, Player/team history, Squads) on the crafted game: read the six routines (`01EF:4743`, `48DB`, `1D7A`, `0006:07A1`, `0F7B`) and run them in the viewer (screenshots only after it opens).
-2. The missing seasonal file (the answer `n`): the open fails, the DOS layer's red bar `ERROR: <file> not found` waits for a key, then F241's notice.
+2. (done, T247)
 3. The history list's drawing (`DS:8324`, `0006:17DC`): layout only (the names come from game bytes).
 4. Other unwitnessed rules on crafted saves: the second history record, the 30-record limit; the writer of `SAVE1.1-0` after the new season's screens.
 5. Unread: the league loader `1B55:0730`, the rest of the DOS layer (`24BC:101C`, `0FD6`, `26B8:00A7`).
