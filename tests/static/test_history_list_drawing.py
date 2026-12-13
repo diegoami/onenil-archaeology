@@ -11,9 +11,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
-spec = importlib.util.spec_from_file_location("t250_check", ROOT / "runs/T250/check.py")
-check = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(check)
+check = sys.modules.get("t250_check")       # shared with the checkers and tests that load it (each load costs 1.8 GB)
+if check is None:
+    spec = importlib.util.spec_from_file_location("t250_check", ROOT / "runs/T250/check.py")
+    check = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check)
+    sys.modules["t250_check"] = check
 RECORD = json.loads(check.RECORD.read_text())
 RUN = check.HERE / 'run-r0001'
 SPEC = check.SPEC

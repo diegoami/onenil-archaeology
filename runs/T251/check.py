@@ -22,9 +22,15 @@ sys.dont_write_bytecode = True
 
 
 def _load(task, path=None):
-    spec = importlib.util.spec_from_file_location(f't{task}_check', path or ROOT / f'runs/T{task}/check.py')
+    """A task's checker, loaded once per process: a test run that loads T250's checker for its own tests (tests/static/test_history_list_drawing.py) shares it (each load of its chain of checkers costs 1.8 GB)."""
+    key = f't{task}_check'
+    if path is None and key in sys.modules:
+        return sys.modules[key]
+    spec = importlib.util.spec_from_file_location(key, path or ROOT / f'runs/T{task}/check.py')
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    if path is None:
+        sys.modules[key] = mod
     return mod
 
 
