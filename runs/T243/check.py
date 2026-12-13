@@ -989,10 +989,11 @@ def seasonal_name(file_name, year):
 
 
 def seasonal_save(state, base_year):
-    """1B55:7991: (the file written, the week byte in it, the state afterwards). `state` holds the week byte, the season (byte 1), DS:D731 ('part'), DS:D6EC ('path') and DS:D73E ('file')."""
+    """1B55:7991: (the file written, the week byte in it, the state afterwards). `state` holds the week byte, the season (byte 1), DS:D731 ('part'), DS:D6EC ('path') and DS:D73E ('file').
+    The 82 bytes of DS:D6EC put back at 7A30 ... 7A3C hold DS:D731 (its name part: the splitter 24BC:14EE stores it at +0x45, F242), so the name part is the one it was; only the week byte changes."""
     name = seasonal_name(state['part'], season_year(base_year, state['season']))
     written = clip(state['path'] + name, PATH_LIMIT)
-    after = dict(state, week=SEASON_END, part=name)
+    after = dict(state, week=SEASON_END)
     return written, (state['week'] - SAVED_WEEK_STEP) & 0xFF, after
 
 

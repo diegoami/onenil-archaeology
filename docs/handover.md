@@ -29,8 +29,10 @@ A saved game is 194,426 bytes in 28 blocks (`tools/data/save.py`). Byte 0 of the
 
 ## State of the project (end of this session)
 
-- Merged: T243 (F240), T244 (F241). T245 (this branch, if merged): a run of the original showing that **the seasonal history viewer returns to the current game** after two Escapes (`SEASON 1995/96`, same money, same next opponent), contradicting the static reading of F241 (`DS:D731` is not restored in the cited code). F241's limits are amended. Open: why (the viewer's six menu routines are unread; the DOS handle).
-- The next issue or PR number after #536 is #537 (one counter).
+- Merged: T243 (F240), T244 (F241), T245 (a run: the viewer returns to the current game), T246 (F242): **why** it returns: `DS:D731` lies inside the 82-byte path record `DS:D6EC` that `1B55:7A5D` and `1B55:7991` put back; the viewer saves the current game over its own file when it opens (`0DE2`) and loads that file when it ends; an edited run (the season byte of `SAVE1.1-0` changed on the host after the viewer opened) shows the final load reading that file. F240 item 3.9 and F241 item 6 were corrected (T243's and T244's models too).
+- Tools learned: `runs/T246/run.py` reads the files of the game directory at every step (`d.game_dir`, sizes, digests, change times) and can edit one on the host between two keys; `runs/T246/check.py` has a PNG reader (`pixels`, `differing_cells`) to compare two screenshots by text cell. The emulator-run records keep digests, week/season bytes and change times, never save bytes.
+- Open: the viewer's six menu routines (unread); who writes `SAVE1.1-0` at the first Escape after the new season's screens (T246 limits); the DOS layer under the file open (`24BC:10A4` ...).
+- The next issue or PR number after #538 is #539 (one counter).
 
 ## The task loop (every task)
 
@@ -46,11 +48,11 @@ Rules that bite: rule 14 (no original game bytes in git: records hold digests, c
 
 ## Candidates, now that runs are possible
 
-1. Read the viewer's six menu routines (`01EF:4743`, `48DB`, `1D7A`, `0006:07A1`, `0F7B`) and explain the return of the current game; run the viewer's items (League tables, Cup results, Fixture list, Statistics, Player/team history, Squads) on the crafted game.
-2. The history list's drawing (`DS:8324`, `0006:17DC`): the layout is witnessed by T61 r0002/r0004 and the crafted run; the names come from game bytes, so only layout and the record's fields can be checked.
-3. Answer `n` to the season-end question on a crafted save, then open the history viewer: expect `Cannot find seasonal info for this year...` (F241 item 5.2, unwitnessed).
-4. Wait through the weeks of a real season on a crafted save to witness other unwitnessed rules in the listing: the `n` branch of any question, the second history record, the 30-record limit.
-5. Unread: the path splitter `24BC:14EE`, the league loader `1B55:0730`, the DOS layer (`24BC:10A4`, `101C`, `0FD6`).
+1. The viewer's items (League tables, Cup results, Fixture list, Statistics, Player/team history, Squads) on the crafted game: read the six routines (`01EF:4743`, `48DB`, `1D7A`, `0006:07A1`, `0F7B`) and run them in the viewer (screenshots only after it opens).
+2. The missing seasonal file (the answer `n`): the open fails, the DOS layer's red bar `ERROR: <file> not found` waits for a key, then F241's notice.
+3. The history list's drawing (`DS:8324`, `0006:17DC`): layout only (the names come from game bytes).
+4. Other unwitnessed rules on crafted saves: the second history record, the 30-record limit; the writer of `SAVE1.1-0` after the new season's screens.
+5. Unread: the league loader `1B55:0730`, the rest of the DOS layer (`24BC:101C`, `0FD6`, `26B8:00A7`).
 6. A small follow-up: F239's note that the T43 `MANUAL.1-0` files might also come from a new-game save path.
 
 Do not stop for lack of an emulator: install it as above. Stop only for an owner decision, a milestone review, or a real blocker.

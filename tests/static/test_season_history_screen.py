@@ -248,17 +248,17 @@ def test_the_frame_is_the_listing():
     assert c('154A') == 'mov byte ptr es:[di + 4], al' and c('152E') == 'les di, ptr [0xd7d2]'
 
 
-def test_the_second_load_names_the_file_the_first_one_set():
-    assert check.loads('SAVE1.95') == ['SAVE1.95', 'SAVE1.95']
-    assert check.loads('ABCDEFGHIJKLM') == ['ABCDEFGHIJKL', 'ABCDEFGHIJKL']
-    assert check.loads('') == ['', '']
+def test_the_second_load_names_the_current_game_not_the_file_the_first_one_set():
+    assert check.loads('SAVE1.95', 'SAVE1.1-0') == ['SAVE1.95', 'SAVE1.1-0']
+    assert check.loads('ABCDEFGHIJKLM', 'SAVE1.1-0') == ['ABCDEFGHIJKL', 'SAVE1.1-0']
+    assert check.loads('', 'ABCDEFGHIJKLM') == ['', 'ABCDEFGHIJKL']
 
 
-def test_the_load_restores_the_paths_and_not_the_name():
+def test_the_load_restores_the_82_bytes_of_the_record_that_hold_the_name():
     c = lambda a: cited('seg_1B55_12.asm', a)
     assert c('7AAE') == 'push 0xc' and c('7AF2') == 'lea di, [bp - 0x60]' and c('7AFC') == 'push 0x52' and c('7B0E') == 'push 0x50'
     assert c('7A8C') == 'push 0x50' and c('7A9D') == 'push 0x52' and c('7ADB') == 'push 1' and c('7ADD') == 'push 0'
-    assert not [t for f, a, t in check.CITED if f == 'seg_1B55_12.asm' and '7AF2' <= a <= '7B16' and '0xd731' in t]
+    assert c('7A93') == 'mov di, 0xd6ec' and c('7AF7') == 'mov di, 0xd6ec' and c('7AA9') == 'mov di, 0xd731'      # the record DS:D6EC is moved to and from the local, 82 bytes: F242 reads DS:D731 inside it
 
 
 # ---------------------------------------------------------------- the committed sessions
