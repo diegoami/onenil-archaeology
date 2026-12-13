@@ -11,8 +11,10 @@
 Records hold the bottom row's text, the keys and digests (rule 13, 14); the screenshots are rendered screens (committed).
 """
 import argparse
+import functools
 import hashlib
 import importlib.util
+import itertools
 import json
 import re
 import struct
@@ -40,6 +42,7 @@ def _load(task, path=None):
 
 T189 = _load(189)
 LISTING = T189.listing
+DS = T189.DS
 CODE = ROOT / 'static/1-0-exe/code'
 RECORD = HERE / 'readonly-r0001.json'
 CITED = [   # (file, address, the listing's text)
@@ -190,6 +193,22 @@ CITED = [   # (file, address, the listing's text)
     ('seg_24BC_01.asm', '0826', 'call far 26C9:0B6D'),
     ('seg_24BC_01.asm', '082B', 'leave'),
     ('seg_24BC_01.asm', '082C', 'retf 4'),
+    ('seg_24BC_01.asm', '05C8', 'enter 0x152, 0'),
+    ('seg_24BC_01.asm', '05CC', 'mov bx, ss'),
+    ('seg_24BC_01.asm', '05CE', 'mov es, bx'),
+    ('seg_24BC_01.asm', '05D0', 'mov bx, ds'),
+    ('seg_24BC_01.asm', '05D2', 'cld'),
+    ('seg_24BC_01.asm', '05D3', 'lea di, [bp - 0x52]'),
+    ('seg_24BC_01.asm', '05D6', 'lds si, ptr [bp + 4]'),
+    ('seg_24BC_01.asm', '05D9', 'lodsb al, byte ptr [si]'),
+    ('seg_24BC_01.asm', '05DA', 'cmp al, 0x50'),
+    ('seg_24BC_01.asm', '05DC', 'jb 0x5e0'),
+    ('seg_24BC_01.asm', '05DE', 'mov al, 0x50'),
+    ('seg_24BC_01.asm', '05E0', 'stosb byte ptr es:[di], al'),
+    ('seg_24BC_01.asm', '05E1', 'xchg cx, ax'),
+    ('seg_24BC_01.asm', '05E2', 'xor ch, ch'),
+    ('seg_24BC_01.asm', '05E4', 'rep movsb byte ptr es:[di], byte ptr [si]'),
+    ('seg_24BC_01.asm', '05E6', 'mov ds, bx'),
     ('seg_26C9_03.asm', '190A', 'push bp'),
     ('seg_26C9_03.asm', '190B', 'mov bp, sp'),
     ('seg_26C9_03.asm', '190D', 'sub sp, 0x20'),
@@ -488,9 +507,9 @@ CITED = [   # (file, address, the listing's text)
 LINE = re.compile(r'^([0-9A-F]{4}) +((?:[0-9A-F]{2} )*) *(.*)$')
 REGISTERS = ['ax', 'bx', 'cx', 'dx', 'bp', 'si', 'di', 'ds', 'es', 'flags']    # 26B8:00C6-00DC (the loads) and 00ED-0104 (the stores): the record of `Intr`/`MsDos`
 INT_DOS, INT_AT = 0x21, 0xE2                                                   # 26B8:00AB (mov al, 0x21) and 00BE-00C1 (mov cs:[0xe2], al: the operand of the `int` at 00E1)
+DRIVE_ATTRIBUTE = 14                                                           # DS:A335 (07A8: mov al, [0xa335]; the attribute pushed for 05C8)
 MAX_TEXT = 0x50                                                                # 0E82 cuts a name and 0066F a text to 0x50 characters
 SILENT_CODES, NOT_FOUND = (0, 1), 2
-STRING_MAX = 15                                                                # 0802: push 0xf
 
 
 def raw_lines(name):
@@ -510,25 +529,28 @@ def pstr(name, addr):
 
 
 def report_table():
-    """The table of 24BC:0E82 read from the listing: for each `cmp ax, N` the string that `mov di, A` names before the next `call 0x66f` (the report's bar)."""
+    """The table of 24BC:0E82 read from the listing: up to the `lea` of the `Dos error` path, the string that `mov di, A` names before each `call 0x66f` (the report's bar) goes with the `cmp ax, N` before it."""
     code, table, want, addr = LISTING('seg_24BC_02.asm'), {}, None, None
-    for a in sorted(k for k in code if '0EBC' <= k <= '0FA7'):
+    for a in sorted(code):
         t = code[a]
+        if t == 'lea di, [bp - 0x252]':
+            break
         m = re.fullmatch(r'cmp ax, (0x[0-9a-f]+|\d+)', t)
         if m:
             want = int(m.group(1), 0)
         m = re.fullmatch(r'mov di, (0x[0-9a-f]+)', t)
-        if m and want is not None:
+        if m:
             addr = f'{int(m.group(1), 16):04X}'
-        if t == 'call 0x66f' and want is not None and addr is not None:
+        if t == 'call 0x66f':
+            assert want not in table
             table[want] = pstr('seg_24BC_02.asm', addr)
-            want = addr = None
     return table
 
 
 TABLE = {3: 'Path not found', 5: 'File access denied', 8: 'Not enough memory', 0x25: 'Write error', 0x64: 'Disk read error - read beyond end of file', 0x65: 'Disk is full',
          0x96: 'Disk is write-protected', 0x98: 'Device not ready', 0x99: 'Unknown command', 0x9C: 'Disk seek error', 0xA0: 'Device write fault', 0xA1: 'Device read fault'}
 TEXTS = {0x0D87: ' not found', 0x0E77: 'Dos error ', 0x1080: 'Drive not ready : Retry disk access'}
+OTHER_TEXTS = {('seg_232A_02.asm', '118A'): 'try again', ('seg_24BC_01.asm', '077C'): '? (Y/N)'}
 
 
 def listing_errors():
@@ -541,10 +563,13 @@ def listing_errors():
     for addr, text in TEXTS.items():
         if pstr('seg_24BC_02.asm', f'{addr:04X}') != text:
             errs.append(f'seg_24BC_02.asm {addr:04X}: {text}')
-    if pstr('seg_232A_02.asm', '118A') != 'try again':
-        errs.append('seg_232A_02.asm 118A')
+    for (name, addr), text in OTHER_TEXTS.items():
+        if pstr(name, addr) != text:
+            errs.append(f'{name} {addr}: {text}')
     if report_table() != {**TABLE, NOT_FOUND: TEXTS[0x0D87]}:
         errs.append('the report table')
+    if DS.get(0xA335) != DRIVE_ATTRIBUTE:
+        errs.append('DS:A335')
     return errs
 
 
@@ -557,12 +582,16 @@ def str_long(value, width, maxlen):
     return ' ' * (total - count) + digits[:count]
 
 
+WIDTH = int(LISTING('seg_24BC_01.asm')['080C'].split()[1], 0)           # 0802: push 0 (the width of `Str(n:0, s)`)
+STRING_MAX = int(LISTING('seg_24BC_01.asm')['0813'].split()[1], 0)      # 0802: push 0xf (the string's maximum length)
+
+
 def number_text(code):
     """24BC:0802(longint, var s): `Str(n:0, tmp)` then the string assigned to a string of 15 (0B6D)."""
-    return str_long(code, 0, STRING_MAX)[:STRING_MAX]
+    return str_long(code, WIDTH, STRING_MAX)[:STRING_MAX]
 
 
-def error_text(code, name='', report_flag=1):
+def error_text(code, name='', report_flag=True):
     """24BC:0E82(name, code) (F243): nothing when the flag DS:A3F1 is 0 (0EA2-0EA9) or for the codes 0 and 1 (0EAC-0EB9); `<name> not found` for 2 (the name cut to 0x50);
     the table's text for the listed codes; `Dos error <n>` for any other (0FA8-0FCF: `cs:0E77` and the number's text of 0802)."""
     if not report_flag or code in SILENT_CODES:
@@ -587,6 +616,11 @@ def question_row(message):
     return '■' * left + body + '■' * (80 - len(body) - left)
 
 
+def drive_row(message):
+    """24BC:0784 (0784-07C6): the message cut to 0x50, then `? (Y/N)` (`cs:077C`, 0BD2), drawn by 05C8 (cut to 0x50, centred) in the attribute `DS:A335` (14) - not the red bar's."""
+    return (message[:MAX_TEXT] + OTHER_TEXTS[('seg_24BC_01.asm', '077C')])[:MAX_TEXT]
+
+
 def drive_answer(key):
     """24BC:0784 (07C9-07F4): a key is read until it is Escape (1), `N`, `Y`, `n` or `y` (07D0-07E2); the answer is 1 when the upper-cased key is `Y` (07E8-07F3), else 0."""
     if key not in (1, 0x4E, 0x59, 0x6E, 0x79):
@@ -605,6 +639,7 @@ def retry_answer(key, flag):
 
 KEYS = [None, 'space', 'space', 'y', 'space', 'y', 'space']          # the keys of the steps: the launch (no key), then the keys pressed
 NAMES = ['00-bar-1', '01-bar-2', '02-title', '03-load-bar', '04-question', '05-retry-bar', '06-question-again']
+SCREENS = [0, 0, 1, 2, 3, 2, 3]                                       # the screen each step shows: the two start-up bars, the title, the load's bar and the retry's, the question and the question again
 CODE_DENIED = 5                                                     # DOS error 5: an open for read and write (3Dh, mode 2, F243) on a read-only drive
 
 
@@ -613,11 +648,12 @@ def expected_rows():
     return [bar, bar, question_row('Do you want to load a saved game'), bar, ask, bar, ask]
 
 
-CELL_W, CELL_H, ROW_Y = 9, 16, 24 * 16              # the screen is 720 x 400: 80 columns of 9 pixels, 25 rows of 16; the bottom row starts at y 384
+CELL_W, CELL_H, BPP = 9, 16, 3                      # the screen is 720 x 400 of 3-byte pixels: 80 columns of 9 pixels, 25 rows of 16
 
 
+@functools.lru_cache(maxsize=None)
 def png_rows(data):
-    """The pixel rows of a PNG of 8-bit colour (types 2, 3 or 6, no interlace): a list of bytes per row, and the bytes of a pixel."""
+    """The pixel rows of a PNG of 8-bit colour type 2 without interlace: a list of bytes per row (the screenshots of the emulator are of this kind)."""
     pos, idat, ihdr = 8, b'', None
     while pos < len(data):
         n, kind = struct.unpack('>I4s', data[pos:pos + 8])
@@ -627,18 +663,17 @@ def png_rows(data):
         elif kind == b'IDAT':
             idat += chunk
         pos += 12 + n
-    width, height, depth, colour, _c, _f, interlace = ihdr
-    if depth != 8 or interlace or colour not in (2, 3, 6):
+    width, height, depth, colour, _compression, _filter, interlace = ihdr
+    if (depth, colour, interlace) != (8, 2, 0):
         raise ValueError('png')
-    bpp = {2: 3, 3: 1, 6: 4}[colour]
-    raw, stride, rows, prev, at = zlib.decompress(idat), width * bpp, [], bytearray(width * bpp), 0
+    raw, stride, rows, prev, at = zlib.decompress(idat), width * BPP, [], bytearray(width * BPP), 0
     for _y in range(height):
         mode, line = raw[at], bytearray(raw[at + 1:at + 1 + stride])
         at += 1 + stride
         for x in range(stride):
-            a = line[x - bpp] if x >= bpp else 0
+            a = line[x - BPP] if x >= BPP else 0
             b = prev[x]
-            c = prev[x - bpp] if x >= bpp else 0
+            c = prev[x - BPP] if x >= BPP else 0
             if mode == 1:
                 line[x] = (line[x] + a) & 255
             elif mode == 2:
@@ -647,31 +682,31 @@ def png_rows(data):
                 line[x] = (line[x] + ((a + b) >> 1)) & 255
             elif mode == 4:
                 p = a + b - c
-                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
-                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+                distance = (abs(p - a), abs(p - b), abs(p - c))
+                line[x] = (line[x] + (a, b, c)[min(range(3), key=distance.__getitem__)]) & 255
         rows.append(bytes(line))
         prev = line
-    return rows, bpp
+    return rows
 
 
 def differing_cells(png_a, png_b):
     """The (row, column) cells whose pixels differ between two screenshots of the same size."""
-    (ra, bpp), (rb, _b) = png_rows(png_a), png_rows(png_b)
+    ra, rb = png_rows(png_a), png_rows(png_b)
     if len(ra) != len(rb) or any(len(x) != len(y) for x, y in zip(ra, rb)):
         return None
     cells = set()
     for y, (la, lb) in enumerate(zip(ra, rb)):
-        if la != lb:
-            for x in range(0, len(la), bpp):
-                if la[x:x + bpp] != lb[x:x + bpp]:
-                    cells.add((y // CELL_H, x // bpp // CELL_W))
+        for px, (u, v) in enumerate(zip(struct.iter_unpack('3B', la), struct.iter_unpack('3B', lb))):
+            if u != v:
+                cells.add((y // CELL_H, px // CELL_W))
     return cells
 
 
 def blink_cells(row):
     """The cells of the key letters `Y/N` of a question's row: they blink, so two screenshots of the same screen may differ there and nowhere else."""
-    at = row.index('(Y/N)')
-    return {(24, at + 1 + k) for k in range(3)}
+    if '(Y/N)' not in row:
+        return set()
+    return {(24, row.index('(Y/N)') + 1 + k) for k in range(3)}
 
 
 def run_errors(rec, directory):
@@ -706,15 +741,14 @@ def run_errors(rec, directory):
 
     for n, shot in enumerate(NAMES):                      # a screen of the first run and of the second: the same but for the blinking letters of a question
         cells = cells_between(('run1', shot), ('run2', shot))
-        if cells is None or not cells <= (blink_cells(rows[n]) if '(Y/N)' in rows[n] else set()):
+        if cells is None or not cells <= blink_cells(rows[n]):
             errs.append(f"{shot}: the two runs' screens differ outside the blinking letters")
-    for i, j in ((0, 1), (3, 5), (4, 6)):                 # the screens that the model says are the same
+    for i, j in itertools.combinations(range(len(NAMES)), 2):         # which steps show the same screen (SCREENS) and which do not
         cells = cells_between(('run1', NAMES[i]), ('run1', NAMES[j]))
-        if cells is None or not cells <= (blink_cells(rows[i]) if '(Y/N)' in rows[i] else set()):
-            errs.append(f'{NAMES[i]} and {NAMES[j]}: the screens should be the same')
-    for i, j in ((0, 2), (0, 3), (0, 4), (2, 3), (2, 4), (3, 4)):          # and the screens that differ
-        cells = cells_between(('run1', NAMES[i]), ('run1', NAMES[j]))
-        if cells is not None and not cells:
+        if SCREENS[i] == SCREENS[j]:
+            if cells is None or not cells <= blink_cells(rows[i]):
+                errs.append(f'{NAMES[i]} and {NAMES[j]}: the screens should be the same')
+        elif cells is not None and not cells:
             errs.append(f'{NAMES[i]} and {NAMES[j]}: the screens should differ')
     return errs
 

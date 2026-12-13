@@ -29,13 +29,13 @@ def line(name, addr):
 
 def test_the_listing_holds_every_cited_instruction_and_string():
     assert check.listing_errors() == []
-    assert len(CITED) == len(check.CITED) == 440
+    assert len(CITED) == len(check.CITED) == 456
     assert {f for f, _, _ in check.CITED} == {'seg_26B8_01.asm', 'seg_24BC_01.asm', 'seg_26C9_03.asm', 'seg_26C9_02.asm', 'seg_24BC_02.asm', 'seg_232A_01.asm', 'seg_232A_02.asm'}
 
 
 def test_a_changed_instruction_string_or_table_entry_is_refused(monkeypatch):
     cited = list(check.CITED)
-    for i in range(0, len(cited), 9):
+    for i in range(0, len(cited), 41):
         f, a, t = cited[i]
         monkeypatch.setattr(check, 'CITED', cited[:i] + [(f, a, t + ' ')] + cited[i + 1:])
         assert check.listing_errors() == [f'{f} {a}: {t} ']
@@ -44,6 +44,13 @@ def test_a_changed_instruction_string_or_table_entry_is_refused(monkeypatch):
         monkeypatch.setattr(check, 'TEXTS', {**check.TEXTS, addr: 'x'})
         assert check.listing_errors() == [f'seg_24BC_02.asm {addr:04X}: x'] + (['the report table'] if addr == 0x0D87 else [])
         monkeypatch.undo()
+    for (name, addr) in check.OTHER_TEXTS:
+        monkeypatch.setattr(check, 'OTHER_TEXTS', {**check.OTHER_TEXTS, (name, addr): 'x'})
+        assert check.listing_errors() == [f'{name} {addr}: x']
+        monkeypatch.undo()
+    monkeypatch.setitem(check.DS, 0xA335, 15)
+    assert check.listing_errors() == ['DS:A335']
+    monkeypatch.undo()
     monkeypatch.setattr(check, 'TABLE', {**check.TABLE, 5: 'Access denied'})
     assert check.listing_errors() == ['the report table']
     monkeypatch.undo()
@@ -74,7 +81,8 @@ def test_the_key_instructions_of_the_number_text_and_the_drive_question():
 
 def test_the_constants():
     assert check.REGISTERS == ['ax', 'bx', 'cx', 'dx', 'bp', 'si', 'di', 'ds', 'es', 'flags'] and (check.INT_DOS, check.INT_AT) == (0x21, 0xE2)
-    assert (check.MAX_TEXT, check.SILENT_CODES, check.NOT_FOUND, check.STRING_MAX, check.CODE_DENIED) == (0x50, (0, 1), 2, 15, 5)
+    assert (check.MAX_TEXT, check.SILENT_CODES, check.NOT_FOUND, check.STRING_MAX, check.WIDTH, check.CODE_DENIED, check.DRIVE_ATTRIBUTE) == (0x50, (0, 1), 2, 15, 0, 5, 14)
+    assert check.SCREENS == [0, 0, 1, 2, 3, 2, 3] and (check.CELL_W, check.CELL_H, check.BPP) == (9, 16, 3)
     assert len(check.TABLE) == 12 and check.report_table()[2] == ' not found' and set(check.report_table()) == set(check.TABLE) | {2}
     assert check.KEYS == [None, 'space', 'space', 'y', 'space', 'y', 'space'] and len(check.NAMES) == 7
 
@@ -118,6 +126,12 @@ def test_the_drive_question_takes_escape_n_and_y_only():
     assert all(check.drive_answer(k) is None for k in (0, 2, 0x20, 0x58, 0x5A, 0x78, 0x7A, 13, 0xFF))
 
 
+def test_the_drive_question_is_the_message_and_the_key_hint():
+    assert check.drive_row('Drive not ready : Retry disk access') == 'Drive not ready : Retry disk access? (Y/N)'
+    assert check.drive_row('x' * 100) == 'x' * 0x50 and check.drive_row('x' * 70) == 'x' * 70 + '? (Y/N)' and check.drive_row('x' * 75) == 'x' * 75 + '? (Y/'
+    assert check.drive_row('') == '? (Y/N)'
+
+
 def test_the_retry_answer():
     assert check.retry_answer('y', 1) == 'again' and check.retry_answer('y', 0) == 'again'
     assert check.retry_answer('n', 1) == 'end' and check.retry_answer('n', 0) == 0
@@ -146,19 +160,50 @@ def png_of(width, height, pixels, mode=0):
     return b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b'')
 
 
+def noise(x, y):
+    """Pixels that make every filter's predictor differ and tie."""
+    v = (x * 2654435761 + y * 40503 + (x * y) * 97) & 0xFFFFFF
+    return (v & 255, (v >> 8) & 255, (v >> 16) & 255) if (x + y) % 3 else (y * 5 % 256, y * 5 % 256, y * 5 % 256)
+
+
 @pytest.mark.parametrize('mode', [0, 1, 2, 3, 4])
 def test_the_png_reader_returns_the_pixels_of_every_filter(mode):
-    f = lambda x, y: ((x * 7 + y * 3) % 256, (x * 5) % 256, (y * 11) % 256)
-    rows, bpp = check.png_rows(png_of(20, 12, f, mode))
-    assert bpp == 3 and len(rows) == 12
-    assert all(rows[y][x * 3:x * 3 + 3] == bytes(f(x, y)) for y in range(12) for x in range(20))
+    rows = check.png_rows(png_of(40, 30, noise, mode))
+    assert len(rows) == 30 and all(len(r) == 40 * 3 for r in rows)
+    assert all(rows[y][x * 3:x * 3 + 3] == bytes(noise(x, y)) for y in range(30) for x in range(40))
+    flat = lambda x, y: (200, 100, 50)
+    rows = check.png_rows(png_of(10, 6, flat, mode))
+    assert all(rows[y][x * 3:x * 3 + 3] == bytes(flat(x, y)) for y in range(6) for x in range(10))
+
+
+@pytest.mark.parametrize('a,b,c', [(80, 110, 100), (120, 90, 100), (110, 80, 100), (90, 120, 100), (10, 200, 10), (200, 10, 10), (50, 50, 50), (0, 0, 0)])
+def test_the_paeth_predictor_breaks_ties_in_the_order_left_up_upper_left(a, b, c):
+    """A 2 x 2 image whose last pixel has the neighbours a (left), b (up) and c (upper left) of the case: the encoder's predictor is the PNG specification's."""
+    pixels = {(0, 0): (c, c, c), (1, 0): (b, b, b), (0, 1): (a, a, a), (1, 1): (5, 6, 7)}
+    rows = check.png_rows(png_of(2, 2, lambda x, y: pixels[(x, y)], 4))
+    assert rows[1][3:6] == bytes((5, 6, 7)) and rows[1][0:3] == bytes((a, a, a)) and rows[0][3:6] == bytes((b, b, b))
+
+
+def test_the_paeth_predictor_ties_are_those_of_the_specification():
+    def predictor(a, b, c):
+        p = a + b - c
+        pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+        return a if pa <= pb and pa <= pc else b if pb <= pc else c
+    assert [predictor(*t) for t in [(80, 110, 100), (120, 90, 100), (110, 80, 100), (90, 120, 100)]] == [80, 120, 80, 120]
+    for a, b, c in [(80, 110, 100), (120, 90, 100), (110, 80, 100), (90, 120, 100)]:
+        pixels = {(0, 0): (c,) * 3, (1, 0): (b,) * 3, (0, 1): (a,) * 3, (1, 1): (predictor(a, b, c),) * 3}
+        data = png_of(2, 2, lambda x, y: pixels[(x, y)], 4)
+        assert check.png_rows(data)[1][3:6] == bytes((predictor(a, b, c),) * 3)
 
 
 def test_the_png_reader_refuses_what_it_does_not_read():
-    data = bytearray(png_of(2, 2, lambda x, y: (0, 0, 0)))
-    data[24] = 16                                                           # the bit depth
-    with pytest.raises(ValueError):
-        check.png_rows(bytes(data))
+    good = png_of(2, 2, lambda x, y: (0, 0, 0))
+    assert len(check.png_rows(good)) == 2
+    for at, value in ((24, 16), (25, 6), (25, 3), (28, 1)):              # the bit depth, the colour type, the interlace
+        data = bytearray(good)
+        data[at] = value
+        with pytest.raises(ValueError, match='^png$'):
+            check.png_rows(bytes(data))
 
 
 def test_the_differing_cells_are_those_of_the_changed_pixels():
@@ -177,6 +222,7 @@ def test_the_blinking_cells_are_the_key_letters_of_the_row():
     assert check.blink_cells(row) == {(24, 44), (24, 45), (24, 46)}
     assert row[44:47] == 'Y/N'
     assert check.blink_cells(check.question_row('Do you want to load a saved game')) == {(24, 55), (24, 56), (24, 57)}
+    assert check.blink_cells('ERROR: File access denied') == set()
 
 
 # ---------------------------------------------------------------- the runs
@@ -278,7 +324,7 @@ def test_the_checker_runs(monkeypatch, capsys):
     monkeypatch.setattr(sys, 'argv', ['check.py', '--check'])
     assert check.main() == 0
     out = capsys.readouterr().out
-    assert 'listing ok: 440 cited' in out and 'run ok' in out and 'two runs' in out
+    assert 'listing ok: 456 cited' in out and 'run ok' in out and 'two runs' in out
 
 
 def test_the_checker_fails_on_a_changed_listing_or_a_wrong_record(monkeypatch, tmp_path):
