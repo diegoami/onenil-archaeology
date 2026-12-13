@@ -15,7 +15,9 @@ import hashlib
 import importlib.util
 import json
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -611,12 +613,74 @@ def expected_rows():
     return [bar, bar, question_row('Do you want to load a saved game'), bar, ask, bar, ask]
 
 
+CELL_W, CELL_H, ROW_Y = 9, 16, 24 * 16              # the screen is 720 x 400: 80 columns of 9 pixels, 25 rows of 16; the bottom row starts at y 384
+
+
+def png_rows(data):
+    """The pixel rows of a PNG of 8-bit colour (types 2, 3 or 6, no interlace): a list of bytes per row, and the bytes of a pixel."""
+    pos, idat, ihdr = 8, b'', None
+    while pos < len(data):
+        n, kind = struct.unpack('>I4s', data[pos:pos + 8])
+        chunk = data[pos + 8:pos + 8 + n]
+        if kind == b'IHDR':
+            ihdr = struct.unpack('>IIBBBBB', chunk)
+        elif kind == b'IDAT':
+            idat += chunk
+        pos += 12 + n
+    width, height, depth, colour, _c, _f, interlace = ihdr
+    if depth != 8 or interlace or colour not in (2, 3, 6):
+        raise ValueError('png')
+    bpp = {2: 3, 3: 1, 6: 4}[colour]
+    raw, stride, rows, prev, at = zlib.decompress(idat), width * bpp, [], bytearray(width * bpp), 0
+    for _y in range(height):
+        mode, line = raw[at], bytearray(raw[at + 1:at + 1 + stride])
+        at += 1 + stride
+        for x in range(stride):
+            a = line[x - bpp] if x >= bpp else 0
+            b = prev[x]
+            c = prev[x - bpp] if x >= bpp else 0
+            if mode == 1:
+                line[x] = (line[x] + a) & 255
+            elif mode == 2:
+                line[x] = (line[x] + b) & 255
+            elif mode == 3:
+                line[x] = (line[x] + ((a + b) >> 1)) & 255
+            elif mode == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append(bytes(line))
+        prev = line
+    return rows, bpp
+
+
+def differing_cells(png_a, png_b):
+    """The (row, column) cells whose pixels differ between two screenshots of the same size."""
+    (ra, bpp), (rb, _b) = png_rows(png_a), png_rows(png_b)
+    if len(ra) != len(rb) or any(len(x) != len(y) for x, y in zip(ra, rb)):
+        return None
+    cells = set()
+    for y, (la, lb) in enumerate(zip(ra, rb)):
+        if la != lb:
+            for x in range(0, len(la), bpp):
+                if la[x:x + bpp] != lb[x:x + bpp]:
+                    cells.add((y // CELL_H, x // bpp // CELL_W))
+    return cells
+
+
+def blink_cells(row):
+    """The cells of the key letters `Y/N` of a question's row: they blink, so two screenshots of the same screen may differ there and nowhere else."""
+    at = row.index('(Y/N)')
+    return {(24, at + 1 + k) for k in range(3)}
+
+
 def run_errors(rec, directory):
     errs = []
     if sorted(rec['runs']) != ['run1', 'run2']:
         return ['the runs']
     a, b = rec['runs']['run1'], rec['runs']['run2']
-    if a != b:
+    strip = lambda r: {**r, 'steps': [{k: v for k, v in s.items() if k != 'sha256'} for s in r['steps']]}
+    if strip(a) != strip(b):
         errs.append('the two runs differ')
     for name, run in rec['runs'].items():
         steps = run['steps']
@@ -626,15 +690,32 @@ def run_errors(rec, directory):
         for n, (s, row) in enumerate(zip(steps, expected_rows())):
             if s['bottom'] != row:
                 errs.append(f'{name} step {n}: the bottom row')
-        shas = [s['sha256'] for s in steps]
-        if not (shas[0] == shas[1] and shas[3] == shas[5] and shas[4] == shas[6] and len({shas[0], shas[2], shas[3], shas[4]}) == 4):
-            errs.append(f'{name}: the screens')
         if run['last_key'] != 'n' or run['ended_with_code_0'] is not True:
             errs.append(f'{name}: the end')
-    for shot, sha in zip(NAMES, [s['sha256'] for s in a['steps']]):
-        png = directory / f'{shot}.png'
-        if not png.exists() or hashlib.sha256(png.read_bytes()).hexdigest() != sha:
-            errs.append(f'{shot}.png: digest')
+    for name in ('run1', 'run2'):
+        for shot, s in zip(NAMES, rec['runs'][name]['steps']):
+            png = directory / name / f'{shot}.png'
+            if not png.exists() or hashlib.sha256(png.read_bytes()).hexdigest() != s['sha256']:
+                errs.append(f'{name}/{shot}.png: digest')
+    if errs:
+        return errs
+    rows = expected_rows()
+
+    def cells_between(x, y):
+        return differing_cells((directory / x[0] / f'{x[1]}.png').read_bytes(), (directory / y[0] / f'{y[1]}.png').read_bytes())
+
+    for n, shot in enumerate(NAMES):                      # a screen of the first run and of the second: the same but for the blinking letters of a question
+        cells = cells_between(('run1', shot), ('run2', shot))
+        if cells is None or not cells <= (blink_cells(rows[n]) if '(Y/N)' in rows[n] else set()):
+            errs.append(f"{shot}: the two runs' screens differ outside the blinking letters")
+    for i, j in ((0, 1), (3, 5), (4, 6)):                 # the screens that the model says are the same
+        cells = cells_between(('run1', NAMES[i]), ('run1', NAMES[j]))
+        if cells is None or not cells <= (blink_cells(rows[i]) if '(Y/N)' in rows[i] else set()):
+            errs.append(f'{NAMES[i]} and {NAMES[j]}: the screens should be the same')
+    for i, j in ((0, 2), (0, 3), (0, 4), (2, 3), (2, 4), (3, 4)):          # and the screens that differ
+        cells = cells_between(('run1', NAMES[i]), ('run1', NAMES[j]))
+        if cells is not None and not cells:
+            errs.append(f'{NAMES[i]} and {NAMES[j]}: the screens should differ')
     return errs
 
 
