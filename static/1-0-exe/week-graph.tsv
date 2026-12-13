@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 222, uncited 346
+; game routines (not runtime/library): anchored 103, cited 228, uncited 340
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	cited
@@ -14,13 +14,13 @@ routine	depth	first_caller	area	basis	draw_sites	status
 01EF:3524	1	0006:1B52	season	callers: 0006:1B52	0	cited
 01EF:3EE3	1	0006:1B52	competitions	anchor	0	anchored
 01EF:4743	1	0006:1B52	unknown	unknown	0	cited
-01EF:48DB	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	uncited
+01EF:48DB	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	cited
 01EF:4D08	1	0006:1B52	season	anchor	0	anchored
 0AB9:966F	1	0006:1B52	unknown	unknown	0	cited
 0AB9:CBF0	1	0006:1B52	match	anchor	0	anchored
 1B55:0DE2	1	0006:1B52	save-load	anchor	0	anchored
 1B55:0E40	1	0006:1B52	save-load	anchor	0	anchored
-1B55:3108	1	0006:1B52	unknown	unknown	0	uncited
+1B55:3108	1	0006:1B52	unknown	unknown	0	cited
 1B55:345A	1	0006:1B52	unknown	unknown	0	cited
 1B55:38EF	1	0006:1B52	finance	anchor	0	anchored
 1B55:40DF	1	0006:1B52	unknown	unknown	0	cited
@@ -49,7 +49,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 01EF:0D49	2	01EF:0EA4	transfers	anchor	0	anchored
 01EF:0DB2	2	01EF:0EA4	unknown	unknown	0	uncited
 01EF:0E7D	2	01EF:0EA4	season	callers: 01EF:0EA4	0	uncited
-01EF:0F98	2	0006:07A1	unknown	unknown	0	uncited
+01EF:0F98	2	0006:07A1	unknown	unknown	0	cited
 01EF:13BD	2	01EF:1569	transfers	callers: 01EF:1569	0	cited
 01EF:19B7	2	01EF:1D7A	squad	anchor	0	anchored
 01EF:1C5B	2	01EF:1D7A	squad	anchor	0	anchored
@@ -86,7 +86,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:ABD9	2	0AB9:CBF0	tactics	anchor	0	anchored
 0AB9:AC52	2	0AB9:CBF0	match	callers: 0AB9:C4CD 0AB9:CBF0	0	uncited
 0AB9:AC87	2	0AB9:CBF0	unknown	unknown	0	uncited
-0AB9:AD43	2	0006:07A1	unknown	unknown	0	uncited
+0AB9:AD43	2	0006:07A1	unknown	unknown	0	cited
 0AB9:B271	2	0AB9:CBF0	match	callers: 0AB9:C4CD 0AB9:CBF0	0	uncited
 0AB9:C0A3	2	0AB9:CBF0	squad	anchor	0	anchored
 0AB9:C358	2	0AB9:CBF0	match	callers: 0AB9:C4CD 0AB9:CBF0	0	uncited
@@ -180,7 +180,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 01EF:3352	3	01EF:3377	staff	callers: 01EF:3377	0	cited
 01EF:3622	3	01EF:3A66	career	callers: 01EF:3A66	0	uncited
 01EF:36E5	3	01EF:37A6	staff	anchor	0	anchored
-01EF:38C0	3	0006:01D0	career	callers: 0006:01D0 01EF:3A66	0	uncited
+01EF:38C0	3	0006:01D0	career	callers: 0006:01D0 01EF:3A66	0	cited
 01EF:39F7	3	01EF:3A66	career	callers: 01EF:3A66	0	uncited
 01EF:3A21	3	01EF:3A66	career	callers: 01EF:3A66	0	uncited
 01EF:41EC	3	01EF:4ACD	competitions	callers: 01EF:4ACD	0	uncited
@@ -302,7 +302,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:6507	3	0AB9:C0A3	unknown	unknown	0	uncited
 1B55:6557	3	01EF:01B2	unknown	unknown	2	uncited
 1B55:67BD	3	0AB9:A0A4	unknown	unknown	0	cited
-1B55:6C6B	3	0006:01D0	career	callers: 0006:01D0 01EF:3622	0	uncited
+1B55:6C6B	3	0006:01D0	career	callers: 0006:01D0 01EF:3622	0	cited
 1B55:6E40	3	1B55:6E74	squad	callers: 1B55:6E74	0	cited
 1B55:7090	3	1B55:7164	competitions	callers: 1B55:7164	0	cited
 1B55:724A	3	0AB9:C4CD	unknown	unknown	0	cited
