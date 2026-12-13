@@ -96,4 +96,4 @@ assert 'SEASON  1995/96' in t
 before=names('before-list'); snap('before-list')
 step(['Return'],2); shot('01-history-list'); snap('list')
 step(['Return'],8,'02-viewer'); snap('viewer')
-(out/'files.json').write_text(json.dumps({'auto_save_byte':auto,'crafted_save_sha256':__import__('hashlib').sha256(save).hexdigest(),'before':before,'files':files,'events':events},indent=1)); stop.set(); d.terminate(); print('done')
+(out/'files.json').write_text(json.dumps({'auto_save_byte':auto,'humans':save[WEEK_AT + 3],'manager':save[WEEK_AT + 4],'crafted_save_sha256':__import__('hashlib').sha256(save).hexdigest(),'before':before,'files':files,'events':events},indent=1)); stop.set(); d.terminate(); print('done')

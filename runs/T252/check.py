@@ -222,3 +222,119 @@ def next_command(rec):
 
 def saves_after_the_advance(rec):
     return next_command(rec) == 'save'
+
+
+# ---------------------------------------------------------------- the runs
+
+GAME, SEASONAL = 'SAVE1.1-0', 'SAVE1.95'
+RUNS = ['auto0-1', 'auto0-2', 'auto1-1', 'auto1-2']       # the setting `Auto save game` (+0xF4) of the crafted game, and the number of the run
+SEASONAL_STEP, LIST_STEP, VIEWER_STEP = 'step004-y', 'step027-Return', 'step029-Return'      # `y` (the seasonal save), Return on `Seasonal history`, Return on the list (the viewer)
+ADVANCE_STEPS = ['step005-space', 'step006-space', 'step007-space', 'step008-space', 'step009-space', 'step010-Escape', 'step011-Escape', 'step012-Escape', 'step013-']
+SHOTS = ['01-history-list', '02-viewer']
+CRAFTED_WEEK, NEW_WEEK, FIRST_SEASON, NEW_SEASON = 0x39, 0, 1, 2     # F240: the week byte 0x39 is the week before the season's end; the new season's game: week 0, season 2 (F242)
+SAVE_SIZE = 194426
+
+
+def expected_events(auto, humans, manager):
+    """The writes of the two game files that the model predicts, in order: (file, step, week, season): the crafted game at the start, the seasonal save at `y` (F240), the autosave in one of the
+    steps after it when the model says so, the viewer's own save at its Return."""
+    rec = bytearray(RECORD_MIN)
+    rec[HUMANS_AT], rec[MANAGER_AT], rec[AUTO_AT] = humans, manager, auto
+    out = [(GAME, None, CRAFTED_WEEK, FIRST_SEASON), (SEASONAL, SEASONAL_STEP, CRAFTED_WEEK, FIRST_SEASON)]
+    if saves_after_the_advance(rec):
+        out.append((GAME, ADVANCE_STEPS, NEW_WEEK, NEW_SEASON))
+    out.append((GAME, VIEWER_STEP, NEW_WEEK, NEW_SEASON))
+    return out
+
+
+def event_errors(name, run):
+    errs = []
+    auto = run['auto_save_byte']
+    if name != f'auto{auto}-{name[-1]}' or auto not in (0, 1):
+        errs.append(f'{name}: the setting')
+    events = run['events']
+    want = expected_events(auto, run['humans'], run['manager'])
+    if len(events) != len(want):
+        return errs + [f'{name}: {len(events)} writes, the model says {len(want)}']
+    for n, (e, (file, step, week, season)) in enumerate(zip(events, want)):
+        where = f'{name} write {n}'
+        if e['file'] != file or (e['week'], e['season']) != (week, season) or e['auto'] != auto:
+            errs.append(f'{where}: file, week, season or setting')
+        if step is None:
+            if e['step'] != 'launch' or e['at'] != 0.0 or e['sha256'] != run['crafted_save_sha256']:
+                errs.append(f'{where}: the crafted game')
+        elif (e['step'] not in step) if isinstance(step, list) else (e['step'] != step):
+            errs.append(f'{where}: the step {e["step"]}')
+    if sorted(e['at'] for e in events) != [e['at'] for e in events]:
+        errs.append(f'{name}: the times')
+    if len({e['sha256'] for e in events if e['file'] == GAME}) != len([e for e in events if e['file'] == GAME]):
+        errs.append(f'{name}: two writes of the game are the same game')
+    return errs
+
+
+def run_errors(rec, directory):
+    errs = []
+    if sorted(rec['runs']) != sorted(RUNS):
+        return ['the runs']
+    for name in RUNS:
+        errs += event_errors(name, rec['runs'][name])
+    runs = rec['runs']
+    for v in (0, 1):
+        a, b = runs[f'auto{v}-1'], runs[f'auto{v}-2']
+        strip = lambda r: [{k: x for k, x in e.items() if k != 'at'} for e in r['events']]
+        if strip(a) != strip(b) or a['shots'] != b['shots'] or a['names'] != b['names'] or a['crafted_save_sha256'] != b['crafted_save_sha256']:
+            errs.append(f'auto{v}: the two runs differ')
+    if len({json.dumps(r['shots'], sort_keys=True) for r in runs.values()}) != 1:
+        errs.append('the screens differ between the settings')
+    if len({r['crafted_save_sha256'] for r in runs.values()}) != 2 or runs['auto0-1']['crafted_save_sha256'] == runs['auto1-1']['crafted_save_sha256']:
+        errs.append('the crafted games')
+    for shot in SHOTS:
+        png = directory / f'{shot}.png'
+        if not png.exists() or hashlib.sha256(png.read_bytes()).hexdigest() != runs[RUNS[0]]['shots'].get(shot):
+            errs.append(f'{shot}.png: digest')
+    return errs
+
+
+def make_record(directories):
+    dirs = {Path(d).name: Path(d) for d in directories}
+    if sorted(dirs) != sorted(RUNS):
+        raise SystemExit('the runs are ' + ', '.join(RUNS))
+    runs = {}
+    for name, d in dirs.items():
+        f = json.loads((d / 'files.json').read_text())
+        runs[name] = {'auto_save_byte': f['auto_save_byte'], 'humans': f['humans'], 'manager': f['manager'], 'crafted_save_sha256': f['crafted_save_sha256'], 'names': f['before'],
+                      'events': f['events'], 'steps': list(f['files']),
+                      'shots': {s: hashlib.sha256((d / f'{s}.png').read_bytes()).hexdigest() for s in SHOTS}}
+    return {'task': 'T252', 'runs': runs}
+
+
+def record_errors(rec, directory=HERE / 'run-r0001'):
+    if rec.get('task') != 'T252':
+        return ['task']
+    return run_errors(rec, directory)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--record', nargs=4, metavar='DIR')
+    a = ap.parse_args()
+    errs = listing_errors()
+    if errs:
+        raise SystemExit('T252 FAILED (listing):\n  ' + '\n  '.join(errs))
+    print(f'T252 listing ok: {len(CITED)} cited instructions')
+    if a.record:
+        if RECORD.exists():
+            raise SystemExit(f'{RECORD.name} exists: records are immutable (rule 13)')
+        RECORD.write_text(json.dumps(make_record(a.record), indent=1, sort_keys=True) + '\n')
+        print(f'wrote {RECORD.relative_to(ROOT)}')
+    if RECORD.exists():
+        errs = record_errors(json.loads(RECORD.read_text()))
+        if errs:
+            raise SystemExit('T252 FAILED:\n  ' + '\n  '.join(errs[:40]))
+        print('T252 run ok: with the setting 1 the game file is written by the advance, with 0 only by the viewer; four runs')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
