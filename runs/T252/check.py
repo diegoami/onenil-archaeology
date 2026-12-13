@@ -36,9 +36,9 @@ def _load(task, path=None):
     return mod
 
 
-T244 = _load(244)
-LISTING = T244.T216.T189.listing
-DS = T244.DS
+T189 = _load(189)
+LISTING = T189.listing
+DS = T189.DS
 RECORD = HERE / 'autosave-r0001.json'
 CITED = [   # (file, address, the listing's text)
     ('seg_0006_03.asm', '1B52', 'enter 0x106, 0'),
