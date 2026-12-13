@@ -1,0 +1,38 @@
+{
+ "crafted_save": {
+  "sha256": "867648962cc4c1ff3c4a294fb25bb1d054d087763af08c165b6a31c617f275c4",
+  "value": 57,
+  "week_byte_offset": 144042
+ },
+ "emulator": "DOSBox-X 2024.03.01 under Xvfb, runtime/driver/driver.py; produced by runs/T245/run.py",
+ "observed": [
+  "PLAY NEXT GAME on the crafted save, then two keys: the question `Do you want to save the full seasonal information? (Y/N)` (a manual session on the same save, decoded text); `y` and the summaries lead to the main menu `SEASON 1995/96`, money 452,730, next opponent Aston Villa",
+  "01-history-list: Return on `Seasonal history` gives the list, `YEAR : 1994/95`, the first record of the season just ended",
+  "02-viewer: Return on the list gives the main screen of the seasonal game (`SEASON 1994/95`, money 452,730) with the viewer menu of 7 items: League tables, Cup results, Fixture list, Statistics, Player/team history, Squads, CONTINUE (footer `INS-Change information`, `Esc-exit`)",
+  "03-after-escape-1: the first Escape of the viewer gives the list again, pixel for pixel as 01",
+  "04-after-escape-2: the second Escape gives the main menu of the CURRENT game: `SEASON 1995/96`, money 452,730, next opponent Aston Villa, cursor on `Seasonal history`",
+  "DS:D731 read before the list: `SAVE1.1-0`, DS:D73E `C:\\\\SAVE1.1-0`, DS:D6EC `C:\\\\`",
+  "The driver reads screens through an emulator savestate; once the viewer has been opened DOSBox-X aborts (exit code -6) at the next savestate, in the viewer or after leaving it: 4 of 4 runs. Screens after the viewer are therefore screenshots only"
+ ],
+ "run": "run-r0001",
+ "shots": {
+  "01-history-list.png": {
+   "bytes": 10281,
+   "sha256": "0cdc5dc981a6597782ffbfec097652deabc025fb5bcf1d94b4e9a490b46e71c8"
+  },
+  "02-viewer.png": {
+   "bytes": 11754,
+   "sha256": "a52269841180ee2279808a320cee819281a5504216b516aaffdcae142307ff30"
+  },
+  "03-after-escape-1.png": {
+   "bytes": 10281,
+   "sha256": "0cdc5dc981a6597782ffbfec097652deabc025fb5bcf1d94b4e9a490b46e71c8"
+  },
+  "04-after-escape-2.png": {
+   "bytes": 15558,
+   "sha256": "da5f20f111b205f2cbae198e293c52c8d9f86c2cdd5960d66cbd4f02973c5e1a"
+  }
+ },
+ "source_save_sha256": "6ef61bcf78af17a78cbbdc50b68839be169552464b4f2ee9eec5ea9b3740bc36",
+ "task": "T245"
+}
