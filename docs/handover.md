@@ -38,7 +38,7 @@ A saved game is 194,426 bytes in 28 blocks (`tools/data/save.py`). Byte 0 of the
 - Tools learned: `runs/T246/run.py` reads the files of the game directory at every step (`d.game_dir`, sizes, digests, change times) and can edit one on the host between two keys; `runs/T246/check.py` has a PNG reader (`pixels`, `differing_cells`) to compare two screenshots by text cell. The emulator-run records keep digests, week/season bytes and change times, never save bytes.
 - Open: the viewer's six menu routines (unread); who writes `SAVE1.1-0` at the first Escape after the new season's screens (T246 limits); the DOS layer's `0802` (number text), `0784` (drive question), `26B8:00A7` (the DOS call).
 - Milestones awaiting the owner's review (each issue lists its PRs and ends with the review prompt): #550 (T180-T195: the new-season head, the computer clubs' squads and market), #551 (T196-T214: the weekly play, the statement, the scout), #552 (T215-T241: the screens and the new-game prompts), #553 (T242-T251: the seasonal save and history). #377 and #397 are reviewed (their findings #378-#386, #398-#404 are closed).
-- The next issue or PR number after #553 is #554 (one counter).
+- The next issue or PR number after #554 (the docs PR that names the milestones) is #555 (one counter).
 
 ## The task loop (every task)
 
