@@ -29,8 +29,8 @@ def line(name, addr):
 
 def test_the_listing_holds_every_cited_instruction_and_string():
     assert check.listing_errors() == []
-    assert len(CITED) == len(check.CITED) == 456
-    assert {f for f, _, _ in check.CITED} == {'seg_26B8_01.asm', 'seg_24BC_01.asm', 'seg_26C9_03.asm', 'seg_26C9_02.asm', 'seg_24BC_02.asm', 'seg_232A_01.asm', 'seg_232A_02.asm'}
+    assert len(CITED) == len(check.CITED) == 594
+    assert {f for f, _, _ in check.CITED} == {'seg_0000_01.asm', 'seg_26B8_01.asm', 'seg_24BC_01.asm', 'seg_24BC_03.asm', 'seg_26C9_03.asm', 'seg_26C9_02.asm', 'seg_24BC_02.asm', 'seg_232A_01.asm', 'seg_232A_02.asm'}
 
 
 def test_a_changed_instruction_string_or_table_entry_is_refused(monkeypatch):
@@ -324,7 +324,7 @@ def test_the_checker_runs(monkeypatch, capsys):
     monkeypatch.setattr(sys, 'argv', ['check.py', '--check'])
     assert check.main() == 0
     out = capsys.readouterr().out
-    assert 'listing ok: 456 cited' in out and 'run ok' in out and 'two runs' in out
+    assert 'listing ok: 594 cited' in out and 'run ok' in out and 'two runs' in out
 
 
 def test_the_checker_fails_on_a_changed_listing_or_a_wrong_record(monkeypatch, tmp_path):

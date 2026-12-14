@@ -33,7 +33,7 @@ def week_state(humans=1, manager=1, auto=1):
 
 def test_the_listing_holds_every_cited_instruction():
     assert check.listing_errors() == []
-    assert len(CITED) == len(check.CITED) == 128
+    assert len(CITED) == len(check.CITED) == 182
     assert {f for f, _, _ in check.CITED} == {'seg_0006_03.asm', 'seg_232A_01.asm', 'seg_24BC_02.asm', 'seg_1B55_02.asm', 'seg_01EF_07.asm', 'seg_24BC_01.asm'}
 
 
@@ -50,6 +50,8 @@ def test_a_changed_instruction_or_the_menu_row_is_refused(monkeypatch):
 
 def test_the_key_instructions_of_the_chain():
     assert line('seg_0006_03.asm', '1D17') == 'call far 01EF:4D08' and line('seg_01EF_07.asm', '4D08') == 'enter 8, 0'                     # the week advance
+    assert line('seg_01EF_07.asm', '4D1E') == 'mov byte ptr es:[di + 4], 1' and line('seg_01EF_07.asm', '4EFB') == 'mov byte ptr es:[di + 4], 1' and line('seg_01EF_07.asm', '4F80') == 'retf'
+    assert line('seg_01EF_07.asm', '4E78') == 'cmp byte ptr es:[di], 0x3a' and line('seg_01EF_07.asm', '4EAA') == 'call 0x2cd1' and line('seg_01EF_07.asm', '4E8C') == 'call far 1B55:7991'
     assert line('seg_0006_03.asm', '1D20') == 'cmp byte ptr es:[di + 0xf4], 0' and line('seg_0006_03.asm', '1D26') == 'je 0x1d2f'     # the setting
     assert line('seg_0006_03.asm', '1D28') == 'push -0x31' and line('seg_0006_03.asm', '1D2A') == 'call far 232A:0783'              # 0xCF queued
     assert line('seg_0006_03.asm', '1D09') == 'cmp byte ptr es:[di + 3], 1' and line('seg_0006_03.asm', '1D10') == 'cmp byte ptr es:[di + 4], 2'
@@ -64,7 +66,7 @@ def test_the_key_instructions_of_the_chain():
 
 
 def test_the_constants():
-    assert (check.HUMANS_AT, check.MANAGER_AT, check.AUTO_AT) == (3, 4, 0xF4)
+    assert (check.HUMANS_AT, check.MANAGER_AT, check.AUTO_AT, check.FIRST_MANAGER) == (3, 4, 0xF4, 1)
     assert (check.ROW_PLAY, check.KEY_RETURN, check.KEY_SAVE, check.KEY_QUIT, check.QUEUE_MAX) == (1, 2, 0xCF, 0xD2, 10)
     assert check.RECORD_MIN == 0xF5 and (check.GAME, check.SEASONAL) == ('SAVE1.1-0', 'SAVE1.95')
     assert (check.CRAFTED_WEEK, check.NEW_WEEK, check.FIRST_SEASON, check.NEW_SEASON) == (0x39, 0, 1, 2)
@@ -84,10 +86,29 @@ def test_one_human_advances_and_queues_the_save_key_with_the_setting_on():
 def test_two_humans_advance_after_the_second_manager_and_otherwise_pass_the_turn():
     assert check.play_next_game(week_state(2, 1, 1)) == {'advance': False, 'manager': 2, 'queue': []}
     assert check.play_next_game(week_state(2, 1, 0)) == {'advance': False, 'manager': 2, 'queue': []}
-    assert check.play_next_game(week_state(2, 2, 1)) == {'advance': True, 'manager': 2, 'queue': [0xCF]}
-    assert check.play_next_game(week_state(2, 2, 0)) == {'advance': True, 'manager': 2, 'queue': []}
+    assert check.play_next_game(week_state(2, 2, 1)) == {'advance': True, 'manager': 1, 'queue': [0xCF]}        # the advance sets the manager byte to 1 (4D1E, 4EFB)
+    assert check.play_next_game(week_state(2, 2, 0)) == {'advance': True, 'manager': 1, 'queue': []}
+    assert check.play_next_game(week_state(1, 2, 1))['manager'] == 1 and check.play_next_game(week_state(3, 2, 1))['manager'] == 1
     assert check.play_next_game(week_state(2, 255, 1))['manager'] == 0                   # the byte wraps (inc byte)
     assert check.play_next_game(week_state(3, 2, 1))['advance'] is True                  # the manager byte alone decides for another count
+
+
+def test_the_save_key_joins_the_queue_that_exists_and_is_dropped_when_it_holds_ten():
+    assert check.play_next_game(week_state(1, 1, 1), [7, 8])['queue'] == [7, 8, 0xCF]
+    assert check.play_next_game(week_state(1, 1, 1), list(range(9)))['queue'] == list(range(9)) + [0xCF]
+    assert check.play_next_game(week_state(1, 1, 1), list(range(10)))['queue'] == list(range(10))
+    assert check.play_next_game(week_state(1, 1, 0), [7])['queue'] == [7]
+    assert check.play_next_game(week_state(2, 1, 1), [7])['queue'] == [7]                 # no advance: the queue as it was
+    assert check.play_next_game(week_state(1, 1, 1), (7,))['queue'] == [7, 0xCF]
+    queue = [7]
+    check.play_next_game(week_state(1, 1, 1), queue)
+    assert queue == [7]                                                                  # the argument is not edited
+
+
+def test_a_queued_key_ahead_of_the_save_key_is_read_first():
+    assert check.next_command(week_state(1, 1, 1), [0xD2]) == 'quit' and check.next_command(week_state(1, 1, 1), [7]) is None
+    assert check.next_command(week_state(1, 1, 1), [0xCF]) == 'save' and check.next_command(week_state(1, 1, 0), [0xCF]) == 'save'
+    assert check.next_command(week_state(1, 1, 0), []) is None
 
 
 def test_a_week_state_shorter_than_the_setting_is_refused():
@@ -318,7 +339,14 @@ def test_the_checker_runs(monkeypatch, capsys):
     monkeypatch.setattr(sys, 'argv', ['check.py', '--check'])
     assert check.main() == 0
     out = capsys.readouterr().out
-    assert 'listing ok: 128 cited' in out and 'run ok' in out and 'four runs' in out
+    assert 'listing ok: 182 cited' in out and 'run ok' in out and 'four runs' in out
+
+
+def test_the_checker_fails_when_the_record_is_missing(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, 'argv', ['check.py', '--check'])
+    monkeypatch.setattr(check, 'RECORD', tmp_path / 'absent.json')
+    with pytest.raises(SystemExit, match='T252 FAILED: absent.json is missing'):
+        check.main()
 
 
 def test_the_checker_fails_on_a_changed_listing_or_a_wrong_record(monkeypatch, tmp_path):
