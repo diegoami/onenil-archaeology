@@ -179,6 +179,50 @@ def test_the_two_runs_of_a_setting_must_agree():
     assert check.block_errors(mutated(BLOCKS, 'auto1-2', events=run['events'])) == []
 
 
+def with_small_block(block, count):
+    """The record in which the diff 0-2 of both runs of the setting 1 has `count` differing bytes in `block` (their digests unchanged: the pattern of differing blocks is what the digests say)."""
+    rec = copy.deepcopy(BLOCKS)
+    for name in ('auto1-1', 'auto1-2'):
+        diff = rec['runs'][name]['diffs'][0]
+        per = diff['bytes_per_block']
+        assert per[block] > 0
+        per[block] = count
+        diff['total'] = sum(per)
+        diff['changes_of_small_blocks'] = [c for c in diff['changes_of_small_blocks'] if c['block'] != block]
+        if 0 < count <= check.SMALL_BLOCK:
+            diff['changes_of_small_blocks'] += [{'block': block, 'offset': k, 'from': 1, 'to': 2} for k in range(count)]
+    return rec
+
+
+def test_a_block_with_one_differing_byte_or_with_sixty_four_has_them_listed_and_with_more_it_has_not():
+    block = check.BLOCK_NAMES.index('[DS:D7D2]')
+    for count in (1, 64, 65):
+        assert check.block_errors(with_small_block(block, count)) == [], count
+    rec = with_small_block(block, 64)
+    for name in ('auto1-1', 'auto1-2'):
+        rec['runs'][name]['diffs'][0]['changes_of_small_blocks'].pop()
+    assert 'auto1-1: the listed changes 0-2' in check.block_errors(rec)
+    rec = with_small_block(block, 65)
+    for name in ('auto1-1', 'auto1-2'):
+        rec['runs'][name]['diffs'][0]['changes_of_small_blocks'].append({'block': block, 'offset': 0, 'from': 1, 'to': 2})
+    assert 'auto1-1: the listed changes 0-2' in check.block_errors(rec)
+
+
+def test_zero_unstable_reads_are_accepted():
+    assert check.block_errors(mutated(BLOCKS, 'auto1-1', unstable_reads=0)) == []
+    assert check.block_errors(mutated(BLOCKS, 'auto1-1', unstable_reads=1)) == []
+
+
+def test_the_changes_must_lie_in_the_human_clubs_record_to_the_byte():
+    first, last = 129 * 62, 130 * 62
+    assert (first, last) == (7998, 8060)
+    for offset, ok in ((first - 1, False), (first, True), (last - 1, True), (last, False)):
+        run = copy.deepcopy(BLOCKS['runs']['auto1-1'])
+        run['diffs'][-1]['changes_of_small_blocks'][0]['offset'] = offset
+        errs = check.claim_errors(mutated(BLOCKS, 'auto1-1', diffs=run['diffs']))
+        assert ("auto1-1: the changes are not in the human club's record" not in errs) == ok, offset
+
+
 def test_the_claims_about_the_autosave_and_the_setting_are_checked():
     run = copy.deepcopy(BLOCKS['runs']['auto1-1'])
     run['diffs'][-1]['changes_of_small_blocks'][0]['to'] = 99

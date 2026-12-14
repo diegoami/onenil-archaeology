@@ -13,6 +13,7 @@ Records hold digests, counts and decoded numbers (rule 13, 14); the screenshots 
 import argparse
 import hashlib
 import importlib.util
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -104,11 +105,9 @@ def block_errors(rec):
         for n, e in enumerate(events):
             if len(e['blocks']) != len(BLOCK_NAMES) or any(len(h) != 16 for h in e['blocks']):
                 errs.append(f'{name} write {n}: the block digests')
-        for x in range(len(events)):
-            for y in range(x + 1, len(events)):
-                same_file = events[x]['sha256'] == events[y]['sha256']
-                if same_file != (events[x]['blocks'] == events[y]['blocks']):
-                    errs.append(f'{name}: writes {x} and {y}: the file and its blocks disagree')
+        for x, y in itertools.combinations(range(len(events)), 2):
+            if (events[x]['sha256'] == events[y]['sha256']) != (events[x]['blocks'] == events[y]['blocks']):
+                errs.append(f'{name}: writes {x} and {y}: the file and its blocks disagree')
         games = [n for n, e in enumerate(events) if e['file'] == T252.GAME]
         if [(d['from'], d['to']) for d in run['diffs']] != list(zip(games, games[1:])):
             errs.append(f'{name}: the pairs of the game file')
