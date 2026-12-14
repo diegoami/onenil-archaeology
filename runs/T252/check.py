@@ -284,6 +284,7 @@ def saves_after_the_advance(rec):
 # ---------------------------------------------------------------- the runs
 
 GAME, SEASONAL = 'SAVE1.1-0', 'SAVE1.95'
+FIRST_SEEN = 1.0                                          # the crafted game is on disk when the poll starts: its first observation is within the first second (0.0 in T252's runs, 0.2 with T254's stable read)
 RUNS = ['auto0-1', 'auto0-2', 'auto1-1', 'auto1-2']       # the setting `Auto save game` (+0xF4) of the crafted game, and the number of the run
 FIRST_STEP, SEASONAL_STEP, LIST_STEP, VIEWER_STEP = 'step000-y', 'step004-y', 'step027-Return', 'step029-Return'      # the first key `y` (the load), `y` (the seasonal save), Return on `Seasonal history`, Return on the list (the viewer)
 ADVANCE_STEPS = ['step005-space', 'step006-space', 'step007-space', 'step008-space', 'step009-space', 'step010-Escape', 'step011-Escape', 'step012-Escape', 'step013-']
@@ -318,7 +319,7 @@ def event_errors(name, run):
             errs.append(f'{where}: file, week, season or setting')
         if (e['step'] not in step) if isinstance(step, list) else (e['step'] != step):
             errs.append(f'{where}: the step {e["step"]}')
-        if n == 0 and (e['at'] != 0.0 or e['sha256'] != run['crafted_save_sha256']):
+        if n == 0 and (e['at'] > FIRST_SEEN or e['sha256'] != run['crafted_save_sha256']):
             errs.append(f'{where}: the crafted game')
     if sorted(e['at'] for e in events) != [e['at'] for e in events]:
         errs.append(f'{name}: the times')

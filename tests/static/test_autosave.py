@@ -217,8 +217,11 @@ def test_the_crafted_game_is_the_first_write():
     on[0]['sha256'] = '0' * 64
     assert any('write 0: the crafted game' in e for e in errors_of(mutated('auto1-1', events=on)))
     on = copy.deepcopy(RECORD['runs']['auto1-1']['events'])
-    on[0]['at'] = 0.1
+    on[0]['at'] = 1.1
     assert any('write 0: the crafted game' in e for e in errors_of(mutated('auto1-1', events=on)))
+    on = copy.deepcopy(RECORD['runs']['auto1-1']['events'])
+    on[0]['at'] = 1.0
+    assert not any('write 0' in e for e in errors_of(mutated('auto1-1', events=on)))
     assert not any('write 1: the crafted game' in e for e in errors_of(RECORD))
 
 

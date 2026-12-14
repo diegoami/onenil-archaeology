@@ -125,17 +125,44 @@ def block_errors(rec):
         return errs
     for v in (0, 1):
         a, b = rec['runs'][f'auto{v}-1'], rec['runs'][f'auto{v}-2']
-        strip = lambda r: {**r, 'events': [{k: x for k, x in e.items() if k != 'at'} for e in r['events']]}
+        strip = lambda r: {**{k: x for k, x in r.items() if k != 'unstable_reads'}, 'events': [{k: x for k, x in e.items() if k != 'at'} for e in r['events']]}      # the clock and the count of unstable reads are of the host's
         if strip(a) != strip(b):
             errs.append(f'auto{v}: the two runs differ')
     return errs + claim_errors(rec)
 
 
+RECORD_SIZE, OWN_CLUB = 62, 130                   # the 176 club records of [DS:D7C2] are 0x3E bytes (4F6A: imul ax, [bp - 2], 0x3e); the human club of the save is club 130 (0x82)
+CHANGED = [(8002, 0, 23), (8003, 0, 10), (8004, 23, 24), (8006, 24, 25), (8008, 25, 26), (8010, 26, 27), (8012, 27, 28), (8014, 28, 33), (8016, 33, 31), (8018, 31, 0), (8019, 10, 0), (8048, 15, 14)]
+SETTING_BLOCK = '[DS:D7D2]'                        # the week-state record, which holds the byte `Auto save game`
+
+
+def differing_blocks(a, b):
+    return [BLOCK_NAMES[i] for i, (u, v) in enumerate(zip(a['blocks'], b['blocks'])) if u != v]
+
+
 def claim_errors(rec):
-    """The claims of F248 about the autosave's file against the viewer's later save (setting 1): which blocks differ and by how many bytes."""
-    on = rec['runs']['auto1-1']
-    diff = on['diffs'][-1]                                  # the autosave (write 2) against the viewer's save (write 3)
+    """What the autosave's file differs from the viewer's later save by (setting 1): 12 bytes of one block, in the human club's record (a run of words that moves one place, and a byte); and what
+    the setting changes (the same games differ by the week-state block alone)."""
     errs = []
+    runs = rec['runs']
+    for name in ('auto1-1', 'auto1-2'):
+        run = runs[name]
+        diff = run['diffs'][-1]                              # the autosave (write 2) against the viewer's save (write 3)
+        small = BLOCK_NAMES.index('[DS:D7C2]')
+        if [(d['from'], d['to']) for d in run['diffs']][-1] != (2, 3) or diff['total'] != 12 or diff['bytes_per_block'][small] != 12:
+            errs.append(f'{name}: the autosave and the viewer differ by 12 bytes of [DS:D7C2]')
+        if [(c['offset'], c['from'], c['to']) for c in diff['changes_of_small_blocks']] != CHANGED:
+            errs.append(f'{name}: the changed bytes')
+        first, last = (OWN_CLUB - 1) * RECORD_SIZE, OWN_CLUB * RECORD_SIZE
+        if not all(first <= c['offset'] < last for c in diff['changes_of_small_blocks']):
+            errs.append(f'{name}: the changes are not in the human club\'s record')
+        if differing_blocks(run['events'][2], run['events'][3]) != ['[DS:D7C2]']:
+            errs.append(f'{name}: the blocks that differ')
+    for n, (x, y) in enumerate((('auto1-1', 'auto0-1'), ('auto1-2', 'auto0-2'))):
+        on, off = runs[x]['events'], runs[y]['events']
+        for what, a, b in (('the crafted game', on[0], off[0]), ('the seasonal game', on[1], off[1]), ('the viewer\'s save', on[3], off[2])):
+            if differing_blocks(a, b) != [SETTING_BLOCK]:
+                errs.append(f'{x} and {y}: {what} differs by more than the week-state block')
     return errs
 
 
@@ -143,7 +170,12 @@ def make_blocks_record(dirs):
     named = {Path(d).name: Path(d) for d in dirs}
     if sorted(named) != sorted(RUNS):
         raise SystemExit('the runs are ' + ', '.join(RUNS))
-    return {'task': 'T254', 'kind': 'autosave-blocks', 'runs': {name: json.loads((d / 'files.json').read_text()) for name, d in named.items()}}
+    runs = {}
+    for name, d in named.items():
+        f = json.loads((d / 'files.json').read_text())
+        f['steps'] = list(f.pop('files'))                  # the tags of the steps: their file snapshots hold times that differ between runs
+        runs[name] = f
+    return {'task': 'T254', 'kind': 'autosave-blocks', 'runs': runs}
 
 
 def main():
