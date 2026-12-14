@@ -67,10 +67,12 @@ def club(tag):
     far = st.ds_bytes(0xD7C2, 4); at = int.from_bytes(far[2:4], 'little') * 16 + int.from_bytes(far[:2], 'little')
     rec = st.memory(at + 129 * 62, 62)
     words = [int.from_bytes(rec[2 * k:2 * k + 2], 'little') for k in range(20)]
-    txt = d.screen().text().splitlines()
-    rows = [l.strip() for l in txt if l.strip()]
-    clubs[tag] = {'words': words, 'size': rec[0x32], 'rows': len(rows), 'first': rows[0][:60] if rows else '', 'bottom': txt[-1].strip()[:70] if txt else ''}
-    print('club', tag, words[:12], rec[0x32], '|', clubs[tag]['first'], '|', clubs[tag]['bottom'], flush=True)
+    text = d.screen().text()
+    txt = text.splitlines()
+    bottom = txt[-1].strip() if txt else ''
+    clubs[tag] = {'words': words, 'size': rec[0x32], 'main_menu': bottom.startswith('INS-Change information'), 'players_screen': 'PLAYER DETAILS' in text and '-move player' in text,
+                  'player_details': 'PLAYER DETAILS' in text, 'transfer_news': 'TRANSFER' in text and 'NEWS' in text, 'press_key': 'press any key' in text or 'press a' in text}
+    print('club', tag, words[:12], rec[0x32], {k: v for k, v in clubs[tag].items() if v is True}, flush=True)
 def step(keys, wait=1, name=None):
     cur['tag'] = 'step%03d-%s' % (len(files), '+'.join(keys))
     for k in keys: d.keys(k)
