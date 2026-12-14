@@ -1,0 +1,700 @@
+{
+ "task": "T256",
+ "what": "the strings 24BC:14EE stores, run as machine code from the listing bytes",
+ "cases": [
+  {
+   "path": "SAVE1.1-0",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "SAVE1.1-0"
+   }
+  },
+  {
+   "path": "SAVE1.1-0",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "SAVE1.1-0"
+   }
+  },
+  {
+   "path": "save1.95",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "SAVE1.95"
+   }
+  },
+  {
+   "path": "save1.95",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "SAVE1.95"
+   }
+  },
+  {
+   "path": "",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "c:\\foo\\bar.dat",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\FOO\\",
+    "name": "BAR.DAT"
+   }
+  },
+  {
+   "path": "c:\\foo\\bar.dat",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\FOO\\",
+    "name": "BAR.DAT"
+   }
+  },
+  {
+   "path": "d:x",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "d:x",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "sub\\x.1-0",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\SUB\\",
+    "name": "X.1-0"
+   }
+  },
+  {
+   "path": "sub\\x.1-0",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\SUB\\",
+    "name": "X.1-0"
+   }
+  },
+  {
+   "path": "\\x",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "\\x",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "..\\x",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\..\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "..\\x",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\..\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "a\\b\\\\c",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\A\\",
+    "name": "C"
+   }
+  },
+  {
+   "path": "a\\b\\\\c",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\A\\",
+    "name": "C"
+   }
+  },
+  {
+   "path": "\\\\z",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\",
+    "name": "Z"
+   }
+  },
+  {
+   "path": "\\\\z",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\",
+    "name": "Z"
+   }
+  },
+  {
+   "path": "x/y",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "XY"
+   }
+  },
+  {
+   "path": "x/y",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "XY"
+   }
+  },
+  {
+   "path": "a b.c",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "AB.C"
+   }
+  },
+  {
+   "path": "a b.c",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "AB.C"
+   }
+  },
+  {
+   "path": "a:b",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "A:\\",
+    "name": "B"
+   }
+  },
+  {
+   "path": "a:b",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "A:\\",
+    "name": "B"
+   }
+  },
+  {
+   "path": "*di?r\\x",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\DIR\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "*di?r\\x",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\DIR\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "dir\\*.?",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\DIR\\",
+    "name": "*.?"
+   }
+  },
+  {
+   "path": "dir\\*.?",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\DIR\\",
+    "name": "*.?"
+   }
+  },
+  {
+   "path": "*",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "*",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": ".exe",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "*.EXE"
+   }
+  },
+  {
+   "path": ".exe",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "*.EXE"
+   }
+  },
+  {
+   "path": "name.",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "NAME.*"
+   }
+  },
+  {
+   "path": "name.",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "NAME.*"
+   }
+  },
+  {
+   "path": ".",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": ".",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "abcdefghij",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "ABCDEFGH"
+   }
+  },
+  {
+   "path": "abcdefghij",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "ABCDEFGH"
+   }
+  },
+  {
+   "path": "abcdefghijk.lmnop",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "ABCDEFGH.LMN"
+   }
+  },
+  {
+   "path": "abcdefghijk.lmnop",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "ABCDEFGH.LMN"
+   }
+  },
+  {
+   "path": "a.bcdef",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "A.BCDEF"
+   }
+  },
+  {
+   "path": "a.bcdef",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "A.BCDEF"
+   }
+  },
+  {
+   "path": "a.bcdefghijklmn",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "A.BCDEFGHIJK"
+   }
+  },
+  {
+   "path": "a.bcdefghijklmn",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "A.BCDEFGHIJK"
+   }
+  },
+  {
+   "path": "abcdefghi.jkl",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "ABCDEFGH.JKL"
+   }
+  },
+  {
+   "path": "abcdefghi.jkl",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\GAMES\\ONE\\NIL\\",
+    "name": "ABCDEFGH.JKL"
+   }
+  },
+  {
+   "path": "ababq\\\\\\ababqab\\qxabxqxababab\\\\c:qabq\\\\\\qx\\\\\\\\c:\\\\x\\\\abc:\\\\abc:abqxqab\\abc:c:ab",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ABCABQXQAB",
+    "name": "ABCCAB"
+   }
+  },
+  {
+   "path": "ababq\\\\\\ababqab\\qxabxqxababab\\\\c:qabq\\\\\\qx\\\\\\\\c:\\\\x\\\\abc:\\\\abc:abqxqab\\abc:c:ab",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\ABC",
+    "name": "ABCCAB"
+   }
+  },
+  {
+   "path": "\\\\\\\\\\\\\\\\\\c:\\\\\\\\x\\\\\\\\abxx\\abc:c:c:qqab\\c:abababxc:ab\\\\\\xq\\\\\\\\\\ab\\c:\\\\abab\\\\c:\\\\\\\\q",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\AB\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "\\\\\\\\\\\\\\\\\\c:\\\\\\\\x\\\\\\\\abxx\\abc:c:c:qqab\\c:abababxc:ab\\\\\\xq\\\\\\\\\\ab\\c:\\\\abab\\\\c:\\\\\\\\q",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\AB\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "x:::c:c:\\\\\\\\::::::xababq\\x\\\\xabab\\\\::ab\\c:\\\\::ab\\\\xc:\\\\q\\c:c:\\\\c:ab\\\\\\qc:ababx\\\\",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "X:\\XABABQ\\AB\\QCABABX\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "x:::c:c:\\\\\\\\::::::xababq\\x\\\\xabab\\\\::ab\\c:\\\\::ab\\\\xc:\\\\q\\c:c:\\\\c:ab\\\\\\qc:ababx\\\\",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "X:\\XABABQ\\AB\\QCABABX\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "::a\\\\\\",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": "never returns"
+  },
+  {
+   "path": "::a\\\\\\",
+   "cwd": "D:\\GAMES\\ONE\\NIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": "never returns"
+  },
+  {
+   "path": "save",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "DAT",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "SAVE.DAT"
+   }
+  },
+  {
+   "path": "save.",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "DAT",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "SAVE."
+   }
+  },
+  {
+   "path": "a.b",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "DAT",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "A.B"
+   }
+  },
+  {
+   "path": "",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "DAT",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "*.DAT"
+   }
+  },
+  {
+   "path": "*",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "DAT",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "*.DAT"
+   }
+  },
+  {
+   "path": "abcdefghijkl",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "DAT",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "ABCDEFGH.DAT"
+   }
+  },
+  {
+   "path": "d:x",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "D:\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "d:x",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 92,
+   "default_extension": "",
+   "result": {
+    "dir": "D:",
+    "name": "X"
+   }
+  },
+  {
+   "path": "c:x",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "X"
+   }
+  },
+  {
+   "path": "c:x",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 92,
+   "default_extension": "",
+   "result": {
+    "dir": "C:",
+    "name": "X"
+   }
+  },
+  {
+   "path": "x:",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "X:\\",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "x:",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 92,
+   "default_extension": "",
+   "result": {
+    "dir": "X:",
+    "name": "*.*"
+   }
+  },
+  {
+   "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\",
+    "name": "AAAAAAAA"
+   }
+  },
+  {
+   "path": "abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi\\abcdefghi",
+   "cwd": "C:\\ONENIL\\",
+   "stale_byte": 0,
+   "default_extension": "",
+   "result": {
+    "dir": "C:\\ONENIL\\ABCDEFGHI\\ABCDEFGHI\\ABCDEFGHI\\ABCDEFGHI\\ABCDEFGHI\\ABCDEFGH",
+    "name": "*.*"
+   }
+  }
+ ]
+}
