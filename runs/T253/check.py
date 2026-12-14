@@ -209,6 +209,43 @@ CITED = [   # (file, address, the listing's text)
     ('seg_24BC_01.asm', '05E2', 'xor ch, ch'),
     ('seg_24BC_01.asm', '05E4', 'rep movsb byte ptr es:[di], byte ptr [si]'),
     ('seg_24BC_01.asm', '05E6', 'mov ds, bx'),
+    ('seg_24BC_01.asm', '05E8', 'cmp byte ptr [0xe0de], 0'),
+    ('seg_24BC_01.asm', '05ED', 'je 0x612'),
+    ('seg_24BC_01.asm', '05EF', 'lea di, [bp - 0x152]'),
+    ('seg_24BC_01.asm', '05F3', 'push ss'),
+    ('seg_24BC_01.asm', '05F4', 'push di'),
+    ('seg_24BC_01.asm', '05F5', 'lea di, [bp - 0x52]'),
+    ('seg_24BC_01.asm', '05F8', 'push ss'),
+    ('seg_24BC_01.asm', '05F9', 'push di'),
+    ('seg_24BC_01.asm', '05FA', 'mov al, byte ptr [0xe0dc]'),
+    ('seg_24BC_01.asm', '05FD', 'push ax'),
+    ('seg_24BC_01.asm', '05FE', 'push cs'),
+    ('seg_24BC_01.asm', '05FF', 'call 0x98'),
+    ('seg_24BC_01.asm', '0602', 'mov al, byte ptr [bp + 8]'),
+    ('seg_24BC_01.asm', '0605', 'xor ah, ah'),
+    ('seg_24BC_01.asm', '0607', 'push ax'),
+    ('seg_24BC_01.asm', '0608', 'push word ptr [0xde82]'),
+    ('seg_24BC_01.asm', '060C', 'push cs'),
+    ('seg_24BC_01.asm', '060D', 'call 0x2b2'),
+    ('seg_24BC_01.asm', '0610', 'jmp 0x633'),
+    ('seg_24BC_01.asm', '0612', 'lea di, [bp - 0x152]'),
+    ('seg_24BC_01.asm', '0616', 'push ss'),
+    ('seg_24BC_01.asm', '0617', 'push di'),
+    ('seg_24BC_01.asm', '0618', 'lea di, [bp - 0x52]'),
+    ('seg_24BC_01.asm', '061B', 'push ss'),
+    ('seg_24BC_01.asm', '061C', 'push di'),
+    ('seg_24BC_01.asm', '061D', 'mov al, byte ptr [0xe0dc]'),
+    ('seg_24BC_01.asm', '0620', 'push ax'),
+    ('seg_24BC_01.asm', '0621', 'push cs'),
+    ('seg_24BC_01.asm', '0622', 'call 0xe4'),
+    ('seg_24BC_01.asm', '0625', 'mov al, byte ptr [bp + 8]'),
+    ('seg_24BC_01.asm', '0628', 'xor ah, ah'),
+    ('seg_24BC_01.asm', '062A', 'push ax'),
+    ('seg_24BC_01.asm', '062B', 'push word ptr [0xde82]'),
+    ('seg_24BC_01.asm', '062F', 'push cs'),
+    ('seg_24BC_01.asm', '0630', 'call 0x2b2'),
+    ('seg_24BC_01.asm', '0633', 'leave'),
+    ('seg_24BC_01.asm', '0634', 'ret 6'),
     ('seg_26C9_03.asm', '190A', 'push bp'),
     ('seg_26C9_03.asm', '190B', 'mov bp, sp'),
     ('seg_26C9_03.asm', '190D', 'sub sp, 0x20'),
@@ -502,6 +539,107 @@ CITED = [   # (file, address, the listing's text)
     ('seg_232A_01.asm', '0766', 'mov al, byte ptr [bp - 1]'),
     ('seg_232A_01.asm', '0769', 'leave'),
     ('seg_232A_01.asm', '076A', 'retf 4'),
+    ('seg_0000_01.asm', '000F', 'call far 232A:12C0'),
+    ('seg_232A_02.asm', '12C0', 'push bp'),
+    ('seg_232A_02.asm', '12C1', 'mov bp, sp'),
+    ('seg_232A_02.asm', '12C3', 'mov ax, word ptr [0xde1e]'),
+    ('seg_232A_02.asm', '12C6', 'mov dx, word ptr [0xde20]'),
+    ('seg_232A_02.asm', '12CA', 'mov word ptr [0xdd58], ax'),
+    ('seg_232A_02.asm', '12CD', 'mov word ptr [0xdd5a], dx'),
+    ('seg_232A_02.asm', '12D1', 'mov ax, word ptr [0xde22]'),
+    ('seg_232A_02.asm', '12D4', 'mov dx, word ptr [0xde24]'),
+    ('seg_232A_02.asm', '12D8', 'mov word ptr [0xdd5c], ax'),
+    ('seg_232A_02.asm', '12DB', 'mov word ptr [0xdd5e], dx'),
+    ('seg_232A_02.asm', '12DF', 'mov di, 0xdd60'),
+    ('seg_232A_02.asm', '12E2', 'push ds'),
+    ('seg_232A_02.asm', '12E3', 'push di'),
+    ('seg_232A_02.asm', '12E4', 'push 0xfa0'),
+    ('seg_232A_02.asm', '12E7', 'call far 24BC:1485'),
+    ('seg_232A_02.asm', '12EC', 'call 8'),
+    ('seg_232A_02.asm', '12EF', 'call 0x5e'),
+    ('seg_232A_02.asm', '12F2', 'leave'),
+    ('seg_232A_02.asm', '12F3', 'retf'),
+    ('seg_232A_02.asm', '1284', 'enter 0x52, 0'),
+    ('seg_232A_02.asm', '1288', 'mov bx, ss'),
+    ('seg_232A_02.asm', '128A', 'mov es, bx'),
+    ('seg_232A_02.asm', '128C', 'mov bx, ds'),
+    ('seg_232A_02.asm', '128E', 'cld'),
+    ('seg_232A_02.asm', '128F', 'lea di, [bp - 0x52]'),
+    ('seg_232A_02.asm', '1292', 'lds si, ptr [bp + 0xc]'),
+    ('seg_232A_02.asm', '1295', 'lodsb al, byte ptr [si]'),
+    ('seg_232A_02.asm', '1296', 'cmp al, 0x50'),
+    ('seg_232A_02.asm', '1298', 'jb 0x129c'),
+    ('seg_232A_02.asm', '129A', 'mov al, 0x50'),
+    ('seg_232A_02.asm', '129C', 'stosb byte ptr es:[di], al'),
+    ('seg_232A_02.asm', '129D', 'xchg cx, ax'),
+    ('seg_232A_02.asm', '129E', 'xor ch, ch'),
+    ('seg_232A_02.asm', '12A0', 'rep movsb byte ptr es:[di], byte ptr [si]'),
+    ('seg_232A_02.asm', '12A2', 'mov ds, bx'),
+    ('seg_232A_02.asm', '12A4', 'lea di, [bp - 0x52]'),
+    ('seg_232A_02.asm', '12A7', 'push ss'),
+    ('seg_232A_02.asm', '12A8', 'push di'),
+    ('seg_232A_02.asm', '12A9', 'les di, ptr [bp + 8]'),
+    ('seg_232A_02.asm', '12AC', 'push es'),
+    ('seg_232A_02.asm', '12AD', 'push di'),
+    ('seg_232A_02.asm', '12AE', 'push word ptr [bp + 6]'),
+    ('seg_232A_02.asm', '12B1', 'call far 24BC:1389'),
+    ('seg_232A_02.asm', '12B6', 'mov byte ptr [bp - 1], al'),
+    ('seg_232A_02.asm', '12B9', 'mov al, byte ptr [bp - 1]'),
+    ('seg_232A_02.asm', '12BC', 'leave'),
+    ('seg_232A_02.asm', '12BD', 'retf 0xa'),
+    ('seg_24BC_03.asm', '1389', 'enter 0x152, 0'),
+    ('seg_24BC_03.asm', '138D', 'mov bx, ss'),
+    ('seg_24BC_03.asm', '138F', 'mov es, bx'),
+    ('seg_24BC_03.asm', '1391', 'mov bx, ds'),
+    ('seg_24BC_03.asm', '1393', 'cld'),
+    ('seg_24BC_03.asm', '1394', 'lea di, [bp - 0x52]'),
+    ('seg_24BC_03.asm', '1397', 'lds si, ptr [bp + 0xc]'),
+    ('seg_24BC_03.asm', '139A', 'lodsb al, byte ptr [si]'),
+    ('seg_24BC_03.asm', '139B', 'cmp al, 0x50'),
+    ('seg_24BC_03.asm', '139D', 'jb 0x13a1'),
+    ('seg_24BC_03.asm', '139F', 'mov al, 0x50'),
+    ('seg_24BC_03.asm', '13A1', 'stosb byte ptr es:[di], al'),
+    ('seg_24BC_03.asm', '13A2', 'xchg cx, ax'),
+    ('seg_24BC_03.asm', '13A3', 'xor ch, ch'),
+    ('seg_24BC_03.asm', '13A5', 'rep movsb byte ptr es:[di], byte ptr [si]'),
+    ('seg_24BC_03.asm', '13A7', 'mov ds, bx'),
+    ('seg_24BC_03.asm', '13A9', 'mov byte ptr [bp - 1], 0'),
+    ('seg_24BC_03.asm', '13AD', 'lea di, [bp - 0x52]'),
+    ('seg_24BC_03.asm', '13B0', 'push ss'),
+    ('seg_24BC_03.asm', '13B1', 'push di'),
+    ('seg_24BC_03.asm', '13B2', 'push cs'),
+    ('seg_24BC_03.asm', '13B3', 'call 0x1341'),
+    ('seg_24BC_03.asm', '13B6', 'or al, al'),
+    ('seg_24BC_03.asm', '13B8', 'je 0x13f3'),
+    ('seg_24BC_03.asm', '1341', 'enter 0x52, 0'),
+    ('seg_24BC_03.asm', '1345', 'mov bx, ss'),
+    ('seg_24BC_03.asm', '1347', 'mov es, bx'),
+    ('seg_24BC_03.asm', '1349', 'mov bx, ds'),
+    ('seg_24BC_03.asm', '134B', 'cld'),
+    ('seg_24BC_03.asm', '134C', 'lea di, [bp - 0x52]'),
+    ('seg_24BC_03.asm', '134F', 'lds si, ptr [bp + 6]'),
+    ('seg_24BC_03.asm', '1352', 'lodsb al, byte ptr [si]'),
+    ('seg_24BC_03.asm', '1353', 'cmp al, 0x50'),
+    ('seg_24BC_03.asm', '1355', 'jb 0x1359'),
+    ('seg_24BC_03.asm', '1357', 'mov al, 0x50'),
+    ('seg_24BC_03.asm', '1359', 'stosb byte ptr es:[di], al'),
+    ('seg_24BC_03.asm', '135A', 'xchg cx, ax'),
+    ('seg_24BC_03.asm', '135B', 'xor ch, ch'),
+    ('seg_24BC_03.asm', '135D', 'rep movsb byte ptr es:[di], byte ptr [si]'),
+    ('seg_24BC_03.asm', '135F', 'mov ds, bx'),
+    ('seg_24BC_03.asm', '1361', 'lea di, [bp - 0x52]'),
+    ('seg_24BC_03.asm', '1364', 'push ss'),
+    ('seg_24BC_03.asm', '1365', 'push di'),
+    ('seg_24BC_03.asm', '1366', 'push 0x3d02'),
+    ('seg_24BC_03.asm', '1369', 'call 0x10a4'),
+    ('seg_24BC_03.asm', '136C', 'cmp word ptr [0xdf02], 0'),
+    ('seg_24BC_03.asm', '1371', 'mov al, 0'),
+    ('seg_24BC_03.asm', '1373', 'jne 0x1376'),
+    ('seg_24BC_03.asm', '1375', 'inc ax'),
+    ('seg_24BC_03.asm', '1376', 'mov byte ptr [bp - 1], al'),
+    ('seg_24BC_03.asm', '1379', 'mov al, byte ptr [bp - 1]'),
+    ('seg_24BC_03.asm', '137C', 'leave'),
+    ('seg_24BC_03.asm', '137D', 'retf 4'),
 ]
 
 LINE = re.compile(r'^([0-9A-F]{4}) +((?:[0-9A-F]{2} )*) *(.*)$')
@@ -550,7 +688,8 @@ def report_table():
 TABLE = {3: 'Path not found', 5: 'File access denied', 8: 'Not enough memory', 0x25: 'Write error', 0x64: 'Disk read error - read beyond end of file', 0x65: 'Disk is full',
          0x96: 'Disk is write-protected', 0x98: 'Device not ready', 0x99: 'Unknown command', 0x9C: 'Disk seek error', 0xA0: 'Device write fault', 0xA1: 'Device read fault'}
 TEXTS = {0x0D87: ' not found', 0x0E77: 'Dos error ', 0x1080: 'Drive not ready : Retry disk access'}
-OTHER_TEXTS = {('seg_232A_02.asm', '118A'): 'try again', ('seg_24BC_01.asm', '077C'): '? (Y/N)'}
+OTHER_TEXTS = {('seg_232A_02.asm', '118A'): 'try again', ('seg_24BC_01.asm', '077C'): '? (Y/N)', ('seg_232A_01.asm', '0000'): '1-0.tfn', ('seg_232A_01.asm', '0056'): '1-0.pal'}
+STARTUP_READS = ['1-0.tfn', '1-0.pal']                                          # 232A:12C0 calls the font's loader (12EC: call 8) and then the palette's (12EF: call 0x5e)
 
 
 def listing_errors():
@@ -570,7 +709,17 @@ def listing_errors():
         errs.append('the report table')
     if DS.get(0xA335) != DRIVE_ATTRIBUTE:
         errs.append('DS:A335')
+    if startup_reads() != STARTUP_READS:
+        errs.append('the start-up reads')
     return errs
+
+
+def startup_reads():
+    """The files the game reads at its start, in order (0000:000F -> 232A:12C0 -> 12EC and 12EF): the loaders `232A:0008` (the name at `cs:0000`) and `232A:005E` (`cs:0056`), each through `232A:1284`
+    (12B1: call 24BC:1389 -> 13B3: call 1341 -> 1366: push 0x3d02, DOS open for read and write)."""
+    code = LISTING('seg_232A_02.asm')
+    names = {0x0008: pstr('seg_232A_01.asm', '0000'), 0x005E: pstr('seg_232A_01.asm', '0056')}
+    return [names[int(code[a].split()[1], 0)] for a in ('12EC', '12EF')]
 
 
 def str_long(value, width, maxlen):
@@ -648,6 +797,7 @@ def expected_rows():
     return [bar, bar, question_row('Do you want to load a saved game'), bar, ask, bar, ask]
 
 
+SCREEN_SIZE = (720, 400)                             # the emulator's capture of the 80 x 25 text screen: width, height
 CELL_W, CELL_H, BPP = 9, 16, 3                      # the screen is 720 x 400 of 3-byte pixels: 80 columns of 9 pixels, 25 rows of 16
 
 
@@ -687,6 +837,11 @@ def png_rows(data):
         rows.append(bytes(line))
         prev = line
     return rows
+
+
+def png_size(data):
+    """(width, height) from the PNG's IHDR."""
+    return struct.unpack('>II', data[16:24])
 
 
 def differing_cells(png_a, png_b):
@@ -732,6 +887,10 @@ def run_errors(rec, directory):
             png = directory / name / f'{shot}.png'
             if not png.exists() or hashlib.sha256(png.read_bytes()).hexdigest() != s['sha256']:
                 errs.append(f'{name}/{shot}.png: digest')
+    for name in ('run1', 'run2'):
+        for shot in NAMES:
+            if png_size((directory / name / f'{shot}.png').read_bytes()) != SCREEN_SIZE:
+                errs.append(f'{name}/{shot}.png: the size')
     if errs:
         return errs
     rows = expected_rows()
@@ -745,10 +904,12 @@ def run_errors(rec, directory):
             errs.append(f"{shot}: the two runs' screens differ outside the blinking letters")
     for i, j in itertools.combinations(range(len(NAMES)), 2):         # which steps show the same screen (SCREENS) and which do not
         cells = cells_between(('run1', NAMES[i]), ('run1', NAMES[j]))
-        if SCREENS[i] == SCREENS[j]:
-            if cells is None or not cells <= blink_cells(rows[i]):
+        if cells is None:
+            errs.append(f'{NAMES[i]} and {NAMES[j]}: the screens cannot be compared')
+        elif SCREENS[i] == SCREENS[j]:
+            if not cells <= blink_cells(rows[i]):
                 errs.append(f'{NAMES[i]} and {NAMES[j]}: the screens should be the same')
-        elif cells is not None and not cells:
+        elif not cells:
             errs.append(f'{NAMES[i]} and {NAMES[j]}: the screens should differ')
     return errs
 
@@ -774,17 +935,18 @@ def main():
     errs = listing_errors()
     if errs:
         raise SystemExit('T253 FAILED (listing):\n  ' + '\n  '.join(errs))
-    print(f'T253 listing ok: {len(CITED)} cited instructions, {len(TEXTS) + 1} strings, the report table of {len(report_table())} entries')
+    print(f'T253 listing ok: {len(CITED)} cited instructions, {len(TEXTS) + len(OTHER_TEXTS)} strings, the report table of {len(report_table())} entries')
     if a.record:
         if RECORD.exists():
             raise SystemExit(f'{RECORD.name} exists: records are immutable (rule 13)')
         RECORD.write_text(json.dumps(make_record(*a.record), indent=1, sort_keys=True) + '\n')
         print(f'wrote {RECORD.relative_to(ROOT)}')
-    if RECORD.exists():
-        errs = record_errors(json.loads(RECORD.read_text()))
-        if errs:
-            raise SystemExit('T253 FAILED:\n  ' + '\n  '.join(errs[:40]))
-        print('T253 run ok: on a read-only drive the bars, the question and the end are the model\'s; two runs')
+    if not RECORD.exists():
+        raise SystemExit(f'T253 FAILED: {RECORD.name} is missing')
+    errs = record_errors(json.loads(RECORD.read_text()))
+    if errs:
+        raise SystemExit('T253 FAILED:\n  ' + '\n  '.join(errs[:40]))
+    print('T253 run ok: on a read-only drive the bars, the question and the end are the model\'s; two runs')
     return 0
 
 

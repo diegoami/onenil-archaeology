@@ -29,8 +29,8 @@ def line(name, addr):
 
 def test_the_listing_holds_every_cited_instruction_and_string():
     assert check.listing_errors() == []
-    assert len(CITED) == len(check.CITED) == 456
-    assert {f for f, _, _ in check.CITED} == {'seg_26B8_01.asm', 'seg_24BC_01.asm', 'seg_26C9_03.asm', 'seg_26C9_02.asm', 'seg_24BC_02.asm', 'seg_232A_01.asm', 'seg_232A_02.asm'}
+    assert len(CITED) == len(check.CITED) == 594
+    assert {f for f, _, _ in check.CITED} == {'seg_0000_01.asm', 'seg_26B8_01.asm', 'seg_24BC_01.asm', 'seg_24BC_03.asm', 'seg_26C9_03.asm', 'seg_26C9_02.asm', 'seg_24BC_02.asm', 'seg_232A_01.asm', 'seg_232A_02.asm'}
 
 
 def test_a_changed_instruction_string_or_table_entry_is_refused(monkeypatch):
@@ -119,6 +119,15 @@ def test_the_question_row_is_centred_with_the_smaller_share_on_the_left():
     assert row == '■' * 31 + ' try again? (Y/N) ' + '■' * 31 and len(row) == 80
     row = check.question_row('Do you want to load a saved game')
     assert row == '■' * 19 + ' Do you want to load a saved game? (Y/N) ' + '■' * 20 and len(row) == 80
+
+
+def test_the_game_reads_the_font_and_then_the_palette_at_its_start(monkeypatch):
+    assert check.startup_reads() == check.STARTUP_READS == ['1-0.tfn', '1-0.pal']
+    assert line('seg_0000_01.asm', '000F') == 'call far 232A:12C0' and line('seg_232A_02.asm', '12EC') == 'call 8' and line('seg_232A_02.asm', '12EF') == 'call 0x5e'
+    assert line('seg_232A_02.asm', '12B1') == 'call far 24BC:1389' and line('seg_24BC_03.asm', '13B3') == 'call 0x1341' and line('seg_24BC_03.asm', '1366') == 'push 0x3d02'
+    assert line('seg_24BC_03.asm', '1369') == 'call 0x10a4'
+    monkeypatch.setattr(check, 'STARTUP_READS', ['1-0.pal', '1-0.tfn'])
+    assert check.listing_errors() == ['the start-up reads']
 
 
 def test_the_drive_question_takes_escape_n_and_y_only():
@@ -270,6 +279,34 @@ def test_a_wrong_bottom_row_step_or_end_is_refused():
     assert 'the two runs differ' in errors_of(mutated('run2', save_sha256='0' * 64))
 
 
+def test_a_screenshot_of_another_size_is_refused_whatever_its_digest(tmp_path):
+    shutil.copytree(RUN, tmp_path / 'run')
+    d = tmp_path / 'run'
+    tiny = png_of(1, 1, lambda x, y: (0, 0, 0))
+    rec = copy.deepcopy(RECORD)
+    for run in ('run1', 'run2'):
+        for shot in ('03-load-bar', '05-retry-bar'):
+            (d / run / f'{shot}.png').write_bytes(tiny)
+            rec['runs'][run]['steps'][check.NAMES.index(shot)]['sha256'] = hashlib.sha256(tiny).hexdigest()
+    errs = errors_of(rec, d)
+    assert {'run1/03-load-bar.png: the size', 'run2/03-load-bar.png: the size', 'run1/05-retry-bar.png: the size', 'run2/05-retry-bar.png: the size'} <= set(errs)
+    assert check.png_size(tiny) == (1, 1) and check.png_size((RUN / 'run1' / '00-bar-1.png').read_bytes()) == check.SCREEN_SIZE == (720, 400)
+
+
+def test_screens_that_cannot_be_compared_are_refused_in_either_branch(tmp_path, monkeypatch):
+    shutil.copytree(RUN, tmp_path / 'run')
+    d = tmp_path / 'run'
+    tiny = png_of(1, 1, lambda x, y: (0, 0, 0))
+    rec = copy.deepcopy(RECORD)
+    monkeypatch.setattr(check, 'png_size', lambda data: check.SCREEN_SIZE)              # let the screens through to the pair checks
+    for run in ('run1', 'run2'):
+        (d / run / '03-load-bar.png').write_bytes(tiny)
+        rec['runs'][run]['steps'][3]['sha256'] = hashlib.sha256(tiny).hexdigest()
+    errs = errors_of(rec, d)
+    assert '03-load-bar and 05-retry-bar: the screens cannot be compared' in errs                  # a pair that should be the same
+    assert '00-bar-1 and 03-load-bar: the screens cannot be compared' in errs                      # a pair that should differ
+
+
 def test_a_digest_that_is_not_the_files_is_refused():
     steps = copy.deepcopy(RECORD['runs']['run2']['steps'])
     steps[0]['sha256'] = '0' * 64
@@ -324,7 +361,14 @@ def test_the_checker_runs(monkeypatch, capsys):
     monkeypatch.setattr(sys, 'argv', ['check.py', '--check'])
     assert check.main() == 0
     out = capsys.readouterr().out
-    assert 'listing ok: 456 cited' in out and 'run ok' in out and 'two runs' in out
+    assert 'listing ok: 594 cited instructions, 7 strings' in out and 'run ok' in out and 'two runs' in out
+
+
+def test_the_checker_fails_when_the_record_is_missing(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys, 'argv', ['check.py', '--check'])
+    monkeypatch.setattr(check, 'RECORD', tmp_path / 'absent.json')
+    with pytest.raises(SystemExit, match='T253 FAILED: absent.json is missing'):
+        check.main()
 
 
 def test_the_checker_fails_on_a_changed_listing_or_a_wrong_record(monkeypatch, tmp_path):

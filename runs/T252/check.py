@@ -137,6 +137,60 @@ CITED = [   # (file, address, the listing's text)
     ('seg_1B55_02.asm', '0E02', 'leave'),
     ('seg_1B55_02.asm', '0E03', 'retf'),
     ('seg_01EF_07.asm', '4D08', 'enter 8, 0'),
+    ('seg_01EF_07.asm', '4D0C', 'les di, ptr [0xd7d2]'),
+    ('seg_01EF_07.asm', '4D10', 'mov word ptr [bp - 8], di'),
+    ('seg_01EF_07.asm', '4D13', 'mov word ptr [bp - 6], es'),
+    ('seg_01EF_07.asm', '4D16', 'call far 232A:0085'),
+    ('seg_01EF_07.asm', '4D1B', 'les di, ptr [bp - 8]'),
+    ('seg_01EF_07.asm', '4D1E', 'mov byte ptr es:[di + 4], 1'),
+    ('seg_01EF_07.asm', '4D23', 'inc byte ptr es:[di]'),
+    ('seg_01EF_07.asm', '4E5D', 'les di, ptr [bp - 8]'),
+    ('seg_01EF_07.asm', '4E60', 'mov al, byte ptr es:[di]'),
+    ('seg_01EF_07.asm', '4E63', 'xor ah, ah'),
+    ('seg_01EF_07.asm', '4E65', 'cdq'),
+    ('seg_01EF_07.asm', '4E66', 'mov cx, 6'),
+    ('seg_01EF_07.asm', '4E69', 'idiv cx'),
+    ('seg_01EF_07.asm', '4E6B', 'xchg dx, ax'),
+    ('seg_01EF_07.asm', '4E6C', 'or ax, ax'),
+    ('seg_01EF_07.asm', '4E6E', 'jne 0x4e75'),
+    ('seg_01EF_07.asm', '4E70', 'call far 1B55:6E74'),
+    ('seg_01EF_07.asm', '4E75', 'les di, ptr [bp - 8]'),
+    ('seg_01EF_07.asm', '4E78', 'cmp byte ptr es:[di], 0x3a'),
+    ('seg_01EF_07.asm', '4E7C', 'jne 0x4eaf'),
+    ('seg_01EF_07.asm', '4E7E', 'mov di, 0x4cb6'),
+    ('seg_01EF_07.asm', '4E81', 'push cs'),
+    ('seg_01EF_07.asm', '4E82', 'push di'),
+    ('seg_01EF_07.asm', '4E83', 'call far 232A:06E5'),
+    ('seg_01EF_07.asm', '4E88', 'or al, al'),
+    ('seg_01EF_07.asm', '4E8A', 'je 0x4e91'),
+    ('seg_01EF_07.asm', '4E8C', 'call far 1B55:7991'),
+    ('seg_01EF_07.asm', '4E91', 'mov word ptr [bp - 2], 1'),
+    ('seg_01EF_07.asm', '4E96', 'jmp 0x4e9b'),
+    ('seg_01EF_07.asm', '4E98', 'inc word ptr [bp - 2]'),
+    ('seg_01EF_07.asm', '4E9B', 'push word ptr [bp - 2]'),
+    ('seg_01EF_07.asm', '4E9E', 'call 0x29ce'),
+    ('seg_01EF_07.asm', '4EA1', 'cmp word ptr [bp - 2], 2'),
+    ('seg_01EF_07.asm', '4EA5', 'jne 0x4e98'),
+    ('seg_01EF_07.asm', '4EA7', 'call 0x25fd'),
+    ('seg_01EF_07.asm', '4EAA', 'call 0x2cd1'),
+    ('seg_01EF_07.asm', '4EAD', 'jmp 0x4ec5'),
+    ('seg_01EF_07.asm', '4EAF', 'mov word ptr [bp - 2], 1'),
+    ('seg_01EF_07.asm', '4EB4', 'jmp 0x4eb9'),
+    ('seg_01EF_07.asm', '4EB6', 'inc word ptr [bp - 2]'),
+    ('seg_01EF_07.asm', '4EB9', 'push word ptr [bp - 2]'),
+    ('seg_01EF_07.asm', '4EBC', 'call 0x29ce'),
+    ('seg_01EF_07.asm', '4EBF', 'cmp word ptr [bp - 2], 2'),
+    ('seg_01EF_07.asm', '4EC3', 'jne 0x4eb6'),
+    ('seg_01EF_07.asm', '4EC5', 'call 0x3a66'),
+    ('seg_01EF_07.asm', '4EC8', 'les di, ptr [bp - 8]'),
+    ('seg_01EF_07.asm', '4ECB', 'mov al, byte ptr es:[di]'),
+    ('seg_01EF_07.asm', '4ECE', 'mov ah, 1'),
+    ('seg_01EF_07.asm', '4ED0', 'mov dx, 0x20'),
+    ('seg_01EF_07.asm', '4ED3', 'call far 26C9:0E1F'),
+    ('seg_01EF_07.asm', '4EF8', 'les di, ptr [bp - 8]'),
+    ('seg_01EF_07.asm', '4EFB', 'mov byte ptr es:[di + 4], 1'),
+    ('seg_01EF_07.asm', '4F7F', 'leave'),
+    ('seg_01EF_07.asm', '4F80', 'retf'),
     ('seg_24BC_01.asm', '01C2', 'push bp'),
     ('seg_24BC_01.asm', '01C3', 'mov bp, sp'),
     ('seg_24BC_01.asm', '01C5', 'push ds'),
@@ -172,6 +226,7 @@ CITED = [   # (file, address, the listing's text)
 ]
 
 HUMANS_AT, MANAGER_AT, AUTO_AT = 3, 4, 0xF4        # 1D06-1D15 (es:[di + 3], es:[di + 4]) and 1D20 (es:[di + 0xf4]) of the week-state record [DS:D7D2]
+FIRST_MANAGER = 1                                   # 4D1E and 4EFB: mov byte ptr es:[di + 4], 1
 ROW_PLAY, KEY_RETURN, KEY_SAVE, KEY_QUIT = 1, 2, 0xCF, 0xD2     # [DS:00E0] = 1 is PLAY NEXT GAME (F167); 1CFA (cmp [0xde88], 2), 1D28 (push -0x31), 1C9E and 1C8F
 QUEUE_MAX = 10                                      # 0C84 (cmp word ptr [0xde8e], 0xa)
 RECORD_MIN = AUTO_AT + 1
@@ -189,13 +244,14 @@ def listing_errors():
     return errs
 
 
-def play_next_game(rec):
-    """Return on the main menu's row 1 (0006:1CF5-1D38): with one human manager, or with the second manager's turn (1D06-1D15), the week advances (`01EF:4D08`, 1D17) and
-    then, when the setting `Auto save game` (+0xF4) is not 0 (1D20-1D26), the key 0xCF is queued (`232A:0783`, 1D28-1D2A); otherwise the turn passes to the next manager (+4 plus 1, 1D31-1D34)."""
+def play_next_game(rec, queue=()):
+    """Return on the main menu's row 1 (0006:1CF5-1D38): with one human manager, or with the second manager's turn (1D06-1D15), the week advances (`01EF:4D08`, 1D17), which sets the
+    manager byte to 1 (4D1E, again at 4EFB) before it returns (4F80), and then, when the setting `Auto save game` (+0xF4) is not 0 (1D20-1D26), the key 0xCF joins the queue that the keyboard
+    reader keeps (`232A:0783`, 1D28-1D2A; the queue of the caller, ten at most: `queue_push`); otherwise the turn passes to the next manager (+4 plus 1, 1D31-1D34) and the queue is as it was."""
     assert len(rec) >= RECORD_MIN
     if rec[HUMANS_AT] == 1 or rec[MANAGER_AT] == 2:
-        return {'advance': True, 'manager': rec[MANAGER_AT], 'queue': queue_push([], KEY_SAVE) if rec[AUTO_AT] else []}
-    return {'advance': False, 'manager': (rec[MANAGER_AT] + 1) & 0xFF, 'queue': []}
+        return {'advance': True, 'manager': FIRST_MANAGER, 'queue': queue_push(queue, KEY_SAVE) if rec[AUTO_AT] else list(queue)}
+    return {'advance': False, 'manager': (rec[MANAGER_AT] + 1) & 0xFF, 'queue': list(queue)}
 
 
 def queue_push(queue, key):
@@ -213,20 +269,22 @@ def command(key):
     return {KEY_QUIT: 'quit', KEY_SAVE: 'save'}.get(key)
 
 
-def next_command(rec):
-    """What the main menu does next after Return on PLAY NEXT GAME: the queued key is read before any keyboard key, and the key 0xCF is the save (1B55:0DE2)."""
-    state = play_next_game(rec)
+def next_command(rec, queue=()):
+    """What the main menu does next after Return on PLAY NEXT GAME: the queued key is read before any keyboard key (the first of the queue), and the key 0xCF is the save (1B55:0DE2)."""
+    state = play_next_game(rec, queue)
     key, _rest = queue_read(state['queue'])
     return None if key is None else command(key)
 
 
 def saves_after_the_advance(rec):
+    """With the queue empty, as it is when the player has pressed no other key (the runs): the key just queued is the first read."""
     return next_command(rec) == 'save'
 
 
 # ---------------------------------------------------------------- the runs
 
 GAME, SEASONAL = 'SAVE1.1-0', 'SAVE1.95'
+FIRST_SEEN = 1.0                                          # the crafted game is on disk when the poll starts: its first observation is within the first second (0.0 in T252's runs, 0.2 with T254's stable read)
 RUNS = ['auto0-1', 'auto0-2', 'auto1-1', 'auto1-2']       # the setting `Auto save game` (+0xF4) of the crafted game, and the number of the run
 FIRST_STEP, SEASONAL_STEP, LIST_STEP, VIEWER_STEP = 'step000-y', 'step004-y', 'step027-Return', 'step029-Return'      # the first key `y` (the load), `y` (the seasonal save), Return on `Seasonal history`, Return on the list (the viewer)
 ADVANCE_STEPS = ['step005-space', 'step006-space', 'step007-space', 'step008-space', 'step009-space', 'step010-Escape', 'step011-Escape', 'step012-Escape', 'step013-']
@@ -261,7 +319,7 @@ def event_errors(name, run):
             errs.append(f'{where}: file, week, season or setting')
         if (e['step'] not in step) if isinstance(step, list) else (e['step'] != step):
             errs.append(f'{where}: the step {e["step"]}')
-        if n == 0 and (e['at'] != 0.0 or e['sha256'] != run['crafted_save_sha256']):
+        if n == 0 and (e['at'] > FIRST_SEEN or e['sha256'] != run['crafted_save_sha256']):
             errs.append(f'{where}: the crafted game')
     if sorted(e['at'] for e in events) != [e['at'] for e in events]:
         errs.append(f'{name}: the times')
@@ -326,11 +384,12 @@ def main():
             raise SystemExit(f'{RECORD.name} exists: records are immutable (rule 13)')
         RECORD.write_text(json.dumps(make_record(a.record), indent=1, sort_keys=True) + '\n')
         print(f'wrote {RECORD.relative_to(ROOT)}')
-    if RECORD.exists():
-        errs = record_errors(json.loads(RECORD.read_text()))
-        if errs:
-            raise SystemExit('T252 FAILED:\n  ' + '\n  '.join(errs[:40]))
-        print('T252 run ok: with the setting 1 the game file is written by the advance, with 0 only by the viewer; four runs')
+    if not RECORD.exists():
+        raise SystemExit(f'T252 FAILED: {RECORD.name} is missing')
+    errs = record_errors(json.loads(RECORD.read_text()))
+    if errs:
+        raise SystemExit('T252 FAILED:\n  ' + '\n  '.join(errs[:40]))
+    print('T252 run ok: with the setting 1 the game file is written by the advance, with 0 only by the viewer; four runs')
     return 0
 
 
