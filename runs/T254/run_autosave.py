@@ -7,7 +7,7 @@ T252's route (the shipped save with the week byte 0x39 and the byte `+0xF4` of t
 `Seasonal history`, Return for the list, Return for the viewer), with the poll changed: a change of a game file's (ctime, size) is accepted only when the file reads the same twice, 0.15 s
 apart, with the same (ctime, size) before and after; an unstable read is not taken (it is tried again at the next poll, and counted). Every accepted observation keeps the file's bytes in the
 run's scratch folder (never in git) and, in `files.json`, the week-state fields, the digest of the whole file and **the digest (first 16 hex digits) of each of the 28 blocks of the saved game**
-(tools/data/save.py BLOCKS). After the run the blocks of the observations are compared in pairs: the number of bytes that differ in each block.
+(tools/data/save.py BLOCKS). After the run the blocks of the observations are compared in pairs: the number of bytes that differ in each block, and for a block with at most 64 differing bytes each one (block, offset, the two values: decoded numbers, not the original's file).
 The record says what the host saw; it does not count the guest's writes.
 Needs `apt-get install -y dosbox-x xdotool` (DOSBox-X 2024.03.01) and Xvfb; take the capture lock first (CLAUDE.md rule 18).
 """
@@ -122,6 +122,8 @@ games = [n for n, e in enumerate(events) if e['file'] == 'SAVE1.1-0']
 diffs = []
 for x, y in zip(games, games[1:]):
     per = [sum(1 for k in range(o, o + n) if captured[x][k] != captured[y][k]) for o, n in BLOCK_SPANS]
-    diffs.append({'from': x, 'to': y, 'bytes_per_block': per, 'total': sum(per)})
+    few = [{'block': n, 'offset': k - o, 'from': captured[x][k], 'to': captured[y][k]}
+           for n, (o, m), c in zip(range(len(BLOCK_SPANS)), BLOCK_SPANS, per) if 0 < c <= 64 for k in range(o, o + m) if captured[x][k] != captured[y][k]]
+    diffs.append({'from': x, 'to': y, 'bytes_per_block': per, 'total': sum(per), 'changes_of_small_blocks': few})
 (out/'files.json').write_text(json.dumps({'auto_save_byte':auto,'humans':save[WEEK_AT + 3],'manager':save[WEEK_AT + 4],'crafted_save_sha256':hashlib.sha256(save).hexdigest(),'before':before,'files':files,'events':events,
     'unstable_reads':unstable['reads'],'blocks':[n for n,_ in savefmt.BLOCKS],'diffs':diffs},indent=1)); d.terminate(); print('done')
