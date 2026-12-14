@@ -311,3 +311,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T254 Review #559 fixes: the autosave model's manager and queue, the stable read and the block comparison, the start-up order and the writable control, the missing-receipt and screenshot-geometry guards, commit-pinned citations](T254.md) (#566).
 - [T255 The 12 bytes by which the autosave and the viewer's save differ are the Players screen's reorder and recount (F169, F170), seen key by key](T255.md) (#568).
 - [T256 The path splitter 24BC:14EE read and run as machine code: how a path becomes the record's directory and name (F251), checked against the routine run from the committed listing's bytes](T256.md) (#571).
+- [T257 The Return key of the fixture list (1B55:4119, 40DF): the tick's toggle on the club and its opponent, a human's game refused (F252), run as machine code from the committed listing's bytes](T257.md) (#573).
