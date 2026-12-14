@@ -309,3 +309,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T252 What writes SAVE1.1-0 after the new season's screens: the Auto save game setting queues the save key after a week advance (0006:1D17-1D38, 232A:0783, 24BC:0C81 and 0C17, 1B55:0DE2), checked with four runs of the original](T252.md) (#555).
 - [T253 The DOS layer's call, number text and drive question (26B8:00A7, 24BC:0802, 24BC:0784, 26C9:190A) and the File access denied bars of a read-only drive, with the retry question run to its end](T253.md) (#557).
 - [T254 Review #559 fixes: the autosave model's manager and queue, the stable read and the block comparison, the start-up order and the writable control, the missing-receipt and screenshot-geometry guards, commit-pinned citations](T254.md) (#566).
+- [T255 The 12 bytes by which the autosave and the viewer's save differ are the Players screen's reorder and recount (F169, F170), seen key by key](T255.md) (#568).

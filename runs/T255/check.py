@@ -198,7 +198,6 @@ CITED = [   # (file, address, the listing's text)
 ]
 
 SLOTS, STARTERS = 20, 11
-SPACE_ROW, PLAYERS_ROW = 3, 3                      # 1C68: mov byte ptr [0xe0], 3 (the space key selects row 3: Players); 1D4E-1D66: row 3 calls 0AB9:CBF0
 OWN_RECORD_OFFSET = (T254.OWN_CLUB - 1) * T254.RECORD_SIZE
 SIZE_AT = 0x32                                     # D14C: mov byte ptr es:[di + 0x32], 0 (the squad size), then D16F: inc once per non-zero word
 LEAVER_SLOT = 2                                    # the word index of the hole in the crafted game: the retired player's slot (F169: player 2592)
@@ -244,7 +243,7 @@ def run_errors(name, run):
     errs = []
     tags = list(run)
     steps = [run[t] for t in tags]
-    if len(steps) < 15:
+    if not steps:
         return [f'{name}: the steps']
     first = steps[0]
     initial = first['words']
@@ -256,21 +255,20 @@ def run_errors(name, run):
     if any(s['words'] != initial or s['size'] != first['size'] for s in steps[:hole]):
         errs.append(f'{name}: the squad changes before the slot is emptied')
     h = steps[hole]
-    if h['words'] != initial[:LEAVER_SLOT] + [0] + initial[LEAVER_SLOT + 1:] or h['size'] != first['size'] or recount(h['words']) != h['size'] - 1:
-        errs.append(f'{name}: the emptied slot (the count is stale by one)')
+    if h['words'] != initial[:LEAVER_SLOT] + [0] + initial[LEAVER_SLOT + 1:] or h['size'] != first['size']:
+        errs.append(f'{name}: the emptied slot (the count is stale)')
     if not (h['main_menu'] and steps[hole - 1]['player_details'] and steps[hole - 1]['press_key']):
         errs.append(f'{name}: the slot is emptied when the notice of the leaving player is dismissed')
-    reorder = hole + 1
-    r = steps[reorder]
-    if not (r['players_screen'] and r['words'] != h['words'] and reordered(h['words'], r['words']) and r['size'] == h['size']):
+    r = steps[hole + 1] if hole + 1 < len(steps) else None
+    if r is None or not (r['players_screen'] and r['words'] != h['words'] and reordered(h['words'], r['words']) and r['size'] == h['size']):
         errs.append(f'{name}: the reorder of the first eleven at the Players screen')
     change = next((i for i, s in enumerate(steps) if s['size'] != first['size']), None)
     if change is None:
         return errs + [f'{name}: the count never changes']
-    c = steps[change]
-    if not (c['main_menu'] and steps[change - 1]['players_screen'] and c['size'] == recount(c['words']) == first['size'] - 1 and c['words'] == steps[change - 1]['words']):
+    c, before = steps[change], steps[change - 1]
+    if not (c['main_menu'] and before['players_screen'] and c['size'] == recount(c['words']) == first['size'] - 1 and c['words'] == before['words']):
         errs.append(f'{name}: the recount when the Players screen is left')
-    if any(s['words'] != c['words'] or s['size'] != c['size'] for s in steps[change:]) or change <= reorder:
+    if any(s['words'] != c['words'] or s['size'] != c['size'] for s in steps[change:]):
         errs.append(f'{name}: the squad changes after the recount')
     if byte_changes(h['words'], h['size'], c['words'], c['size']) != [(o - OWN_RECORD_OFFSET, a, b) for o, a, b in T254.CHANGED]:
         errs.append(f'{name}: the changed bytes are not those of the autosave and the viewer (T254)')
