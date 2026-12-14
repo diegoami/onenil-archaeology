@@ -1,0 +1,408 @@
+{
+ "task": "T257",
+ "what": "the clubs whose byte +0x3A is not 0 after 1B55:4119(club), run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "a game between two computer clubs: both flags are set",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": [
+    10,
+    20
+   ]
+  },
+  {
+   "claim": "the opponent can be the one pressed on (its own entry need not exist)",
+   "week_byte": 5,
+   "club": 20,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "a flag set goes out again",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [
+    10,
+    20
+   ],
+   "flags_after": []
+  },
+  {
+   "claim": "the flags are toggled one by one: a club set and its opponent not",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [
+    10
+   ],
+   "flags_after": [
+    20
+   ]
+  },
+  {
+   "claim": "any non-zero flag counts as set and becomes 0",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [
+    10
+   ],
+   "flags_after": [
+    20
+   ]
+  },
+  {
+   "claim": "a club of the first human: nothing",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    10,
+    3
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "a club of the second human: nothing",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    10
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "the opponent of the first human: nothing",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    20,
+    3
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "the opponent of the second human: nothing",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    20
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "a club with no game in the week (opponent byte 0): nothing",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     0,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "the game of another week does not count",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:5": [
+     1,
+     20,
+     0
+    ],
+    "10:7": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "the week is the game record's byte 0 plus 1",
+   "week_byte": 6,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ],
+    "10:7": [
+     1,
+     30,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": [
+    10,
+    30
+   ]
+  },
+  {
+   "claim": "the calendar entry's other bytes do not matter (a played game, a cup tie)",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     255,
+     20,
+     255
+    ]
+   },
+   "flags_before": [],
+   "flags_after": [
+    10,
+    20
+   ]
+  },
+  {
+   "claim": "game week 57 (byte 0x39): nothing, 40DF returns 1 for the week 0x3A",
+   "week_byte": 57,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:58": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "game week 56 (byte 0x38): the last week with a toggle",
+   "week_byte": 56,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:57": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": [
+    10,
+    20
+   ]
+  },
+  {
+   "claim": "the first game week (byte 0)",
+   "week_byte": 0,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:1": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": [
+    10,
+    20
+   ]
+  },
+  {
+   "claim": "a club against itself: the flag is toggled twice",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     10,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  },
+  {
+   "claim": "the last club and the first",
+   "week_byte": 5,
+   "club": 176,
+   "humans": [
+    3,
+    4
+   ],
+   "calendar": {
+    "176:6": [
+     1,
+     1,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": [
+    1,
+    176
+   ]
+  },
+  {
+   "claim": "no human (both bytes 0): the elements 0 only",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    0,
+    0
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": [
+    10,
+    20
+   ]
+  },
+  {
+   "claim": "a human with the same club twice",
+   "week_byte": 5,
+   "club": 10,
+   "humans": [
+    10,
+    10
+   ],
+   "calendar": {
+    "10:6": [
+     1,
+     20,
+     0
+    ]
+   },
+   "flags_before": [],
+   "flags_after": []
+  }
+ ]
+}
