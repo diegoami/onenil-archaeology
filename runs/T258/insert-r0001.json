@@ -1,0 +1,76 @@
+{
+ "task": "T258",
+ "what": "DS:0D90 and DS:DE88 after 1B55:3108, run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "view 1 goes to 2",
+   "view_before": 1,
+   "key_high_byte": 0,
+   "view_after": 2,
+   "key_after": 6
+  },
+  {
+   "claim": "view 2 goes to 3",
+   "view_before": 2,
+   "key_high_byte": 0,
+   "view_after": 3,
+   "key_after": 6
+  },
+  {
+   "claim": "view 3 wraps to 1",
+   "view_before": 3,
+   "key_high_byte": 0,
+   "view_after": 1,
+   "key_after": 6
+  },
+  {
+   "claim": "0 (no view yet) goes to 1",
+   "view_before": 0,
+   "key_high_byte": 0,
+   "view_after": 1,
+   "key_after": 6
+  },
+  {
+   "claim": "a value above 3 is not brought back to the cycle: 4 goes to 2",
+   "view_before": 4,
+   "key_high_byte": 0,
+   "view_after": 2,
+   "key_after": 6
+  },
+  {
+   "claim": "5 goes to 3",
+   "view_before": 5,
+   "key_high_byte": 0,
+   "view_after": 3,
+   "key_after": 6
+  },
+  {
+   "claim": "6 goes to 4, up to the byte",
+   "view_before": 6,
+   "key_high_byte": 0,
+   "view_after": 4,
+   "key_after": 6
+  },
+  {
+   "claim": "255 goes to 253",
+   "view_before": 255,
+   "key_high_byte": 0,
+   "view_after": 253,
+   "key_after": 6
+  },
+  {
+   "claim": "a key word with a high byte is none of the stepper's keys: nothing",
+   "view_before": 2,
+   "key_high_byte": 1,
+   "view_after": 2,
+   "key_after": 6
+  },
+  {
+   "claim": "the wrap needs the word 6 too",
+   "view_before": 3,
+   "key_high_byte": 255,
+   "view_after": 3,
+   "key_after": 6
+  }
+ ]
+}
