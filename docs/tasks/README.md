@@ -313,3 +313,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T256 The path splitter 24BC:14EE read and run as machine code: how a path becomes the record's directory and name (F251), checked against the routine run from the committed listing's bytes](T256.md) (#571).
 - [T257 The Return key of the fixture list (1B55:4119, 40DF): the tick's toggle on the club and its opponent, a human's game refused (F252), run as machine code from the committed listing's bytes](T257.md) (#573).
 - [T258 The Insert key (1B55:3108): the main screen's middle-box view steps 1, 2, 3 and back (F253), run as machine code from the committed listing's bytes](T258.md) (#575).
+- [T259 The squad browser (0AB9:AD43) and the squad screen (01EF:0F98): the modes 0 and 2, the legends, the keys, Return's bid (F254), run as machine code from the committed listing's bytes with the drawing stubbed](T259.md) (#577).
