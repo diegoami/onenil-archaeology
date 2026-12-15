@@ -315,3 +315,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T258 The Insert key (1B55:3108): the main screen's middle-box view steps 1, 2, 3 and back (F253), run as machine code from the committed listing's bytes](T258.md) (#575).
 - [T259 The squad browser (0AB9:AD43) and the squad screen (01EF:0F98): the modes 0 and 2, the legends, the keys, Return's bid (F254), run as machine code from the committed listing's bytes with the drawing stubbed](T259.md) (#577).
 - [T260 The job application (0006:01D0): the club's acceptance test 1B55:6C6B, the two messages, the move 01EF:38C0, 368A, 27E1 (F255), run as machine code from the committed listing's bytes with the staff routines stubbed](T260.md) (#579).
+- [T261 The cup results screen 01EF:48DB: the eleven pages, the keys L F U C E, Return and PgDn as Down, the availability by week, Escape (F256), run as machine code from the committed listing's bytes with the page drawers stubbed](T261.md) (#582).
