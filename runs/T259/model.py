@@ -25,11 +25,11 @@ def chooser(key, cursor):
 def browse(record_offset, mode, state, keys):
     """`AD43`: draws, copies the buffer, reads a key, until Escape or Return. Returns (events, cursor, toggle, the last key)."""
     cursor, toggle = state['cursor'], state['toggle']
-    events, keys = [], list(keys)
+    events, keys = [], iter(keys)
     while True:
         events.append(('draw', mode, record_offset, cursor, toggle))        # AD47-AD51
         events.append(('copy',))                                            # AD54-AD63
-        key = keys.pop(0)                                                   # AD68 (232A:099B)
+        key = next(keys)                                                    # AD68 (232A:099B)
         cursor = chooser(key, cursor)                                       # AD6D-AD8A (Left and Right, 7 and 8, are zeroed first: the chooser here does not know them)
         if key == KEY_INSERT:
             toggle = 1 if toggle == 0 else 0                                # ADAF-ADC0
@@ -47,11 +47,10 @@ def screen_mode(state, club):
 
 def squad_screen(state, club, keys, record_offset):
     mode = screen_mode(state, club)
-    events, cursor, toggle, keys = [], state['cursor'], state['toggle'], list(keys)
+    events, cursor, toggle, keys = [], state['cursor'], state['toggle'], iter(keys)
     while True:
-        part, cursor, toggle, key = browse(record_offset, mode, dict(state, cursor=cursor, toggle=toggle), keys)
+        part, cursor, toggle, key = browse(record_offset, mode, dict(state, cursor=cursor, toggle=toggle), keys)     # the key iterator is shared: each pass takes the keys it uses
         events += part
-        keys = keys[len(part) // 2:]
         if key == KEY_RETURN and mode == 2:                                 # 1006-100D
             words = state['squads'].get(club, [])
             player = words[cursor - 1] if 0 <= cursor - 1 < len(words) else 0

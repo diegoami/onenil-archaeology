@@ -153,17 +153,18 @@ def test_the_routine_never_returns_on_the_shortest_path_found():
     assert check.machine('::a\\\\\\', 'C:\\ONENIL\\') is None
     assert check.machine('::a\\\\', 'C:\\ONENIL\\') is not None
     with pytest.raises(check.MODEL.Hang):
-        check.MODEL.split_path('::a\\\\\\')
+        check.MODEL.split_path('::a\\\\\\', 'C:\\ONENIL\\', '', 0)
 
 
 def test_the_stale_byte_decides_a_drive_and_a_name():
     assert check.stale_problems() == []
 
 
-def test_the_models_defaults_are_the_games_state():
-    split = check.MODEL.split_path
-    assert split('save') == ('C:\\ONENIL\\', 'SAVE') == check.rule(check.MODEL, 'save', 'C:\\ONENIL\\')
-    assert split('d:x') == ('D:\\', 'X') and split('c:x') == ('C:\\ONENIL\\', 'X')      # the stale byte 0: not a backslash
+def test_the_model_with_the_games_state():
+    cwd = 'C:\\ONENIL\\'
+    split = lambda path: check.MODEL.split_path(path, cwd, '', 0)
+    assert split('save') == (cwd, 'SAVE') == check.rule(check.MODEL, 'save', cwd)
+    assert split('d:x') == ('D:\\', 'X') and split('c:x') == (cwd, 'X')      # the stale byte 0: not a backslash
 
 
 def test_the_default_extension_is_used_when_there_is_one():

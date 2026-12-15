@@ -12,7 +12,7 @@ class Hang(Exception):
     """The routine never returns: the loop at 16B0 finds the same string again and again."""
 
 
-def split_path(path, cwd='C:\\ONENIL\\', ext='', stale=0):
+def split_path(path, cwd, ext, stale):
     """The routine's two outputs (strings, characters as the routine stores them). `cwd` is `DS:E080` (drive, directory, a final `\\`;
     68 characters at most: `1EEE` stores it with that limit), `ext` the string at `DS:A3F2` (the default extension; empty in the image).
     `stale` is the byte the routine finds past the end of the string `d` when it reads its characters 2 and 3 (the frame's bytes that no

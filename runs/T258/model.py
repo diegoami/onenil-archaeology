@@ -7,7 +7,7 @@ the key byte `DS:DE88` (the stepper compares the word: the key code is a byte an
 KEY_AFTER = 6                                   # 310B: `mov byte ptr [0xde88], 6`, whatever it held
 
 
-def insert_view(view, high=0):
+def insert_view(view, high):
     if high != 0:
         return view                             # 0EC4/0E60 compare the word with 5, 6, 7, 8 ...: the word is none of them
     stepped = view + 1                          # 0EF2-0EFF: the stepper with the step +1, the bounds 1 and 3 (048C -> 042B)

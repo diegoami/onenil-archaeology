@@ -88,8 +88,8 @@ def test_a_wrong_rule_is_found(old, new):
     assert check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
 
 
-def test_the_models_default_is_the_game_key_word():
-    assert [check.MODEL.insert_view(v) for v in (1, 2, 3)] == [2, 3, 1]
+def test_the_model_steps_the_view_with_the_game_key_word():
+    assert [check.MODEL.insert_view(v, 0) for v in (1, 2, 3)] == [2, 3, 1]
 
 
 def test_the_starting_key_byte_does_not_matter():
