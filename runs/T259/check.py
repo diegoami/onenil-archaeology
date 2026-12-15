@@ -238,7 +238,7 @@ def comparison_problems(model=MODEL, cases=None):
             want = machine(kind, args, state, script)
             try:
                 events, cursor, toggle, key = run()
-            except (IndexError, KeyError, TypeError) as e:
+            except (IndexError, KeyError, TypeError, StopIteration) as e:
                 problems.append(f'{kind} club {club}: the rule fails with {e!r}')
                 continue
             got = {'events': events, 'cursor': cursor, 'toggle': toggle, 'key': key}
