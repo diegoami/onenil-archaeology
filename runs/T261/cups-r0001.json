@@ -1,0 +1,233 @@
+{
+ "task": "T261",
+ "what": "the pages the stubs see when 01EF:48DB runs as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "the screen opens on the League Cup's first page",
+   "week": 0,
+   "keys": [
+    1
+   ],
+   "events": [
+    [
+     "screen",
+     30438
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "claim": "Down on the first page: the second is not there before the week 8",
+   "week": 7,
+   "keys": [
+    6,
+    1
+   ],
+   "events": [
+    [
+     "screen",
+     30438
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ],
+    [
+     "draw_a",
+     23,
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "claim": "Down on the first page: the second is there from the week 8",
+   "week": 8,
+   "keys": [
+    6,
+    1
+   ],
+   "events": [
+    [
+     "screen",
+     30438
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ],
+    [
+     "draw2",
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "claim": "Return and PgDn are Down",
+   "week": 30,
+   "keys": [
+    2,
+    12,
+    1
+   ],
+   "events": [
+    [
+     "screen",
+     30438
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ],
+    [
+     "draw2",
+     3,
+     0
+    ],
+    [
+     "draw_a",
+     23,
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "claim": "PgUp is Up (from the first page it wraps to the last available one)",
+   "week": 30,
+   "keys": [
+    11,
+    1
+   ],
+   "events": [
+    [
+     "screen",
+     30438
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ],
+    [
+     "all",
+     0
+    ]
+   ]
+  },
+  {
+   "claim": "the letters: F the FA Cup, U the UEFA Cup, C the Cup Winners' Cup, E the European Cup, L the League Cup, in either case",
+   "week": 0,
+   "keys": [
+    102,
+    85,
+    99,
+    69,
+    108,
+    1
+   ],
+   "events": [
+    [
+     "screen",
+     30438
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ],
+    [
+     "draw_a",
+     23,
+     4,
+     0
+    ],
+    [
+     "draw_b",
+     8,
+     0
+    ],
+    [
+     "draw_b",
+     7,
+     0
+    ],
+    [
+     "draw_b",
+     6,
+     0
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "claim": "End goes to the last page, or to the first (drawn again) when it is not yet there",
+   "week": 5,
+   "keys": [
+    10,
+    1
+   ],
+   "events": [
+    [
+     "screen",
+     30438
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "claim": "End on the week 22 shows the eleventh page",
+   "week": 22,
+   "keys": [
+    10,
+    1
+   ],
+   "events": [
+    [
+     "screen",
+     30438
+    ],
+    [
+     "draw_a",
+     8,
+     3,
+     0
+    ],
+    [
+     "all",
+     0
+    ]
+   ]
+  }
+ ]
+}
