@@ -1,0 +1,603 @@
+{
+ "task": "T259",
+ "what": "what the stubs see when AD43 (browser) and 0F98 (screen) run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "Return on a player of another club (mode 2) opens the bid screen",
+   "routine": "screen",
+   "club": 5,
+   "keys": [
+    6,
+    2,
+    1
+   ],
+   "state": {
+    "cursor": 3,
+    "humans": {
+     "1": 9
+    },
+    "squads": {
+     "5": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+     ]
+    }
+   },
+   "events": [
+    [
+     "draw",
+     2,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     4,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "bid",
+     103
+    ],
+    [
+     "draw",
+     2,
+     296,
+     4,
+     0
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "cursor": 4,
+   "toggle": 0
+  },
+  {
+   "claim": "Return on an empty slot opens nothing",
+   "routine": "screen",
+   "club": 5,
+   "keys": [
+    2,
+    1
+   ],
+   "state": {
+    "cursor": 3,
+    "humans": {
+     "1": 9
+    },
+    "squads": {
+     "5": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "events": [
+    [
+     "draw",
+     2,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "cursor": 3,
+   "toggle": 0
+  },
+  {
+   "claim": "the manager's own club is in mode 0: Return does not open the bid screen",
+   "routine": "screen",
+   "club": 9,
+   "keys": [
+    2,
+    1
+   ],
+   "state": {
+    "cursor": 3,
+    "humans": {
+     "1": 9
+    },
+    "squads": {
+     "9": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+     ]
+    }
+   },
+   "events": [
+    [
+     "draw",
+     0,
+     544,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     0,
+     544,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "cursor": 3,
+   "toggle": 0
+  },
+  {
+   "claim": "the viewer (the flag DS:8606) shows every club in mode 0",
+   "routine": "screen",
+   "club": 5,
+   "keys": [
+    2,
+    1
+   ],
+   "state": {
+    "cursor": 3,
+    "flag8606": 1,
+    "humans": {
+     "1": 9
+    },
+    "squads": {
+     "5": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+     ]
+    }
+   },
+   "events": [
+    [
+     "draw",
+     0,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     0,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "cursor": 3,
+   "toggle": 0
+  },
+  {
+   "claim": "no manager club (the table byte 0): mode 0",
+   "routine": "screen",
+   "club": 5,
+   "keys": [
+    2,
+    1
+   ],
+   "state": {
+    "cursor": 3,
+    "humans": {},
+    "squads": {
+     "5": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+     ]
+    }
+   },
+   "events": [
+    [
+     "draw",
+     0,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     0,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "cursor": 3,
+   "toggle": 0
+  },
+  {
+   "claim": "Insert toggles the view byte DS:9A2A",
+   "routine": "browser",
+   "club": 5,
+   "keys": [
+    13,
+    13,
+    13,
+    1
+   ],
+   "state": {
+    "cursor": 3,
+    "squads": {
+     "5": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "events": [
+    [
+     "draw",
+     2,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     3,
+     1
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     3,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     3,
+     1
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "cursor": 3,
+   "toggle": 1
+  },
+  {
+   "claim": "Home, End, PgUp, PgDn",
+   "routine": "browser",
+   "club": 5,
+   "keys": [
+    10,
+    9,
+    12,
+    11,
+    1
+   ],
+   "state": {
+    "cursor": 7,
+    "squads": {
+     "5": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "events": [
+    [
+     "draw",
+     2,
+     296,
+     7,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     20,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     1,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     20,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     1,
+     0
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "cursor": 1,
+   "toggle": 0
+  },
+  {
+   "claim": "Up wraps from 1 to 20 and Down from 20 to 1",
+   "routine": "browser",
+   "club": 5,
+   "keys": [
+    5,
+    6,
+    10,
+    6,
+    1
+   ],
+   "state": {
+    "cursor": 1,
+    "squads": {
+     "5": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "events": [
+    [
+     "draw",
+     2,
+     296,
+     1,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     20,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     1,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     20,
+     0
+    ],
+    [
+     "copy"
+    ],
+    [
+     "draw",
+     2,
+     296,
+     1,
+     0
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "cursor": 1,
+   "toggle": 0
+  }
+ ]
+}
