@@ -216,7 +216,7 @@ def build_state(rng):
     own = rng.choice([0, club, rng.randrange(1, 177)])
     words = [rng.choice([0, 0, rng.randrange(1, 65536)]) for _ in range(31)]
     state = {'cursor': rng.choice([1, rng.randrange(1, 21), rng.randrange(1, 21), 0, 21, 255]), 'toggle': rng.choice([0, 1, 2]),
-             'flag8606': rng.choice([0, 0, 0, 1]), 'manager': manager, 'humans': {manager: own}, 'squads': {club: words}}
+             'flag8606': rng.choice([0, 0, 0, 1]), 'manager': manager, 'humans': rng.choice([{manager: own}] * 6 + [{}, {3 - manager: own}]), 'squads': {club: words}}
     keys = [rng.choice(KEYS) for _ in range(rng.randrange(0, 25))]
     return state, club, keys
 

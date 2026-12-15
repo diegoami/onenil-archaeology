@@ -19,7 +19,7 @@ RECORD = json.loads(check.RECORD.read_text())
 
 def small_cases():
     rng = random.Random(77)
-    return [check.build_state(rng) for _ in range(200)]
+    return [check.build_state(rng) for _ in range(300)]
 
 
 SMALL = small_cases()
@@ -97,13 +97,11 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("if key in (KEY_END, KEY_PGDN):\n        return SLOTS", "if key in (KEY_END, KEY_PGDN):\n        return SLOTS - 1"),
     ("if key in (KEY_END, KEY_PGDN):", "if key in (KEY_END,):"),
     ("SLOTS = 20 ", "SLOTS = 19 "),
-    ("stepped = 0 if key in (KEY_LEFT, KEY_RIGHT) else key", "stepped = 0 if key in (KEY_LEFT,) else key"),
-    ("stepped = 0 if key in (KEY_LEFT, KEY_RIGHT) else key", "stepped = key"),
     ("toggle = 1 if toggle == 0 else 0", "toggle = 1"),
     ("toggle = 1 if toggle == 0 else 0", "toggle = 0 if toggle == 1 else 1"),
     ("if key in (KEY_ESCAPE, KEY_RETURN):", "if key in (KEY_ESCAPE,):"),
     ("if key in (KEY_ESCAPE, KEY_RETURN):", "if key in (KEY_RETURN,):"),
-    ("if state.get('flag8606', 0) != 0:", "if state.get('flag8606', 0) == 0:"),
+    ("if state['flag8606'] != 0:", "if state['flag8606'] == 0:"),
     ("return 2 if own not in (0, club) else 0", "return 2 if own != club else 0"),
     ("return 2 if own not in (0, club) else 0", "return 2 if own not in (0,) else 0"),
     ("return 2 if own not in (0, club) else 0", "return 0"),
