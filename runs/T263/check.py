@@ -676,6 +676,9 @@ def table_problems(raw=None, model=MODEL):
     base = 0x358 - 0x33C
     if list(raw[base + 1:base + 7]) != model.GROUP_WEEKS[1:]:
         problems.append(f'the group weeks differ: {list(raw[base:base + 8])}')
+    cl = classes()
+    if [w for w in range(len(cl)) if cl[w] == 5 and 0x16 < w < 0x39] != list(model.DUE_WEEKS):
+        problems.append(f'the weeks of the draw differ: {[w for w in range(len(cl)) if cl[w] == 5]}')
     return problems
 
 
@@ -739,11 +742,10 @@ def comparison_problems(model=MODEL, cases=None):
             cases += [random_case(rng) for _ in range(count * 2)]
         cases += [named[1:] for named in NAMED + EXTRA]
     problems = []
-    cl = classes()
     for kind, flag, order, calendar, keys, state in cases:
         want = machine(kind, flag, order, calendar, keys, state)
         try:
-            events, after = model.second_page(kind, flag, order, calendar, state['week'], state['flag_02d6'], state['groups'], cl, keys)
+            events, after = model.second_page(kind, flag, order, calendar, state['week'], state['flag_02d6'], (list(state['groups']) + [0] * 8)[:8], keys)
         except Exception as e:            # a model that fails is a problem found
             problems.append(f'kind {kind} week {state["week"]}: the rule fails with {e!r}')
             continue
@@ -785,10 +787,9 @@ EXTRA = [   # more pages checked with the rest but not kept in the record (it is
 
 def named_problems(named=None, model=MODEL):
     problems = []
-    cl = classes()
     for name, kind, flag, order, calendar, keys, state in (NAMED if named is None else named):
         want = machine(kind, flag, order, calendar, keys, state)
-        events, after = model.second_page(kind, flag, order, calendar, state['week'], state['flag_02d6'], state['groups'], cl, keys)
+        events, after = model.second_page(kind, flag, order, calendar, state['week'], state['flag_02d6'], (list(state['groups']) + [0] * 8)[:8], keys)
         if want['events'] != events or want['calendar'] != calendar_bytes(after):
             problems.append(f'{name}: the routine gives {want["events"]}, the rule {events}')
     return problems

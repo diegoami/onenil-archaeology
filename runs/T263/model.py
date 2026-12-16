@@ -11,7 +11,7 @@ BOX_ROW = {'a': 2, 'b': 0x0D, 'c': 0x15}                # DS:0348, 034A, 034B (r
 LEFT, RIGHT = 0x13, 0x3B                                # DS:034E, 034F
 GROUP_WEEKS = [None, 0x1B, 0x21, 0x27, 0x2B, 0x30, 0x35]     # DS:A25B + round: the weeks of the European Cup's six group rounds
 GROUP_ROW = {1: 0, 5: 0x0C}                             # DS:0354 + (group = 1): the row before a group's first line
-CLASS_5 = 5                                             # DS:A26A + week: the class of a week (5: the European Cup's draw weeks)
+DUE_WEEKS = (27, 33, 39, 43, 48, 53)                    # the weeks `1B55:1798` accepts: the class DS:A26A + week is 5 and the week is above 22 and below 57
 SCREEN_DRAW, SCREEN_ASK = 0x4EAE, 0x4EF4                # the stored screens `1B31` decodes with `DS:02D6` / the flag
 SCREEN_DUE = 0x59A6                                     # the stored screen `1AAA` decodes when the European Cup's draw is due
 
@@ -41,8 +41,9 @@ def box(state, kind, week, second, row, column, events):
     for club in order:                                                        # 1650: a neutral tie's opponent gets the venue 2 again
         entry = calendar.get((club, week))
         if nibble(entry) == 2:
-            opponent = calendar.get((entry[1], week), (0, 0, 0))
-            calendar[(entry[1], week)] = (opponent[0], opponent[1], (opponent[2] & 0xF0) + 2)
+            key = (entry[1], week)
+            old = calendar.get(key)
+            calendar[key] = (old[0], old[1], (old[2] & 0xF0) + 2) if old else (0, 0, 2)
     if listed and (kind != 6 or week in (0x14, 0x39)):                        # 1844-1885
         events.append(('label', kind, week))
         events.append(('text', 7, (row - 1) & 0xFF, (column - 0x12) & 0xFF))
@@ -51,11 +52,11 @@ def box(state, kind, week, second, row, column, events):
 def group(state, g, events):
     """`19F3(g)`: the home games of a group's four clubs in the six group weeks."""
     clubs = state['groups']
-    if clubs[g] == 0:
+    if clubs[g - 1] == 0:
         return
     row = GROUP_ROW[g]
     for round_ in range(1, 7):                                                # 1A9D: the loop ends after the round 6
-        for k in range(g, g + 4):
+        for k in range(g - 1, g + 3):
             entry = state['calendar'].get((clubs[k], GROUP_WEEKS[round_]))
             if nibble(entry) == 1:
                 row += 1
@@ -83,7 +84,7 @@ def page_192d(state, kind, events):
 
 def page_1aaa(state, kind, flag, events):
     week = state['week']
-    if flag == 0 and state['classes'][week] == CLASS_5 and 0x16 < week < 0x39:        # 1AC4-1AE8 with `1B55:1798`
+    if flag == 0 and week in DUE_WEEKS:        # 1AC4-1AE8 with `1B55:1798`
         events.append(('screen', SCREEN_DUE))
     box(state, kind, 0x14, 0x16, BOX_ROW['a'], LEFT, events)
     group(state, 1, events)
@@ -92,8 +93,8 @@ def page_1aaa(state, kind, flag, events):
         box(state, kind, 0x39, 0, 0x17, LEFT, events)
 
 
-def second_page(kind, flag, order, calendar, week, flag_02d6, groups, classes, keys):
-    state = {'calendar': dict(calendar), 'order': order, 'week': week, 'groups': [0] + list(groups) + [0] * (8 - len(groups)), 'classes': classes}
+def second_page(kind, flag, order, calendar, week, flag_02d6, groups, keys):
+    state = {'calendar': dict(calendar), 'order': order, 'week': week, 'groups': list(groups)}
     keys = iter(keys)
     events = []
     while True:
