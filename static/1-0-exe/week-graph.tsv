@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 254, uncited 314
+; game routines (not runtime/library): anchored 103, cited 265, uncited 303
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	cited
@@ -240,7 +240,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:E8F3	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	cited
 1998:0B9E	3	0006:0C1E	unknown	unknown	0	cited
 1998:0D79	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	cited
-1998:0DAE	3	1998:16B1	unknown	unknown	0	uncited
+1998:0DAE	3	1998:16B1	unknown	unknown	0	cited
 1998:12BE	3	1998:16B1	unknown	unknown	0	cited
 1998:13F9	3	1998:15FA	unknown	unknown	0	uncited
 1998:14A5	3	1998:16B1	unknown	unknown	4	uncited
@@ -539,8 +539,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1998:0338	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 1998:039A	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 1998:03DB	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
-1998:0987	5	0AB9:86E9	match	callers: 0AB9:86E9	0	uncited
-1998:09E9	5	0AB9:86E9	match	callers: 0AB9:86E9	0	uncited
+1998:0987	5	0AB9:86E9	match	callers: 0AB9:86E9	0	cited
+1998:09E9	5	0AB9:86E9	match	callers: 0AB9:86E9	0	cited
 1998:0C23	5	0AB9:A23C	match	callers: 0AB9:A23C 0AB9:A34D 0AB9:A3D6 0AB9:A464 ...	0	uncited
 1998:0F06	5	1998:1126	match	callers: 1998:1126	0	uncited
 1998:10CA	5	1998:1126	match	callers: 1998:1126	0	uncited
@@ -611,7 +611,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:8354	6	0AB9:8434	match	callers: 0AB9:8434	0	uncited
 0AB9:8973	6	0AB9:8B0B	unknown	unknown	0	uncited
 0AB9:8A62	6	0AB9:8B0B	tactics	anchor	0	anchored
-1998:0E25	6	1998:0F06	match	callers: 1998:0F06	6	uncited
+1998:0E25	6	1998:0F06	match	callers: 1998:0F06	6	cited
 1998:0F7E	6	1998:10CA	match	callers: 1998:10CA	0	uncited
 1B55:19CD	6	1B55:1A1C	unknown	unknown	0	uncited
 1B55:20B1	6	1B55:210F	squad	anchor	0	anchored
@@ -655,7 +655,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:DD02	7	0AB9:7C3F	match	callers: 0AB9:7C3F	2	cited
 1998:093F	7	0AB9:7C3F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
 1998:0A16	7	0AB9:7A02	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
-1998:0DD5	7	1998:0E25	match	callers: 1998:0E25 1998:0F7E	0	uncited
+1998:0DD5	7	1998:0E25	match	callers: 1998:0E25 1998:0F7E	0	cited
 24BC:0802	7	24BC:0E82	library	segment	0	anchored
 24BC:1B83	7	24BC:1CEC	library	segment	0	anchored
 24BC:1B97	7	24BC:1CEC	library	segment	0	anchored
@@ -695,11 +695,11 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:DBC6	8	0AB9:DD02	match	callers: 0AB9:DD02	0	cited
 1998:00D6	8	0AB9:79ED	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
 1998:01E0	8	0AB9:7423	match	roots: 0AB9:52B6 0AB9:537C 0AB9:53D7 0AB9:7423 ...	0	uncited
-1998:081B	8	0AB9:7423	match	callers: 0AB9:7423	0	uncited
-1998:084B	8	0AB9:7423	match	roots: 0AB9:7423 0AB9:7A02 0AB9:DBC6	0	uncited
-1998:087B	8	0AB9:760C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:760C ...	0	uncited
-1998:09A3	8	0AB9:760C	match	roots: 0AB9:760C 0AB9:7A02 0AB9:DBC6	0	uncited
-1998:0B3F	8	0AB9:7423	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+1998:081B	8	0AB9:7423	match	callers: 0AB9:7423	0	cited
+1998:084B	8	0AB9:7423	match	roots: 0AB9:7423 0AB9:7A02 0AB9:DBC6	0	cited
+1998:087B	8	0AB9:760C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:760C ...	0	cited
+1998:09A3	8	0AB9:760C	match	roots: 0AB9:760C 0AB9:7A02 0AB9:DBC6	0	cited
+1998:0B3F	8	0AB9:7423	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
 232A:0256	8	0AB9:78B7	library	segment	0	anchored
 24BC:0402	8	0AB9:770E	library	segment	0	anchored
 24BC:1BE8	8	24BC:1C96	library	segment	0	anchored
@@ -812,7 +812,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:6305	11	0AB9:6589	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:6489	11	0AB9:6589	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:6549	11	0AB9:6589	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
-1998:0100	11	1998:0134	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+1998:0100	11	1998:0134	match	roots: 0AB9:7A02 0AB9:DBC6	0	cited
 26C9:0FB1	11	26C9:1545	runtime	segment	0	anchored
 26C9:0FB5	11	26C9:12C6	runtime	segment	0	anchored
 26C9:1078	11	26C9:12D8	runtime	segment	0	anchored

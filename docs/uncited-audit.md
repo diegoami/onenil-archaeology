@@ -31,5 +31,6 @@ For each `uncited` row of `week-graph.tsv`: *range* when any `seg_<SEG>_<nn>.asm
 ## Progress
 
 - T265 (F260, #594) read nineteen of the leaves in the match cluster (`0AB9:1C7E` ... `2304`): sixteen of the 165 were unmentioned; the week graph now lists them as cited.
+- T266 (F261, #596) read nine routines of segment `1998` (`081B` ... `0E25`), the pitch-map and entity-record helpers.
 
 The lesson of T264 and the docs correction (#590) holds here too: grep `findings/` for an address, and for the ranges of its source lists, before opening a task for a routine.
