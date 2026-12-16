@@ -28,4 +28,8 @@ So the 332 overstates the gap by the 84 routines read through a range. **At leas
 
 For each `uncited` row of `week-graph.tsv`: *range* when any `seg_<SEG>_<nn>.asm` source list of a finding gives a range `A-B` (also `A–B`) of the routine's segment that holds the address; else *bare* when the four hex digits stand alone in a finding or doc; else *not mentioned*. The classes are mutually exclusive in that order. The routine addresses are listing addresses (no original byte, rule 14). To redo it, rerun the classification over the current text; the list will shrink as tasks are written.
 
+## Progress
+
+- T265 (F260, #594) read nineteen of the leaves in the match cluster (`0AB9:1C7E` ... `2304`): sixteen of the 165 were unmentioned; the week graph now lists them as cited.
+
 The lesson of T264 and the docs correction (#590) holds here too: grep `findings/` for an address, and for the ranges of its source lists, before opening a task for a routine.
