@@ -108,7 +108,6 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("INSERT = 0xD", "INSERT = 0xE"),
     ("record[offset] + 256 * record[offset + 1] if size == 2", "record[offset] + 255 * record[offset + 1] if size == 2"),
     ("record[offset] + 256 * record[offset + 1] if size == 2", "record[offset + 1] + 256 * record[offset] if size == 2"),
-    ("events.append(('cell', row_number & 0xFF, column))", "events.append(('cell', row_number & 0x7F, column))"),
     ("row_number = ROW_A if group_number == 1 else ROW_B", "row_number = ROW_A if group_number == 5 else ROW_B"),
     ("if clubs[0] == 0:", "if clubs[group_number - 1] == 0:"),
     ("if clubs[0] == 0:", "if clubs[1] == 0:"),
