@@ -702,6 +702,9 @@ def boundary_cases():
                 for across in (1, 2, 3, 4, 5):
                     for sign in (1, -1):
                         cases.append(('215D', [], rec(b7=index, b0=across, b1=sign * along, we=row), G, table, TB, [0]))
+    for index in (2, 14):                                       # `1F33`: a byte +1 of 0 is not behind
+        for ahead in (-1, 0, 1):
+            cases.append(('1F33', [], rec(b7=index, b1=ahead), G, TA, TB, [0]))
     for name in ('1FD3', '2029'):                               # the equalities of the reach and the distance
         for index in (2, 14):
             for ahead in (-3, 0, 3):
