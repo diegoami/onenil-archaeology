@@ -1,0 +1,368 @@
+{
+ "task": "T266",
+ "what": "the effects of the routines 1998:081B ... 0E25 run as machine code from the listing bytes (digests of the maps and the rows after)",
+ "cases": [
+  {
+   "claim": "the grid bounds: 9 across and 39 along are inside (081B)",
+   "routine": "081B",
+   "args": [
+    9993
+   ],
+   "value": 1,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the grid bounds: 10 across is outside (081B)",
+   "routine": "081B",
+   "args": [
+    9994
+   ],
+   "value": 0,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the grid bounds: 40 along is outside (081B)",
+   "routine": "081B",
+   "args": [
+    10249
+   ],
+   "value": 0,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the narrower bounds: 8 and 37 are inside, 9 is not (084B)",
+   "routine": "084B",
+   "args": [
+    9480
+   ],
+   "value": 1,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the narrower bounds: 9 across is outside (084B)",
+   "routine": "084B",
+   "args": [
+    9481
+   ],
+   "value": 0,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the narrower bounds: negative values count by their size (084B)",
+   "routine": "084B",
+   "args": [
+    56312
+   ],
+   "value": 1,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "an entity moves: the new cell takes its tile (087B)",
+   "routine": "087B",
+   "args": [],
+   "value": null,
+   "record": "03040304050e00000000000000000000",
+   "map_a": "ee66e4e25f4265af",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "a moved entity gives the old cell back the map beneath when it holds a free tile (087B)",
+   "routine": "087B",
+   "args": [],
+   "value": null,
+   "record": "03040304050e00000000000000000000",
+   "map_a": "e3aa6674f2177ed3",
+   "map_b": "c17e3d789efd870a",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "a cell whose byte +1 is 5 is given back too (087B)",
+   "routine": "087B",
+   "args": [],
+   "value": null,
+   "record": "03040304050e00000000000000000000",
+   "map_a": "5d8b5925878aa934",
+   "map_b": "0c258faa2bd43d01",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "another tile is left (087B)",
+   "routine": "087B",
+   "args": [],
+   "value": null,
+   "record": "03040304050e00000000000000000000",
+   "map_a": "f86916105bf68923",
+   "map_b": "0c258faa2bd43d01",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "an entity that did not move gives nothing back (087B)",
+   "routine": "087B",
+   "args": [],
+   "value": null,
+   "record": "03040304050e00000000000000000000",
+   "map_a": "db8246966681b3be",
+   "map_b": "b11b6f28ab123074",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "an entity starts at the word 0D32 (0987)",
+   "routine": "0987",
+   "args": [],
+   "value": null,
+   "record": "0b0a0b0a000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "a tile other than 0EAE steps the row by +1 (09A3)",
+   "routine": "09A3",
+   "args": [
+    3589,
+    775
+   ],
+   "value": null,
+   "record": "07040000050e00000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the tile 0EAE steps the row by -1 (09A3)",
+   "routine": "09A3",
+   "args": [
+    3758,
+    775
+   ],
+   "value": null,
+   "record": "07020000ae0e00000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "with D074 = 0 the new entity is placed on the map (09A3)",
+   "routine": "09A3",
+   "args": [
+    3589,
+    775
+   ],
+   "value": null,
+   "record": "07040704050e00000000000000000000",
+   "map_a": "e64c4747bcd1fdb6",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "an entity starts with the tile 0F07 at the word 0D2E (09E9)",
+   "routine": "09E9",
+   "args": [],
+   "value": null,
+   "record": "0d0c0d0c070f00000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the weight: (|w7| + |w9|) times w11 (0B3F)",
+   "routine": "0B3F",
+   "args": [],
+   "value": 7000,
+   "record": "00000000000000fdff0400e803000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the weight wraps to 16 bits (0B3F)",
+   "routine": "0B3F",
+   "args": [],
+   "value": 40960,
+   "record": "00000000000000007000700300000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f796215398e3d9f7",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "a low rating gives 2 (0DD5)",
+   "routine": "0DD5",
+   "args": [
+    2,
+    0
+   ],
+   "value": 2,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "35b0a1c49ce32d22",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "a rating of 8 gives 1 (0DD5)",
+   "routine": "0DD5",
+   "args": [
+    0,
+    0
+   ],
+   "value": 1,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "91ffebfb514fa032",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "a rating of 0x18 gives -1 (0DD5)",
+   "routine": "0DD5",
+   "args": [
+    0,
+    0
+   ],
+   "value": 65535,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "4793b488c70ec67f",
+   "asked": [],
+   "balanced": true
+  },
+  {
+   "claim": "the rating rises: the draws of 2 and of spread + 2 (0E25, sign > 0)",
+   "routine": "0E25",
+   "args": [
+    1,
+    1,
+    5,
+    0
+   ],
+   "value": null,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "948ab0f1151c25d8",
+   "asked": [
+    2,
+    7
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "the rating falls: the draws are taken the other way (0E25, sign < 0)",
+   "routine": "0E25",
+   "args": [
+    1,
+    65535,
+    5,
+    0
+   ],
+   "value": null,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "f9d30e087e2d9d2a",
+   "asked": [
+    2,
+    7
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "no direction: two draws of spread + 2 (0E25, sign = 0)",
+   "routine": "0E25",
+   "args": [
+    1,
+    0,
+    5,
+    0
+   ],
+   "value": null,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "948ab0f1151c25d8",
+   "asked": [
+    7,
+    7
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "the rating is kept between 1 and 32 (0E25)",
+   "routine": "0E25",
+   "args": [
+    1,
+    1,
+    5,
+    0
+   ],
+   "value": null,
+   "record": "00000000000000000000000000000000",
+   "map_a": "2d07a41ae9927700",
+   "map_b": "2d07a41ae9927700",
+   "rows": "505278cf5a6c5341",
+   "asked": [
+    2,
+    7
+   ],
+   "balanced": true
+  }
+ ]
+}
