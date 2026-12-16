@@ -23,13 +23,13 @@ def nibble(entry):
 def box(state, kind, week, second, row, column, events):
     """`1746`: the ties of the kind in the week (a neutral tie only once), then the title; `1650` writes the neutral venues back."""
     calendar, order = state['calendar'], state['order']
-    count = 0
+    listed = False
     counter = row
     for club in order:
         entry = calendar.get((club, week))
         if not entry or entry[1] == 0 or entry[0] != kind or nibble(entry) == 0:
             continue
-        count += 1
+        listed = True
         counter += 1                                                          # 16EF: the row is increased before the line
         events.append(('line', club, week, counter, column))
         if second:
@@ -43,7 +43,7 @@ def box(state, kind, week, second, row, column, events):
         if nibble(entry) == 2:
             opponent = calendar.get((entry[1], week), (0, 0, 0))
             calendar[(entry[1], week)] = (opponent[0], opponent[1], (opponent[2] & 0xF0) + 2)
-    if count > 0 and (kind != 6 or week in (0x14, 0x39)):                     # 1844-1885
+    if listed and (kind != 6 or week in (0x14, 0x39)):                        # 1844-1885
         events.append(('label', kind, week))
         events.append(('text', 7, (row - 1) & 0xFF, (column - 0x12) & 0xFF))
 
@@ -109,5 +109,7 @@ def second_page(kind, flag, order, calendar, week, flag_02d6, groups, classes, k
         elif flag != 0:
             events.append(('screen', SCREEN_ASK))
         events.append(('copy',))
-        if flag == 0 or next(keys) != 0xD:                                    # 1B9D-1BAE: a key through the translator; Insert draws again
+        if flag == 0:
+            return events, state['calendar']
+        if next(keys) != 0xD:                                                 # 1B9D-1BAE: a key through the translator; Insert draws again (each pass takes a key)
             return events, state['calendar']
