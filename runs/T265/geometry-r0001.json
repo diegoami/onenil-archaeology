@@ -1,0 +1,341 @@
+{
+ "task": "T265",
+ "what": "the values of the routines 0AB9:1C7E ... 2304 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "the side: scene index below 12",
+   "routine": "1CBB",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the side: scene index 12 and above",
+   "routine": "1CBB",
+   "args": [],
+   "value": 0,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the actor D09F below 12",
+   "routine": "1CD6",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the actor D09F 12 or above",
+   "routine": "1CD6",
+   "args": [],
+   "value": 0,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the record and the actor on the same side",
+   "routine": "1E4E",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the record and the actor on different sides",
+   "routine": "1E4E",
+   "args": [],
+   "value": 0,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "1C7E sets the byte of the 22 records",
+   "routine": "1C7E",
+   "args": [
+    90
+   ],
+   "value": [
+    [
+     25,
+     90
+    ],
+    [
+     50,
+     90
+    ],
+    [
+     75,
+     90
+    ],
+    [
+     100,
+     90
+    ],
+    [
+     125,
+     90
+    ],
+    [
+     150,
+     90
+    ],
+    [
+     175,
+     90
+    ],
+    [
+     200,
+     90
+    ],
+    [
+     225,
+     90
+    ],
+    [
+     250,
+     90
+    ],
+    [
+     275,
+     90
+    ],
+    [
+     300,
+     90
+    ],
+    [
+     325,
+     90
+    ],
+    [
+     350,
+     90
+    ],
+    [
+     375,
+     90
+    ],
+    [
+     400,
+     90
+    ],
+    [
+     425,
+     90
+    ],
+    [
+     450,
+     90
+    ],
+    [
+     475,
+     90
+    ],
+    [
+     500,
+     90
+    ],
+    [
+     525,
+     90
+    ],
+    [
+     550,
+     90
+    ]
+   ],
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the draw of a player: size 0x21 less the byte +8 of its row",
+   "routine": "1E71",
+   "args": [],
+   "value": 1,
+   "draws": [
+    10
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "the direction of a side before the ball passes the line",
+   "routine": "1ECC",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the direction of a side after the ball passes the line",
+   "routine": "1ECC",
+   "args": [],
+   "value": 255,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the direction with a negative signed byte D0AC",
+   "routine": "1ECC",
+   "args": [],
+   "value": 255,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the actor is the record and the flag CF53 is 0",
+   "routine": "1F0C",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the actor is the record but CF53 is not 0",
+   "routine": "1F0C",
+   "args": [],
+   "value": 0,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the record is behind (the direction times the byte +1 negative)",
+   "routine": "1F33",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the point is turned with the direction",
+   "routine": "1F5E",
+   "args": [
+    773
+   ],
+   "value": 65019,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the words +0 and +8 equal",
+   "routine": "1F99",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the word +0 is CF46",
+   "routine": "1FB6",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the word +0 is not CF46",
+   "routine": "1FB6",
+   "args": [],
+   "value": 0,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the reach is shorter than the distance (1FD3)",
+   "routine": "1FD3",
+   "args": [
+    100
+   ],
+   "value": 0,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the reach is longer than the distance (2029)",
+   "routine": "2029",
+   "args": [
+    100
+   ],
+   "value": 0,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "a point beyond 33 along and within 2 across, against the direction (207F)",
+   "routine": "207F",
+   "args": [
+    57089
+   ],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "a point in the box: 25 along and 5 across (20C5)",
+   "routine": "20C5",
+   "args": [
+    6405
+   ],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "a point in the box, against the direction (20F5)",
+   "routine": "20F5",
+   "args": [
+    59138
+   ],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "a point in the box, along the direction (2129)",
+   "routine": "2129",
+   "args": [
+    6402
+   ],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the near limit applies to a small distance (215D)",
+   "routine": "215D",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the far limit applies beyond 28 (215D)",
+   "routine": "215D",
+   "args": [],
+   "value": 1,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the slot base of a side plus the offset (2304)",
+   "routine": "2304",
+   "args": [
+    5
+   ],
+   "value": 5,
+   "draws": [],
+   "balanced": true
+  },
+  {
+   "claim": "the slot base of the other side (2304)",
+   "routine": "2304",
+   "args": [
+    5
+   ],
+   "value": 16,
+   "draws": [],
+   "balanced": true
+  }
+ ]
+}
