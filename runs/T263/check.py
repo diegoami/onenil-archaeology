@@ -686,12 +686,15 @@ def classes():
     return list(ORACLE.T256.data_bytes(0xA26A, 0xA2A7))
 
 
+DUE_AROUND = [w + d for w in MODEL.DUE_WEEKS for d in (-1, 0, 1)]     # the weeks of the draw and their neighbours
+
+
 def random_case(rng):
     order = list(range(1, ORACLE.CLUBS + 1))
     rng.shuffle(order)
     kind = rng.choice(CUP_KINDS * 3 + [0, 1, 2, 5, 9])
     flag = rng.choice([0, 0, 1])
-    week = rng.choice(THRESHOLDS + ROUND_WEEKS + [rng.randrange(0, 58)])
+    week = rng.choice(THRESHOLDS + ROUND_WEEKS + DUE_AROUND + [rng.randrange(0, 58)])
     calendar = {}
     weeks = rng.sample(ROUND_WEEKS, rng.randrange(1, 9)) + [0x14, 0x39, 0x1B]
     for wk in weeks:
