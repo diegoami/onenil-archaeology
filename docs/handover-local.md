@@ -4,8 +4,8 @@ For a session on the owner's own machine, with the private cache and an emulator
 
 ## Where things stand
 
-- **onenil-archaeology `main`** is at `3a3580ee`, the merge of PR #597 (T266). No PR of the cloud sessions is open apart from the one that carries this page (#598).
-- **Next numbers:** the next issue or PR number after #598 is **#599** (one counter); the next finding is **F262**, the next task **T267**.
+- **onenil-archaeology `main`** is at `3a3580ee`, the merge of PR #597 (T266). No PR of the cloud sessions is open apart from the one that carries this page (#599). Issue #598 is the owner's ("Ghidra 12.2: retain DOS workarounds; investigation and planned upgrade"), opened while these sessions ran; the cloud sessions did not read it.
+- **Next numbers:** the next issue or PR number after #599 is **#600** (one counter); the next finding is **F262**, the next task **T267**.
 - **onenil** (the Rust rebuild) was not touched in these sessions.
 - The cloud sessions worked on the branch `claude/gallant-keller-xema8r`; a local session starts its own branch from `main` (rule 2: one task at a time per checkout, never `git stash`, never force-push, never rewrite `main`).
 
