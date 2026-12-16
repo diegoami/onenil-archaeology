@@ -787,6 +787,8 @@ EXTRA = [   # more pages checked with the rest but not kept in the record (it is
     ('a neutral tie with a venue whose bit 3 is set and a high nibble with bit 7', 3, 0, ORDER, {(5, 0x0E): (3, 9, 0x8A), (9, 0x0E): (3, 5, 0xFA)}, [], dict(week=0x0E, flag_02d6=0, groups=[])),
 ]
 
+EXTRA += [(f'the European Cup page in the week {w}: the draw screen only in a due week', 6, 0, ORDER, {}, [], dict(week=w, flag_02d6=0, groups=[])) for w in DUE_AROUND]
+
 
 def named_problems(named=None, model=MODEL):
     problems = []
