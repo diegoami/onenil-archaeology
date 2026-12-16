@@ -19,7 +19,7 @@ RECORD = json.loads(check.RECORD.read_text())
 
 def small_cases():
     rng = random.Random(66)
-    return [check.random_case(rng) for _ in range(220)] + [named[1:] for named in check.NAMED]
+    return [check.random_case(rng) for _ in range(220)] + [named[1:] for named in check.NAMED + check.EXTRA]
 
 
 SMALL = small_cases()

@@ -688,15 +688,15 @@ def random_case(rng):
     rng.shuffle(order)
     kind = rng.choice(CUP_KINDS * 3 + [0, 1, 2, 5, 9])
     flag = rng.choice([0, 0, 1])
-    week = rng.choice(THRESHOLDS + [rng.randrange(0, 58)])
+    week = rng.choice(THRESHOLDS + ROUND_WEEKS + [rng.randrange(0, 58)])
     calendar = {}
     weeks = rng.sample(ROUND_WEEKS, rng.randrange(1, 9)) + [0x14, 0x39, 0x1B]
     for wk in weeks:
         clubs = rng.sample(range(1, 177), rng.randrange(0, 40) * 2 if rng.random() < 0.7 else 90)
         for a, b in zip(clubs[0::2], clubs[1::2]):
             k = kind if rng.random() < 0.8 else rng.choice(CUP_KINDS)
-            high_a, high_b = rng.choice([0, 0x10, 0x40]), rng.choice([0, 0x10, 0x40])
-            venue_a, venue_b = rng.choice([(1, 0), (0, 1), (2, 2), (2, 2), (1, 1), (2, 0), (0, 0)])
+            high_a, high_b = rng.choice([0, 0x10, 0x40, 0x80, 0xF0]), rng.choice([0, 0x10, 0x40, 0x80, 0xF0])
+            venue_a, venue_b = rng.choice([(1, 0), (0, 1), (2, 2), (2, 2), (1, 1), (2, 0), (0, 0), (9, 1), (0xA, 0xA), (0xB, 0)])
             calendar[(a, wk)] = (k, b, high_a + venue_a)
             if rng.random() < 0.9:
                 calendar[(b, wk)] = (k, a, high_b + venue_b)
@@ -737,7 +737,7 @@ def comparison_problems(model=MODEL, cases=None):
         for seed, count in FUZZ:
             rng = random.Random(seed)
             cases += [random_case(rng) for _ in range(count * 2)]
-        cases += [named[1:] for named in NAMED]
+        cases += [named[1:] for named in NAMED + EXTRA]
     problems = []
     cl = classes()
     for kind, flag, order, calendar, keys, state in cases:
@@ -773,6 +773,13 @@ NAMED = [   # (name, kind, flag, order, calendar, keys, state)
     ('the European Cup page: the first round, the groups, the final from the week 53', 6, 0, ORDER,
      {**ties([(5, 9)], 0x14, 6), **ties([(11, 12)], 0x39, 6, venues=(2, 2)), **{(c, 0x1B): (5, 100 + c, 1) for c in (1, 2, 3, 4)}}, [], dict(week=0x35, flag_02d6=0, groups=[1, 2, 3, 4, 0, 0, 0, 0])),
     ('with the flag the stored screen is decoded and Insert draws the page again', 8, 1, ORDER, ties([(5, 9)], 0x14, 8), [0xD, 1], dict(week=0x0C, flag_02d6=0, groups=[])),
+]
+
+
+EXTRA = [   # more pages checked with the rest but not kept in the record (it is immutable): the boundaries
+    ('a round is shown in the week of the round before it, with its ties', 3, 0, ORDER, {**ties([(5, 9)], 0x0E, 3), **ties([(30, 31)], 0x12, 3), **ties([(40, 41)], 0x19, 3)}, [],
+     dict(week=0x12, flag_02d6=0, groups=[])),
+    ('a neutral tie with a venue whose bit 3 is set and a high nibble with bit 7', 3, 0, ORDER, {(5, 0x0E): (3, 9, 0x8A), (9, 0x0E): (3, 5, 0xFA)}, [], dict(week=0x0E, flag_02d6=0, groups=[])),
 ]
 
 
