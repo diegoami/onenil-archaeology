@@ -104,8 +104,8 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("abs(s8(args[0])) <= BOUNDS[name][0] and abs(s8(args[0] >> 8)) <= BOUNDS[name][1]", "abs(s8(args[0] >> 8)) <= BOUNDS[name][0] and abs(s8(args[0])) <= BOUNDS[name][1]"),
     ("abs(s8(args[0])) <= BOUNDS[name][0] and abs(s8(args[0] >> 8)) <= BOUNDS[name][1]", "abs(s8(args[0])) <= BOUNDS[name][0] or abs(s8(args[0] >> 8)) <= BOUNDS[name][1]"),
     ("spot = cell(rec[2], rec[3])", "spot = cell(rec[0], rec[1])"),
-    ("if w16(rec, 2) != w16(rec, 0) and", "if w16(rec, 2) == w16(rec, 0) and"),
-    ("(a[spot + 1] == FREE_KIND or w16(a, spot) in FREE_TILES)", "(a[spot + 1] == FREE_KIND and w16(a, spot) in FREE_TILES)"),
+    ("if a[spot + 1] == FREE_KIND or w16(a, spot) in FREE_TILES:", "if a[spot + 1] == FREE_KIND and w16(a, spot) in FREE_TILES:"),
+    ("if a[spot + 1] == FREE_KIND or w16(a, spot) in FREE_TILES:", "if a[spot + 1] != FREE_KIND or w16(a, spot) in FREE_TILES:"),
     ("put16(a, spot, w16(b, spot))", "put16(a, spot, w16(a, spot))"),
     ("put16(rec, 2, w16(rec, 0))\n        put16(a, cell(rec[0], rec[1]), w16(rec, 4))", "put16(a, cell(rec[0], rec[1]), w16(rec, 4))"),
     ("put16(a, cell(rec[0], rec[1]), w16(rec, 4))", "put16(a, cell(rec[1], rec[0]), w16(rec, 4))"),
@@ -129,7 +129,8 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("first, second = draw(spread + 2), draw(spread + 2)", "first, second = draw(spread + 2), draw(spread + 1)"),
     ("index, sign, spread, other = args[0], s16(args[1]), args[2], args[3]", "index, sign, spread, other = args[0], args[1], args[2], args[3]"),
     ("first, second = draw(2), draw(spread + 2)\n            total = base + second - first + t", "second, first = draw(spread + 2), draw(2)\n            total = base + second - first + t"),
-    ("v = s8(v)\n    return CLAMP[0] if v < CLAMP[0] else CLAMP[1] if v > CLAMP[1] else v", "return CLAMP[0] if v < CLAMP[0] else CLAMP[1] if v > CLAMP[1] else v"),
+    ("v = s8(v)\n    return max(CLAMP[0], min(CLAMP[1], v))", "return max(CLAMP[0], min(CLAMP[1], v))"),
+    ("return max(CLAMP[0], min(CLAMP[1], v))", "return min(CLAMP[0], max(CLAMP[1], v))"),
     ("rw[index * ROW_SIZE + RATING_BYTE] = clamp(total) & 0xFF", "rw[index * ROW_SIZE + RATING_BYTE] = total & 0xFF"),
 ]
 

@@ -48,7 +48,7 @@ def step(rows, index):
 
 def clamp(v):
     v = s8(v)
-    return CLAMP[0] if v < CLAMP[0] else CLAMP[1] if v > CLAMP[1] else v
+    return max(CLAMP[0], min(CLAMP[1], v))
 
 
 def rule(name, args, record, map_a, map_b, rows, v, draws):
@@ -59,13 +59,13 @@ def rule(name, args, record, map_a, map_b, rows, v, draws):
 
     def draw(n):
         asked.append(n & 0xFFFF)
-        return script.pop(0) if script else 0
+        return script.pop(0)
 
     if name in BOUNDS:
         value = 1 if abs(s8(args[0])) <= BOUNDS[name][0] and abs(s8(args[0] >> 8)) <= BOUNDS[name][1] else 0
     elif name == '087B':
         spot = cell(rec[2], rec[3])
-        if w16(rec, 2) != w16(rec, 0) and (a[spot + 1] == FREE_KIND or w16(a, spot) in FREE_TILES):
+        if a[spot + 1] == FREE_KIND or w16(a, spot) in FREE_TILES:          # (the routine tests that the cell changed first: with equal cells the tile written below overwrites the give-back)
             put16(a, spot, w16(b, spot))
         put16(rec, 2, w16(rec, 0))
         put16(a, cell(rec[0], rec[1]), w16(rec, 4))
