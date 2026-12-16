@@ -1,5 +1,7 @@
 # Handover: running the original in a cloud session, and the task loop
 
+**For a session on the owner's own machine (with the private cache and an emulator): [handover-local.md](handover-local.md).**
+
 Written 2026-12-13 for the next session (a cloud session of this repository). The main session runs rule 19: keep going between tasks.
 
 **Updated 2026-12-16 (T256-T266, PRs #572, #574, #576, #578, #580, #583, #585, #587, #589, #595, #597; #570, #581, #590, #592 and #593 merged).** That session ran with **no `.cache` and no rclone config** (`python3 tools/artifacts.py pull` could not reach the Drive), so it had **no emulator runs**: every task is a static reading checked against the routine's own machine code, rebuilt from the committed listings and run by Unicorn (the section *Running a routine from the listing's bytes* below). Check `ls .cache` first: with the cache, the runs below (the Drive, DOSBox-X) are available again and the open points marked *run* are the natural next ones.
