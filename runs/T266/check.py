@@ -612,6 +612,8 @@ def boundary_cases():
     for w7, w9 in ((0, 0), (1, 1), (0xFFFF, 0xFFFF), (0x8000, 0), (0x7FFF, 0x7FFF), (0, 0x8000)):
         for cpu in (0, 1, 2, 3):
             cases.append(('0B3F', [], rec(w7=w7, w9=w9, wb=0xFFFF), blank(), blank(), ROWS, {**V, 'A52A': cpu}, []))
+    for tile in (0xCFD, 0xCFE, 0xCFF, 0xEFD, 0xEFE, 0xEFF, 0xEAD, 0xEAE, 0xEAF, 0xEB0, 0x0401, 0x0501, 0x0601):      # `087B`: the tiles given back and their neighbours
+        cases.append(('087B', [], rec(b0=3, b1=4, b2=1, b3=2, w4=0x0E05), cells((1, 2, tile)), cells((1, 2, 0x1234)), ROWS, V, []))
     for tile in (0xEAE, 0xEAF, 0, 0xFFFF):
         for hi in (0, 1, 0xFF, 0x7F, 0x80):
             cases.append(('09A3', [tile, (hi << 8) + 5], rec(), blank(), blank(), ROWS, {**V, 'D074': 1}, []))
