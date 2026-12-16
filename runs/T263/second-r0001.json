@@ -1,0 +1,540 @@
+{
+ "task": "T263",
+ "what": "the calls the stubs see when 06E8:1B31 runs as machine code from the listing bytes, and whether the calendar is as it was",
+ "cases": [
+  {
+   "claim": "the League Cup page lists the first round from the week 14",
+   "kind": 3,
+   "flag": 0,
+   "week": 14,
+   "keys": [],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     14,
+     3,
+     19
+    ],
+    [
+     "line",
+     20,
+     14,
+     4,
+     19
+    ],
+    [
+     "label",
+     3,
+     14
+    ],
+    [
+     "text",
+     7,
+     1,
+     1
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  },
+  {
+   "claim": "a round is shown when the round before has been played",
+   "kind": 3,
+   "flag": 0,
+   "week": 17,
+   "keys": [],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     14,
+     3,
+     19
+    ],
+    [
+     "label",
+     3,
+     14
+    ],
+    [
+     "text",
+     7,
+     1,
+     1
+    ],
+    [
+     "line",
+     30,
+     18,
+     3,
+     59
+    ],
+    [
+     "label",
+     3,
+     18
+    ],
+    [
+     "text",
+     7,
+     1,
+     41
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  },
+  {
+   "claim": "the round after is shown from the week of the round before",
+   "kind": 3,
+   "flag": 0,
+   "week": 18,
+   "keys": [],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     14,
+     3,
+     19
+    ],
+    [
+     "label",
+     3,
+     14
+    ],
+    [
+     "text",
+     7,
+     1,
+     1
+    ],
+    [
+     "line",
+     30,
+     18,
+     3,
+     59
+    ],
+    [
+     "label",
+     3,
+     18
+    ],
+    [
+     "text",
+     7,
+     1,
+     41
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  },
+  {
+   "claim": "the FA Cup page uses its own weeks",
+   "kind": 4,
+   "flag": 0,
+   "week": 35,
+   "keys": [],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     29,
+     3,
+     19
+    ],
+    [
+     "label",
+     4,
+     29
+    ],
+    [
+     "text",
+     7,
+     1,
+     1
+    ],
+    [
+     "line",
+     30,
+     35,
+     3,
+     59
+    ],
+    [
+     "label",
+     4,
+     35
+    ],
+    [
+     "text",
+     7,
+     1,
+     41
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  },
+  {
+   "claim": "a neutral tie is listed once and the calendar is as it was",
+   "kind": 3,
+   "flag": 0,
+   "week": 37,
+   "keys": [],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     37,
+     22,
+     59
+    ],
+    [
+     "label",
+     3,
+     37
+    ],
+    [
+     "text",
+     7,
+     20,
+     41
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  },
+  {
+   "claim": "the UEFA Cup page: the first round from the week 12 with the second leg of the week 22",
+   "kind": 8,
+   "flag": 0,
+   "week": 12,
+   "keys": [],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     20,
+     3,
+     19
+    ],
+    [
+     "second",
+     5,
+     20,
+     22,
+     3,
+     19
+    ],
+    [
+     "label",
+     8,
+     20
+    ],
+    [
+     "text",
+     7,
+     1,
+     1
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  },
+  {
+   "claim": "the Cup Winners' Cup final has no second leg",
+   "kind": 7,
+   "flag": 0,
+   "week": 43,
+   "keys": [],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     48,
+     22,
+     59
+    ],
+    [
+     "label",
+     7,
+     48
+    ],
+    [
+     "text",
+     7,
+     20,
+     41
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  },
+  {
+   "claim": "the European Cup page: the first round, the groups, the final from the week 53",
+   "kind": 6,
+   "flag": 0,
+   "week": 53,
+   "keys": [],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "screen",
+     22950
+    ],
+    [
+     "line",
+     5,
+     20,
+     3,
+     19
+    ],
+    [
+     "second",
+     5,
+     20,
+     22,
+     3,
+     19
+    ],
+    [
+     "label",
+     6,
+     20
+    ],
+    [
+     "text",
+     7,
+     1,
+     1
+    ],
+    [
+     "line",
+     1,
+     27,
+     1,
+     59
+    ],
+    [
+     "line",
+     2,
+     27,
+     2,
+     59
+    ],
+    [
+     "line",
+     3,
+     27,
+     3,
+     59
+    ],
+    [
+     "line",
+     4,
+     27,
+     4,
+     59
+    ],
+    [
+     "line",
+     11,
+     57,
+     24,
+     19
+    ],
+    [
+     "label",
+     6,
+     57
+    ],
+    [
+     "text",
+     7,
+     22,
+     1
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  },
+  {
+   "claim": "with the flag the stored screen is decoded and Insert draws the page again",
+   "kind": 8,
+   "flag": 1,
+   "week": 12,
+   "keys": [
+    13,
+    1
+   ],
+   "events": [
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     20,
+     3,
+     19
+    ],
+    [
+     "second",
+     5,
+     20,
+     22,
+     3,
+     19
+    ],
+    [
+     "label",
+     8,
+     20
+    ],
+    [
+     "text",
+     7,
+     1,
+     1
+    ],
+    [
+     "screen",
+     20212
+    ],
+    [
+     "copy"
+    ],
+    [
+     "clear",
+     0,
+     1,
+     80,
+     1,
+     24
+    ],
+    [
+     "line",
+     5,
+     20,
+     3,
+     19
+    ],
+    [
+     "second",
+     5,
+     20,
+     22,
+     3,
+     19
+    ],
+    [
+     "label",
+     8,
+     20
+    ],
+    [
+     "text",
+     7,
+     1,
+     1
+    ],
+    [
+     "screen",
+     20212
+    ],
+    [
+     "copy"
+    ]
+   ],
+   "calendar_unchanged": true
+  }
+ ]
+}
