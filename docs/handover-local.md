@@ -4,14 +4,16 @@ For a session on the owner's own machine, with the private cache and an emulator
 
 ## Where things stand
 
-- **onenil-archaeology `main`** is at `3a3580ee`, the merge of PR #597 (T266). No PR of the cloud sessions is open apart from the one that carries this page (#599). Issue #598 is the owner's ("Ghidra 12.2: retain DOS workarounds; investigation and planned upgrade"), opened while these sessions ran; the cloud sessions did not read it.
-- **Next numbers:** the next issue or PR number after #599 is **#600** (one counter); the next finding is **F262**, the next task **T267**.
+- **onenil-archaeology `main`** is at `2a033ae7`, the merge of PR #599 (this handover; #597 was T266). Two parallel cloud sessions started from `main` on 2026-12-17 are working on **T267** (issue #600, `0AB9:1A38-3D37`, finding F262) and **T268** (issue #601, `0AB9:43D2-5CC4`, finding F263): their PRs are not open yet, and each asks the owner before opening one. Issue #598 is the owner's ("Ghidra 12.2: retain DOS workarounds; investigation and planned upgrade"), see the last open point below.
+- **Next numbers:** the next issue or PR number after #601 is **#602** (one counter; the children's PRs will take numbers too, so read the counter from GitHub); the next finding is **F264**, the next task **T269** (F262/T267 and F263/T268 are the children's).
 - **onenil** (the Rust rebuild) was not touched in these sessions.
 - The cloud sessions worked on the branch `claude/gallant-keller-xema8r`; a local session starts its own branch from `main` (rule 2: one task at a time per checkout, never `git stash`, never force-push, never rewrite `main`).
 
 ## What the cloud sessions did, T255 to T266
 
 All of it is static: no `.cache`, no emulator, so **no run of the original** is behind any of it, and every PR says so. Each task reads routines from the committed listings and runs them as machine code (Unicorn, from the listing's own bytes, no executable needed) against a Python model, with a model probe (`tools/model_probe.py`, zero survivors), an immutable record and wrong-reading tests.
+
+**Correction (2026-12-17):** the cloud environment **ONE NIL** now reaches the owner's Drive: its variables `RCLONE_CONFIG_ONENILDRIVE_*` are set, `rclone` is installed (the environment's setup script installs `rclone` and `python3-venv`), `rclone lsd onenildrive:` lists `One-Nil95`, `One-Nil96` and the T-numbered run folders, `Xvfb` is present, and DOSBox-X 2024.03.01 (the exact version `docs/environment.md` requires) is a package of the container's Ubuntu 24.04, whose mirror the network allows. So a cloud session on ONE NIL can in principle pull the original (`python3 tools/artifacts.py pull`), install DOSBox-X (`bash setup/dosbox-x-2024.03.01.sh`) and run captures under the capture lock; no session of T255 to T266 tried it (they had no variables at the start: they appear after a worker restart), and the setup script does not yet install DOSBox-X.
 
 | Tasks | Findings | What |
 | --- | --- | --- |
@@ -23,7 +25,7 @@ All of it is static: no `.cache`, no emulator, so **no run of the original** is 
 - Milestone **#591** (T255 to T264) is open with its review prompt. T265 and T266 are in no milestone yet. Milestones #550 to #553 (T180 to T251) are still unreviewed. The owner runs the reviews; a session writes the prompt and never starts one (rule 4).
 - `docs/uncited-audit.md` shows what is left to read: of the 332 routines the week graph lists as uncited, at least 128 in the match engines are named by no finding (about 9,000 instructions, mostly one connected cluster in segment `0AB9`). The next static tasks climb that cluster's call graph.
 
-## What only a local session can do
+## What needs a run of the original (a local session, or a cloud session on ONE NIL once it has pulled the original and installed DOSBox-X)
 
 Open points that need a run of the original:
 
@@ -33,6 +35,7 @@ Open points that need a run of the original:
 4. Whether a key word can have a non-zero high byte.
 5. Checking the static models against real runs where they were only checked against machine code: F259's group tables with fewer than four clubs and with flag 0, F251's two quirks (`X:name` reads a stale stack byte, `::A\\\` hangs `16B0`), F252 to F255, and the thresholds and tile values of F260 and F261 (what they mean on the pitch is not read).
 6. The two tests that depend on the private cache and fail in a container whose cache differs (`tests/static/test_player_panel.py::test_the_supplied_save_gives_the_records_and_the_survey_of_the_record` and `tests/static/test_player_skills_view.py::test_the_survey_of_the_saves_is_the_record`; they expect a survey of 134, one container saw 136).
+7. **Issue #598, the Ghidra 12.2 upgrade plan** (the owner's, "proposed, not started"): the investigation found both DOS workarounds (the leading-byte repair and the 64 KiB-aligned segment map) still needed under 12.2 and recommends keeping the 12.1.4 / JDK 21 pin until a separate owner-approved task. Every milestone needs the unpacked `1-0.EXE` (SHA-256 `887ed2a9…`), so it needs `.cache`. Notes from reading it: the upgrade changes the Ghidra decompiled C under `static/1-0-exe/decompiled/` (36 files; 7 of 157 findings cite it), not the capstone listings in `static/1-0-exe/code/` that 100 findings and all the T256-T268 machine-code harnesses use; its `[confirmed]` results sit in local directories (`runs-v2/`, `reports-v2/`) that are not tracked, so the upgrade task's first milestone should commit digests and receipts (not raw dumps) under a tracked `runs/T<nn>/` path (rules 10 and 13); the task number is the owner's choice (T269 is the next free one).
 
 ## First commands
 
