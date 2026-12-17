@@ -1,0 +1,945 @@
+{
+ "task": "T277",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:3977, 3BCF, 3D66 and 35F8 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "35F8: on the actor's side with a role above 4: 340D adds to the byte +0xD",
+   "routine": "35F8",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     7
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "0D3F"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "35F8: on the actor's side with a role of 4 or less and the reach of 0: 340D too",
+   "routine": "35F8",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     7
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     7
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "35F8: otherwise 350C subtracts from the byte +0xD",
+   "routine": "35F8",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     6
+    ],
+    [
+     "1A4C",
+     "rec",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "35F8: a normalised scene index of 2 sets the byte +0xC from the byte +0xA",
+   "routine": "35F8",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     6
+    ],
+    [
+     "1A4C",
+     "rec",
+     5
+    ]
+   ],
+   "record_changed": [
+    [
+     12,
+     251
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3BCF: a fast record (the direction times the byte +1 below -8) goes to 24EB",
+   "routine": "3BCF",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "293A",
+     "rec",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3BCF: the role 3 with 1A4C(1) says yes: 293A with the record",
+   "routine": "3BCF",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "293A",
+     "rec",
+     2
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3BCF: the role 7: 1A4C says yes and the draw 3 says no: 293A",
+   "routine": "3BCF",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "0D1C",
+     3
+    ],
+    [
+     "293A",
+     "rec",
+     2
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3BCF: the role 10: always 293A",
+   "routine": "3BCF",
+   "value": null,
+   "calls": [
+    [
+     "293A",
+     "rec",
+     2
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3BCF: the role 12: the draw 4 then 24EB or 293A",
+   "routine": "3BCF",
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     3
+    ],
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "293A",
+     "rec",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     2
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3BCF: any other role: 24EB",
+   "routine": "3BCF",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "293A",
+     "rec",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     2
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3977: a keeper takes the word +8 from the word +0xA times the direction",
+   "routine": "3977",
+   "value": null,
+   "calls": [],
+   "record_changed": [
+    [
+     8,
+     3
+    ],
+    [
+     9,
+     5
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3977: the state 9 on the actor's side with a role in 3 ... 5: |byte +0xB| + the cycle byte, then 3846",
+   "routine": "3977",
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     33
+    ]
+   ],
+   "record_changed": [
+    [
+     13,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3977: the state 9 with another role: 38 - the byte +0xB - the cycle byte",
+   "routine": "3977",
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     33
+    ]
+   ],
+   "record_changed": [
+    [
+     13,
+     33
+    ]
+   ],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3977: the state 9 on the other side: -38 - the byte +0xB + the cycle byte",
+   "routine": "3977",
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     5
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [
+    [
+     9,
+     38
+    ],
+    [
+     13,
+     213
+    ]
+   ],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3977: the state 11 and the point far along: the same wide target",
+   "routine": "3977",
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     33
+    ]
+   ],
+   "record_changed": [
+    [
+     13,
+     33
+    ]
+   ],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3977: another state on the actor's side: the limit table, then 2029(40)",
+   "routine": "3977",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     7
+    ],
+    [
+     "0D1C",
+     33
+    ]
+   ],
+   "record_changed": [
+    [
+     13,
+     45
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3977: another state on the other side: the go table clamped by 0 and 2 |CF47| up to 42",
+   "routine": "3977",
+   "value": null,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     6
+    ],
+    [
+     "1A4C",
+     "rec",
+     5
+    ],
+    [
+     "0D01",
+     5
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3D66: a record that is not the actor returns 0 and does nothing",
+   "routine": "3D66",
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3D66: a keeper on its line (|byte +1| = 26): 2C84",
+   "routine": "3D66",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     7
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "293A",
+     "rec",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3D66: a keeper off its line sets the aim words +8 and +9",
+   "routine": "3D66",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     7
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "0D01",
+     9
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     254
+    ],
+    [
+     9,
+     230
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3D66: a player in the zone (3098) with the opposing first player in the state 13: the pass 2ED4",
+   "routine": "3D66",
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3D66: a player near the ball (215D) with a kick flag: 2EEA when in the box ahead",
+   "routine": "3D66",
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3D66: a player far behind: the long ball 2EFE(9) by the draw 4 or the chooser 3BCF",
+   "routine": "3D66",
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3D66: a player ahead and wide: the search 2E53",
+   "routine": "3D66",
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}
