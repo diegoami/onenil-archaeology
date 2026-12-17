@@ -81,3 +81,15 @@ compiled extensions, build caches and temporary worktrees are regenerated on the
 
 Bugs and non-blocking findings are issues labelled `triage:needed`; triage decides fix, task,
 fold or close. Status lives in GitHub labels and issues, not in documents.
+
+## 6. Parallel sessions: number blocks
+
+[designed: owner, 2026-12-17, after two sessions took the task 271 and the finding 266 at the same time] When several sessions work in parallel (the main session and the cloud sessions it starts), **task numbers are dealt by residue**: a session takes only task numbers `T` with its own `T mod 3`, and its finding number is always `F = T - 5`.
+
+| Session | `T mod 3` | From T273 on |
+| --- | --- | --- |
+| the main session | 0 | T273 (F268), T276 (F271), T279, ... |
+| the session that did T267 | 1 | T274 (F269), T277 (F272), T280, ... |
+| the session that did T268 | 2 | T275 (F270), T278 (F273), T281, ... (its pending T272 / F267 fits) |
+
+A session skips a number rather than shares one, and never takes another class's number even when it looks free. Issue and PR numbers are GitHub's own counter: take what it gives. Nothing already merged or open is renumbered. A new parallel session is given the next free residue by the main session (with `mod 4` or more when there are four sessions or more: the table is then rewritten from a number past every taken one, in a docs-only PR, and every running session is told). The numbers before T273 were taken first come, first served.
