@@ -1,0 +1,1842 @@
+{
+ "task": "T268",
+ "what": "the effects of the routines 0AB9:43D2 ... 5CC4 run as machine code from the listing bytes (digests of the data windows after, the calls to the stubbed routines)",
+ "cases": [
+  {
+   "claim": "4B4C: a byte of 1 to 4 at DS:D0BB gives 1 (1)",
+   "routine": "4B4C",
+   "args": [
+    0
+   ],
+   "value": 1,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "e4d879a3407de578",
+    "CC00": "80412b6c56a0e6e3",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "4B4C: 4 gives 1 (4)",
+   "routine": "4B4C",
+   "args": [
+    0
+   ],
+   "value": 1,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "e4d879a3407de578",
+    "CC00": "d7e03147e4347004",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "4B4C: 0 gives 0",
+   "routine": "4B4C",
+   "args": [
+    0
+   ],
+   "value": 0,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "e4d879a3407de578",
+    "CC00": "e61f41d57db208c5",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "4B4C: 5 gives 0",
+   "routine": "4B4C",
+   "args": [
+    0
+   ],
+   "value": 0,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "e4d879a3407de578",
+    "CC00": "40bbc36ee3da63e5",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "43D2: with no record taken (D0A1 = 0) it does nothing and returns 0",
+   "routine": "43D2",
+   "args": [
+    0
+   ],
+   "value": 0,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "46ccf7d98f947843",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "43D2: a taken record whose answer is negative asks 1A18(1) and, the first time, 1E14(0x43)",
+   "routine": "43D2",
+   "args": [
+    0
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "1ECC",
+     10340,
+     52538
+    ],
+    [
+     "1A18",
+     1
+    ],
+    [
+     "1E14",
+     67
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "0f7de297ea4f26fe",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "43D2: a non-negative answer asks 1A18(0); once D0BD is set 1E14 is not asked again",
+   "routine": "43D2",
+   "args": [
+    0
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "1ECC",
+     10340,
+     52538
+    ],
+    [
+     "1A18",
+     0
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "0f7de297ea4f26fe",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "406A: the record is the one aimed at and the point is 0 (CF51 < 10): its word +8 becomes the word CF46",
+   "routine": "406A",
+   "args": [
+    0
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "0000",
+     65
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "0e0e65d39b9a1b4b",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "406A: CF51 of 10 or more takes the word D0A6 instead",
+   "routine": "406A",
+   "args": [
+    0
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "0000",
+     65
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "d0fcfcc8e27dcf97",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "406A: unless the routine 0000 says the record is the kind it asks for",
+   "routine": "406A",
+   "args": [
+    0
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "0000",
+     65
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "2adfa6148f23476c",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "406A: another record than D0A0 gives 0 and writes nothing",
+   "routine": "406A",
+   "args": [
+    0
+   ],
+   "value": 0,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "bf0926013fd49af8",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "474B: the actor becomes the record's byte +7 and the side's counter D0D7 + 10 side rises",
+   "routine": "474B",
+   "args": [
+    33,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1DB7",
+     33
+    ],
+    [
+     "1CBB",
+     10340,
+     52563
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "985bd54c90b09d27",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "474B: while D0B9 is set the actor is the byte of the parent frame instead and no counter rises",
+   "routine": "474B",
+   "args": [
+    33,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1DB7",
+     33
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "31407e02c951e779",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5CC4: no other record the stub finds returns 1",
+   "routine": "5CC4",
+   "args": [
+    0
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "0000",
+     1
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     2
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     3
+    ],
+    [
+     "0000",
+     4
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     5
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     6
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     7
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     8
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     9
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     10
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     11
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     12
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     13
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     14
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     15
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     16
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     17
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     18
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     19
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     20
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     21
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     22
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "46ccf7d98f947843",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5CC4: one hit gives 0; the actor's own record and the slots 0000 names are skipped",
+   "routine": "5CC4",
+   "args": [
+    0
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "0000",
+     1
+    ],
+    [
+     "0000",
+     2
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     3
+    ],
+    [
+     "0000",
+     4
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     5
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     6
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     7
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     8
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     9
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     10
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     11
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     12
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     13
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     14
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     15
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     16
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     17
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     18
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     19
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     20
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     21
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     22
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "46ccf7d98f947843",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "57E3 code 10: the point is (0, 28 times the answer) and the record learns it",
+   "routine": "57E3",
+   "args": [
+    4,
+    10
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     10
+    ],
+    [
+     "1ECC",
+     10340,
+     52563
+    ],
+    [
+     "215D",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "2a9907c7617b62fb",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "57E3 code 9: the point is the sides of the two bytes of CF46 (8 and 36 times the table)",
+   "routine": "57E3",
+   "args": [
+    4,
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     9
+    ],
+    [
+     "215D",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "95fa5ba8c966f61b",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "57E3 code 9 with non-positive bytes steps the other way (-8, -36)",
+   "routine": "57E3",
+   "args": [
+    4,
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     9
+    ],
+    [
+     "215D",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "441047eb0508ad21",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "57E3 code 11: the point is the word CF46",
+   "routine": "57E3",
+   "args": [
+    4,
+    11
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     11
+    ],
+    [
+     "215D",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "76e2ec65e95e0276",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "57E3 code 8: the point is (2 times the table, -33 times the answer)",
+   "routine": "57E3",
+   "args": [
+    4,
+    8
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     8
+    ],
+    [
+     "1ECC",
+     10340,
+     52563
+    ],
+    [
+     "215D",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "42546401477bb650",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "57E3 code 7: the point is (8 times the table, the byte CF47)",
+   "routine": "57E3",
+   "args": [
+    4,
+    7
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     7
+    ],
+    [
+     "215D",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "ec0b7e0187a8b78f",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "57E3 another code: the point is the record's own first word",
+   "routine": "57E3",
+   "args": [
+    4,
+    6
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     6
+    ],
+    [
+     "215D",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "4ead73a6e350e42e",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5902: the club is the managed one: the table word comes from B6BD",
+   "routine": "5902",
+   "args": [
+    1,
+    2,
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0E7A",
+     770
+    ],
+    [
+     "B6BD",
+     1,
+     2
+    ],
+    [
+     "577F",
+     1,
+     2
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     9
+    ],
+    [
+     "215D",
+     10340,
+     52713
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "d317e382c7539c64",
+    "D5E4": "2b095c5abe549324"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5902: another club: 1455 is asked with the kind byte",
+   "routine": "5902",
+   "args": [
+    1,
+    2,
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "1455",
+     1,
+     68,
+     2
+    ],
+    [
+     "577F",
+     1,
+     2
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     9
+    ],
+    [
+     "215D",
+     10340,
+     52713
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "7b2677d7ba2cef61",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "765ef19c618ac32f",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5902: a slot of 12 or more is the side's own actor",
+   "routine": "5902",
+   "args": [
+    1,
+    2,
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "1455",
+     1,
+     0,
+     2
+    ],
+    [
+     "577F",
+     1,
+     2
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     9
+    ],
+    [
+     "215D",
+     10340,
+     52663
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "1fdfcfab3a559bc1",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5996: the counter of the side and the column rises (D0D2 + 10 side + column)",
+   "routine": "5996",
+   "args": [
+    1,
+    45
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1DB7",
+     45
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "7f613d6087e25dec",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5996: a negative column steps back",
+   "routine": "5996",
+   "args": [
+    255,
+    45
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1DB7",
+     45
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "08067116fc2d5b03",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "59B7: while D0B9 is set nothing happens",
+   "routine": "59B7",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "1ca81b8f1c208c9e",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "59B7: the side's actor is staged with the code 7 (side 0), then 1DB7(0x2B) and 1A18",
+   "routine": "59B7",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "6B2F"
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     7
+    ],
+    [
+     "215D",
+     10340,
+     52638
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     43
+    ],
+    [
+     "1ECC",
+     10340,
+     52638
+    ],
+    [
+     "1A18",
+     1
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "6ab4e36bd89e7c38",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "59B7: the other side (1CD6 = 0) takes the second actor",
+   "routine": "59B7",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "6B2F"
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     7
+    ],
+    [
+     "215D",
+     10340,
+     52663
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     43
+    ],
+    [
+     "1ECC",
+     10340,
+     52663
+    ],
+    [
+     "1A18",
+     0
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "cc120351555bedfc",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5A06: the take-off: the side is staged with code 9, D09E keeps the actor, the counter 0x2D rises",
+   "routine": "5A06",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "6B2F"
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "1455",
+     1,
+     0,
+     2
+    ],
+    [
+     "577F",
+     1,
+     2
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     9
+    ],
+    [
+     "215D",
+     10340,
+     52663
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     45
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1ECC",
+     10340,
+     52663
+    ],
+    [
+     "1A18",
+     1
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "b9d65aa1e9e3579c",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5A06: while D0B9 is set nothing happens",
+   "routine": "5A06",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "895ef26bf2517361",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5A56: clears D0A1, asks 01E0(2), stages code 10 and sets D0B7",
+   "routine": "5A56",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "01E0",
+     2
+    ],
+    [
+     "6B2F"
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "1455",
+     1,
+     0,
+     3
+    ],
+    [
+     "577F",
+     1,
+     3
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     10
+    ],
+    [
+     "1ECC",
+     10340,
+     52688
+    ],
+    [
+     "215D",
+     10340,
+     52688
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     57
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "1b323742dd36c3b6",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5A81: with a flag the counter 0x3A rises",
+   "routine": "5A81",
+   "args": [
+    1,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "6B2F"
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "1455",
+     1,
+     0,
+     5
+    ],
+    [
+     "577F",
+     1,
+     5
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     8
+    ],
+    [
+     "1ECC",
+     10340,
+     52688
+    ],
+    [
+     "215D",
+     10340,
+     52688
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     58
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "82dfca10f02cf6f4",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5A81: with no flag 1DB7(0x38) is asked",
+   "routine": "5A81",
+   "args": [
+    1,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "6B2F"
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "1455",
+     1,
+     0,
+     5
+    ],
+    [
+     "577F",
+     1,
+     5
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     8
+    ],
+    [
+     "1ECC",
+     10340,
+     52688
+    ],
+    [
+     "215D",
+     10340,
+     52688
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     56
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "ea9b3c5a21390666",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5A81: while D0B9 is set nothing happens",
+   "routine": "5A81",
+   "args": [
+    1,
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "895ef26bf2517361",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5AB6: the answer times CF47 of 18 or more and CF46 within 4 stage code 11 through 5902",
+   "routine": "5AB6",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "6B2F"
+    ],
+    [
+     "1ECC",
+     10340,
+     52638
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "1455",
+     1,
+     0,
+     4
+    ],
+    [
+     "577F",
+     1,
+     4
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     11
+    ],
+    [
+     "215D",
+     10340,
+     52688
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     58
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "531432ab60cef2f6",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5AB6: a shorter reach stages code 11 through 57E3 with the side's actor",
+   "routine": "5AB6",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "6B2F"
+    ],
+    [
+     "1ECC",
+     10340,
+     52638
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     11
+    ],
+    [
+     "215D",
+     10340,
+     52663
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     58
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "821a24998705ba2b",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5AB6: CF46 beyond 4 does too",
+   "routine": "5AB6",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "6B2F"
+    ],
+    [
+     "1ECC",
+     10340,
+     52638
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     11
+    ],
+    [
+     "215D",
+     10340,
+     52663
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     58
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "68f764cc20347d13",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5B21: 207F true: 5A81 with the flag",
+   "routine": "5B21",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "207F",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "6B2F"
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "1455",
+     1,
+     0,
+     5
+    ],
+    [
+     "577F",
+     1,
+     5
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     8
+    ],
+    [
+     "1ECC",
+     10340,
+     52688
+    ],
+    [
+     "215D",
+     10340,
+     52688
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     58
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "82dfca10f02cf6f4",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5B21: 207F false: 5AB6",
+   "routine": "5B21",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "207F",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "6B2F"
+    ],
+    [
+     "1ECC",
+     10340,
+     52638
+    ],
+    [
+     "1D3A"
+    ],
+    [
+     "1C7E",
+     11
+    ],
+    [
+     "215D",
+     10340,
+     52663
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1DB7",
+     58
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "regions": {
+    "09E0": "2ea9ab9198d16380",
+    "0CD0": "098502d2d7406cab",
+    "CC00": "7f4c5bc18d8e835d",
+    "D5E4": "076a27c79e5ace2a"
+   },
+   "balanced": true
+  }
+ ]
+}
