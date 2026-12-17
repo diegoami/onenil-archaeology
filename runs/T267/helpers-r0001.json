@@ -1,0 +1,916 @@
+{
+ "task": "T267",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:1A38 ... 3D37 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "1A38 clears the byte D0BC and has the record writer 093F fill the far pointer DS:CF56",
+   "routine": "1A38",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "093F",
+     [
+      "ds",
+      53078
+     ]
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [
+    [
+     53436,
+     0
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "1BD6: a rating above the draw is 1",
+   "routine": "1BD6",
+   "args": [
+    5
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1BD6: a rating equal to the draw is 0",
+   "routine": "1BD6",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1BD6: the first side draws below the word D12A + 2 (the second side below D12A)",
+   "routine": "1BD6",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "0D01",
+     100
+    ],
+    [
+     "1AE2",
+     "rec",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1BD6: a draw of 0x8000 or more is always beaten",
+   "routine": "1BD6",
+   "args": [
+    5
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1CEC: the actor at least as far as the opposing first player (second side first)",
+   "routine": "1CEC",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "1CEC: the actor nearer than the opposing first player is 0 (the sign is not read)",
+   "routine": "1CEC",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1CEC: an actor on the second side is compared with record 1",
+   "routine": "1CEC",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3D37: the opposing first player is in the state 13",
+   "routine": "3D37",
+   "args": [
+    9
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3D37: another state is 0",
+   "routine": "3D37",
+   "args": [
+    9
+   ],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3D37: for an actor of the second side the first side is read",
+   "routine": "3D37",
+   "args": [
+    9
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3098: an actor not behind and between the line and 35 is 1",
+   "routine": "3098",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3098: an actor behind (the direction times the byte +1 negative) is 0",
+   "routine": "3098",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3098: an actor on the line is 0 (the line is compared with at most)",
+   "routine": "3098",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3098: 35 or further is 0",
+   "routine": "3098",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3098: an actor of the second side reads the second line",
+   "routine": "3098",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "32DA: the role 0 has no sideways step",
+   "routine": "32DA",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     25
+    ]
+   ],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "32DA: the role 13 with the state 9 draws five",
+   "routine": "32DA",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     25
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "32DA: the role 13 in another state draws fifteen",
+   "routine": "32DA",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     15
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     16
+    ],
+    [
+     9,
+     25
+    ],
+    [
+     12,
+     6
+    ]
+   ],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "32DA: another role draws five and a small +0xD takes half of +0xA off",
+   "routine": "32DA",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     6
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     12,
+     252
+    ]
+   ],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "32DA: the direction turns the second side",
+   "routine": "32DA",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     245
+    ],
+    [
+     9,
+     231
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3399: the point within 4 across and 9 along of the record",
+   "routine": "3399",
+   "args": [
+    2566
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3399: 4 across is too far",
+   "routine": "3399",
+   "args": [
+    2569
+   ],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3399: the role adds its table byte to the record's along",
+   "routine": "3399",
+   "args": [
+    3589
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3B21: a keeper waits 14 + the cycle byte; the cycle byte wraps from 0xFF to 1",
+   "routine": "3B21",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     19,
+     13
+    ]
+   ],
+   "out_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3B21: an outfield player waits 4 + the cycle byte",
+   "routine": "3B21",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     17,
+     13
+    ],
+    [
+     19,
+     13
+    ]
+   ],
+   "out_changed": [],
+   "data_changed": [
+    [
+     53362,
+     3
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3B21: the keeper of the second side",
+   "routine": "3B21",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [
+    [
+     17,
+     6
+    ],
+    [
+     19,
+     13
+    ]
+   ],
+   "out_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3B5A: a draw of one beats the reach test: the actor's draw is then compared",
+   "routine": "3B5A",
+   "args": [],
+   "value": 1,
+   "calls": [
+    [
+     "4E0C",
+     1
+    ],
+    [
+     "0D1C",
+     15
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "4E0C",
+     1
+    ],
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3B5A: no draw and the test 1A4C says no is 0",
+   "routine": "3B5A",
+   "args": [],
+   "value": 0,
+   "calls": [
+    [
+     "4E0C",
+     1
+    ],
+    [
+     "0D1C",
+     15
+    ],
+    [
+     "1A4C",
+     "rec",
+     4
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3B5A: no draw but the test 1A4C says yes compares the draws",
+   "routine": "3B5A",
+   "args": [],
+   "value": 1,
+   "calls": [
+    [
+     "4E0C",
+     1
+    ],
+    [
+     "0D1C",
+     15
+    ],
+    [
+     "1A4C",
+     "rec",
+     4
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "4E0C",
+     1
+    ],
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3B5A: equal draws are 0",
+   "routine": "3B5A",
+   "args": [],
+   "value": 0,
+   "calls": [
+    [
+     "4E0C",
+     1
+    ],
+    [
+     "0D1C",
+     15
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "4E0C",
+     1
+    ],
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2DB4: the first candidate that is on the box is written",
+   "routine": "2DB4",
+   "args": [
+    99
+   ],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [
+    [
+     1,
+     25
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2DB4: a candidate whose role is 2 ends the search",
+   "routine": "2DB4",
+   "args": [
+    99
+   ],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     25
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2DB4: a candidate the roster check rejects is skipped",
+   "routine": "2DB4",
+   "args": [
+    99
+   ],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2DB4: the excluded scene index is skipped",
+   "routine": "2DB4",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2DB4: the second side searches the records 13 to 22",
+   "routine": "2DB4",
+   "args": [
+    99
+   ],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "out_changed": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     231
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}
