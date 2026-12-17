@@ -1,0 +1,670 @@
+{
+ "task": "T269",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:325F, 340D, 350C, 3663 and 3846 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "325F: the role 0 is the category 4",
+   "routine": "325F",
+   "value": 4,
+   "calls": [],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "325F: a role above 11 sets the flag (the role 12 is the category of the role above 4 and the flag: 1)",
+   "routine": "325F",
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "325F: a role of 11 or less and 1A4C says 1 and the same side: the flag",
+   "routine": "325F",
+   "value": 2,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "325F: 1A4C says 0: no flag (the role 3 is the category 3)",
+   "routine": "325F",
+   "value": 3,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "325F: 1A4C says 1 but the other side: no flag",
+   "routine": "325F",
+   "value": 3,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "325F: the role 5 (above 4) without the flag is the second table pair",
+   "routine": "325F",
+   "value": 2,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "325F: the role 5 with the flag",
+   "routine": "325F",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "340D: the byte +0xD below the limit of the category: the category 1 tests the reach, then 1A4C, then the draw",
+   "routine": "340D",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     7
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "340D: at the limit it is 0",
+   "routine": "340D",
+   "value": 0,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     7
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "340D: the reach decides first",
+   "routine": "340D",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     7
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "340D: the draw decides last",
+   "routine": "340D",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     7
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "0D3F"
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "340D: the category 2 (the role 5, no flag) needs the reach or 1A4C(1)",
+   "routine": "340D",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     7
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "340D: the category 3 (the role 3, no flag) tests the reach 30 then 1A4C(7)",
+   "routine": "340D",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     7
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "350C: above the limit of the category 1 asks 2029(15)",
+   "routine": "350C",
+   "value": 0,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     6
+    ],
+    [
+     "1A4C",
+     "rec",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "350C: at the limit it is 0",
+   "routine": "350C",
+   "value": 0,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     6
+    ],
+    [
+     "1A4C",
+     "rec",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "350C: the category 3 is 1 unless the reach of 10 is met",
+   "routine": "350C",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     6
+    ],
+    [
+     "1A4C",
+     "rec",
+     5
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "350C: the category 3 with the reach met needs the normalised scene index 2 or the role 1",
+   "routine": "350C",
+   "value": 1,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     1
+    ],
+    [
+     "1A4C",
+     "rec",
+     6
+    ],
+    [
+     "1A4C",
+     "rec",
+     5
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3663: nobody to mark: the record's word +0x14 stays 0",
+   "routine": "3663",
+   "value": 0,
+   "calls": [
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4F89",
+     5
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [
+    [
+     3,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3663: a team-mate in reach of the record is marked (the word +0x14 is his number), and then the bonus and the draw",
+   "routine": "3663",
+   "value": 1,
+   "calls": [
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "1AE2",
+     "rec",
+     8
+    ],
+    [
+     "1AE2",
+     [
+      "ds",
+      52513
+     ],
+     16
+    ],
+    [
+     "1AE2",
+     "rec",
+     8
+    ],
+    [
+     "1AE2",
+     [
+      "ds",
+      52513
+     ],
+     16
+    ],
+    [
+     "0D01",
+     1
+    ]
+   ],
+   "record_changed": [
+    [
+     20,
+     7
+    ]
+   ],
+   "frame_changed": [
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     7,
+     255
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3846: the same side with the draw 1 steps the record (32DA)",
+   "routine": "3846",
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     33
+    ],
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     25
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3846: the same side, no draw, the role 1 beyond reach: 32DA",
+   "routine": "3846",
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     33
+    ],
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     25
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3846: the same side, no draw, another role: nothing",
+   "routine": "3846",
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     33
+    ]
+   ],
+   "record_changed": [],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3846: the other side keeper aims at the spot CF46 when 207F says so and D0B8 is set",
+   "routine": "3846",
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     5
+    ],
+    [
+     "1A4C",
+     "rec",
+     1
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     245
+    ],
+    [
+     9,
+     231
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3846: the other side keeper does not aim when D0B8 is 0",
+   "routine": "3846",
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     245
+    ],
+    [
+     9,
+     231
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3846: another player of the other side searches (3663) and clears the word +0x14 when none is found",
+   "routine": "3846",
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     5
+    ]
+   ],
+   "record_changed": [
+    [
+     8,
+     245
+    ],
+    [
+     9,
+     231
+    ],
+    [
+     12,
+     1
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "frame_changed": [],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}
