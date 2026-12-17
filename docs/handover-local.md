@@ -5,7 +5,7 @@ For a session on the owner's own machine, with the private cache and an emulator
 ## Where things stand
 
 - **onenil-archaeology `main`** is at `66f97201`, the merge of PR #607 (the CI change). T267 (#603, F262) and T268 (#604, F263) are merged: they were run in parallel by two cloud sessions on ONE NIL (each asked the owner before opening its PR). **T269 (F264, issue #605) is open as PR #606**, opened by the T267 session for a third batch (`0AB9:325F`, `340D`, `350C`, `3663`, `3846`); do not push to its branch `task/T269-match-batch3`. Issue #598 is the owner's ("Ghidra 12.2: retain DOS workarounds; investigation and planned upgrade"), see the last open point below.
-- **Next numbers:** the next issue or PR number after #607 is **#608** (one counter: other sessions take numbers too, read it from GitHub); the next finding is **F265**, the next task **T270** (F264/T269 are the T267 session's).
+- **Numbers:** several sessions take issue, PR, finding and task numbers at once, so none is written here: read the next issue or PR number from GitHub (`gh api "repos/diegoami/onenil-archaeology/issues?state=all&per_page=1&sort=created" --jq '.[0].number'`), the next finding from `ls findings/`, the next task from `ls docs/tasks/`. The two cloud sessions of T267 and T268 keep going on their own batches (T269 / PR #606, T270 / issue #608, T271 / issue #609 at the time of writing).
 - **onenil** (the Rust rebuild) was not touched in these sessions.
 - The cloud sessions worked on the branch `claude/gallant-keller-xema8r`; a local session starts its own branch from `main` (rule 2: one task at a time per checkout, never `git stash`, never force-push, never rewrite `main`).
 
