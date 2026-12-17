@@ -1,4 +1,4 @@
-"""T271: eleven per-record routines of the match engine (`0AB9:561E`, `56EE`, `5728`, `5B52`, `5BC2`, `5C48`, `5CA1`, `5D1F`, `5DA3`, `5E09`, `5EB3`), run as machine code (as in T256 to T268: rebuilt from the
+"""T272: eleven per-record routines of the match engine (`0AB9:561E`, `56EE`, `5728`, `5B52`, `5BC2`, `5C48`, `5CA1`, `5D1F`, `5DA3`, `5E09`, `5EB3`), run as machine code (as in T256 to T268: rebuilt from the
 committed listings)
 
 Every routine that is not one of the eleven is replaced by a `ret n` / `retf n` at its entry that Python watches (`STUBS`): it records the arguments it was called with and answers from a script
@@ -24,7 +24,7 @@ def _load(name, path):
     return mod
 
 
-T256 = _load('t271_t256_oracle', ROOT / 'runs/T256/oracle.py')
+T256 = _load('t272_t256_oracle', ROOT / 'runs/T256/oracle.py')
 DS_SEG, SS_SEG = T256.DS_SEG, T256.SS_SEG
 SEG = 0x0AB9
 TRAMPOLINE = 0xFE00

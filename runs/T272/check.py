@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""T271: eleven per-record routines of the match engine (`0AB9:561E`, `56EE`, `5728`, `5B52`, `5BC2`, `5C48`, `5CA1`, `5D1F`, `5DA3`, `5E09`, `5EB3`): the listing they are run from, the rule against the
+"""T272: eleven per-record routines of the match engine (`0AB9:561E`, `56EE`, `5728`, `5B52`, `5BC2`, `5C48`, `5CA1`, `5D1F`, `5DA3`, `5E09`, `5EB3`): the listing they are run from, the rule against the
 machine code, the record.
 
-    python3 runs/T271/check.py --check       the listing (digests of the routines, every instruction of the eleven and the `ret` of the stubbed callees), the rule against the machine code on the
+    python3 runs/T272/check.py --check       the listing (digests of the routines, every instruction of the eleven and the `ret` of the stubbed callees), the rule against the machine code on the
                                              named calls and on seeded random states (the scene record, the data windows, the calls to the routines outside the batch, the stack)
-    python3 runs/T271/check.py --record      write record-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T272/check.py --record      write record-r0001.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code), as rule 14 allows (the loader is T256's).
 """
@@ -23,7 +23,7 @@ sys.dont_write_bytecode = True
 
 
 def _load(name):
-    spec = importlib.util.spec_from_file_location(f't271_{name}', HERE / f'{name}.py')
+    spec = importlib.util.spec_from_file_location(f't272_{name}', HERE / f'{name}.py')
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
@@ -920,7 +920,7 @@ def build_record():
         out = machine(name, regions, record, rows, bank, rets, ax0)
         cases.append({'claim': claim, 'routine': name, 'calls': [list(c) for c in out['calls']], 'record': out['record'].hex(),
                       'regions': {f'{lo:04X}': digest(raw) for lo, raw in out['regions'].items()}, 'balanced': out['balanced']})
-    return {'task': 'T271', 'what': 'the effects of the routines 0AB9:561E ... 5EB3 run as machine code from the listing bytes (the scene record after, digests of the data windows, the calls to the stubbed routines)', 'cases': cases}
+    return {'task': 'T272', 'what': 'the effects of the routines 0AB9:561E ... 5EB3 run as machine code from the listing bytes (the scene record after, digests of the data windows, the calls to the stubbed routines)', 'cases': cases}
 
 
 def record_problems(record=None):
@@ -941,7 +941,7 @@ def check():
         print('FAIL', p)
     if problems:
         return 1
-    print(f'T271 ok: {len(PINS)} routines pinned, {len(CITED)} instructions, {len(NAMED)} named calls, {sum(c for _, c in FUZZ)} random calls, '
+    print(f'T272 ok: {len(PINS)} routines pinned, {len(CITED)} instructions, {len(NAMED)} named calls, {sum(c for _, c in FUZZ)} random calls, '
           f'{len(json.loads(RECORD.read_text())["cases"])} recorded cases')
     return 0
 

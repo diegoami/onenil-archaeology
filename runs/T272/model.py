@@ -1,4 +1,4 @@
-"""T271: the rule of eleven per-record routines of the match engine (`0AB9:561E`, `56EE`, `5728`, `5B52`, `5BC2`, `5C48`, `5CA1`, `5D1F`, `5DA3`, `5E09`, `5EB3`) (a model, checked against the
+"""T272: the rule of eleven per-record routines of the match engine (`0AB9:561E`, `56EE`, `5728`, `5B52`, `5BC2`, `5C48`, `5CA1`, `5D1F`, `5DA3`, `5E09`, `5EB3`) (a model, checked against the
 routines' machine code).
 
 `rule(name, regions, record, rows, bank, rets)` returns a dict: `record` (the 32 bytes of the scene record the routine is given a far pointer to), `regions` (the data segment's windows after the call),

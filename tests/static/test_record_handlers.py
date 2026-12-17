@@ -1,4 +1,4 @@
-"""T271 (F266): eleven per-record routines of the match engine (`0AB9:561E`, `56EE`, `5728`, `5B52`, `5BC2`, `5C48`, `5CA1`, `5D1F`, `5DA3`, `5E09`, `5EB3`): the listing, the rule against the
+"""T272 (F267): eleven per-record routines of the match engine (`0AB9:561E`, `56EE`, `5728`, `5B52`, `5BC2`, `5C48`, `5CA1`, `5D1F`, `5DA3`, `5E09`, `5EB3`): the listing, the rule against the
 routines' machine code, the record."""
 import importlib.util
 import json
@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
-spec = importlib.util.spec_from_file_location("t271_check", ROOT / "runs/T271/check.py")
+spec = importlib.util.spec_from_file_location("t272_check", ROOT / "runs/T272/check.py")
 check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 RECORD = json.loads(check.RECORD.read_text())
