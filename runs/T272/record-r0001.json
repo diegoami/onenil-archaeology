@@ -1,0 +1,1007 @@
+{
+ "task": "T272",
+ "what": "the effects of the routines 0AB9:561E ... 5EB3 run as machine code from the listing bytes (the scene record after, digests of the data windows, the calls to the stubbed routines)",
+ "cases": [
+  {
+   "claim": "561E: word +8 takes word +0xA, byte +0xD the table 0AAA[byte +6 of the row of word +0xE], byte +9 grows by it, and 1F5E(word +8) answers the new word +8",
+   "routine": "561E",
+   "calls": [
+    [
+     "1F5E",
+     1538,
+     12544,
+     32
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000001665502010005020000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "561E: the record of the side's slot + 11 is given the word 0ABA",
+   "routine": "561E",
+   "calls": [
+    [
+     "1F5E",
+     1280,
+     12544,
+     32
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1F5E",
+     3085,
+     12544,
+     32
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000011222200000005020000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "561E: the actor's own record is given the word 0AB8",
+   "routine": "561E",
+   "calls": [
+    [
+     "1F5E",
+     1280,
+     12544,
+     32
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1F5E",
+     2571,
+     12544,
+     32
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000003333300000005020000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "561E: the actor's record, when 1F99 says so, gets byte +0x13 = 2, CF53 = 0 and 1DB7(0x31)",
+   "routine": "561E",
+   "calls": [
+    [
+     "1F5E",
+     1280,
+     12544,
+     32
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1F5E",
+     2571,
+     12544,
+     32
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "1DB7",
+     49
+    ]
+   ],
+   "record": "0000000000000003000000000005020000000002000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "561E: another record gets byte +0x13 = 0",
+   "routine": "561E",
+   "calls": [
+    [
+     "1F5E",
+     1280,
+     12544,
+     32
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000004000000000005020000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "561E: while D0B9 is set no flag is touched",
+   "routine": "561E",
+   "calls": [
+    [
+     "1F5E",
+     1280,
+     12544,
+     32
+    ],
+    [
+     "1CD6"
+    ],
+    [
+     "1F5E",
+     2571,
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000003000000000005020000000009000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "7ba6929654056589"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "56EE: when 1C1E(0) says so: target 0, 2625(1F5E(word 0ABC), 6), 1C7E(5), 01E0(2)",
+   "routine": "56EE",
+   "calls": [
+    [
+     "1C1E",
+     0
+    ],
+    [
+     "1F5E",
+     3599,
+     12544,
+     32
+    ],
+    [
+     "2625",
+     30600,
+     6,
+     12544,
+     32
+    ],
+    [
+     "1C7E",
+     5
+    ],
+    [
+     "01E0",
+     2
+    ]
+   ],
+   "record": "0000000000000000000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "56EE: otherwise nothing",
+   "routine": "56EE",
+   "calls": [
+    [
+     "1C1E",
+     0
+    ]
+   ],
+   "record": "0000000000000000000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c9a5c9d1ad95a790"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5728: a record at the word D32 aims at itself (word +8 := word +0)",
+   "routine": "5728",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "2222000000000000222200000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5728: a record at the word D2E does too",
+   "routine": "5728",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "3333000000000000333300000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5728: any other record aims at the word D30",
+   "routine": "5728",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "5555000000000000444400000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5728: when 1F99 says so: byte +0x13 = 4, word +0 := D32, word +8 := it, and 6E28 is called",
+   "routine": "5728",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "6E28",
+     12544,
+     32
+    ]
+   ],
+   "record": "2222000000000000222200000000000000000004000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5B52: not for a record 1F99 refuses",
+   "routine": "5B52",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000000000000000000000000030000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5B52: with the flag D0B6 set: 2C3D(the side's actor), 1C7E(5)",
+   "routine": "5B52",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "1CBB",
+     12544,
+     32
+    ],
+    [
+     "2C3D",
+     8,
+     12544,
+     32
+    ],
+    [
+     "1C7E",
+     5
+    ]
+   ],
+   "record": "0000000000000000000000000000000000030000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c5225d8e7299e332"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5B52: without the flag a positive countdown (byte +0x11) is lowered",
+   "routine": "5B52",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000000000000000000000000020000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5B52: at 0 the flag is raised: CF53 = 0, 1DB7(0x2A), 1A38",
+   "routine": "5B52",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "1DB7",
+     42
+    ],
+    [
+     "1A38"
+    ]
+   ],
+   "record": "0000000000000000000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c5225d8e7299e332"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5BC2: the actor's own record goes through 5B52",
+   "routine": "5BC2",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000003000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5BC2: the record of the side's actor gets a random offset in bytes +8, +9",
+   "routine": "5BC2",
+   "calls": [
+    [
+     "1CBB",
+     12544,
+     32
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1ECC",
+     12544,
+     32
+    ],
+    [
+     "076D",
+     4
+    ]
+   ],
+   "record": "0000000000000007020900000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "fdf2eb3ef3fbced4"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5BC2: another record is handed to 3977",
+   "routine": "5BC2",
+   "calls": [
+    [
+     "1CBB",
+     12544,
+     32
+    ],
+    [
+     "3977",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000009000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5C48: with the flag set: 2E53, 1C7E(5)",
+   "routine": "5C48",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "2E53",
+     12544,
+     32
+    ],
+    [
+     "1C7E",
+     5
+    ]
+   ],
+   "record": "0000000000000000000000000000000000030000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c5225d8e7299e332"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5C48: the countdown is lowered, then at 0 CF53 = 0, 1DB7(0x2C), flag, 1A38",
+   "routine": "5C48",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "1DB7",
+     44
+    ],
+    [
+     "1A38"
+    ]
+   ],
+   "record": "0000000000000000000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c5225d8e7299e332"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5CA1: the actor's own record goes through 5C48",
+   "routine": "5CA1",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000003000000000000000000010000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5CA1: another record is handed to 3977",
+   "routine": "5CA1",
+   "calls": [
+    [
+     "3977",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000004000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5D1F: a record at the point with the flag set: 2BC6, 1C7E(5)",
+   "routine": "5D1F",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "2BC6",
+     12544,
+     32
+    ],
+    [
+     "1C7E",
+     5
+    ]
+   ],
+   "record": "3412000000000000000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c5225d8e7299e332"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5D1F: with 5CC4 and no flag: byte +9 = -37 times 1ECC, 1DB7(0x2E), the flag",
+   "routine": "5D1F",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "5CC4",
+     0
+    ],
+    [
+     "1ECC",
+     12544,
+     32
+    ],
+    [
+     "1DB7",
+     46
+    ]
+   ],
+   "record": "341200000000000000b600000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c5225d8e7299e332"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5D1F: with 5CC4 saying no nothing is done",
+   "routine": "5D1F",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "5CC4",
+     0
+    ]
+   ],
+   "record": "3412000000000000000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5D1F: a record elsewhere: target := byte +7, word +8 := the point",
+   "routine": "5D1F",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "2143000000000009341200000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c9a5c9d1ad95a790"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5DA3: the actor's record goes through 5D1F",
+   "routine": "5DA3",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "3412000000000003000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5DA3: a record 0000 names goes to 32DA",
+   "routine": "5DA3",
+   "calls": [
+    [
+     "0000",
+     9
+    ],
+    [
+     "32DA",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000009000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5DA3: otherwise 20F5 decides: a hit zeroes word +8",
+   "routine": "5DA3",
+   "calls": [
+    [
+     "0000",
+     9
+    ],
+    [
+     "20F5",
+     17185,
+     10340,
+     52538
+    ]
+   ],
+   "record": "2143000000000009000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5DA3: no hit: 3977",
+   "routine": "5DA3",
+   "calls": [
+    [
+     "0000",
+     9
+    ],
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "3977",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000009000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5E09: a record at the point with the flag set: 2CCD(0x11, 3), 1C7E(5)",
+   "routine": "5E09",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "2CCD",
+     17,
+     3,
+     12544,
+     32
+    ],
+    [
+     "1C7E",
+     5
+    ]
+   ],
+   "record": "3412000000000000000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c5225d8e7299e332"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5E09: with 1C1E and no flag: byte +9 = 24 times 1ECC, 1DB7(0x2F), the flag",
+   "routine": "5E09",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "1C1E",
+     0
+    ],
+    [
+     "1ECC",
+     12544,
+     32
+    ],
+    [
+     "1DB7",
+     47
+    ]
+   ],
+   "record": "3412000000000000003000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c5225d8e7299e332"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5E09: with D0B9 set the code is 0x3C",
+   "routine": "5E09",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "1C1E",
+     0
+    ],
+    [
+     "1ECC",
+     12544,
+     32
+    ],
+    [
+     "1DB7",
+     60
+    ]
+   ],
+   "record": "3412000000000000003000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "1a44842c33574756"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5E09: a record elsewhere: 00D6(4 times the bank's byte +2), target, word +8",
+   "routine": "5E09",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ],
+    [
+     "00D6",
+     20
+    ]
+   ],
+   "record": "2143000000000009341200000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "c9a5c9d1ad95a790"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5EB3: the actor's record goes through 5E09",
+   "routine": "5EB3",
+   "calls": [
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000003000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5EB3: a record 0000 names takes 1F5E(word 0AE6)",
+   "routine": "5EB3",
+   "calls": [
+    [
+     "0000",
+     9
+    ],
+    [
+     "1F5E",
+     4113,
+     12544,
+     32
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000009776600000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5EB3: otherwise word +8 comes from the table 0ABA[20 * 1E4E + 2 * 1E9F] and byte +9 is multiplied by 1ECC",
+   "routine": "5EB3",
+   "calls": [
+    [
+     "0000",
+     9
+    ],
+    [
+     "1E9F",
+     12544,
+     32
+    ],
+    [
+     "1E4E",
+     12544,
+     32
+    ],
+    [
+     "1ECC",
+     10340,
+     52538
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000009000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5EB3: with D0B9 set and 1E4E = 0 and 0000 true: 1F5E",
+   "routine": "5EB3",
+   "calls": [
+    [
+     "1E4E",
+     12544,
+     32
+    ],
+    [
+     "0000",
+     9
+    ],
+    [
+     "1F5E",
+     4113,
+     12544,
+     32
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000009776600000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "7ba6929654056589"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5EB3: with D0B9 set otherwise the word 0AE6[byte +7]",
+   "routine": "5EB3",
+   "calls": [
+    [
+     "1E4E",
+     12544,
+     32
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000009424200000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "67753f370b4f6ec8",
+    "CF40": "7ba6929654056589"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5EB3: byte +0x13 is cleared when 1F99 says so",
+   "routine": "5EB3",
+   "calls": [
+    [
+     "0000",
+     9
+    ],
+    [
+     "1F5E",
+     4113,
+     12544,
+     32
+    ],
+    [
+     "1F99",
+     12544,
+     32
+    ]
+   ],
+   "record": "0000000000000009000000000000000000000000000000000000000000000000",
+   "regions": {
+    "0A90": "2de9eeb7d730689c",
+    "CF40": "3c048f3cbb22f455"
+   },
+   "balanced": true
+  }
+ ]
+}
