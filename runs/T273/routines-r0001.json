@@ -1,0 +1,711 @@
+{
+ "task": "T273",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:A5BE, A613, A741, A7BB, AC52, B52C, C358, C4B3, E4CA, E532, 0060, 0020 and 1998:0085, 0273 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "A5BE: the first acceptable player of slots 2 ... 11 gets the role 0 (slot 1 is not looked at)",
+   "routine": "A5BE",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     11
+    ],
+    [
+     "4F89",
+     12
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rows": [
+     [
+      138,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "A5BE: when slots 2 ... 11 are all refused nothing is written (ten calls to 4F89)",
+   "routine": "A5BE",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     11
+    ],
+    [
+     "4F89",
+     12
+    ],
+    [
+     "4F89",
+     13
+    ],
+    [
+     "4F89",
+     14
+    ],
+    [
+     "4F89",
+     15
+    ],
+    [
+     "4F89",
+     16
+    ],
+    [
+     "4F89",
+     17
+    ],
+    [
+     "4F89",
+     18
+    ],
+    [
+     "4F89",
+     19
+    ],
+    [
+     "4F89",
+     20
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "A613: more than one acceptable player with the role 2 makes the first of them take the role w (3); the table is walked from its row 1",
+   "routine": "A613",
+   "args": [
+    3
+   ],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     10
+    ],
+    [
+     "4F89",
+     11
+    ],
+    [
+     "4F89",
+     12
+    ],
+    [
+     "4F89",
+     13
+    ],
+    [
+     "4F89",
+     14
+    ],
+    [
+     "4F89",
+     15
+    ],
+    [
+     "4F89",
+     16
+    ],
+    [
+     "4F89",
+     17
+    ],
+    [
+     "4F89",
+     18
+    ],
+    [
+     "4F89",
+     19
+    ],
+    [
+     "4F89",
+     20
+    ],
+    [
+     "4F89",
+     10
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rows": [
+     [
+      122,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "A613: w = 2 starts the table at its second row (role 2 is skipped: one of the role 5 is taken)",
+   "routine": "A613",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     10
+    ],
+    [
+     "4F89",
+     11
+    ],
+    [
+     "4F89",
+     12
+    ],
+    [
+     "4F89",
+     13
+    ],
+    [
+     "4F89",
+     14
+    ],
+    [
+     "4F89",
+     15
+    ],
+    [
+     "4F89",
+     16
+    ],
+    [
+     "4F89",
+     17
+    ],
+    [
+     "4F89",
+     18
+    ],
+    [
+     "4F89",
+     19
+    ],
+    [
+     "4F89",
+     20
+    ],
+    [
+     "4F89",
+     13
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rows": [
+     [
+      146,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "A741: an acceptable player with the role 3 or 4 gets the role 2",
+   "routine": "A741",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     10
+    ],
+    [
+     "4F89",
+     11
+    ],
+    [
+     "4F89",
+     12
+    ],
+    [
+     "4F89",
+     13
+    ],
+    [
+     "4F89",
+     14
+    ],
+    [
+     "4F89",
+     15
+    ],
+    [
+     "4F89",
+     16
+    ],
+    [
+     "4F89",
+     17
+    ],
+    [
+     "4F89",
+     18
+    ],
+    [
+     "4F89",
+     19
+    ],
+    [
+     "4F89",
+     20
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rows": [
+     [
+      122,
+      2
+     ],
+     [
+      130,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "A7BB: the first acceptable player with a role from 9 to 11 gets the role 13",
+   "routine": "A7BB",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     11
+    ],
+    [
+     "4F89",
+     12
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rows": [
+     [
+      138,
+      13
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "AC52: a record with the byte +1 above 0x11 takes the role from its byte +7; the data flag 0D91 calls 10B9",
+   "routine": "AC52",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "10B9"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rows": [
+     [
+      58,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "AC52: id 0 does nothing",
+   "routine": "AC52",
+   "args": [
+    0
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "B52C: the id is not among the eleven slots of the team: 1",
+   "routine": "B52C",
+   "args": [
+    7
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "B52C: the id is in one slot of the team: 0",
+   "routine": "B52C",
+   "args": [
+    4660
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "C358: a record whose byte +1 is below 0x12 returns at once",
+   "routine": "C358",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "C358: the byte +1 at 0x12 and 36B5 non-zero: the message of the chairman (232A:0098, 24BC:0702)",
+   "routine": "C358",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "36B5",
+     7
+    ],
+    [
+     "0702",
+     "Your chairman won't let you"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "C358: 36B5 answers 0 in its low byte (0x100) and the byte +0xC of the 15-byte row is set: the byte +0xD := 0",
+   "routine": "C358",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "36B5",
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rows15": [
+     [
+      99,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "C358: 36B5 zero and the byte +0xC clear: C0A3(p, 0, 0)",
+   "routine": "C358",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "36B5",
+     0
+    ],
+    [
+     "C0A3",
+     2,
+     0,
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "C4B3: the first word's low byte goes to DS:0CD4, DS:DE88 to DE8A, DE88 := 2",
+   "routine": "C4B3",
+   "args": [
+    4660,
+    86
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      3284,
+      52
+     ],
+     [
+      56968,
+      2
+     ],
+     [
+      56970,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "E4CA: the byte D086 + 16 D087 at +2 of the pointer, the lineup byte at +0 and that team's byte at +1",
+   "routine": "E4CA",
+   "args": [
+    322
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "club": [
+     [
+      322,
+      2
+     ],
+     [
+      323,
+      119
+     ],
+     [
+      324,
+      19
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "E532: nothing when DS:D6DD is zero",
+   "routine": "E532",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "E532: a win by more than the club's record (nibble difference) and above 0: E4CA at -0x1A",
+   "routine": "E532",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "club": [
+     [
+      276,
+      2
+     ],
+     [
+      277,
+      4
+     ],
+     [
+      278,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "E532: a defeat by more than the record (below 0): E4CA at -0x16",
+   "routine": "E532",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "club": [
+     [
+      280,
+      2
+     ],
+     [
+      281,
+      4
+     ],
+     [
+      282,
+      80
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0020: two words at x and x + 0x50 of the fill region: the attribute + 0xDC and + 0xDB",
+   "routine": "0020",
+   "args": [
+    3
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "fill": [
+     [
+      68,
+      220
+     ],
+     [
+      69,
+      23
+     ],
+     [
+      228,
+      219
+     ],
+     [
+      229,
+      23
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0060: with the flags of the rows 2 and 5 at the byte 1 set (and no other): row 2 fills four words from w + 0xA0 with the attribute + 0xDF, row 5 calls 0020 for w + 0xA0",
+   "routine": "0060",
+   "args": [
+    1,
+    16
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "fill": [
+     [
+      414,
+      220
+     ],
+     [
+      415,
+      23
+     ],
+     [
+      416,
+      223
+     ],
+     [
+      417,
+      23
+     ],
+     [
+      418,
+      223
+     ],
+     [
+      419,
+      23
+     ],
+     [
+      420,
+      223
+     ],
+     [
+      421,
+      23
+     ],
+     [
+      422,
+      223
+     ],
+     [
+      423,
+      23
+     ],
+     [
+      574,
+      219
+     ],
+     [
+      575,
+      23
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "1998:0273: a slot of the kind 7 and the number 0x2C: 0 (the kind 6 with 0x21 is 0 too)",
+   "routine": "1998:0273",
+   "args": [
+    1,
+    44
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1998:0273: the kind 6 and the number 0x21: 0",
+   "routine": "1998:0273",
+   "args": [
+    1,
+    33
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1998:0085: reads the vector of interrupt 0x1C into DS:D1D0 (26B8:007C)",
+   "routine": "1998:0085",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "007C",
+     28,
+     [
+      "ds",
+      53712
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1998:0273: a slot of the kind 6 and the number 0xC or 0x16: 1",
+   "routine": "1998:0273",
+   "args": [
+    1,
+    12
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1998:0273: a slot of the kind 7 or 8 and one of the numbers 0xC 0x16 0x21 0x2B 0x35: 1, another number 0",
+   "routine": "1998:0273",
+   "args": [
+    1,
+    43
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  }
+ ]
+}

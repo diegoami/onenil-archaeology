@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 278, uncited 290
+; game routines (not runtime/library): anchored 103, cited 283, uncited 285
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	cited
@@ -226,7 +226,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:9CAC	3	0AB9:EAB6	match	callers: 0AB9:E1F2 0AB9:EAB6	0	cited
 0AB9:9FD0	3	0AB9:9702	unknown	unknown	0	uncited
 0AB9:AEB8	3	0AB9:C866	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
-0AB9:B0F5	3	0AB9:B271	match	callers: 0AB9:B271	0	uncited
+0AB9:B0F5	3	0AB9:B271	match	callers: 0AB9:B271	0	cited
 0AB9:BBE2	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
 0AB9:BD5B	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
 0AB9:BEA4	3	0AB9:C0A3	transfers	anchor	0	anchored
@@ -530,11 +530,11 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:D29E	5	0AB9:D5D6	match	anchor	0	anchored
 0AB9:E4CA	5	0AB9:E532	match	callers: 0AB9:E532	0	uncited
 1998:0058	5	1998:00BA	match	callers: 1998:00AB 1998:00BA	0	uncited
-1998:0085	5	1998:00BA	match	callers: 1998:00BA	0	uncited
+1998:0085	5	1998:00BA	match	callers: 1998:00BA	0	cited
 1998:0096	5	1998:00BA	match	callers: 1998:00AB 1998:00BA	0	uncited
 1998:00AB	5	1998:00CD	match	callers: 0AB9:78B7 1998:00CD	0	uncited
 1998:022B	5	0AB9:D904	match	roots: 0AB9:537C 0AB9:53D7 0AB9:54E2 0AB9:59B7 ...	0	cited
-1998:0273	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:54E2 0AB9:59B7 ...	0	uncited
+1998:0273	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:54E2 0AB9:59B7 ...	0	cited
 1998:02DF	5	0AB9:DA41	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 1998:0338	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 1998:039A	5	1998:045C	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
@@ -660,7 +660,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 24BC:1B83	7	24BC:1CEC	library	segment	0	anchored
 24BC:1B97	7	24BC:1CEC	library	segment	0	anchored
 24BC:1C96	7	24BC:1CEC	library	segment	0	anchored
-0AB9:0060	8	0AB9:00D6	match	callers: 0AB9:00D6	0	uncited
+0AB9:0060	8	0AB9:00D6	match	callers: 0AB9:00D6	0	cited
 0AB9:1DE2	8	0AB9:72BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
 0AB9:1F33	8	0AB9:215D	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:448C	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
@@ -790,7 +790,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:A34D	10	0AB9:A4F2	match	callers: 0AB9:A4F2	1	cited
 0AB9:A3D6	10	0AB9:A4F2	match	callers: 0AB9:A4F2	0	uncited
 0AB9:A464	10	0AB9:A4F2	match	callers: 0AB9:A4F2	0	uncited
-0AB9:A5BE	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:A5BE	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:A613	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 0AB9:A741	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 0AB9:A7BB	10	0AB9:A837	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
