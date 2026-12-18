@@ -1,0 +1,419 @@
+{
+ "task": "T282",
+ "what": "the calls to the stubs and the bytes written by the routines 1B55:2ACF, 1EF4, 3714, 680B, 0006:0112 and 0AB9:9702 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "1EF4: the kind byte of the id goes to 0C6F with the id's high byte (AH is not cleared): 0C6F(0x0105 & 0xFF00 | the byte), then two 039D calls: (the stack string, 0x19, 4, the buffer), (the name pointer + 11 w, the byte 0x19 with the high byte of 11 w in AH, 6, the buffer)",
+   "routine": "1EF4",
+   "args": [
+    261,
+    25,
+    4
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0C6F",
+     375
+    ],
+    [
+     "039D",
+     [
+      "ss"
+     ],
+     25,
+     4,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "039D",
+     [
+      "?",
+      4660,
+      3191
+     ],
+     2841,
+     6,
+     [
+      "ds",
+      56668
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1EF4: the first call passes both bytes with the stub's AH (0), the second passes the first with the high byte of 11 w and adds 2 to the second word",
+   "routine": "1EF4",
+   "args": [
+    3,
+    4660,
+    65535
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0C6F",
+     0
+    ],
+    [
+     "039D",
+     [
+      "ss"
+     ],
+     52,
+     255,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "039D",
+     [
+      "?",
+      0,
+      33
+     ],
+     52,
+     1,
+     [
+      "ds",
+      56668
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2ACF: the stored screen p goes to the buffer, the word DS:DD64 is 0xF, 1EF4(the table word at 2 w + 3, 0x19, 1) runs with w the word at bp + 6 of the frame, the buffer is copied (0xFA0 bytes)",
+   "routine": "2ACF",
+   "args": [
+    [
+     10340,
+     20256
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20256
+     ]
+    ],
+    [
+     "0C6F",
+     9
+    ],
+    [
+     "039D",
+     [
+      "ss"
+     ],
+     25,
+     1,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "039D",
+     [
+      "?",
+      0,
+      363
+     ],
+     281,
+     3,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56676,
+      15
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3714: a player is marked 2 (byte +0xD) and counted (the word at bp - 2) when his age is above 17, his byte +0xC is not 0 and his byte +0xD is not 2",
+   "routine": "3714",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      30,
+      6
+     ]
+    ],
+    "players": [
+     [
+      136,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3714: an age of 17, a byte +0xC of 0 and a mark already 2 leave the player alone",
+   "routine": "3714",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3714: an entry of 0 is skipped and the list goes on to the twentieth entry",
+   "routine": "3714",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      30,
+      2
+     ]
+    ],
+    "players": [
+     [
+      136,
+      2
+     ],
+     [
+      151,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3714: a player listed twice is marked and counted once",
+   "routine": "3714",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      30,
+      0
+     ],
+     [
+      31,
+      0
+     ]
+    ],
+    "players": [
+     [
+      136,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "680B: 6170(the word at bp - 2, the two arguments in the order pushed) and the byte at the team record - 0xC (the record of the word at bp - 2) is increased",
+   "routine": "680B",
+   "args": [
+    4369,
+    8738
+   ],
+   "value": null,
+   "calls": [
+    [
+     "6170",
+     3,
+     4369,
+     8738
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "teams": [
+     [
+      430,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "680B: the byte wraps from 255 to 0",
+   "routine": "680B",
+   "args": [
+    1,
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "6170",
+     1,
+     1,
+     2
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "teams": [
+     [
+      306,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0006:0112: 3 becomes 2",
+   "routine": "0112",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56544,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0006:0112: 2 becomes 3, and so does any other value",
+   "routine": "0112",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56544,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0AB9:9702: a byte other than 0: 052F(the buffer, DS:4F20) first, then 345A(w, the byte with AH 0), then 9FD0(the team record of w)",
+   "routine": "9702",
+   "args": [
+    4,
+    263
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20256
+     ]
+    ],
+    [
+     "345A",
+     4,
+     7
+    ],
+    [
+     "9FD0",
+     [
+      "?",
+      19456,
+      442
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "0AB9:9702: a byte of 0 skips 052F and pushes AX as it was at the entry (its high byte is passed on)",
+   "routine": "9702",
+   "args": [
+    4,
+    256
+   ],
+   "value": null,
+   "calls": [
+    [
+     "345A",
+     4,
+     4608
+    ],
+    [
+     "9FD0",
+     [
+      "?",
+      19456,
+      442
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  }
+ ]
+}
