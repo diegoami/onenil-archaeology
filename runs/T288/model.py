@@ -46,11 +46,15 @@ def rule(name, args, st, script):
         count = 0
         if ask('0259', 7, reg['players'][(rec + 0xB) & 0xFFFF]):
             count = 0xC
-            for _ in range(64):                                             # at most 11 rounds in the routine; the bound keeps a wrong reading from looping
+            seen = set()                                                    # a count that comes round again ends the loop (the routine's never does: a wrong reading must not loop)
+            while count not in seen:
+                seen.add(count)
                 count -= 1
                 if count == 1 or squad_word(count) == u16(ds, entry + 0x14):
                     break
-        for _ in range(64):                                                 # at most 12 rounds
+        seen = set()
+        while count not in seen:
+            seen.add(count)
             count += 1
             if count > 0xB:
                 count = 0
