@@ -88,7 +88,7 @@ fold or close. Status lives in GitHub labels and issues, not in documents.
 
 | Session | `T mod 3` | From T273 on |
 | --- | --- | --- |
-| the main session | 0 | T273 (F268), T276 (F271), T279, ... |
+| the session started on 2026-12-18 for T273 (the third parallel session; the main session takes no task number, its work is infrastructure and docs) | 0 | T273 (F268), T276 (F271), T279, ... |
 | the session that did T267 | 1 | T274 (F269), T277 (F272), T280, ... |
 | the session that did T268 | 2 | T275 (F270), T278 (F273), T281, ... (its pending T272 / F267 fits) |
 
