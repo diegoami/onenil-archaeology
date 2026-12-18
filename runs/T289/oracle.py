@@ -130,7 +130,7 @@ class Helpers:
             sp = uc.reg_read(X.UC_X86_REG_SP)
             words = [int.from_bytes(uc.mem_read(SS_SEG * 16 + sp + skip + 2 * i, 2), 'little') for i in range(count)]      # the lowest address first: the last pushed
             if name == '293A':
-                call = (name, pointer(words[:2]), words[2])
+                call = (name, pointer(words[:2]), words[2], uc.mem_read(DS_SEG * 16 + 0xD1C8, 1)[0])      # the byte DS:D1C8 while the stub runs
             elif name in ('0D3F', '21D7', '4F95'):
                 call = (name,)
             elif name == '0F94':

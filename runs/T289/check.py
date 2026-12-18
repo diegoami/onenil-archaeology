@@ -3,7 +3,7 @@
 
     python3 runs/T289/check.py --check       the listing (digests of the routines and the callees that run with them, every instruction of the eleven), the table, the rule against the machine code on the named
                                              calls, on seeded random records, data segments, teams and scripts and on the boundary calls (the value, the calls to the stubs, the record, the data segment)
-    python3 runs/T289/check.py --record      write leaves-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T289/check.py --record      write leaves-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -31,7 +31,7 @@ def _load(name):
 
 ORACLE = _load('oracle')
 MODEL = _load('model')
-RECORD = HERE / 'leaves-r0001.json'
+RECORD = HERE / 'leaves-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
     ('0AB9', '1A18'): ('seg_0AB9_03.asm', 'afdd7e5b002a53535d04fe2281c9f0c655da740c952507a661f6911da1b77047', 13),
@@ -550,6 +550,14 @@ def boundary_cases():
     rng = random.Random(99)
     for name in NAMES:
         cases += [random_case(rng, name) for _ in range(600)]
+    for secondary in (0, 1, 2, 11, 12):                                                      # the secondary and the records' scene indexes
+        for _ in range(60):
+            name, args, record, ds, rows, teams, script = random_case(rng, rng.choice(['1D89', '1DB7', '1DE2']))
+            ds = bytearray(ds)
+            ds[0xD0A0] = secondary
+            for i in range(0, 4):
+                ds[ACT + 25 * i + 7] = rng.choice([0, 1, 2, 5, 11, 12, 13, 14, 22])
+            cases.append((name, args, record, bytes(ds), rows, teams, script))
     for _ in range(400):                                                                      # `1C1E`: the cases where every record counts (22), or all but one
         name, args, record, ds, rows, teams, script = random_case(rng, '1C1E')
         code = args[0] & 0xFF

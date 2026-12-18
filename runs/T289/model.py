@@ -22,17 +22,11 @@ SET_CODE = 6                                 # `5267`: the byte `+0x13` of a pla
 SEARCHED = 12                                # `577F`: the slots 1 ... 11
 FACING_TILES = (0xEAE, 0xEAF)                # `1A18`: the tile word by the flag
 NEW_PHASE = 0x20                             # `4B14`: the id `1DB7` is given
-MAX_LOOPS = 60
 
 
 def s8(v):
     v &= 0xFF
     return v - 256 if v >= 128 else v
-
-
-def s16(v):
-    v &= 0xFFFF
-    return v - 0x10000 if v >= 0x8000 else v
 
 
 def w16(b, offset):
@@ -96,13 +90,11 @@ def rule(name, args, rec, ds, rows, teams, script):
             ds[(s8(args[0]) * 10 + COUNTERS) & 0xFFFF] = (ds[(s8(args[0]) * 10 + COUNTERS) & 0xFFFF] + 1) & 0xFF
     elif name == '1D3A':
         if ds[ACTOR] > 0:
-            for _ in range(MAX_LOOPS):
-                if not ask('4F89', w16(ds, at(ds[ACTOR]) + 0xE)) & 0xFF:
-                    break
+            while ask('4F89', w16(ds, at(ds[ACTOR]) + 0xE)) & 0xFF:         # the scripted answers end in 0
                 side = side_of_actor()
                 low, high = SLOT[side] + 2, SLOT[side] + 0xB
                 v = ds[ACTOR]
-                ds[ACTOR] = (v + 1 if s16(v + 1) <= high else v - high + low) & 0xFF
+                ds[ACTOR] = (v + 1 if v + 1 <= high else v - high + low) & 0xFF
     elif name == '1C1E':
         count = 0
         for i in range(1, PLAYERS + 1):
@@ -127,7 +119,7 @@ def rule(name, args, rec, ds, rows, teams, script):
         goal_helper(NEW_PHASE)
         ask('21D7')
         ds[0xD1C8] = 1
-        ask('293A', 'rec', ds[(TAKERS + side_of_actor()) & 0xFFFF])
+        ask('293A', 'rec', ds[(TAKERS + side_of_actor()) & 0xFFFF], ds[0xD1C8])
         ds[0xD1C8] = 0
     elif name == '5267':
         for i in range(1, PLAYERS + 1):
