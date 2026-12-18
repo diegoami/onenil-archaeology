@@ -251,7 +251,7 @@ def random_case(rng, name):
         level = rng.choice([0, 1, 5, 6, 7, 8, 0x7F, 0x80, 0xFF])
         size = ds.get(SIZES_AT + level - (256 if level >= 128 else 0), base_ds()[(SIZES_AT + level - (256 if level >= 128 else 0)) & 0xFFFF])
         words = list_words(rng)
-        key = rng.choice(['teams', 'table', 'players', 'p8'])
+        key = rng.choice(['teams', 'table', 'players', 'p8', 'cols'])
         at = rng.randrange(0, ORACLE.REGIONS[key][1] - 0x28)
         regions = player_bytes(rng, words)
         regions[key] = {**regions.get(key, {}), **put_words(at, words)}
