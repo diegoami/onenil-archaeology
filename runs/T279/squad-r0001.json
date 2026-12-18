@@ -1,0 +1,328 @@
+{
+ "task": "T279",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:BB79, BBA8, C056 and 1B55:5975, 59C1 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "BB79: a cell of one attribute cell: 034B(buffer + 0x3BE + 2 DS[0xCAD + the byte at bp - 0xE], 0x70, 1), the initial tables",
+   "routine": "BB79",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "034B",
+     [
+      4660,
+      9276
+     ],
+     112,
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "BB79: the sum wraps at 16 bits",
+   "routine": "BB79",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "034B",
+     [
+      0,
+      1068
+     ],
+     112,
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "BBA8: a bar of (the byte at bp - 2) + 2 cells from buffer + 0x77E + 2 DS[0xCB4 + the byte]",
+   "routine": "BBA8",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "034B",
+     [
+      4660,
+      10134
+     ],
+     112,
+     6
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "BBA8: the table index is the signed byte (0x80 reads DS:0xCB4 - 128) and the length the unsigned one (0x82)",
+   "routine": "BBA8",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "034B",
+     [
+      0,
+      1918
+     ],
+     112,
+     130
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "C056: the block is decoded into the buffer, then DS:4EDA over it, the buffer goes to the screen (0xFA0 bytes), a key is read",
+   "routine": "C056",
+   "args": [
+    [
+     10340,
+     5224
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      5224
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20186
+     ]
+    ],
+    [
+     "0A12",
+     [
+      80,
+      64
+     ],
+     [
+      112,
+      96
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56968,
+      65
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "C056: a block pointer outside the data segment is passed as it is",
+   "routine": "C056",
+   "args": [
+    [
+     22528,
+     16
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "?",
+      22528,
+      16
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20186
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "5975: a list entry of 0 is skipped (not the end): the entries after it are counted, a player whose record byte +0xD is 3 adds one to the word at bp - 6",
+   "routine": "5975",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      26,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "5975: an entry of 0 is skipped even when the byte +0xD of the record of player 0 is 3",
+   "routine": "5975",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "5975: only the byte 3 counts (2 and 4 do not)",
+   "routine": "5975",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      26,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "5975: the twentieth entry is read, a twenty-first is not",
+   "routine": "5975",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      26,
+      20
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "5975: the record of a word is at 15 w (16 bits): 0x1112 * 15 wraps to 0xE",
+   "routine": "5975",
+   "args": [
+    [
+     19456,
+     504
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      26,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "59C1: 11 players marked 3 (6 of the club's squad, 5 of the manager's own list) are enough: the answer is 1",
+   "routine": "59C1",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      26,
+      11
+     ],
+     [
+      27,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "59C1: 10 marked players are not: the answer is 0",
+   "routine": "59C1",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      26,
+      10
+     ]
+    ]
+   }
+  }
+ ]
+}
