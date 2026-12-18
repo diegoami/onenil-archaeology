@@ -136,7 +136,7 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("        ask('21D7')\n        ds[0xD1C8] = 1", '        ds[0xD1C8] = 1'),
     ("        ds[0xD1C8] = 1\n        ask('293A'", "        ds[0xD1C8] = 0\n        ask('293A'"),
     ("        ds[0xD1C8] = 0\n    elif name == '5267':", "        ds[0xD1C8] = 1\n    elif name == '5267':"),
-    ("        ask('293A', 'rec', ds[(TAKERS + side_of_actor()) & 0xFFFF])", "        ask('293A', 'rec', ds[(TAKERS + 1 - side_of_actor()) & 0xFFFF])"),
+    ("        ask('293A', 'rec', ds[(TAKERS + side_of_actor()) & 0xFFFF], ds[0xD1C8])", "        ask('293A', 'rec', ds[(TAKERS + 1 - side_of_actor()) & 0xFFFF], ds[0xD1C8])"),
     ('SET_CODE if agree(i) and i not in (1, 12) else 0', 'SET_CODE if agree(i) else 0'),
     ('SET_CODE if agree(i) and i not in (1, 12) else 0', 'SET_CODE if not agree(i) and i not in (1, 12) else 0'),
     ('SET_CODE if agree(i) and i not in (1, 12) else 0', 'SET_CODE if agree(i) and i not in (1, 13) else 0'),
