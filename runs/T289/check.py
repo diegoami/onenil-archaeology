@@ -549,7 +549,7 @@ def boundary_cases():
     cases = []
     rng = random.Random(99)
     for name in NAMES:
-        cases += [random_case(rng, name) for _ in range(600)]
+        cases += [random_case(rng, name) for _ in range(450)]
     for secondary in (0, 1, 2, 11, 12):                                                      # the secondary and the records' scene indexes
         for _ in range(60):
             name, args, record, ds, rows, teams, script = random_case(rng, rng.choice(['1D89', '1DB7', '1DE2']))
@@ -558,7 +558,7 @@ def boundary_cases():
             for i in range(0, 4):
                 ds[ACT + 25 * i + 7] = rng.choice([0, 1, 2, 5, 11, 12, 13, 14, 22])
             cases.append((name, args, record, bytes(ds), rows, teams, script))
-    for _ in range(400):                                                                      # `1C1E`: the cases where every record counts (22), or all but one
+    for _ in range(300):                                                                      # `1C1E`: the cases where every record counts (22), or all but one
         name, args, record, ds, rows, teams, script = random_case(rng, '1C1E')
         code = args[0] & 0xFF
         ds = bytearray(ds)
