@@ -802,6 +802,14 @@ def boundary_cases():
     rng = random.Random(99)
     for name in NAMES:
         cases += [scenario_case(rng, name) for _ in range(1500)]
+    for start in (0, 1):                                                                         # 760C: a line whose byte +1 ends 0 (no slot ahead) or has either sign, against the sign of CF47
+        for spot_y in (0, 1, 0xFF):
+            for slot_b1 in (0, 1, 0xFF, 5):
+                for turn_word in (0, 9):
+                    ds = world(3, y=spot_y, turn_word=turn_word, D0BC=start, D074=0)
+                    for j in range(0, 25):
+                        actor(ds, j, b7=j, b1=slot_b1)
+                    cases.append(('760C', [], rec(), ds, role_rows(), cells(), cells(), {}))
     bits = [0x00, 0x01, 0x02, 0x06, 0x03, 0x10, 0xFF, 0x07, 0x08]
     for code in (0, 1, 2, 3, 4, 5):                                                              # 6F98: the step, the bounds (|row| 8, |col| 37) and the tile bits
         for b2, b3 in ((8, 0), (7, 0), (9, 0), (0xF8, 0), (0xF7, 0), (0, 0x25), (0, 0x24), (0, 0x26), (0, 0xDB), (0, 0xDA), (1, 1)):

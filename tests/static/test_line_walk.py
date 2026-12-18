@@ -18,8 +18,11 @@ RECORD = json.loads(check.RECORD.read_text())
 
 
 def small_cases():
-    rng = random.Random(77)
-    return [check.random_case(rng) for _ in range(300)] + [named[1:] for named in check.NAMED] + check.boundary_cases()
+    cases = []
+    for seed, count in check.FUZZ:
+        rng = random.Random(seed)
+        cases += [check.random_case(rng) for _ in range(count)]
+    return cases + [named[1:] for named in check.NAMED] + check.boundary_cases()
 
 
 SMALL = small_cases()
