@@ -1,0 +1,378 @@
+{
+ "task": "T283",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:6D83, 6F6E, 759A, 75E5, 760C, 6F98 and 70D5 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "6D83: nothing chosen: 0",
+   "routine": "6D83",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6D83: the chosen mate on the actor's side: 0 and he stays chosen",
+   "routine": "6D83",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6D83: the chosen mate on the other side: 1E14(0x42), D0A1 := 0, 1",
+   "routine": "6D83",
+   "args": [],
+   "value": 1,
+   "calls": [
+    [
+     "1E14",
+     66
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53409,
+     0
+    ]
+   ],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6F6E: resets the globals and takes the scene index",
+   "routine": "6F6E",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53073,
+     0
+    ],
+    [
+     53074,
+     0
+    ],
+    [
+     53075,
+     0
+    ],
+    [
+     53076,
+     0
+    ],
+    [
+     53407,
+     7
+    ],
+    [
+     53408,
+     0
+    ],
+    [
+     53435,
+     0
+    ]
+   ],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "759A: the line record of the side 1: the direction times 8, +1 := 0, the old word := the new",
+   "routine": "759A",
+   "args": [
+    1,
+    0
+   ],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53045,
+     8
+    ],
+    [
+     53047,
+     8
+    ]
+   ],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "759A: the side 0 and a turned direction",
+   "routine": "759A",
+   "args": [
+    0,
+    0
+   ],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53038,
+     8
+    ],
+    [
+     53040,
+     8
+    ]
+   ],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "75E5: both lines, then the words CF3C, CF3E and CF43 are 1",
+   "routine": "75E5",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53038,
+     248
+    ],
+    [
+     53040,
+     248
+    ],
+    [
+     53045,
+     8
+    ],
+    [
+     53047,
+     8
+    ],
+    [
+     53052,
+     1
+    ],
+    [
+     53054,
+     1
+    ],
+    [
+     53059,
+     1
+    ]
+   ],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "760C: the lines take the position of the furthest player times the direction, the tile moves on the map",
+   "routine": "760C",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6F98: the code 5 ends the walk at once (1)",
+   "routine": "6F98",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6F98: a step out of the grid is refused (0)",
+   "routine": "6F98",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [
+    [
+     0,
+     9
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6F98: D0B8 clear: accepted",
+   "routine": "6F98",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "record_changed": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6F98: a free cell (kind 5) is accepted",
+   "routine": "6F98",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "record_changed": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6F98: a blocked tile is refused",
+   "routine": "6F98",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6F98: a clear tile is accepted",
+   "routine": "6F98",
+   "args": [],
+   "value": 1,
+   "calls": [],
+   "record_changed": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "70D5: the record already on its target: the code 5, accepted at once",
+   "routine": "70D5",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "70D5: a target in x: the direction code from the sign of dx, redrawn until 6F98 accepts",
+   "routine": "70D5",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ]
+   ],
+   "record_changed": [
+    [
+     0,
+     4
+    ],
+    [
+     16,
+     2
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "70D5: the other draw takes the y direction first",
+   "routine": "70D5",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ]
+   ],
+   "record_changed": [
+    [
+     1,
+     4
+    ],
+    [
+     16,
+     4
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  }
+ ]
+}
