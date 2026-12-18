@@ -5,7 +5,7 @@ For a session on the owner's own machine, with the private cache and an emulator
 ## Where things stand
 
 - **onenil-archaeology `main`** is at `66f97201`, the merge of PR #607 (the CI change). T267 (#603, F262) and T268 (#604, F263) are merged: they were run in parallel by two cloud sessions on ONE NIL (each asked the owner before opening its PR). **T269 (F264, issue #605) is open as PR #606**, opened by the T267 session for a third batch (`0AB9:325F`, `340D`, `350C`, `3663`, `3846`); do not push to its branch `task/T269-match-batch3`. Issue #598 is the owner's ("Ghidra 12.2: retain DOS workarounds; investigation and planned upgrade"), see the last open point below.
-- **Numbers:** task numbers are dealt to parallel sessions by `T mod 3` (finding `F = T - 5`): the main session 0, the session that did T267 1, the session that did T268 2, from T273 (F268) on; a local session takes the next free residue from the main session or the owner (`docs/process.md` section 6). Issue and PR numbers are GitHub's counter: read the next from GitHub (`gh api "repos/diegoami/onenil-archaeology/issues?state=all&per_page=1&sort=created" --jq '.[0].number'`).
+- **Numbers:** task numbers are dealt to parallel sessions by `T mod 3` (finding `F = T - 5`): the third session (T273) 0, the session that did T267 1, the session that did T268 2, from T273 (F268) on; a local session takes the next free residue from the main session or the owner (`docs/process.md` section 6). Issue and PR numbers are GitHub's counter: read the next from GitHub (`gh api "repos/diegoami/onenil-archaeology/issues?state=all&per_page=1&sort=created" --jq '.[0].number'`).
 - **onenil** (the Rust rebuild) was not touched in these sessions.
 - The cloud sessions worked on the branch `claude/gallant-keller-xema8r`; a local session starts its own branch from `main` (rule 2: one task at a time per checkout, never `git stash`, never force-push, never rewrite `main`).
 
@@ -22,7 +22,7 @@ All of it is static: no `.cache`, no emulator, so **no run of the original** is 
 | T261 to T264 | F256 to F259 | the cup results screens end to end (the control, the first and second pages, the group tables page) |
 | T265, T266 | F260, F261 | the first two tasks of the **match engines' reading**: small geometry and side predicates (`0AB9:1C7E` to `2304`), the entity-record and pitch-map helpers (`1998:081B` to `0E25`) |
 
-- Milestone **#591** (T255 to T264) is open with its review prompt. T265 and T266 are in no milestone yet. Milestones #550 to #553 (T180 to T251) are still unreviewed. The owner runs the reviews; a session writes the prompt and never starts one (rule 4).
+- Milestone **#591** (T255 to T264) and **#628** (T265 to T277 and T280, the match engines' reading, the CI change and the parallel sessions) are open with their review prompts. Milestones #550 to #553 (T180 to T251) are still unreviewed. The owner runs the reviews; a session writes the prompt and never starts one (rule 4).
 - `docs/uncited-audit.md` shows what is left to read: of the 332 routines the week graph lists as uncited, at least 128 in the match engines are named by no finding (about 9,000 instructions, mostly one connected cluster in segment `0AB9`). The next static tasks climb that cluster's call graph.
 
 ## What needs a run of the original (a local session, or a cloud session on ONE NIL once it has pulled the original and installed DOSBox-X)
@@ -57,6 +57,6 @@ Rule 17: never track `.cache` (and name every path in `git add`, never `git add 
 
 ## Decisions that are the owner's
 
-- When to run the milestone reviews (#550 to #553, #591).
+- When to run the milestone reviews (#550 to #553, #591, #628).
 - The three departures of rule 18, only after the faithful game: more substitutions, the centre forward fix, players on international duty tired and not absent.
 - Iteration 2's data source, once iteration 1 is complete.
