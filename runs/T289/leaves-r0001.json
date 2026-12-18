@@ -1,0 +1,550 @@
+{
+ "task": "T289",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:1A18, 1D89, 1DB7, 1DE2, 1E28, 2CB4, 1D3A, 1C1E, 577F, 4B14 and 5267 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "1A18: the flag set: the tile word 0xEAF, the reset flag",
+   "routine": "1A18",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53082,
+     175
+    ],
+    [
+     53083,
+     14
+    ],
+    [
+     53436,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "1A18: the flag clear (the high byte is not read): 0xEAE",
+   "routine": "1A18",
+   "args": [
+    256
+   ],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53082,
+     174
+    ],
+    [
+     53083,
+     14
+    ],
+    [
+     53436,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "1D89: no secondary: 0",
+   "routine": "1D89",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1D89: the secondary on the first side: its scene index less 11 or itself",
+   "routine": "1D89",
+   "args": [],
+   "value": 3,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1DB7: the event code with the secondary, the actor's slot and its side",
+   "routine": "1DB7",
+   "args": [
+    43
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0F94",
+     43,
+     7,
+     3,
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1DE2: the flag is 1 below the second side",
+   "routine": "1DE2",
+   "args": [
+    50
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0F94",
+     50,
+     0,
+     7,
+     1
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1E28: the record's slot and side, a zero between",
+   "routine": "1E28",
+   "args": [
+    11
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0F94",
+     11,
+     0,
+     4,
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2CB4: raises the counter of the side (D0B9 clear)",
+   "routine": "2CB4",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53472,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2CB4: nothing with D0B9 set",
+   "routine": "2CB4",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1D3A: the loop steps the actor within the slots of its side until 4F89 says no",
+   "routine": "1D3A",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53407,
+     7
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "1D3A: the wrap past the last slot of the first side",
+   "routine": "1D3A",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53407,
+     2
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "1C1E: every record is counted: 1",
+   "routine": "1C1E",
+   "args": [
+    6
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1C1E: one record is not: 0",
+   "routine": "1C1E",
+   "args": [
+    6
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "577F: the slot of the player in the team",
+   "routine": "577F",
+   "args": [
+    0,
+    2
+   ],
+   "value": 4,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4B14: the new phase: 6F6E, 1DB7(0x20), 21D7, 293A with the taker",
+   "routine": "4B14",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0F94",
+     32,
+     0,
+     0,
+     1
+    ],
+    [
+     "21D7"
+    ],
+    [
+     "293A",
+     "rec",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53407,
+     7
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "5267: the set code on the actor's side, but not for a goalkeeper",
+   "routine": "5267",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "4F95"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     52532,
+     6
+    ],
+    [
+     52557,
+     6
+    ],
+    [
+     52582,
+     6
+    ],
+    [
+     52607,
+     6
+    ],
+    [
+     52632,
+     6
+    ],
+    [
+     52657,
+     6
+    ],
+    [
+     52682,
+     6
+    ],
+    [
+     52707,
+     6
+    ],
+    [
+     52732,
+     6
+    ],
+    [
+     52757,
+     6
+    ],
+    [
+     52807,
+     6
+    ],
+    [
+     52832,
+     6
+    ],
+    [
+     52857,
+     6
+    ],
+    [
+     52882,
+     6
+    ],
+    [
+     52907,
+     6
+    ],
+    [
+     52932,
+     6
+    ],
+    [
+     52957,
+     6
+    ],
+    [
+     52982,
+     6
+    ],
+    [
+     53007,
+     6
+    ],
+    [
+     53032,
+     6
+    ]
+   ],
+   "balanced": true
+  }
+ ]
+}
