@@ -704,7 +704,7 @@ def random_case(rng, name=None):
     record[7] = rng.choice([0, 1, 2, 3, 5, 11, 12, 13, 22, rng.randrange(256)])
     record[0xE], record[0xF] = rng.randrange(16), 0
     record[0x10] = rng.choice([0, 1, 2, 3, 4, 5, 5, rng.randrange(256)])
-    record[0x13] = rng.choice([5, 7, 8, 9, 0xB, 0xD, 0, rng.randrange(256)])
+    record[0x13] = rng.choice([5, 6, 7, 8, 9, 0xA, 0xB, 0xC, 0xD, 0, rng.randrange(256)])
     for k in (0, 1, 2, 3):
         record[k] = rng.choice([0, 1, 2, 7, 8, 9, 0x24, 0x25, 0x26, 0xF8, 0xF7, 0xDB, 0xDA, 0xFF, 0xFE])
     record[8:10] = rng.choice([bytes(record[0:2]), bytes(record[2:4]), bytes([rng.choice(cellbytes), rng.choice(cellbytes)])])

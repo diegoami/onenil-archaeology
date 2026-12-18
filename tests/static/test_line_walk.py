@@ -108,7 +108,7 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("        ds[GLOBALS['kick']] = 0\n        ds[GLOBALS['mode']] = 0", "        ds[GLOBALS['mode']] = 0"),
     ("ds[line & 0xFFFF] = (facing(window(SLOT[side] + 1)) << SHIFT) & 0xFF", "ds[line & 0xFFFF] = (facing(window(SLOT[side])) << SHIFT) & 0xFF"),
     ("        put16(ds, line + 2, w16(ds, line))\n    elif name == '75E5':", "        put16(ds, line + 4, w16(ds, line))\n    elif name == '75E5':"),
-    ("        for side in (1, 0):", "        for side in (0, 1):"),
+    ("        for side in (1, 0):", "        for side in (1, 1):"),
     ("        ds[0xCF3D] = 0\n        ds[0xCF3C] = 1", "        ds[0xCF3D] = 1\n        ds[0xCF3C] = 1"),
     ("        put16(ds, 0xCF43, w16(ds, 0xCF3C))", "        put16(ds, 0xCF43, 0)"),
     ("            d = facing(window(SLOT[i] + 1)) & 0xFFFF", "            d = facing(window(SLOT[i])) & 0xFFFF"),
@@ -141,7 +141,7 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("            rec[0x10] = (1 if s8(lo) > 0 else 0) + 1 if abs(s8(lo)) > 0 else (1 if s8(hi) > 0 else 0) + 3", "            rec[0x10] = (1 if s8(lo) > 0 else 0) + 1 if abs(s8(lo)) > 1 else (1 if s8(hi) > 0 else 0) + 3"),
     ("            rec[0x10] = (1 if s8(hi) > 0 else 0) + 3 if abs(s8(hi)) > 0 else (1 if s8(lo) > 0 else 0) + 1", "            rec[0x10] = (1 if s8(hi) > 0 else 0) + 3 if abs(s8(hi)) > 1 else (1 if s8(lo) > 0 else 0) + 1"),
     ("            rec[0x10] = (1 if s8(lo) > 0 else 0) + 1 if abs(s8(lo)) > 0 else (1 if s8(hi) > 0 else 0) + 3", "            rec[0x10] = (1 if s8(lo) > 0 else 0) + 3 if abs(s8(lo)) > 0 else (1 if s8(hi) > 0 else 0) + 3"),
-    ("            rec[0x10] = ask('0D01', DRAW) & 0xFF", "            rec[0x10] = ask('0D01', DRAW) & 0x7"),
+    ("            rec[0x10] = ask('0D01', DRAW) & 0xFF", "            rec[0x10] = ask('0D01', DRAW) & 0x3"),
 ]
 
 
