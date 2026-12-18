@@ -32,5 +32,7 @@ For each `uncited` row of `week-graph.tsv`: *range* when any `seg_<SEG>_<nn>.asm
 
 - T265 (F260, #594) read nineteen of the leaves in the match cluster (`0AB9:1C7E` ... `2304`): sixteen of the 165 were unmentioned; the week graph now lists them as cited.
 - T266 (F261, #596) read nine routines of segment `1998` (`081B` ... `0E25`), the pitch-map and entity-record helpers.
+- 2026-12-18, after T273 (F268) on `main` at `e006332a`: **31 routines are unmentioned** (140 at the audit): 7 in the match area (`0AB9:7E73`, `7EBE`, `7EF0`, `8256`, `8354`, `88DA`, `95D1`: T281 is on them) and 24 in other areas (career `01EF:3622`, `3930`, `39F7`, `3A21`; season `01EF:03BD`, `04A4`, `0572`, `0E7D`, `0EA4`; competitions `1B55:3CE5`, `6EDF`; squad `0AB9:BB79`, `BBA8`, `C056`, `1B55:5975`, `59C1`; finance `1B55:2ACF`, `3714`; unknown `0006:0112`, `01EF:291E`, `0AB9:9702`, `1B55:1EF4`, `680B`, `6835`: T276 and T279 are for them).
+- **The next frontier is the "bare address only" class**: 97 of the graph's 282 uncited routines (83 in the match area) are named in a finding without being read (a passing mention, a "not read", or an observed call in a trace), and 154 are covered by a source-list range. A mention is not a reading: the next tasks classify each bare mention (read, partly read, not read) and read the ones no finding reads.
 
 The lesson of T264 and the docs correction (#590) holds here too: grep `findings/` for an address, and for the ranges of its source lists, before opening a task for a routine.

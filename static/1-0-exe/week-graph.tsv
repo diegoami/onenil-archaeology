@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 291, uncited 277
+; game routines (not runtime/library): anchored 103, cited 294, uncited 274
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	cited
@@ -501,7 +501,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:30CB	5	06E8:3123	squad	callers: 06E8:3123	0	cited
 0AB9:0000	5	0AB9:8663	match	anchor	0	anchored
 0AB9:02D7	5	0AB9:03BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
-0AB9:033E	5	0AB9:03BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:033E	5	0AB9:03BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:0577	5	0AB9:E008	match	anchor	0	anchored
 0AB9:09BD	5	0AB9:0F94	match	anchor	0	anchored
 0AB9:0B53	5	0AB9:E008	match	callers: 0AB9:78B7 0AB9:E008	0	cited
@@ -592,7 +592,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 26C9:022A	5	26C9:021F	runtime	segment	0	anchored
 26C9:1843	5	26C9:1827	runtime	segment	0	anchored
 06E8:1BEE	6	06E8:1C24	season	callers: 06E8:1C24	0	uncited
-0AB9:0143	6	0AB9:033E	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:0143	6	0AB9:033E	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:0207	6	0AB9:02D7	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 0AB9:03E4	6	0AB9:0577	match	anchor	0	anchored
 0AB9:0D7E	6	0AB9:0E45	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
@@ -687,7 +687,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:6A7A	8	0AB9:6B2F	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 0AB9:6D83	8	0AB9:7423	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
 0AB9:6DC0	8	0AB9:7423	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
-0AB9:6E28	8	0AB9:72BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	uncited
+0AB9:6E28	8	0AB9:72BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
 0AB9:6F6E	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:70D5	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:759A	8	0AB9:75E5	match	callers: 0AB9:75E5	0	uncited
