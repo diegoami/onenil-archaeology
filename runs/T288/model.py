@@ -45,12 +45,8 @@ def rule(name, args, st, script):
         entry = (ds[BASES + side] + (frame[FRAME + 4] | frame[FRAME + 5] << 8)) * 0x19 + ENTRIES & 0xFFFF
         count = 0
         if ask('0259', 7, reg['players'][(rec + 0xB) & 0xFFFF]):
-            count = 0xC
-            seen = set()                                                    # a count that comes round again ends the loop (the routine's never does: a wrong reading must not loop)
-            while count not in seen:
-                seen.add(count)
-                count -= 1
-                if count == 1 or squad_word(count) == u16(ds, entry + 0x14):
+            for count in range(0xB, 0, -1):                                 # 11 down to 1: the routine stops at 1 whatever the words are
+                if squad_word(count) == u16(ds, entry + 0x14):
                     break
         seen = set()
         while count not in seen:
