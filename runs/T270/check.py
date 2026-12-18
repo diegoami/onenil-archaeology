@@ -4,7 +4,7 @@ and the routines' machine code.
 
     python3 runs/T270/check.py --check       the listing (digests of the routines and the callees that run with them, every instruction of the three), the tables, the rule against the machine code on the
                                              named calls, on seeded random records, data segments, rows and scripts and on the boundary calls (the value, the calls to the stubs, the records, the data segment)
-    python3 runs/T270/check.py --record      write choice-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T270/check.py --record      write choice-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -32,7 +32,7 @@ def _load(name):
 
 ORACLE = _load('oracle')
 MODEL = _load('model')
-RECORD = HERE / 'choice-r0001.json'
+RECORD = HERE / 'choice-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
     ('0AB9', '2327'): ('seg_0AB9_04.asm', '75948ab98b5e4d2c9a289dd83d70115764d1e48a4e4315f84344b27ece106992', 205),
@@ -451,7 +451,7 @@ def world(actor_index=3, turn=0, turn_word=0, reach_high=0, **fields):
     ds[0xD0AE:0xD0B0] = (turn_word & 0xFFFF).to_bytes(2, 'little')
     ds[0xCF47] = reach_high & 0xFF
     for k, v in fields.items():
-        ds[int(k[1:], 16)] = v & 0xFF
+        ds[int(k, 16)] = v & 0xFF
     return ds
 
 
@@ -633,7 +633,7 @@ def build_record():
         want = machine(routine, record, frame_, ds, script)
         out.append({'claim': claim, 'routine': routine, 'value': None if routine == '2505' else want['ax'], 'calls': want['calls'],
                     'record_changed': changed(record.ljust(32, b'\0'), want['rec']), 'data_changed': changed(ds, want['ds']), 'balanced': want['balanced']})
-    return {'task': 'T270', 'what': 'the values, the calls to the stubs and the bytes written by the routines 0AB9:2327, 24EB and 2505 run as machine code from the listing bytes', 'cases': out}
+    return {'task': 'T270', 'supersedes': 'choice-r0001.json (its named calls set the data segment through keys that dropped their first hex digit; T280)', 'what': 'the values, the calls to the stubs and the bytes written by the routines 0AB9:2327, 24EB and 2505 run as machine code from the listing bytes', 'cases': out}
 
 
 def record_problems(record=None):

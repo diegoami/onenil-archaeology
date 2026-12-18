@@ -1,0 +1,1511 @@
+{
+ "task": "T274",
+ "supersedes": "setups-r0001.json (its named calls set the data segment through keys that dropped their first hex digit; T280)",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:2CCD, 2ED4, 2EEA, 2EFE, 2FAA, 3070 and 3102 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "2CCD: the chosen mate calls 6DC0 when the draw says so",
+   "routine": "2CCD",
+   "args": [
+    20,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "6DC0"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2CCD: the chosen mate and no draw: the set-up goes on",
+   "routine": "2CCD",
+   "args": [
+    20,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     18
+    ],
+    [
+     "1AE2",
+     "rec",
+     17
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     20
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D1C",
+     3
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53062,
+     255
+    ],
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53414,
+     255
+    ],
+    [
+     53415,
+     43
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     1
+    ],
+    [
+     53471,
+     1
+    ],
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2CCD: the mode 1 moves the point by the two draws and asks 1BD6 with 18",
+   "routine": "2CCD",
+   "args": [
+    21,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     18
+    ],
+    [
+     "1AE2",
+     "rec",
+     17
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     21
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D1C",
+     3
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53062,
+     255
+    ],
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53414,
+     255
+    ],
+    [
+     53415,
+     43
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     1
+    ],
+    [
+     53471,
+     1
+    ],
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2CCD: the mode 2 moves nothing and asks 1BD6 with 20",
+   "routine": "2CCD",
+   "args": [
+    20,
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     20
+    ],
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     20
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     43
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     2
+    ],
+    [
+     53471,
+     1
+    ],
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2CCD: the flag D0B7 stops the three tests",
+   "routine": "2CCD",
+   "args": [
+    20,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     "rec",
+     17
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     20
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D1C",
+     3
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     43
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     1
+    ],
+    [
+     53471,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2CCD: the counter of the record's side is raised unless D0B9 is set",
+   "routine": "2CCD",
+   "args": [
+    20,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     18
+    ],
+    [
+     "1AE2",
+     "rec",
+     17
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     20
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D1C",
+     3
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     43
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     1
+    ],
+    [
+     53471,
+     1
+    ],
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2CCD: with D0B9 set it is not",
+   "routine": "2CCD",
+   "args": [
+    20,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     18
+    ],
+    [
+     "1AE2",
+     "rec",
+     17
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     20
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D1C",
+     3
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     255
+    ],
+    [
+     53072,
+     255
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53407,
+     14
+    ],
+    [
+     53415,
+     213
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     1
+    ],
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2CCD: the mode 4 and a draw of one: the kick flag",
+   "routine": "2CCD",
+   "args": [
+    20,
+    4
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     18
+    ],
+    [
+     "1AE2",
+     "rec",
+     22
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     20
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D1C",
+     3
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     43
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     4
+    ],
+    [
+     53471,
+     1
+    ],
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2ED4: the mode 1 with the id given",
+   "routine": "2ED4",
+   "args": [
+    22
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     18
+    ],
+    [
+     "1AE2",
+     "rec",
+     17
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     22
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D1C",
+     3
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     43
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     1
+    ],
+    [
+     53471,
+     1
+    ],
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2EEA: the mode 2 with the id 0x14",
+   "routine": "2EEA",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     20
+    ],
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     20
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     43
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     43
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     2
+    ],
+    [
+     53471,
+     1
+    ],
+    [
+     53705,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2EFE: the long ball with the mode 11: the rating asked with 19, the floor 20, the id 0x18",
+   "routine": "2EFE",
+   "args": [
+    11
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0D01",
+     10
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     24
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     20
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53414,
+     1
+    ],
+    [
+     53415,
+     22
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     11
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2EFE: the mode 9: the rating asked with 9, the floor 30, the id 0x17",
+   "routine": "2EFE",
+   "args": [
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1AE2",
+     "rec",
+     9
+    ],
+    [
+     "0D01",
+     15
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     4
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     23
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     50
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53414,
+     1
+    ],
+    [
+     53415,
+     52
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     10
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2FAA: a keeper kicks loosely along the sign of its byte +0 and a draw of 40",
+   "routine": "2FAA",
+   "args": [
+    11
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     40
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     22
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53069,
+     1
+    ],
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     9
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     1
+    ],
+    [
+     53414,
+     9
+    ],
+    [
+     53415,
+     9
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     11
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2FAA: another player with no draw: a draw of 8 plus 2 across and 50 along",
+   "routine": "2FAA",
+   "args": [
+    11
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     8
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     22
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     255
+    ],
+    [
+     53072,
+     255
+    ],
+    [
+     53073,
+     50
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     206
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     11
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2FAA: the draw of one takes the keeper branch",
+   "routine": "2FAA",
+   "args": [
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     40
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     9
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     21
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53069,
+     1
+    ],
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     9
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53414,
+     9
+    ],
+    [
+     53415,
+     9
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     9
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3070: a draw of one: 2FAA with the mode 11",
+   "routine": "3070",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     8
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     22
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     50
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     50
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     11
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3070: no draw: 2EFE with the mode 11",
+   "routine": "3070",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0D01",
+     5
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     19
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     24
+    ]
+   ],
+   "record_changed": [
+    [
+     16,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     53071,
+     1
+    ],
+    [
+     53073,
+     20
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53407,
+     2
+    ],
+    [
+     53415,
+     20
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     11
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3102: the actor in the box of 20F5: 2FAA with the mode 9 on its record",
+   "routine": "3102",
+   "args": [],
+   "value": 1,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     8
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     [
+      "ds",
+      52538
+     ],
+     9
+    ],
+    [
+     "0134",
+     1,
+     10
+    ],
+    [
+     "1DB7",
+     21
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     52554,
+     5
+    ],
+    [
+     53071,
+     255
+    ],
+    [
+     53072,
+     255
+    ],
+    [
+     53073,
+     50
+    ],
+    [
+     53075,
+     1
+    ],
+    [
+     53076,
+     1
+    ],
+    [
+     53415,
+     206
+    ],
+    [
+     53432,
+     1
+    ],
+    [
+     53435,
+     9
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "3102: not in the box and the kick flag CF54 set: 4B14 with its record",
+   "routine": "3102",
+   "args": [],
+   "value": 1,
+   "calls": [
+    [
+     "4B14",
+     [
+      "ds",
+      52538
+     ]
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "3102: not in the box and CF54 clear: nothing",
+   "routine": "3102",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}

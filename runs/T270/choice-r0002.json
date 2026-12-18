@@ -1,0 +1,704 @@
+{
+ "task": "T270",
+ "supersedes": "choice-r0001.json (its named calls set the data segment through keys that dropped their first hex digit; T280)",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:2327, 24EB and 2505 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "2327: the flag is 1 when 1A4C(3) says so (a different cost start, the farthest mate is chosen)",
+   "routine": "2327",
+   "value": 11,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2327: the flag is 0 for a record not behind: the nearest mate is chosen",
+   "routine": "2327",
+   "value": 5,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2327: a record behind and not a keeper sets the flag",
+   "routine": "2327",
+   "value": 11,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2327: a keeper behind does not",
+   "routine": "2327",
+   "value": 11,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2327: mates in the state 13 and mates 4F89 rejects are skipped; the last slot that is not rejected is the fall-back",
+   "routine": "2327",
+   "value": 11,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2327: the second side counts its slots from 13 to 22",
+   "routine": "2327",
+   "value": 22,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "24EB: the choice of 2327 is handed to 293A with the record",
+   "routine": "24EB",
+   "value": 4660,
+   "calls": [
+    [
+     "1A4C",
+     "rec",
+     3
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "293A",
+     "rec",
+     11
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53362,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2505: the first call only sets the flag D0B8",
+   "routine": "2505",
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53432,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2505: with D0B8 set the first mate in the zone ahead is recorded (D0A1, D0AA, D0BD := 0)",
+   "routine": "2505",
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     53409,
+     3
+    ],
+    [
+     53418,
+     3
+    ],
+    [
+     53419,
+     9
+    ],
+    [
+     53437,
+     0
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "2505: a mate on the line is not recorded",
+   "routine": "2505",
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2505: D0BB between 1 and 4 stops the search",
+   "routine": "2505",
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2505: a mate already chosen (D0A1) stops it",
+   "routine": "2505",
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "2505: a mate whose byte +0x11 is not 0 is skipped",
+   "routine": "2505",
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}
