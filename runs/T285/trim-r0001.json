@@ -1,0 +1,325 @@
+{
+ "task": "T285",
+ "what": "the calls to the stubs and the bytes written by the routines 1B55:6835, 67E6, 01EF:291E and 28E1 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "28E1: a record whose first byte is 0 gives 7",
+   "routine": "28E1",
+   "args": [
+    5
+   ],
+   "value": 7,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "28E1: any other first byte gives the answer of 0EA2 (0 here)",
+   "routine": "28E1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "0EA2",
+     9
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "67E6: 67BD(the list pointer, i) and the byte at the record of the club at bp - 2, offset -0xC (the club's squad count), is decreased",
+   "routine": "67E6",
+   "args": [
+    [
+     19456,
+     768
+    ],
+    4
+   ],
+   "value": null,
+   "calls": [
+    [
+     "67BD",
+     19456,
+     768,
+     4
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "teams": [
+     [
+      430,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "67E6: the byte wraps from 0 to 255",
+   "routine": "67E6",
+   "args": [
+    [
+     19456,
+     768
+    ],
+    4
+   ],
+   "value": null,
+   "calls": [
+    [
+     "67BD",
+     19456,
+     768,
+     4
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "teams": [
+     [
+      430,
+      255
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6835: with the squad at the level's size (DS:A262[level]) the players aged under 19 are released, the others only when their byte +0xC is 0; the count falls with each release",
+   "routine": "6835",
+   "args": [
+    [
+     19456,
+     6456
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "67BD",
+     19456,
+     6456,
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "teams": [
+     [
+      368,
+      18
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6835: when the level's size is above the squad count nothing is released",
+   "routine": "6835",
+   "args": [
+    [
+     19456,
+     6456
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "6835: the count is read again after each release: the releases stop when it falls below the size",
+   "routine": "6835",
+   "args": [
+    [
+     19456,
+     6456
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "67BD",
+     19456,
+     6456,
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "teams": [
+     [
+      368,
+      18
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "291E: the stored screens 5212 and 4EDA, the buffer to the screen, a key; the manager's name line (the colour of 28E1, the name, row 1, column 1); the club's byte -4 is cleared, 368A(m), DS:DCB9 + m := 0, 23B9(the club)",
+   "routine": "291E",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      21010
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20186
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ],
+    [
+     "041B",
+     7,
+     [
+      "?",
+      4660,
+      683
+     ],
+     1,
+     1,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "368A",
+     2
+    ],
+    [
+     "23B9",
+     5
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56507,
+      0
+     ]
+    ],
+    "teams": [
+     [
+      562,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "291E: a manager without a club (DS:DCB9 + m = 0) clears the byte before the first record",
+   "routine": "291E",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      21010
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20186
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ],
+    [
+     "041B",
+     7,
+     [
+      "?",
+      0,
+      0
+     ],
+     1,
+     1,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "368A",
+     1
+    ],
+    [
+     "23B9",
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "teams": [
+     [
+      252,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}
