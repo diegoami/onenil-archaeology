@@ -63,14 +63,12 @@ def rule(name, args, st, script):
         if club == 0:
             page = 0x11
         else:
-            place = 0
-            for i in range(1, 0xB1):
-                if ds[(CLUB_IDS + i) & 0xFFFF] == club:
-                    place = i
+            ids = ds[CLUB_IDS + 1:CLUB_IDS + 0xB1]                       # the clubs of the 176 places; the last place of the club counts
+            place = max([i for i, c in enumerate(ids, 1) if c == club], default=False)
             if place:
                 page = (place - 1 >> 4 << 4) + 1
                 cursor = (place - 1) % 16 + 1
-        frame[FRAME - 8], frame[FRAME - 7], frame[FRAME - 0xD] = page & 0xFF, page >> 8, cursor
+        frame[FRAME - 8], frame[FRAME - 7], frame[FRAME - 0xD] = page, 0, cursor      # the page is at most 0xB1: the high byte of the word is 0
     elif name == '1FF2':
         (gseg, goff), (pseg, poff) = args[0], args[1]
         for key in queue.get('099B', []) + [0]:

@@ -284,6 +284,9 @@ def boundary_cases():
         for mode in (4, 3):
             ids = [0] * (place - 1) + [5] if place else [1]
             cases.append(call('0685', (), **browser(mode=mode, club=5 if mode == 3 else 2, cal=5, ids=ids)))
+    spec = browser(mode=2, club=5, ids=[])
+    spec['ds'][0xD7D5 + 0xB1] = 5                                        # the place 177 is not one of the 176
+    cases.append(call('0685', (), **spec))
     for week in (0, 1, 0xFE, 0xFF):
         cases.append(call('0685', (), **browser(week=week, mode=4, cal=5, ids=[5])))
     for key in range(0, 0x12):                                           # `1FF2`: the key translator against every key
