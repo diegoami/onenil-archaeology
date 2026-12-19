@@ -1,0 +1,223 @@
+{
+ "task": "T313",
+ "what": "the values, the calls to the draw and the bytes written by the routines 1998:11EC, 13F9 and 14A5 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "11EC: a value below 1 is 1; above the cap 32 (age within the limit + 3) the cap",
+   "routine": "11EC",
+   "args": [
+    3,
+    0
+   ],
+   "value": 1,
+   "calls": [],
+   "data_changed": [],
+   "rows15_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "11EC: above the cap 32",
+   "routine": "11EC",
+   "args": [
+    3,
+    40
+   ],
+   "value": 27,
+   "calls": [],
+   "data_changed": [],
+   "rows15_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "11EC: an age above the limit + 3: the second cap 25",
+   "routine": "11EC",
+   "args": [
+    3,
+    40
+   ],
+   "value": 25,
+   "calls": [],
+   "data_changed": [],
+   "rows15_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "11EC: an age above 19: capped by the team class (0x1B + the class)",
+   "routine": "11EC",
+   "args": [
+    3,
+    31
+   ],
+   "value": 27,
+   "calls": [],
+   "data_changed": [],
+   "rows15_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "13F9: the rating moves by the draws, the days fall by a third draw and stop at 0",
+   "routine": "13F9",
+   "args": [
+    3
+   ],
+   "value": 1,
+   "calls": [
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     8
+    ],
+    [
+     "0D01",
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows15_changed": [
+    [
+     52,
+     8
+    ],
+    [
+     59,
+     0
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "13F9: the days do not run out",
+   "routine": "13F9",
+   "args": [
+    3
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     8
+    ],
+    [
+     "0D01",
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows15_changed": [
+    [
+     52,
+     8
+    ],
+    [
+     59,
+     7
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "14A5: the state above 0 and the flag: the rating by random(2), random(8); the state := the rating",
+   "routine": "14A5",
+   "args": [
+    3,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     8
+    ]
+   ],
+   "data_changed": [],
+   "rows15_changed": [
+    [
+     52,
+     13
+    ],
+    [
+     53,
+     13
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "14A5: the state above 0, no flag: random(3), random(2), then +1 below 0x19",
+   "routine": "14A5",
+   "args": [
+    3,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     3
+    ],
+    [
+     "0D01",
+     2
+    ]
+   ],
+   "data_changed": [],
+   "rows15_changed": [
+    [
+     52,
+     11
+    ],
+    [
+     53,
+     11
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "14A5: no state: the injury step decides the state",
+   "routine": "14A5",
+   "args": [
+    3,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     8
+    ],
+    [
+     "0D01",
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows15_changed": [
+    [
+     53,
+     10
+    ],
+    [
+     59,
+     0
+    ]
+   ],
+   "balanced": true
+  }
+ ]
+}
