@@ -1,0 +1,920 @@
+{
+ "task": "T284",
+ "what": "the effects of the routines 0AB9:69B8 ... A837 run as machine code from the listing bytes (the value, the calls to the stubbed routines, digests of the rows, the club rows and the data windows after)",
+ "cases": [
+  {
+   "claim": "7D53: with D074 clear: D0B8 := 0, 1C7E(3), CF53 := 0, 7A02() and 1C1E(4) until the latter is true, then 232A:022E",
+   "routine": "7D53",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "1C7E",
+     3
+    ],
+    [
+     "7A02"
+    ],
+    [
+     "1C1E",
+     4
+    ],
+    [
+     "7A02"
+    ],
+    [
+     "1C1E",
+     4
+    ],
+    [
+     "7A02"
+    ],
+    [
+     "1C1E",
+     4
+    ],
+    [
+     "022E"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7D53: with D074 set no key is waited for",
+   "routine": "7D53",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "022E"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "71e064f4f56557ac",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7DD3: every record's row byte +8 of 1 ... 30 grows by 2 (0 and 31 do not); D0BA := 1; the screen copies 0A12, 045C(1, 0), 0A12 back, D09F, D0BE := 0x50, 7C3F",
+   "routine": "7DD3",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0A12",
+     8738,
+     4369,
+     17476,
+     13107,
+     4000
+    ],
+    [
+     "045C",
+     1,
+     0
+    ],
+    [
+     "0A12",
+     17476,
+     13107,
+     8738,
+     4369,
+     4000
+    ],
+    [
+     "7C3F"
+    ]
+   ],
+   "rows15": "cf1c668730c592b2",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "3241c904c2c0a654",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "c7a93ce6e5fb1608"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7DD3: with D1CB set D5D6(0) is asked; D0AD set takes the first side's slot",
+   "routine": "7DD3",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0A12",
+     6,
+     5,
+     8,
+     7,
+     4000
+    ],
+    [
+     "045C",
+     1,
+     0
+    ],
+    [
+     "0A12",
+     8,
+     7,
+     6,
+     5,
+     4000
+    ],
+    [
+     "D5D6",
+     0
+    ],
+    [
+     "7C3F"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "9b76a9919e9a27ad",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "1dfbc5523963c0a6"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7B7B: while D0B8 is 0 nothing happens and AL is 0",
+   "routine": "7B7B",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7B7B: a pause (D0B0 above 0) is counted down",
+   "routine": "7B7B",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "04a160fed8fd462f",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7B7B: the clock runs: D0AE counts down, D0B2 up (to 0x80), 00D6(D0AE, 3), D0B0 := the byte 0D28, and unless D0AE equals the byte D0AC AL is 0",
+   "routine": "7B7B",
+   "args": [],
+   "value": 0,
+   "calls": [
+    [
+     "00D6",
+     4,
+     3
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "2e1c2708fbe45502",
+    "CC00": "787d7960f9e5d73c",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7B7B: D0AE reaching D0AC ends the phase: 1E14(0x40), CF51 := 0, 01E0(3), 00D6(bank byte +2), 01E0(6), AL = 1",
+   "routine": "7B7B",
+   "args": [],
+   "value": 1,
+   "calls": [
+    [
+     "00D6",
+     4,
+     3
+    ],
+    [
+     "1E14",
+     64
+    ],
+    [
+     "01E0",
+     3
+    ],
+    [
+     "F00D6",
+     9
+    ],
+    [
+     "01E0",
+     6
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "4b938f0e48093ad2",
+    "CC00": "74aa23fca51a21e2",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7B7B: with D0AE and D0B4 both 0 D0B9 is set and the end comes with 1E14(0x3F)",
+   "routine": "7B7B",
+   "args": [],
+   "value": 1,
+   "calls": [
+    [
+     "00D6",
+     0,
+     3
+    ],
+    [
+     "1E14",
+     63
+    ],
+    [
+     "01E0",
+     3
+    ],
+    [
+     "F00D6",
+     9
+    ],
+    [
+     "01E0",
+     6
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "b1d0a335ab5e2895",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "7B7B: with D0AE at 0 D0B4 counts down instead",
+   "routine": "7B7B",
+   "args": [],
+   "value": 1,
+   "calls": [
+    [
+     "00D6",
+     0,
+     3
+    ],
+    [
+     "1E14",
+     64
+    ],
+    [
+     "01E0",
+     3
+    ],
+    [
+     "F00D6",
+     9
+    ],
+    [
+     "01E0",
+     6
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "a5daa36ec3c8e72b",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "6DC0: with 6D83 true nothing happens",
+   "routine": "6DC0",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "6D83"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "d0cd3caa093d6aeb",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "6DC0: the chosen mate D0A1 becomes the target; 1DE2(0x36), 1A18(1ECC < 0), 6935(0), CF46 := the word D0AA, D09F := target - 11 (target 12 or more: +11 below), 21D7, 5B21",
+   "routine": "6DC0",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "6D83"
+    ],
+    [
+     "1DE2",
+     54
+    ],
+    [
+     "1ECC",
+     10340,
+     52813
+    ],
+    [
+     "1A18",
+     1
+    ],
+    [
+     "6935",
+     0
+    ],
+    [
+     "21D7"
+    ],
+    [
+     "5B21"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "5682f04ae8321ff5",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "6DC0: a target below 12 adds 11 to the slot of the other side",
+   "routine": "6DC0",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "6D83"
+    ],
+    [
+     "1DE2",
+     54
+    ],
+    [
+     "1ECC",
+     10340,
+     52588
+    ],
+    [
+     "1A18",
+     0
+    ],
+    [
+     "6935",
+     0
+    ],
+    [
+     "21D7"
+    ],
+    [
+     "5B21"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "1b2b0e20bdcbfb22",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "69B8: a fresh (19A0 below 4) target uses 0259(5, the row byte +0xB): true 6589, false 63E3",
+   "routine": "69B8",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "19A0"
+    ],
+    [
+     "0259",
+     5,
+     9
+    ],
+    [
+     "6589",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "rows15": "4464cdc7e697795a",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "d91fcea53d12a1c0",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "69B8: false: 63E3",
+   "routine": "69B8",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "19A0"
+    ],
+    [
+     "0259",
+     5,
+     0
+    ],
+    [
+     "63E3",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "9cd31b698e4a4690",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "69B8: 19A0 of 4 or more: a draw 0D1C(0x20) true gives 6589",
+   "routine": "69B8",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "19A0"
+    ],
+    [
+     "0D1C",
+     32
+    ],
+    [
+     "6589",
+     10340,
+     52563
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "9cd31b698e4a4690",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "69B8: 19A0 of 4 or more and the draw false: nothing",
+   "routine": "69B8",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "19A0"
+    ],
+    [
+     "0D1C",
+     32
+    ],
+    [
+     "19A0"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "9cd31b698e4a4690",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "69B8: with the second 19A0 equal to 1 the two records' 4E0C are compared: the target's larger gives 6849(target), else 6849(actor)",
+   "routine": "69B8",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "19A0"
+    ],
+    [
+     "0D1C",
+     32
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "4E0C",
+     4
+    ],
+    [
+     "4E0C",
+     6
+    ],
+    [
+     "6849",
+     10340,
+     52563
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "d91fcea53d12a1c0",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "69B8: ... the actor's larger: 6849(actor)",
+   "routine": "69B8",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "19A0"
+    ],
+    [
+     "0D1C",
+     32
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "4E0C",
+     4
+    ],
+    [
+     "4E0C",
+     6
+    ],
+    [
+     "6849",
+     10340,
+     52613
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "d91fcea53d12a1c0",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A3D6: with the side's flag (D0CC) set nothing happens",
+   "routine": "A3D6",
+   "args": [
+    0,
+    0
+   ],
+   "value": null,
+   "calls": [],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A3D6: five draws set bits (232A:00D5) of the club row's byte +0x39, then bit 6; 1998:0C23(club, the byte); D0CC := 1",
+   "routine": "A3D6",
+   "args": [
+    0,
+    0
+   ],
+   "value": null,
+   "calls": [],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "2af65a4f55893c30",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A3D6: the second side",
+   "routine": "A3D6",
+   "args": [
+    1,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     5
+    ],
+    [
+     "076D",
+     5
+    ],
+    [
+     "076D",
+     5
+    ],
+    [
+     "076D",
+     5
+    ],
+    [
+     "076D",
+     5
+    ],
+    [
+     "0C23",
+     3,
+     240
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "9050fed4f2ee67c5",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "3e4e6a00a69cc794",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A464: the bits are cleared by 232A:00F8 and the flag D0CE is set",
+   "routine": "A464",
+   "args": [
+    0,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     5
+    ],
+    [
+     "076D",
+     5
+    ],
+    [
+     "076D",
+     5
+    ],
+    [
+     "076D",
+     5
+    ],
+    [
+     "076D",
+     5
+    ],
+    [
+     "0C23",
+     2,
+     208
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "a3d71cf909a19211",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "4ca21296c29b4491",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A464: with D0CE set nothing happens",
+   "routine": "A464",
+   "args": [
+    0,
+    0
+   ],
+   "value": null,
+   "calls": [],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "4ca21296c29b4491",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A837: a row of kind 0 asks A5BE; 164F follows every kind",
+   "routine": "A837",
+   "args": [
+    0,
+    0,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "A5BE",
+     0
+    ],
+    [
+     "164F"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A837: kind 1 and 2 ask A613(kind)",
+   "routine": "A837",
+   "args": [
+    0,
+    0,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "A613",
+     2,
+     0
+    ],
+    [
+     "164F"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A837: kind 3 and 4 ask A741",
+   "routine": "A837",
+   "args": [
+    0,
+    0,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "A741",
+     0
+    ],
+    [
+     "164F"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A837: kinds 0xC and 0xD ask A7BB",
+   "routine": "A837",
+   "args": [
+    0,
+    0,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "A7BB",
+     0
+    ],
+    [
+     "164F"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A837: another kind asks only 164F",
+   "routine": "A837",
+   "args": [
+    0,
+    0,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "164F"
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "clubs": "5f70bf18a0860070",
+   "regions": {
+    "0A80": "e3bea6da26ddc9e0",
+    "CC00": "e9b01385078ad4f6",
+    "D680": "e952e3b55cb3dbe6",
+    "DD50": "66687aadf862bd77"
+   },
+   "balanced": true
+  }
+ ]
+}
