@@ -26,7 +26,7 @@ def _load(name):
 
 ORACLE = _load('menu_oracle')
 MODEL = _load('model')
-RECORD = HERE / 'menu-r0001.json'
+RECORD = HERE / 'menu-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
@@ -287,7 +287,7 @@ def listing_problems(pins=None, cited=None, read=read_listing):
 
 
 CALL_SITES = {
-    '0B53': ('call 0x(?:ffff)?b53\\b', [('seg_0AB9_13.asm', '7943')]),
+    '0B53': ('call 0x(?:b53|10b53|ffff0b53)\\b', [('seg_0AB9_13.asm', '7943'), ('seg_0AB9_21.asm', 'E1DA')]),
 }
 OPERAND = re.compile(r'^([0-9A-F]{4})  (?:[0-9A-F]{2} )+\s*(.*)$')
 

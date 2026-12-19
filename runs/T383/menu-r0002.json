@@ -1,0 +1,29 @@
+{
+ "schema": "menu/1",
+ "code_commit": "e7c98fc45a75fbfbfb5d08ab965a3d178019e955",
+ "routines": [
+  "0AB9:0B53"
+ ],
+ "fuzz": [
+  [
+   1,
+   500
+  ]
+ ],
+ "cases": 500,
+ "passes_per_case": {
+  "2": 76,
+  "3": 77,
+  "4": 61,
+  "5": 71,
+  "6": 67,
+  "7": 68,
+  "8": 80
+ },
+ "call_sites": {
+  "0B53": [
+   "seg_0AB9_13.asm 7943",
+   "seg_0AB9_21.asm E1DA"
+  ]
+ }
+}
