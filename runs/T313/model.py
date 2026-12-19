@@ -27,7 +27,7 @@ def s8(v):
 
 
 def w16(b, offset):
-    return b[offset & 0xFFFF] + 256 * b[(offset + 1) & 0xFFFF]
+    return b[offset] + 256 * b[offset + 1]
 
 
 def rule(name, args, rows, rows15, teams, table, ds, script):
@@ -42,17 +42,13 @@ def rule(name, args, rows, rows15, teams, table, ds, script):
 
     def clamp(who, value):                    # `11EC(who, value)`: a byte
         row = who * ROW
-        v = s8(value)
-        if v < 1:
-            v = 1
+        v = max(s8(value), 1)
         kind = 1 if rows[row + 1] > rows[row + 2] + YOUNG_MARGIN else 0
-        if v > ds[CAPS + kind]:
-            v = ds[CAPS + kind]
+        v = min(v, ds[CAPS + kind])
         if rows[row + 1] > OLD_AGE:
             team_class = w16(teams, rows[row] * TEAM_SIZE - TEAM_WORD_BACK)
             cap = (table[(team_class * TABLE_ENTRY + TABLE_BYTE) & 0xFFFF] >> TABLE_SHIFT) + CLASS_BASE
-            if v > cap:                       # (v is at least 1 here: the machine's 32-bit compare of a negative never fires)
-                v = cap
+            v = min(v, cap)                   # (v is at least 1 here: the machine's 32-bit compare of a negative never fires)
         return v & 0xFF
 
     def injury(who):                          # `13F9(who)`: 1 when the days are used up
@@ -62,9 +58,7 @@ def rule(name, args, rows, rows15, teams, table, ds, script):
         rows15[base + RATING] = clamp(who, s8(rows15[base + RATING]) + first - second)
         team_class = w16(teams, rows[who * ROW] * TEAM_SIZE - TEAM_WORD_BACK)
         spread = (table[(team_class * TABLE_ENTRY + TABLE_BYTE) & 0xFFFF] >> TABLE_SHIFT) + 1
-        rows15[base + DAYS] = (rows15[base + DAYS] - ask('0D01', spread)) & 0xFF
-        if s8(rows15[base + DAYS]) < 0:
-            rows15[base + DAYS] = 0
+        rows15[base + DAYS] = max(s8((rows15[base + DAYS] - ask('0D01', spread)) & 0xFF), 0)
         return 1 if rows15[base + DAYS] == 0 else 0
 
     value = None

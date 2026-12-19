@@ -373,7 +373,7 @@ def random_case(rng, name=None):
         rows15[who * 15 + 8] = rng.choice([0, 0, 1, 5, 0x19, 0x7F, 0x80, 0xFF, rng.randrange(256)])
         rows15[who * 15 + 0xE] = rng.choice([0, 1, 2, 3, 5, 0x7F, 0x80, 0xFF, rng.randrange(256)])
     table = bytearray(rng.choice([0, 0x20, 0x40, 0x60, 0x80, 0xA0, 0xE0, 0xFF, rng.randrange(256)]) for _ in range(ORACLE.TABLE2_SIZE))
-    script = {'0D01': [rng.choice([0, 1, 2, 3, 4, 5, 7, 8, 0x7F, 0xFF]) for _ in range(12)]}
+    script = {'0D01': [rng.choice([0, 1, 2, 3, 4, 5, 7, 8, 0x7F, 0xFF]) for _ in range(rng.choice([0, 1, 2, 12]))]}
     who = rng.randrange(1, 60)
     if name == '11EC':
         args = [who, rng.choice([0, 1, 5, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1F, 0x20, 0x21, 0x7F, 0x80, 0xFF, 0x100, 0x101, rng.randrange(65536)])]
