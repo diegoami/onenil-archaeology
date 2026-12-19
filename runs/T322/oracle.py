@@ -32,7 +32,7 @@ TABLE_SEG, BANK_SEG = 0x3E00, 0x3D00          # what `DS:D7CA` (the table of 0xA
 TABLE_SIZE = 0x500
 BANK_SIZE = 0x10
 PARENT = 0xFF00                                # the parent's frame pointer E87A is given: its week word is at PARENT + 6
-REGIONS = {0x0A80: 0x310, 0xD4F0: 0x50, 0xD680: 0x10}      # the data segment's bytes the routines read (DS offset: size)
+REGIONS = {0x0A80: 0x310, 0xD4F0: 0x150, 0xD680: 0x10}      # the data segment's bytes the routines read (DS offset: size)
 # name: (segment, offset, far return, the words popped in the order pushed)
 STUBS = {'72D6': (0x1B55, 0x72D6, False, 'wwww')}
 # the routines run for real, entered from the trampoline: name: (offset, the number of words pushed, far return)

@@ -41,8 +41,8 @@ class Machine:
                 self.r73D5(BP_E87A - FRAME_E87A)
 
 
-def rule(name, args=(), regions=None, table=b'', bank=b'', rets=None, week=0):
-    m = Machine(regions or {}, table, bank)
+def rule(name, args, regions, table, bank, rets, week):
+    m = Machine(regions, table, bank)
     if name == 'E87A':
         m.rE87A(week)
     else:

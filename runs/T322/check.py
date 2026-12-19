@@ -4,7 +4,7 @@ the record.
 
     python3 runs/T322/check.py --check       the listing (digests of the routines, every instruction of `E87A` and `73D5`, the `ret` of the stubbed callees), the machine code on the named calls and on
                                              seeded random states (the data windows, the rows, the calls to the routines outside the batch, the stack), the record
-    python3 runs/T322/check.py --record      write record-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T322/check.py --record      write record-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -32,7 +32,7 @@ def _load(name):
 
 ORACLE = _load('oracle')
 MODEL = _load('model')
-RECORD = HERE / 'record-r0001.json'
+RECORD = HERE / 'record-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
@@ -298,6 +298,8 @@ def boundary_cases():
     for n in (0, 1, 2, 3, 7):
         for week in (1, 5, 0x25, 0x39):
             cases.append(B(regions=W(b=K(1, week), w={0xD686: n}), table=T(week, {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1}), week=week))
+    for n in (0xFF, 0x100, 0x101, 0x13F):
+        cases.append(B(regions=W(b={**K(1, 5), **{0xD4FB + i: 1 + i % 5 for i in range(1, 0x140)}}, w={0xD686: n}), table=T(5, {1: 1, 2: 1, 3: 1, 4: 1, 5: 1})))
     for kind in (0, 1, 0x7F, 0x80, 0xFE, 0xFF):
         for equal in (4, 5, 6):
             cases.append(B(regions=W(b=K(kind, equal)), table=T(5, {1: kind, 2: kind, 3: kind})))

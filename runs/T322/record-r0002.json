@@ -1,0 +1,300 @@
+{
+ "task": "T322",
+ "what": "the effects of the routines 0AB9:E87A and 1B55:73D5 run as machine code from the listing bytes (the calls to the stubbed 72D6 with the words it pops, digests of the data windows after)",
+ "cases": [
+  {
+   "claim": "E87A: a list of 0 clubs calls nothing (the loop is not entered)",
+   "routine": "E87A",
+   "args": [
+    65280
+   ],
+   "week": 5,
+   "calls": [],
+   "regions": {
+    "0A80": "0c37ddc45244523c",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "E87A: club 2 of 3 whose row byte names a kind of this week calls 73D5 once (the bank 0x25: 72D6(3, 8, 2, frame))",
+   "routine": "E87A",
+   "args": [
+    65280
+   ],
+   "week": 5,
+   "calls": [
+    [
+     "72D6",
+     3,
+     8,
+     2,
+     65496
+    ]
+   ],
+   "regions": {
+    "0A80": "c4074ec9bd0a6a47",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "E87A: no club whose kind is of this week: no call",
+   "routine": "E87A",
+   "args": [
+    65280
+   ],
+   "week": 5,
+   "calls": [],
+   "regions": {
+    "0A80": "652d4d65774e5e38",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "E87A: every club of the list is looked at (3 clubs, all of the week: three calls)",
+   "routine": "E87A",
+   "args": [
+    65280
+   ],
+   "week": 5,
+   "calls": [
+    [
+     "72D6",
+     3,
+     8,
+     2,
+     65496
+    ],
+    [
+     "72D6",
+     3,
+     8,
+     2,
+     65496
+    ],
+    [
+     "72D6",
+     3,
+     8,
+     2,
+     65496
+    ]
+   ],
+   "regions": {
+    "0A80": "c4074ec9bd0a6a47",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "E87A: the kind byte is signed: 0xFF reads DS:0D0B, 0x80 reads DS:0C8C",
+   "routine": "E87A",
+   "args": [
+    65280
+   ],
+   "week": 5,
+   "calls": [
+    [
+     "72D6",
+     3,
+     8,
+     2,
+     65496
+    ],
+    [
+     "72D6",
+     3,
+     8,
+     2,
+     65496
+    ]
+   ],
+   "regions": {
+    "0A80": "3972e5307587469b",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "E87A: the row of the club and the week: 0xAE per club, 3 per week (club 3, week 7)",
+   "routine": "E87A",
+   "args": [
+    65280
+   ],
+   "week": 7,
+   "calls": [
+    [
+     "72D6",
+     3,
+     8,
+     2,
+     65496
+    ]
+   ],
+   "regions": {
+    "0A80": "bc68f3966e868753",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "E87A: the week compared is a byte (a table byte of the week 5 is not the week 0x105)",
+   "routine": "E87A",
+   "args": [
+    65280
+   ],
+   "week": 261,
+   "calls": [],
+   "regions": {
+    "0A80": "c4074ec9bd0a6a47",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "73D5: the bank 0x25 settles the kind-3 final: 72D6(3, 8, 2, frame)",
+   "routine": "73D5",
+   "args": [
+    1,
+    5
+   ],
+   "week": 5,
+   "calls": [
+    [
+     "72D6",
+     3,
+     8,
+     2,
+     65510
+    ]
+   ],
+   "regions": {
+    "0A80": "0c37ddc45244523c",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "73D5: the bank 0x33: 72D6(4, 7, 2, frame)",
+   "routine": "73D5",
+   "args": [
+    1,
+    5
+   ],
+   "week": 5,
+   "calls": [
+    [
+     "72D6",
+     4,
+     7,
+     2,
+     65510
+    ]
+   ],
+   "regions": {
+    "0A80": "0c37ddc45244523c",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "73D5: the bank 0x30: 72D6(7, 7, 4, frame)",
+   "routine": "73D5",
+   "args": [
+    1,
+    5
+   ],
+   "week": 5,
+   "calls": [
+    [
+     "72D6",
+     7,
+     7,
+     4,
+     65510
+    ]
+   ],
+   "regions": {
+    "0A80": "0c37ddc45244523c",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "73D5: the bank 0x35: 72D6(8, 8, 4, frame)",
+   "routine": "73D5",
+   "args": [
+    1,
+    5
+   ],
+   "week": 5,
+   "calls": [
+    [
+     "72D6",
+     8,
+     8,
+     4,
+     65510
+    ]
+   ],
+   "regions": {
+    "0A80": "0c37ddc45244523c",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "73D5: the bank 0x39: 72D6(6, 6, 6, frame)",
+   "routine": "73D5",
+   "args": [
+    1,
+    5
+   ],
+   "week": 5,
+   "calls": [
+    [
+     "72D6",
+     6,
+     6,
+     6,
+     65510
+    ]
+   ],
+   "regions": {
+    "0A80": "0c37ddc45244523c",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "73D5: any other bank byte (0x24, 0x26, 0) calls nothing",
+   "routine": "73D5",
+   "args": [
+    1,
+    5
+   ],
+   "week": 5,
+   "calls": [],
+   "regions": {
+    "0A80": "0c37ddc45244523c",
+    "D4F0": "120d3048e82a8afe",
+    "D680": "653ea4b7e4ff599c"
+   },
+   "balanced": true
+  }
+ ]
+}
