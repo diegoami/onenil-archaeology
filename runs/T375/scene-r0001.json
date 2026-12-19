@@ -1,0 +1,68 @@
+{
+ "schema": "scene/1",
+ "code_commit": "18a8273440b1c3f153245a556536a536d70d990d",
+ "routines": [
+  "0AB9:1A4C",
+  "0AB9:1AE2"
+ ],
+ "fuzz": [
+  [
+   1,
+   500
+  ]
+ ],
+ "cases": {
+  "attribute": 500,
+  "strength": 500
+ },
+ "reached": {
+  "floor 1": 63,
+  "attribute from the club": 372
+ },
+ "call_sites": {
+  "1A4C": [
+   "seg_0AB9_04.asm 2333",
+   "seg_0AB9_05.asm 3299",
+   "seg_0AB9_06.asm 342F",
+   "seg_0AB9_06.asm 3480",
+   "seg_0AB9_06.asm 34BF",
+   "seg_0AB9_06.asm 34F5",
+   "seg_0AB9_06.asm 352E",
+   "seg_0AB9_06.asm 3542",
+   "seg_0AB9_06.asm 38ED",
+   "seg_0AB9_06.asm 393D",
+   "seg_0AB9_06.asm 3A70",
+   "seg_0AB9_06.asm 3AC5",
+   "seg_0AB9_06.asm 3AD5",
+   "seg_0AB9_06.asm 3B85",
+   "seg_0AB9_06.asm 3C43",
+   "seg_0AB9_06.asm 3C84",
+   "seg_0AB9_07.asm 401F",
+   "seg_0AB9_07.asm 4475"
+  ],
+  "1AE2": [
+   "seg_0AB9_02.asm 14FC",
+   "seg_0AB9_02.asm 1509",
+   "seg_0AB9_03.asm 1BFD",
+   "seg_0AB9_04.asm 27CB",
+   "seg_0AB9_05.asm 2BDC",
+   "seg_0AB9_05.asm 2F49",
+   "seg_0AB9_06.asm 37B9",
+   "seg_0AB9_06.asm 37CE",
+   "seg_0AB9_06.asm 37E2",
+   "seg_0AB9_06.asm 37F7",
+   "seg_0AB9_07.asm 41A4",
+   "seg_0AB9_07.asm 41F5",
+   "seg_0AB9_08.asm 4874",
+   "seg_0AB9_08.asm 4886",
+   "seg_0AB9_08.asm 48AE",
+   "seg_0AB9_08.asm 48C0",
+   "seg_0AB9_08.asm 4977",
+   "seg_0AB9_08.asm 49A2",
+   "seg_0AB9_08.asm 49F0",
+   "seg_0AB9_09.asm 55CB",
+   "seg_0AB9_13.asm 82D7",
+   "seg_0AB9_13.asm 82FF"
+  ]
+ }
+}
