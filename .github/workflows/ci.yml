@@ -89,6 +89,13 @@ jobs:
     needs: changes
     if: needs.changes.outputs.heavy == 'true'
     runs-on: ubuntu-24.04
+    # [designed: 2026-12-19] the checker list runs in 4 shards (one checker line in 4 per shard,
+    # by its position): the serial list had reached about 40 minutes. A new task still appends its
+    # line at the end of this file; the shard is chosen by the python3 function below.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -100,7 +107,14 @@ jobs:
       # The run checkers authenticate the committed sessions they verify (added per review
       # finding #301: a checker whose session is missing from git must fail the build, not
       # pass silently — pytest never executed them).
-      - run: |
+      - env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: "4"
+        run: |
+          # each python3 line below is one checker: this shard runs the lines whose position modulo
+          # SHARDS is SHARD (the checkers' own subprocesses use the real interpreter)
+          line=0
+          python3() { local k=$line; line=$((line + 1)); [ $((k % SHARDS)) -eq "$SHARD" ] || return 0; echo "::group::$*"; command python3 "$@"; local rc=$?; echo "::endgroup::"; return $rc; }
           python3 runs/T132/check.py --check
           python3 runs/T137/check.py --check
           python3 runs/T139/check.py --check
