@@ -1,0 +1,211 @@
+{
+ "task": "T307",
+ "what": "the writes to the ports and the calls to the stubs of the routines 1998:0096, 00AB, 0338, 039A and 03DB run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "0096: the divisor 0x1234: the control byte 0x36, the low byte, the high byte",
+   "routine": "0096",
+   "args": [
+    4660
+   ],
+   "value": null,
+   "calls": [
+    [
+     "out",
+     67,
+     54
+    ],
+    [
+     "out",
+     64,
+     52
+    ],
+    [
+     "out",
+     64,
+     18
+    ]
+   ],
+   "table3_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "00AB: the divisor 0xFFFF and the saved vector set again (0058)",
+   "routine": "00AB",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "out",
+     67,
+     54
+    ],
+    [
+     "out",
+     64,
+     255
+    ],
+    [
+     "out",
+     64,
+     255
+    ],
+    [
+     "0094",
+     4369,
+     8738,
+     28
+    ]
+   ],
+   "table3_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0338: the byte D0C7 below 0xFF: the string, the number of the first byte and of the second",
+   "routine": "0338",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     56668,
+     6928
+    ],
+    [
+     "07C9",
+     7,
+     0
+    ],
+    [
+     "030C",
+     56668,
+     14,
+     6
+    ],
+    [
+     "07C9",
+     9,
+     0
+    ],
+    [
+     "039D",
+     56668,
+     16,
+     6
+    ]
+   ],
+   "table3_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0338: the byte D0C7 0xFF: nothing",
+   "routine": "0338",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "table3_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "039A: the position 0xC gives the column 0xA: the byte of the team row",
+   "routine": "039A",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     56668,
+     7388
+    ],
+    [
+     "1542",
+     75,
+     6,
+     43
+    ]
+   ],
+   "table3_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "039A: the position 0x35 gives the column 0x30",
+   "routine": "039A",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     56668,
+     7388
+    ],
+    [
+     "1542",
+     75,
+     6,
+     47
+    ]
+   ],
+   "table3_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "03DB: the two counts give the cells of the bar and its rest",
+   "routine": "03DB",
+   "args": [
+    3,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "034B",
+     15,
+     31,
+     [
+      "screen",
+      388
+     ]
+    ],
+    [
+     "034B",
+     9,
+     112,
+     [
+      "screen",
+      418
+     ]
+    ]
+   ],
+   "table3_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "03DB: the counts 0 and 0: nothing",
+   "routine": "03DB",
+   "args": [
+    3,
+    0
+   ],
+   "value": null,
+   "calls": [],
+   "table3_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}
