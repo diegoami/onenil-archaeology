@@ -199,7 +199,9 @@ CLUBS = [1, 2, 3, 4, 5, 6]
 def world(rng, count=None, managers=None):
     """A new game's state before the builder: the clubs of the 176 places, the two tables `3CDA` reads, the managers' clubs, the game record's count and the staff words of the clubs."""
     ds = {0xD7D5 + i: (i if rng.random() < 0.5 else rng.choice(CLUBS)) for i in range(1, 0xB1)}      # the clubs of the places: the place's own number, or few clubs
-    for c in CLUBS + [0, 0xFF]:
+    if rng.random() < 0.4:
+        ds[0xD7D5 + 1] = 200                                                # the first place's club is on no other place
+    for c in CLUBS + [0, 0xFF, 200]:
         ds[0xD885 + c] = rng.randrange(0, 0x20)
     for i in range(0, 0x40):
         ds[0x93F7 + i] = rng.randrange(256)
@@ -211,7 +213,7 @@ def world(rng, count=None, managers=None):
     ds[0xDCBA], ds[0xDCBB] = rng.randrange(256), rng.randrange(256)
     table = {off('table') + 3: count, off('table') + 4: rng.randrange(256), off('table') + 2: rng.randrange(256)}
     table.update({off('table') + 0xA8 + k: rng.randrange(256) for k in range(0x4A)})            # the block and its copy: stale bytes
-    teams = {off('teams') + c * 0x3E - 0x3E + k: rng.randrange(256) for c in CLUBS + [0xFF] for k in (0x28, 0x29, 0x38, 0x39, 0x3A)}
+    teams = {off('teams') + c * 0x3E - 0x3E + k: rng.randrange(256) for c in CLUBS + [0xFF, 200] for k in (0x28, 0x29, 0x38, 0x39, 0x3A)}
     return dict(ds=ds, table=table, teams=teams)
 
 
