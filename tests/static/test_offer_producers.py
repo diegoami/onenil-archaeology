@@ -60,7 +60,7 @@ def test_the_named_claims_hold():
 
 MUTANTS = [
     ('(game[0] & 1) == (p8[5] & 1)', '(game[0] & 1) != (p8[5] & 1)'),
-    ("k = 1 if p8[0] == state['dcb9'].get(1, 0) else 2", "k = 2 if p8[0] == state['dcb9'].get(1, 0) else 1"),
+    ("k = 1 if p8[0] == state['dcb9'][1] else 2", "k = 2 if p8[0] == state['dcb9'][1] else 1"),
     ('rec[8] < SIGNED and rec[8] > 0', 'rec[8] > 0'),
     ('rec[8] < SIGNED and rec[8] > 0', 'rec[8] < SIGNED and rec[8] > 1'),
     ('if rec[0xC] == 10:', 'if rec[0xC] == 9:'),
@@ -76,8 +76,10 @@ MUTANTS = [
     ('tries >= attempts', 'tries > attempts'),
     ("state['p8'][pid][6] = state['p8'][pid][7]", "state['p8'][pid][6] = state['p8'][pid][5]"),
     ('best, scores = 0x3C', 'best, scores = 0x3B'),
-    ('if signed > 0x1388', 'if signed >= 0x1388'),
-    ('if signed > best', 'if signed >= best'),
+    ('score < 0x8000 and score > 0x1388', 'score < 0x8000 and score >= 0x1388'),
+    ('score < 0x8000 and score > best', 'score < 0x8000 and score >= best'),
+    ('score < 0x8000 and score > best', 'score <= 0x8000 and score > best'),
+    ('score < 0x8000 and score > 0x1388', 'score < 0x8001 and score > 0x1388'),
     ('p8[1] > 0x11:', 'p8[1] > 0x12:'),
 ]
 

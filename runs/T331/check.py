@@ -565,9 +565,7 @@ def rand_player(rng, human_clubs):
 
 def base_state(rng, humans=2):
     club1, club2 = CLUB1, CLUB2
-    dcb9 = {1: club1}
-    if humans == 2 or rng.random() < 0.5:
-        dcb9[2] = club2 if rng.random() < 0.8 else 0
+    dcb9 = {1: club1, 2: club2 if rng.random() < 0.8 else 0}
     record = {c: bytes(rng.randrange(256) for _ in range(62)) for c in (club1, club2, 20)}
     game = bytearray(rng.randrange(256) for _ in range(0x40 + 0x28 * 3))
     game[0] = rng.randrange(0, 12)
@@ -660,14 +658,17 @@ def squad_problems(model=MODEL, cases=None):
 def list_case(rng):
     state = base_state(rng)
     state['game'] = bytes(state['game'][:3]) + bytes([rng.choice([1, 2])]) + bytes(state['game'][4:])
-    state['dcb9'][1] = CLUB1
+    if rng.random() < 0.25:
+        state['dcb9'] = {1: 0, 2: 0}          # no human manager with a club: the byte +4 is left as it was
+    else:
+        state['dcb9'][1] = CLUB1
     return state
 
 
 def list_problems(model=MODEL, cases=None):
     problems = []
     for n, state in enumerate(cases if cases is not None else [list_case(random.Random(seed * 104729 + k)) for seed, count in FUZZ[1:2] for k in range(count)]):
-        st = {**state, 'order': {j: state['dcb9'][1] for j in range(1, 177)}}
+        st = {**state, 'order': {j: state['dcb9'][1] for j in range(1, 177)}}   # every club of the order is a human club (or 0)
         out = ORACLE.week_list(st, {})
         if 'error' in out:
             problems.append(f'case {n}: the machine stopped: {out["error"]}')
@@ -860,7 +861,7 @@ def match_claim_problems(model=MODEL):
         ('the higher score wins across the two sides, and only that player is stored (the computer club\'s: nothing stored)', {(0, 1): 61, (1, 1): 70}, [9, 0, 0]),
     ]
     for name, scores, want in cases:
-        st = {**state, 'scores': scores, 'd142': {}}
+        st = {**state, 'scores': {(side, slot): scores.get((side, slot), 0) for side in (0, 1) for slot in range(1, 21)}, 'd142': {0: 0, 1: 0, 2: 0}}
         words, _ = model.match_best(st)
         if words != want:
             problems.append(f'{name}: the model gives {words}, the claim is {want}')

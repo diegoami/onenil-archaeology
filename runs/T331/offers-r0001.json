@@ -1,0 +1,43 @@
+{
+ "schema": "offer-producers/1",
+ "code_commit": "9bfbd4103bc836e683e906910a984cac893bf90f",
+ "routines": [
+  "01EF:0000",
+  "01EF:01B2",
+  "06E8:3A1D",
+  "0AB9:B42E",
+  "1B55:0E7A"
+ ],
+ "fuzz": [
+  [
+   1,
+   120
+  ],
+  [
+   2,
+   120
+  ],
+  [
+   3,
+   120
+  ]
+ ],
+ "squad": {
+  "cases": 120,
+  "appends": 182,
+  "releases": 45
+ },
+ "list": {
+  "cases": 120,
+  "squad_calls": 256
+ },
+ "offers": {
+  "cases": 120,
+  "offers_to_the_human": 204,
+  "transfers": 109
+ },
+ "match": {
+  "cases": 120,
+  "stored": 119
+ }
+}

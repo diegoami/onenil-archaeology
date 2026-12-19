@@ -9,7 +9,7 @@ SIGNED = 0x80
 
 def is_human(state, club):
     """`1B55:0E7A`: the club is the byte `DS:DCBA` or `DS:DCBB` (so club 0 counts while the second manager's byte is 0)."""
-    return club in (state['dcb9'].get(1, 0), state['dcb9'].get(2, 0))
+    return club in (state['dcb9'][1], state['dcb9'][2])
 
 
 def squad_pass(state, ids, answers):
@@ -24,8 +24,8 @@ def squad_pass(state, ids, answers):
         rec, p8 = p15[pid], state['p8'][pid]
         if rec[0xD] == 2:                                                            # 005D
             if (game[0] & 1) == (p8[5] & 1):                                         # 0064-0084: the parity of the week and of the player's byte +5
-                k = 1 if p8[0] == state['dcb9'].get(1, 0) else 2                     # 0086-0094: the manager's number from the club byte against `DS:DCBA`
-                if pid != state['d142'].get(k, 0) and rec[8] < SIGNED and rec[8] > 0:    # 00AB-00B7: not the player already listed, `+8` above 0 as a signed byte
+                k = 1 if p8[0] == state['dcb9'][1] else 2                            # 0086-0094: the manager's number from the club byte against `DS:DCBA`
+                if pid != state['d142'][k] and rec[8] < SIGNED and rec[8] > 0:    # 00AB-00B7: not the player already listed, `+8` above 0 as a signed byte
                     events.append(('append', pid))                                   # 00C7: `1B55:453D(pid)`
         if rec[0xC] == 0:
             continue                                                                 # 00CC-00D6
@@ -57,11 +57,11 @@ def week_list(state, answers):
     `DS:D142[m]` appended when not 0 (`021C`-`022C`) and `0000` run over his club's first 20 words, then over the game record's `0x28 m + 0x30`. Returns (events, the byte +4)."""
     events, current = [], state['game'][4]
     for m in range(1, state['game'][3] + 1):
-        club = state['dcb9'].get(m, 0)
+        club = state['dcb9'][m]
         if club == 0:
             continue                                                                 # 020A
         current = m                                                                  # 0213
-        if state['d142'].get(m, 0):
+        if state['d142'][m]:
             events.append(('append', state['d142'][m]))                              # 022C
         events.append(('squad', 'club', club))                                       # 024A
         events.append(('squad', 'second', m))                                        # 025E
@@ -78,7 +78,7 @@ def offers(state, buyers, flag=()):
         club = state['p8'][pid][0]
         human = is_human(state, club)
         attempts = 9 if human else state['attempts'][1 if state['game'][0] < 5 else 0]
-        tries, buyer = 0, 0
+        tries = 0
         while True:
             buyer = buyers.pop(0)
             events.append(('buyer', pid))                                            # 3A9D
@@ -111,18 +111,16 @@ def match_best(state):
     for side in (0, 1):
         club = state['sides'][side]
         for slot in range(1, 21):
-            score = scores.get((side, slot), 0)
-            signed = score - 0x10000 if score & 0x8000 else score                   # the compares are signed words (`jle`)
-            if signed > 0x1388:
-                score = (score - 0x2710) & 0xFFFF                                    # B45A-B472
+            score = scores[(side, slot)]
+            if score < 0x8000 and score > 0x1388:                                    # B45A-B460: a signed word (`jle`): a word from 0x8000 up is negative
+                score = (score - 0x2710) & 0xFFFF                                    # B472: stored back (a result below 0 is a word from 0x8000 up)
                 scores[(side, slot)] = score
-                signed = score - 0x10000 if score & 0x8000 else score
-            if signed > best:                                                        # B488-B48F: signed
+            if score < 0x8000 and score > best:                                      # B488-B48F: signed
                 squad = state['clubs'][club]
                 d142[0] = squad[2 * (slot - 1)] | squad[2 * (slot - 1) + 1] << 8    # B4AD-B4B1
-                best = signed
-    if d142.get(0, 0):
+                best = score
+    if d142[0]:
         p8 = state['p8'][d142[0]]
         if is_human(state, p8[0]) and p8[1] > 0x11:                                  # B4F6-B50D
-            d142[1 if p8[0] == state['dcb9'].get(1, 0) else 2] = d142[0]             # B50F-B526
-    return [d142.get(k, 0) for k in (0, 1, 2)], scores
+            d142[1 if p8[0] == state['dcb9'][1] else 2] = d142[0]             # B50F-B526
+    return [d142[0], d142[1], d142[2]], scores
