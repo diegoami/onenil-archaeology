@@ -369,3 +369,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T327 The forced sale over the debt limit (1B55:378A): the players it marks for sale, the notice it shows, and whether the shipped save reaches it (F322)](T327.md)
 - [T329 Four leaves of the watched engine run as machine code: a player's notice (0AB9:ABD9), the pause prompt (DB68), two numbers in a window (1998:02DF) and a table sum (0B76) (F324)](T329.md)
 - [T330 The goal routine 0AB9:5083 (F325, A8): the goal list of the side, the scorers' counters and the coin of the score's side, run as machine code from the committed listing's bytes with 5 callees stubbed](T330.md) (#699).
+- [T345 Four leaves of the match engine's lineup and condition code run as machine code: 0AB9:6489, 6549, 67D0, 6A7A (F340): the short-side test, the status bits, the form clamp and the notice window](T345.md)
