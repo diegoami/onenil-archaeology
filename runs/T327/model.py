@@ -2,7 +2,7 @@
 
 A state is a dict as in `sale_oracle.py`: `dcb9` ({m: club}), `clubs` ({club: the 62 bytes of its record}), `game` (the game record's bytes), `p8` ({id: the 8-byte record}), `p15` ({id: the 15-byte record}),
 `screens` ({'dd58': (offset, segment), 'dd5c': (offset, segment)}, the display buffer and the working buffer `DS:DD58`, `DS:DD5C`).
-`forced_sale` returns (the events the stubs would see, the ids marked in the order they were marked); a marked player's byte `+0xD` of the 15-byte record is 2.
+`forced_sale` returns (the events the stubs would see, the ids marked in the order they were marked, the 15-byte records afterwards); a marked player's byte `+0xD` is 2.
 """
 DS = 0x2864                      # the data segment's paragraph
 ROW = 0xF00                      # the 25th row of a screen buffer: 24 rows of 160 bytes
