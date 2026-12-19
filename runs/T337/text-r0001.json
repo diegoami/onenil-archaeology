@@ -1,0 +1,140 @@
+{
+ "task": "T337",
+ "what": "the calls to the stub, the bytes written and the output string of the routine 0AB9:03E4 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "03E4: an empty text: the output is the empty string, 44DC is not asked",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [],
+   "data_changed": [],
+   "out": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "03E4: a plain text is copied (cut to 0x23 characters)",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [],
+   "data_changed": [],
+   "out": "0548656c6c6f000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "03E4: a text longer than 0x23: cut to 0x23",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [],
+   "data_changed": [],
+   "out": "234142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60616263000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "03E4: the first character 1 is replaced by a space and the first name (the word at +1) goes before the text",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [
+    [
+     "44DC",
+     "tmp1",
+     4660
+    ]
+   ],
+   "data_changed": [],
+   "out": "074a6f652061626300000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "03E4: the last character 1: removed, a space and the first name (the word at +1) are appended",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [
+    [
+     "44DC",
+     "tmp2",
+     4660
+    ]
+   ],
+   "data_changed": [],
+   "out": "07616263204a6f6500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "03E4: the last character 2: removed, a space and the second name (the word at +3) are appended",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [
+    [
+     "44DC",
+     "tmp2",
+     22136
+    ]
+   ],
+   "data_changed": [],
+   "out": "07616263204a6f6500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "03E4: the first and the last characters marked: the first name before, the second after",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [
+    [
+     "44DC",
+     "tmp1",
+     4369
+    ],
+    [
+     "44DC",
+     "tmp2",
+     8738
+    ]
+   ],
+   "data_changed": [],
+   "out": "09416c20626320426f620000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "03E4: the entry byte as a signed byte: 0xFF selects the text 0x15 bytes below DS:0382",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [],
+   "data_changed": [],
+   "out": "026f6b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "03E4: the names push the total past 0x23: cut to 0x23",
+   "routine": "03E4",
+   "args": [
+    0
+   ],
+   "calls": [
+    [
+     "44DC",
+     "tmp1",
+     1
+    ]
+   ],
+   "data_changed": [],
+   "out": "234e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e000000000000000000000000",
+   "balanced": true
+  }
+ ]
+}
