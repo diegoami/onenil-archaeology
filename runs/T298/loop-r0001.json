@@ -1,0 +1,210 @@
+{
+ "task": "T298",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:448C and 4BE5 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "448C: a stub answers: nothing more (43D2)",
+   "routine": "448C",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "43D2"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "448C: the actor is a goalkeeper: 3977",
+   "routine": "448C",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "43D2"
+    ],
+    [
+     "3D66"
+    ],
+    [
+     "406A"
+    ],
+    [
+     "4267"
+    ],
+    [
+     "3977",
+     "rec"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "448C: the oblique run: the aim bytes from the draws, then 35F8",
+   "routine": "448C",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "43D2"
+    ],
+    [
+     "3D66"
+    ],
+    [
+     "406A"
+    ],
+    [
+     "4267"
+    ],
+    [
+     "3846",
+     "rec"
+    ],
+    [
+     "35F8",
+     "rec"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "448C: the mode 5 with a step: the aim is the point",
+   "routine": "448C",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "43D2"
+    ],
+    [
+     "3D66"
+    ],
+    [
+     "406A"
+    ],
+    [
+     "4267"
+    ],
+    [
+     "35F8",
+     "rec"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "448C: D0B8 clear: 3846",
+   "routine": "448C",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "43D2"
+    ],
+    [
+     "3D66"
+    ],
+    [
+     "406A"
+    ],
+    [
+     "4267"
+    ],
+    [
+     "3846",
+     "rec"
+    ],
+    [
+     "35F8",
+     "rec"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "448C: the reaction chooser says no, the taker is the record: the aim is the point, 4DFF with CF53",
+   "routine": "448C",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "43D2"
+    ],
+    [
+     "3D66"
+    ],
+    [
+     "406A"
+    ],
+    [
+     "4267"
+    ],
+    [
+     "4416"
+    ],
+    [
+     "35F8",
+     "rec"
+    ],
+    [
+     "4DFF",
+     "rec"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4BE5: a goalkeeper actor and a step: nothing",
+   "routine": "4BE5",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4BE5: neither D0B8 nor D0B7: nothing",
+   "routine": "4BE5",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4BE5: the kick flag set: the gamble then the point behind: 3070",
+   "routine": "4BE5",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4BE5: the kick flag clear and the zone near: the events 0x19 / 0x23 / 0x22 and the reset",
+   "routine": "4BE5",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}
