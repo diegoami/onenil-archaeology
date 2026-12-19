@@ -1,0 +1,241 @@
+{
+ "task": "T288",
+ "what": "the calls to the stubs and the bytes written by the routine 0AB9:B0F5 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "B0F5: a byte +6 below 2: 00F8(7, the record + 0xB) and the redraw 10B9, nothing else",
+   "routine": "B0F5",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "00F8",
+     7,
+     24576,
+     134
+    ],
+    [
+     "10B9"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "B0F5: no match for 0259 (answer 0): the position is 0 + 1 = 1: the selection is cleared (the word +0x14 := 0) and 00D5 is asked for",
+   "routine": "B0F5",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0259",
+     7,
+     9
+    ],
+    [
+     "00D5",
+     7,
+     24576,
+     134
+    ],
+    [
+     "10B9"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      52533,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "B0F5: 0259 true: the position of the selection in the other club's squad (counted down from 11) plus one: the word +0x14 is the next squad word, 4F89 is asked for the entry of the next place",
+   "routine": "B0F5",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0259",
+     7,
+     9
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "00D5",
+     7,
+     24576,
+     134
+    ],
+    [
+     "10B9"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      52533,
+      21
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "B0F5: 4F89 true skips a place and asks again; at a count above 11 the position is 0: 00F8",
+   "routine": "B0F5",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0259",
+     7,
+     9
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "00F8",
+     7,
+     24576,
+     134
+    ],
+    [
+     "10B9"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      52533,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "B0F5: the selection is not in the squad: the search ends at 1, the position is 2",
+   "routine": "B0F5",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0259",
+     7,
+     9
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "00D5",
+     7,
+     24576,
+     134
+    ],
+    [
+     "10B9"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      52533,
+      18
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "B0F5: a player of the other side reads the other entry and the other club",
+   "routine": "B0F5",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0259",
+     7,
+     9
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "00D5",
+     7,
+     24576,
+     134
+    ],
+    [
+     "10B9"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      52508,
+      22
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "B0F5: the answers are tested by their low byte (0x100 is false, 0x1 is true)",
+   "routine": "B0F5",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0259",
+     7,
+     9
+    ],
+    [
+     "00D5",
+     7,
+     24576,
+     134
+    ],
+    [
+     "10B9"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      52533,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}
