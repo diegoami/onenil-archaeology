@@ -9,7 +9,7 @@ LIST, COUNT = 0xD1DA, 0xD686                    # the list of ids: the word i is
 MANAGER_CLUB = 0xDCB9                           # the club of the manager m is the byte `DCB9 + m`
 CLUB_IDS = 0xD7D5                               # the club of the place i is the byte `D7D5 + i`
 FRAME = 32
-REGION_OF = {0x4C00: 'teams', 0x5400: 'table', 0x6000: 'players', 0x7000: 'p8'}      # the segment of each region (the oracle's)
+REGION_OF = {0x4C00: 'teams', 0x5400: 'table'}      # the segment of each region (the oracle's)
 
 
 def u16(buf, at):
@@ -50,9 +50,9 @@ def rule(name, args, st, script):
             if i > j or (i, j) in rounds:
                 break
             rounds.add((i, j))
-        if lo < j:
+        if range(lo, j):                              # a non-empty range: lo < j (the routine's test; a range of one place is not sorted again)
             sort(lo, j)
-        if i < hi:
+        if range(i, hi):
             sort(i, hi)
 
     def append(w):                                   # `1B55:453D`
@@ -82,7 +82,7 @@ def rule(name, args, st, script):
                     offer(0x5400, (u16(ds, TABLE) + 0x58) & 0xFFFF)
                 elif club == ds[MANAGER_CLUB + 2]:
                     offer(0x5400, (u16(ds, TABLE) + 0x80) & 0xFFFF)
-        if u16(ds, COUNT) > 1:
+        if range(1, u16(ds, COUNT)):
             sort(1, u16(ds, COUNT))
 
     if name == '03BD':

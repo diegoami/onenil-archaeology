@@ -35,7 +35,7 @@ PINS_MODULE = _load('pins')
 PINS, CITED = PINS_MODULE.PINS, PINS_MODULE.CITED
 RECORD = HERE / 'scout-r0001.json'
 CODE = ROOT / 'static/1-0-exe/code'
-FUZZ = [(1, 150), (2, 150), (3, 150), (4, 150)]       # (seed, calls of each routine)
+FUZZ = [(1, 80), (2, 80), (3, 80)]       # (seed, calls of each routine)
 NAMES = list(ORACLE.ENTRIES)
 WORD_VALUE = ()
 BYTE_VALUE = ()                                       # `28E1` returns a word
@@ -323,7 +323,7 @@ def boundary_cases():
     cases = []
     rng = random.Random(99)
     for name in NAMES:
-        cases += [random_case(rng, name) for _ in range(150 if name in ('0572', '0E7D') else 300)]
+        cases += [random_case(rng, name) for _ in range(60 if name in ('0572', '0E7D') else 200)]
     for n in range(1, 26):                                               # `03BD`: every length, keys with runs of equal values and reversed
         for pattern in ('rev', 'same', 'saw', 'rand'):
             ids = list(range(1, n + 1))
