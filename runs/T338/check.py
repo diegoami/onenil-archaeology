@@ -346,6 +346,22 @@ def differs(want, got, name, model=MODEL):
     return want['regions'] != got['regions'] or want['rows15'] != got['rows15'] or want['calls'] != got['calls'] or not want['balanced']
 
 
+CALL_LIMIT = 3000      # a rule that loops forever is stopped here, not by the memory of the machine: the right rule makes a few calls per turn of the loop; where the machine code loops forever too (the menu's keys are out) both stop
+
+
+def guarded(model):
+    """The model's `Machine.stub` with a limit on the calls one run may make (set once, outside the rule's source)."""
+    stub = model.Machine.stub
+    if not getattr(stub, 'guarded', False):
+        def limited(self, *args):
+            if len(self.calls) > CALL_LIMIT:
+                raise RuntimeError('too many calls')
+            return stub(self, *args)
+        limited.guarded = True
+        model.Machine.stub = limited
+    return model
+
+
 def comparison_problems(model=MODEL, cases=None):
     """The rule (`model`) against the machine code: every data window, the 15-byte rows, the calls to the routines outside the batch with their words, the stack balanced."""
     if cases is None:
@@ -355,10 +371,13 @@ def comparison_problems(model=MODEL, cases=None):
             cases += [random_case(rng) for _ in range(count)]
         cases += [named[1:] for named in NAMED] + boundary_cases()
     problems = []
+    guarded(model)
     for name, args, regions, rows8, rows15, clubs, rets, effects in cases:
         want = machine(name, args, regions, rows8, rows15, clubs, rets, effects)
         try:
             got = model.rule(args, regions, rows8, rows15, clubs, rets, effects)
+        except RuntimeError as e:
+            got = {'error': str(e)}      # the rule loops forever: the same as the machine code's step limit, a difference when the machine code returns
         except Exception as e:            # a model that fails is a problem found
             problems.append(f'{name}: the rule fails with {e!r}')
             continue
@@ -441,6 +460,7 @@ def boundary_cases():
 
 def named_problems(named=None, model=MODEL):
     problems = []
+    guarded(model)
     for claim, name, args, regions, rows8, rows15, clubs, rets, effects in (NAMED if named is None else named):
         want = machine(name, args, regions, rows8, rows15, clubs, rets, effects)
         got = model.rule(args, regions, rows8, rows15, clubs, rets, effects)
