@@ -227,7 +227,7 @@ def random_case(rng, name):
     ds[0xDCB9 + mgr] = club
     week = rng.choice([0, 6, 12, 18, 1, 5, 7, 36, 0xFC, 0xFF, 0xFE, rng.randrange(256)])
     rec = off('teams') + club * 0x3E - 0x3E
-    stale = {off('fin') + m * 0x5E - 0x5E + 0xE + j: rng.randrange(256) for j in range(4)}
+    stale = {off('fin') + m * 0x5E - 0x5E + 0xC + j: rng.randrange(256) for j in range(8)}      # the dword and the bytes each side of it
     return call(name, (m,), ds=ds, frame=frame, ax=ax, table={off('table'): week, off('table') + 4: mgr},
                 teams={rec + 0x37: rng.choice(LEVELS), rec + 0x36: rng.choice([0, 1, 16, 17, 18, 31, 0xFF, rng.randrange(256)])}, fin=stale)
 
