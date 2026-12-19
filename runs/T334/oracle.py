@@ -89,12 +89,15 @@ class Scene:
         queue = self.effects.get(name)
         if queue:
             bp = uc.reg_read(X.UC_X86_REG_BP)
-            for effect in queue.pop(0):
-                uc.mem_write(SS_SEG * 16 + ((bp + effect[0]) & 0xFFFF), bytes([effect[1]]))
+            for kind, off, byte in queue.pop(0):
+                if kind == 'bp':
+                    uc.mem_write(SS_SEG * 16 + ((bp + off) & 0xFFFF), bytes([byte]))
+                else:
+                    uc.mem_write(DS_SEG * 16 + off, bytes([byte]))
 
     def run(self, name, args=(), regions=None, rows15=b'', clubs=b'', bank=b'', rets=None, effects=None, ax0=0xBEEF, max_steps=800000):
         """`args` the words pushed, `regions` {DS offset: bytes} of REGIONS' windows, `rows15` / `clubs` / `bank` the tables `DS:D7BE` / `D7C2` / `D7D2` point at; `rets` {stub: [AX values]};
-        `effects` {stub: [[(frame offset, byte), ...], ...]} the bytes of the routine's frame a stub writes at its successive calls."""
+        `effects` {stub: [[('bp', frame offset, byte) | ('ds', DS offset, byte), ...], ...]} the bytes of the routine's frame or of the data segment a stub writes at its successive calls."""
         if self.uc is None:
             self.uc = self._build()
         uc = self.uc

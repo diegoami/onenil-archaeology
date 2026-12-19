@@ -1,8 +1,7 @@
 """T334: the rule of the goal scheduler `0AB9:DD02` (a model, checked against the routine's machine code).
 
 `rule(args, regions, rows15, clubs, bank, rets, effects)` returns a dict: `value` (None), `rows15` (the 15-byte rows `DS:D7BE` points at), `regions` (the data segment's windows after the call), `calls`:
-the calls to the routines that are not part of the batch, `(stub name, the words it pops in the order pushed)` in the order made. `rets` holds each stub's answers (the value in AX, taken in turn; 0
-when the list is out). The routine's own frame holds the goal counters (`[bp-2]`, `[bp-1]`), the flag (`[bp-0x26]`) and the 22 bytes of the minutes (`[bp + 11 side + j - 0x26]`), zero when it is entered.
+the calls to the routines that are not part of the batch, `(stub name, the words it pops in the order pushed)` in the order made. `rets` holds each stub's answers (the value in AX, taken in turn). The routine's own frame holds the goal counters (`[bp-2]`, `[bp-1]`), the flag (`[bp-0x26]`) and the 22 bytes of the minutes (`[bp + 11 side + j - 0x26]`), zero when it is entered.
 """
 DS = 0x2864
 SS = 0x9000
@@ -25,11 +24,12 @@ def swap(v):
 
 
 class Machine:
-    def __init__(self, regions, rows15, clubs, bank, rets):
+    def __init__(self, regions, rows15, clubs, bank, rets, effects):
         self.mem = {lo + i: v for lo, raw in regions.items() for i, v in enumerate(raw)}
         self.sizes = {lo: len(raw) for lo, raw in regions.items()}
         self.rows15, self.clubs, self.bank = bytearray(rows15), bytes(clubs), bytes(bank)
         self.rets = {k: list(v) for k, v in rets.items()}
+        self.effects = {k: [list(e) for e in v] for k, v in effects.items()}
         self.calls = []
         self.frame = {}                 # the routine's own frame, {offset from BP: byte}
 
@@ -54,7 +54,15 @@ class Machine:
         assert len(words) == len(POPS[name])
         self.calls.append((name,) + tuple(x & 0xFFFF for x in words))
         script = self.rets.get(name)
-        return script.pop(0) & 0xFFFF if script else None          # the answers that are used (the draws, `4F89`, `5C6E`, `1CA1`) are scripted
+        value = script.pop(0) & 0xFFFF if script else None          # the answers that are used (the draws, `4F89`, `5C6E`, `1CA1`) are scripted
+        queue = self.effects.get(name)
+        if queue:
+            for kind, off, byte in queue.pop(0):
+                if kind == 'bp':
+                    self.frame[off] = byte & 0xFF
+                else:
+                    self.setb(off, byte)
+        return value
 
     def far(self, a):
         """The far pointer variable at `a`: (segment, offset) as `les di, [a]` pushes them."""
@@ -126,6 +134,6 @@ class Machine:
 
 
 def rule(args, regions, rows15, clubs, bank, rets, effects):
-    m = Machine(regions, rows15, clubs, bank, rets)
+    m = Machine(regions, rows15, clubs, bank, rets, effects)
     m.rDD02()
     return {'value': None, 'rows15': bytes(m.rows15), 'calls': m.calls, 'regions': {lo: bytes(m.mem[lo + i] for i in range(n)) for lo, n in m.sizes.items()}}
