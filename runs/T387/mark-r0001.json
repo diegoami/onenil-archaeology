@@ -1,0 +1,25 @@
+{
+ "schema": "mark/1",
+ "code_commit": "18a8273440b1c3f153245a556536a536d70d990d",
+ "routines": [
+  "0AB9:10B9",
+  "0AB9:1000",
+  "24BC:0222"
+ ],
+ "fuzz": [
+  [
+   1,
+   300
+  ]
+ ],
+ "cases": 300,
+ "reached": {
+  "char events": 5884,
+  "cases that wrote a mark": 300
+ },
+ "call_sites": {
+  "10B9": [
+   "seg_0AB9_03.asm 1985"
+  ]
+ }
+}
