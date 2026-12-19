@@ -1,0 +1,329 @@
+{
+ "task": "T329",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:ABD9, DB68 and 1998:02DF, 0B76 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "ABD9: player 0: nothing",
+   "routine": "ABD9",
+   "args": [
+    0,
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "ABD9: the player's byte +7 is 0: the message 0098(cs:ABB6, 1); a 0 answer: DE88 = 6 (the flag set), the byte +6 is raised for the call 0EC4(row + 6, 0xE) and put back, DE88 = 0",
+   "routine": "ABD9",
+   "args": [
+    1,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      43958
+     ],
+     1
+    ],
+    [
+     "0EC4",
+     [
+      "rows",
+      14
+     ],
+     14,
+     6,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "ABD9: the flag 0: DE88 = 5 during the call",
+   "routine": "ABD9",
+   "args": [
+    1,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      43958
+     ],
+     1
+    ],
+    [
+     "0EC4",
+     [
+      "rows",
+      14
+     ],
+     14,
+     5,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "ABD9: the byte +7 is not 0: 0098 gets 0",
+   "routine": "ABD9",
+   "args": [
+    1,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      43958
+     ],
+     0
+    ],
+    [
+     "0EC4",
+     [
+      "rows",
+      14
+     ],
+     14,
+     6,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "ABD9: the message answered non-zero: nothing else",
+   "routine": "ABD9",
+   "args": [
+    1,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      43958
+     ],
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "ABD9: the shown byte DS:0D91 non-zero: the near routine 10B9 is called last",
+   "routine": "ABD9",
+   "args": [
+    1,
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      43958
+     ],
+     1
+    ],
+    [
+     "0EC4",
+     [
+      "rows",
+      14
+     ],
+     14,
+     6,
+     1
+    ],
+    [
+     "10B9"
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "DB68: the busy byte DS:D074 set: nothing",
+   "routine": "DB68",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "DB68: the hold byte DS:D0B8 set: the busy and flag bytes are set, DS:D1CC is cleared, 045C(0, 1)",
+   "routine": "DB68",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "045C",
+     0,
+     1
+    ]
+   ],
+   "data_changed": [
+    [
+     53364,
+     1
+    ],
+    [
+     53365,
+     1
+    ],
+    [
+     53708,
+     0
+    ]
+   ],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "DB68: no hold, the prompt not shown yet (DS:D1CC 0): the prompt call 041B, then DS:D1CC = 1",
+   "routine": "DB68",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "041B",
+     14,
+     2745,
+     56159,
+     25,
+     30,
+     10340,
+     56664
+    ]
+   ],
+   "data_changed": [
+    [
+     53708,
+     1
+    ]
+   ],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "DB68: no hold, the prompt shown: DS:D1CC = 1 without a call",
+   "routine": "DB68",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "data_changed": [
+    [
+     53708,
+     1
+    ]
+   ],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "DB68: the switch word DS:D0AE is 0: nothing",
+   "routine": "DB68",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "DB68: the lock byte DS:D0B9 set: nothing",
+   "routine": "DB68",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "02DF: the two numbers DS:D0C5 and DS:D0C4 are written to the window at columns 2 and 4, line 0x13",
+   "routine": "02DF",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "07C9",
+     112,
+     "local",
+     0,
+     35
+    ],
+    [
+     "030C",
+     2,
+     19,
+     "rec"
+    ],
+    [
+     "07C9",
+     112,
+     "local",
+     0,
+     7
+    ],
+    [
+     "030C",
+     4,
+     19,
+     "rec"
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0B76: DS:D6DD + 0xB + the table byte DS:0D58 + the signed D6DD",
+   "routine": "0B76",
+   "args": [],
+   "value": 14,
+   "calls": [],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0B76: a byte above 0x7F indexes the table below DS:0D58",
+   "routine": "0B76",
+   "args": [],
+   "value": 503,
+   "calls": [],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  }
+ ]
+}
