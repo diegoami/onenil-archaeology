@@ -26,7 +26,7 @@ def _load(name):
 
 ORACLE = _load('mark_oracle')
 MODEL = _load('model')
-RECORD = HERE / 'mark-r0001.json'
+RECORD = HERE / 'mark-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines); 1000 and 24BC:0222 run for real
@@ -359,7 +359,7 @@ def listing_problems(pins=None, cited=None, read=read_listing):
 
 
 CALL_SITES = {
-    '10B9': ('call 0x(?:ffff)?10b9\\b', [('seg_0AB9_03.asm', '1985')]),
+    '10B9': ('call 0x(?:10b9|110b9|ffff10b9)\\b', [('seg_0AB9_03.asm', '1985'), ('seg_0AB9_15.asm', '96F4'), ('seg_0AB9_17.asm', 'AC4B'), ('seg_0AB9_17.asm', 'AC80'), ('seg_0AB9_17.asm', 'B26A')]),
 }
 OPERAND = re.compile(r'^([0-9A-F]{4})  (?:[0-9A-F]{2} )+\s*(.*)$')
 
