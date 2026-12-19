@@ -49,7 +49,7 @@ class Machine:
 
     def r19CA(self):
         """The bank's two bytes make a word, stored; 255 draws of 0 ... 15, less 1, fill the bytes DS:CF72 ... D070; D072 := D6E6."""
-        word = self.bank[0] + (self.bank[1] * 0x3A & 0xFFFF)
+        word = self.bank[0] + self.bank[1] * 0x3A                    # at most 0x39E8 + 0xFF: it fits 16 bits
         self.store[0], self.store[1] = word & 0xFF, word >> 8 & 0xFF
         for i in range(1, 0x100):
             self.setb(0xCF71 + i, self.stub('076D', 0x10) - 1)

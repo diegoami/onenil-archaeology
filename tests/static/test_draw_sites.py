@@ -84,9 +84,8 @@ def test_the_named_calls_hold():
 
 
 MUTANTS = [     # (a piece of the model's source, its replacement): each is a wrong reading, and each must be found
-    ("word = self.bank[0] + (self.bank[1] * 0x3A & 0xFFFF)", "word = self.bank[0] + (self.bank[1] * 0x39 & 0xFFFF)"),
-    ("word = self.bank[0] + (self.bank[1] * 0x3A & 0xFFFF)", "word = self.bank[1] + (self.bank[0] * 0x3A & 0xFFFF)"),
-    ("word = self.bank[0] + (self.bank[1] * 0x3A & 0xFFFF)", "word = self.bank[0] + self.bank[1] * 0x3A"),
+    ("word = self.bank[0] + self.bank[1] * 0x3A", "word = self.bank[0] + self.bank[1] * 0x39"),
+    ("word = self.bank[0] + self.bank[1] * 0x3A", "word = self.bank[1] + self.bank[0] * 0x3A"),
     ("self.store[0], self.store[1] = word & 0xFF, word >> 8 & 0xFF", "self.store[0], self.store[1] = word >> 8 & 0xFF, word & 0xFF"),
     ("        for i in range(1, 0x100):", "        for i in range(1, 0xFF):"),
     ("        for i in range(1, 0x100):", "        for i in range(0, 0x100):"),
