@@ -1,0 +1,482 @@
+{
+ "task": "T330",
+ "what": "the effects of the routine 0AB9:5083 run as machine code from the listing bytes (the calls to the stubbed routines with their arguments, digests of the 15-byte rows and the data windows after)",
+ "cases": [
+  {
+   "claim": "5083 (D1CA clear): 1DB7(0x26); the kind byte of the player's row (0xD1A + kind, signed) goes to 67D0(value, 1, record); the draw 0D3F; 67D0(-1, draw, the record of the order); 2CB4(side)",
+   "routine": "5083",
+   "args": [
+    0,
+    5,
+    192
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     65533,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52638
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     0
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "regions": {
+    "0D00": "0557f94b641d79f7",
+    "CC00": "71d9db17b6b0e632",
+    "D6D0": "8204446138a98e97"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083 (D1CA set): 1DB7(0x27), 67D0(-1, 1, record), the side is turned over, the entry gets +0x80, no 2CB4",
+   "routine": "5083",
+   "args": [
+    0,
+    5,
+    192
+   ],
+   "calls": [
+    [
+     "1DB7",
+     39
+    ],
+    [
+     "67D0",
+     65535,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52638
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "regions": {
+    "0D00": "3d91fede88846f57",
+    "CC00": "5d007edb5beb9b5b",
+    "D6D0": "8204446138a98e97"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083: with D6DD set the player of the record (row byte +7 non-zero) is counted: the word +2 and the byte +5 of its 15-byte row rise",
+   "routine": "5083",
+   "args": [
+    0,
+    5,
+    192
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     0,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52638
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     0
+    ]
+   ],
+   "rows15": "cb062198d52507f7",
+   "regions": {
+    "0D00": "3d91fede88846f57",
+    "CC00": "71d9db17b6b0e632",
+    "D6D0": "40b4ffaf8b4c305f"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083: with D6DD set a player whose row byte +7 is 0 is not counted",
+   "routine": "5083",
+   "args": [
+    0,
+    5,
+    192
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     0,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52638
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     0
+    ]
+   ],
+   "rows15": "516ce664d80ce318",
+   "regions": {
+    "0D00": "3d91fede88846f57",
+    "CC00": "71d9db17b6b0e632",
+    "D6D0": "40b4ffaf8b4c305f"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083: with D6DD set the other club's player 9 (row byte +7 zero) is counted (the second block counts when the byte is 0)",
+   "routine": "5083",
+   "args": [
+    0,
+    5,
+    192
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     0,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52638
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     0
+    ]
+   ],
+   "rows15": "cb062198d52507f7",
+   "regions": {
+    "0D00": "3d91fede88846f57",
+    "CC00": "71d9db17b6b0e632",
+    "D6D0": "40b4ffaf8b4c305f"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083: the second block does not count a player whose byte +7 is non-zero",
+   "routine": "5083",
+   "args": [
+    0,
+    5,
+    192
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     0,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52638
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     0
+    ]
+   ],
+   "rows15": "6c5faf7acc1edb0b",
+   "regions": {
+    "0D00": "3d91fede88846f57",
+    "CC00": "71d9db17b6b0e632",
+    "D6D0": "40b4ffaf8b4c305f"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083: the goal list of the side keeps at most 11 entries (a count of 11 stays, 10 rises to 11)",
+   "routine": "5083",
+   "args": [
+    0,
+    5,
+    192
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     0,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52638
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     0
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "regions": {
+    "0D00": "3d91fede88846f57",
+    "CC00": "d4e4f88d4fe08a98",
+    "D6D0": "8204446138a98e97"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083: the entry of the goal list: the word of the club row at +2 spot (1E9F), the byte +4 of the call, +0x80 when D0B7 is set",
+   "routine": "5083",
+   "args": [
+    0,
+    5,
+    192
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     0,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52638
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     0
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "regions": {
+    "0D00": "3d91fede88846f57",
+    "CC00": "d59228cbf72a15ac",
+    "D6D0": "8204446138a98e97"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083: the side 1 uses the club of D6E4 + 0 for the other side, the goal list D129 and the entry D0E3 + 0x21",
+   "routine": "5083",
+   "args": [
+    1,
+    5,
+    16
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     0,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52588
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     1
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "regions": {
+    "0D00": "3d91fede88846f57",
+    "CC00": "ab7650c157720795",
+    "D6D0": "8204446138a98e97"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "5083: the order byte D56 + the other side names the record of the second 67D0",
+   "routine": "5083",
+   "args": [
+    1,
+    5,
+    0
+   ],
+   "calls": [
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "67D0",
+     0,
+     1,
+     10340,
+     52588
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "67D0",
+     65535,
+     3,
+     10340,
+     52738
+    ],
+    [
+     "1E9F",
+     10340,
+     52588
+    ],
+    [
+     "2CB4",
+     1
+    ]
+   ],
+   "rows15": "5f70bf18a0860070",
+   "regions": {
+    "0D00": "89e510a8d62e37c1",
+    "CC00": "a5994d08c5ee3248",
+    "D6D0": "8204446138a98e97"
+   },
+   "balanced": true
+  }
+ ]
+}
