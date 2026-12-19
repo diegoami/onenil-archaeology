@@ -1,0 +1,525 @@
+{
+ "task": "T301",
+ "what": "the calls to the stub and the bytes written by the routines 1998:0F06, 10CA and 0F7E run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "0F06: both teams: the draws and the ratings of the eleven positions each (a win and a loss)",
+   "routine": "0F06",
+   "args": [
+    65534,
+    2,
+    1,
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     4
+    ]
+   ],
+   "rows15_changed": [
+    [
+     6,
+     16
+    ],
+    [
+     96,
+     2
+    ],
+    [
+     111,
+     2
+    ],
+    [
+     126,
+     4
+    ],
+    [
+     141,
+     3
+    ],
+    [
+     156,
+     2
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0F06: a drawn score (0): two draws of spread + 2",
+   "routine": "0F06",
+   "args": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ],
+    [
+     "0D01",
+     2
+    ]
+   ],
+   "rows15_changed": [
+    [
+     6,
+     16
+    ],
+    [
+     81,
+     13
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0F7E: the player 0 is skipped",
+   "routine": "0F7E",
+   "args": [
+    0,
+    3
+   ],
+   "value": null,
+   "calls": [],
+   "rows15_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0F7E: a position above 11 needs the bit 3 of the byte +0xB",
+   "routine": "0F7E",
+   "args": [
+    5,
+    12
+   ],
+   "value": null,
+   "calls": [],
+   "rows15_changed": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0F7E: a starter whose side has the flag clear: the value 0x190 and the class 3",
+   "routine": "0F7E",
+   "args": [
+    5,
+    3
+   ],
+   "value": null,
+   "calls": [],
+   "rows15_changed": [
+    [
+     81,
+     16
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0F7E: the score words decide the class",
+   "routine": "0F7E",
+   "args": [
+    5,
+    3
+   ],
+   "value": null,
+   "calls": [],
+   "rows15_changed": [
+    [
+     81,
+     9
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "10CA: the positions 1 ... 20 of both teams",
+   "routine": "10CA",
+   "args": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "value": null,
+   "calls": [],
+   "rows15_changed": [
+    [
+     81,
+     16
+    ],
+    [
+     96,
+     5
+    ],
+    [
+     111,
+     5
+    ],
+    [
+     126,
+     5
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}
