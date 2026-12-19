@@ -48,17 +48,17 @@ def run(weeks):
     cur = {}
 
     def at_1384(guest):
-        cur['1384'].append([guest.stack_word(4), guest.stack_word(2)])
+        cur['1384'].append([guest.stack_word(6), guest.stack_word(4)])          # [week, kind]: a far call, the kind pushed last
 
     def at_117c(guest):
         cur['117c'] += 1
         cur['before'] = {'dcae': list(guest.mem(guest.DS * 16 + 0xDCAE, 8)), 'dca6': list(guest.mem(guest.DS * 16 + 0xDCA6, 8))}
 
     def at_3b99(guest):
-        cur['3b99'].append([guest.stack_word(k) for k in (2, 4, 6, 8, 10)])
+        cur['3b99'].append([guest.stack_word(k) for k in (4, 6, 8, 10, 12)])      # (flag, kind, week, second club, first club): the top of the stack first
 
     def at_4b1c(guest):
-        cur['4b1c'].append([guest.stack_word(2), guest.stack_word(4)])
+        cur['4b1c'].append([guest.stack_word(4), guest.stack_word(6)])            # (the amount, the club)
 
     g.code_hook('06E8:1384', at_1384)
     g.code_hook('06E8:117C', at_117c)
@@ -86,7 +86,7 @@ def problems(rec):
     for w in rec['weeks']:
         if len(w['image_sha256']) != 64:
             bad.append(f'week {w["week"]}: bad digest')
-        if w['calls_117c'] != sum(1 for c in w['calls_1384'] if c[1] == 6 and c[0] == 0x39):
+        if w['calls_117c'] != sum(1 for c in w['calls_1384'] if c == [0x39, 6]):
             bad.append(f'week {w["week"]}: 117C calls {w["calls_117c"]} against the 1384 calls {w["calls_1384"]}')
         if w['calls_117c'] and (len(w['payments_4b1c']) < 8 or w['before_117c'] is None):
             bad.append(f'week {w["week"]}: the final draw without its eight group payments')
