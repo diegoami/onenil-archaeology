@@ -32,7 +32,7 @@ TRAMPOLINE = 0xFE00
 CLUBS_SEG, BANK_SEG, STORE_SEG = 0x3C00, 0x3D00, 0x3F00      # what `DS:D7C2` (62-byte club rows), `D7D2` (the bank) and `DE84` (the word `19CA` stores) point at
 TABLE_SIZE = 0x400
 BANK_SIZE = 0x10
-REGIONS = {0x0380: 0x10, 0x0D00: 0x80, 0xCF00: 0x300, 0xD6D0: 0x40, 0xDCC0: 0x8, 0xDD50: 0x10}      # the data segment's bytes the routines read or write (DS offset: size)
+REGIONS = {0x0380: 0x10, 0x0CD0: 0x110, 0xCF00: 0x300, 0xD6D0: 0x40, 0xDCC0: 0x8, 0xDD50: 0x10}      # the data segment's bytes the routines read or write (DS offset: size)
 # name: (segment, offset, far return, the arguments in the order pushed: 'w' a word, 'b' a byte pushed from AL (the stub logs its low byte), 'x' a word the callee does not read)
 STUBS = {
     '076D': (0x232A, 0x076D, True, 'w'), '0222': (0x24BC, 0x0222, True, 'wwww'), '0D3F': (0x24BC, 0x0D3F, True, ''), '09E9': (0x1998, 0x09E9, True, 'ww'), '0987': (0x1998, 0x0987, True, 'ww'),
