@@ -1,0 +1,198 @@
+{
+ "schema": "forced-sale/1",
+ "code_commit": "1db8ac9778355f794defbf4768846e657f21e8d1",
+ "routines": [
+  "1B55:378A",
+  "1B55:3714",
+  "1B55:36B5",
+  "1B55:3673",
+  "1B55:364E"
+ ],
+ "fuzz": [
+  [
+   1,
+   150
+  ],
+  [
+   2,
+   150
+  ],
+  [
+   3,
+   150
+  ]
+ ],
+ "cases": 450,
+ "cases_with_a_mark": 291,
+ "cases_with_the_notice": 291,
+ "marked_total": 2176,
+ "max_marked": 15,
+ "claims": [
+  {
+   "name": "a player of 18 with a contract is marked",
+   "marked": [
+    7
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  },
+  {
+   "name": "a player of 17 is not (the age is above 17)",
+   "marked": [],
+   "notice": false,
+   "events": []
+  },
+  {
+   "name": "a player with no contract left is not",
+   "marked": [],
+   "notice": false,
+   "events": []
+  },
+  {
+   "name": "a player already marked is not marked again, and nothing is shown",
+   "marked": [],
+   "notice": false,
+   "events": []
+  },
+  {
+   "name": "the age and the contract are unsigned bytes",
+   "marked": [
+    7,
+    8
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  },
+  {
+   "name": "an empty slot is skipped and the walk goes on to the later slots",
+   "marked": [
+    9
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  },
+  {
+   "name": "the manager's second list is walked too",
+   "marked": [
+    11
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  },
+  {
+   "name": "the second manager's list is at 0x28 * 2 + 0x30",
+   "marked": [
+    12
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  },
+  {
+   "name": "a player in both lists is marked once",
+   "marked": [
+    7
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  },
+  {
+   "name": "the order is the first list, then the second",
+   "marked": [
+    3,
+    2,
+    1
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  },
+  {
+   "name": "twenty slots: the twentieth is walked",
+   "marked": [
+    5
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  },
+  {
+   "name": "a mark other than 2 (1, 3) is overwritten",
+   "marked": [
+    7,
+    8
+   ],
+   "notice": true,
+   "events": [
+    "move",
+    "decode",
+    "draw",
+    "move",
+    "set",
+    "wait",
+    "move"
+   ]
+  }
+ ]
+}
