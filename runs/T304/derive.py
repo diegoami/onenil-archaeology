@@ -6,8 +6,8 @@
 
 A routine is in the class when the week graph calls it `uncited` (its `SEG:ADDR` is in no finding or static doc), it is in the match area and either a finding's `seg_SSSS_NN.asm A-B` source list covers its
 address (*range*) or its four hex digits stand alone in a finding or doc (*bare*). Its readers: the findings whose source list covers it, the task checkers (`runs/T*/check.py`) that pin one of its instructions
-(`CITED`), and for a bare routine the findings and docs that name it. The class: **read** when a source list covers it or a checker cites an instruction of it; **named** when only a bare mention names it; the readers
-of a routine of segment 1998 or of the other numbers (`CONFIG:0058`, a step id ...) are not told apart here.
+(`CITED`), and for a bare routine the findings and docs that name it. The class: **read** when a task checker pins an instruction of it (the routine is run as machine code); **covered** when only a source list holds its address (a cover is not a reading);
+**named** when only a bare mention names it (the other numbers, `CONFIG:0058`, a step id ..., are not told apart here).
 """
 import glob
 import re
@@ -97,7 +97,7 @@ def derive():
             continue
         tasks = pins.get(r['routine'], [])
         kind = 'range' if by_range else 'bare'
-        cls = 'read' if by_range or tasks else 'named'
+        cls = 'read' if tasks else ('covered' if by_range else 'named')
         rows.append((r['routine'], kind, cls, by_range, tasks, bare if kind == 'bare' else []))
     return rows
 
@@ -105,7 +105,7 @@ def derive():
 def lines(rows=None):
     out = []
     for routine, kind, cls, by_range, tasks, bare in (derive() if rows is None else rows):
-        readers = ' '.join(by_range + tasks) if cls == 'read' else ' '.join(bare[:4])
+        readers = ' '.join(by_range + tasks) if cls != 'named' else ' '.join(bare[:4])
         out.append(f'{routine}\t{kind}\t{cls}\t{readers}')
     return out
 
