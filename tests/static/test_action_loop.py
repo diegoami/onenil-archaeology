@@ -1,4 +1,4 @@
-"""T275 (F270): ten routines of the match engine's action loop (`0AB9:4180`, `4218`, `4416`, `4613`, `4665`, `46D4`, `4794`, `4B6B`, `4E5C`, `537C`): the listing, the rule against the
+"""T298 (F293): the match engine's action loop `0AB9:448C` and reaction `4BE5`: the listing, the tables, the rule against the
 routines' machine code, the record."""
 import importlib.util
 import json
@@ -11,31 +11,21 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
-spec = importlib.util.spec_from_file_location("t275_check", ROOT / "runs/T275/check.py")
+spec = importlib.util.spec_from_file_location("t298_check", ROOT / "runs/T298/check.py")
 check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 RECORD = json.loads(check.RECORD.read_text())
 
 
 def small_cases():
-    rng = random.Random(77)
-    return [check.random_case(rng) for _ in range(160)] + [named[1:] for named in check.NAMED] + check.boundary_cases()
+    cases = []
+    for seed, count in check.FUZZ:
+        rng = random.Random(seed)
+        cases += [check.random_case(rng) for _ in range(count)]
+    return cases + [named[1:] for named in check.NAMED] + check.boundary_cases()
 
 
 SMALL = small_cases()
-_machine = check.machine
-_cache = {}
-
-
-def cached_machine(*case):
-    """The machine code's answer, kept (it does not depend on the model): each mutant is compared with the same runs."""
-    key = repr(case)
-    if key not in _cache:
-        _cache[key] = _machine(*case)
-    return _cache[key]
-
-
-check.machine = cached_machine
 
 
 def mutated_model(old, new):
@@ -43,11 +33,12 @@ def mutated_model(old, new):
     src = (check.HERE / 'model.py').read_text()
     assert src.count(old) == 1, old
     mod = type(sys)('mutant')
+    mod.__file__ = str(check.HERE / 'model.py')
     exec(compile(src.replace(old, new), 'mutant', 'exec'), mod.__dict__)
     return mod
 
 
-# ---------------------------------------------------------------- the listing and the table
+# ---------------------------------------------------------------- the listing and the tables
 
 def test_the_listing_holds_every_pinned_routine_and_cited_instruction():
     assert check.listing_problems() == []
@@ -65,13 +56,23 @@ def test_a_changed_routine_is_found(key):
 
 
 def test_a_missing_routine_is_found():
-    assert check.listing_problems(pins={('0AB9', '9999'): ('seg_0AB9_07.asm', '0', 1)}, cited=[]) == ['0AB9:9999 is not in seg_0AB9_07.asm']
+    assert check.listing_problems(pins={('0AB9', '9999'): ('seg_0AB9_03.asm', '0', 1)}, cited=[]) == ['0AB9:9999 is not in seg_0AB9_03.asm']
 
 
 @pytest.mark.parametrize('site', check.CITED, ids=lambda s: f'{s[0]}:{s[1]}')
 def test_a_changed_instruction_is_found(site):
     name, address, text = site
     assert check.listing_problems(pins={}, cited=[(name, address, text + ' ')]) != []
+
+
+def test_the_tables_hold():
+    assert check.table_problems() == []
+
+
+def test_a_changed_table_is_found():
+    assert len(check.table_problems(raw=bytes([255, 2, 2, 4]))) == 2
+    assert check.table_problems(model=mutated_model("DIRECTION = (255, 1)", "DIRECTION = (1, 255)")) != []
+    assert check.table_problems(model=mutated_model("LIMIT = (2, 4, 28)", "LIMIT = (4, 2, 28)")) != []
 
 
 # ---------------------------------------------------------------- the rule against the machine code
@@ -85,83 +86,77 @@ def test_the_named_calls_hold():
 
 
 MUTANTS = [     # (a piece of the model's source, its replacement): each is a wrong reading, and each must be found
-    ("if self.stub('0000', self.rec[7]) & 0xFF != 0 and self.b(0xCF53) != 0 and self.w(0xCF51) == 0:", "if self.stub('0000', self.rec[7]) & 0xFF != 0 and self.b(0xCF53) != 0:"),
-    ("if self.stub('0000', self.rec[7]) & 0xFF != 0 and self.b(0xCF53) != 0 and self.w(0xCF51) == 0:", "if self.stub('0000', self.rec[7]) & 0xFF != 0 and self.b(0xCF53) == 0 and self.w(0xCF51) == 0:"),
-    ("if self.stub('0000', self.rec[7]) & 0xFF != 0 and self.b(0xCF53) != 0 and self.w(0xCF51) == 0:", "if self.stub('0000', self.rec[7]) != 0 and self.b(0xCF53) != 0 and self.w(0xCF51) == 0:"),
-    ("if self.stub('0000', self.rec[7]) & 0xFF != 0 and self.b(0xCF53) != 0 and self.w(0xCF51) == 0:", "if self.stub('0000', self.rec[7]) & 0xFF != 0 and self.b(0xCF53) != 0 and self.b(0xCF51) == 0:"),
-    ("            self.rec[0x13] = 5\n        elif self.rec[0x11] > 0:", "            self.rec[0x13] = 4\n        elif self.rec[0x11] > 0:"),
-    ("        elif self.rec[0x11] > 0:\n            self.rec[0x11] -= 1", "        elif self.rec[0x11] > 1:\n            self.rec[0x11] -= 1"),
-    ("        else:\n            self.rec[0x13] = 5\n        self.rec[8:10]", "        else:\n            self.rec[0x13] = 6\n        self.rec[8:10]"),
-    ("self.rec[8:10] = self.rec[0:2]", "self.rec[8:10] = self.rec[2:4]"),
-    ("if self.stub('0D1C', self.b(0xA98 + s8(self.b(0xD0B7)))) & 0xFF != 0:", "if self.stub('0D1C', self.b(0xA98 + s8(self.b(0xD0B7)))) & 0xFF == 0:"),
-    ("if self.stub('0D1C', self.b(0xA98 + s8(self.b(0xD0B7)))) & 0xFF != 0:", "if self.stub('0D1C', self.b(0xA98 + self.b(0xD0B7))) & 0xFF != 0:"),
-    ("            if self.b(0xD0BB) == 5:\n                return", "            if self.b(0xD0BB) == 4:\n                return"),
-    ("if args[0] & 0xFF == 0x1B and self.stub('0D3F') & 0xFF != 0:", "if args[0] & 0xFF == 0x1A and self.stub('0D3F') & 0xFF != 0:"),
-    ("if args[0] & 0xFF == 0x1B and self.stub('0D3F') & 0xFF != 0:", "if args[0] == 0x1B and self.stub('0D3F') & 0xFF != 0:"),
-    ("if args[0] & 0xFF == 0x1B and self.stub('0D3F') & 0xFF != 0:", "if args[0] & 0xFF == 0x1B and self.stub('0D3F') & 0xFF == 0:"),
-    ("self.setw(0xCF4F, -self.w(0xCF4F))", "self.setw(0xCF4F, self.w(0xCF4F))"),
-    ("self.setw(0xCF4D, -self.w(0xCF4D))", "self.setw(0xCF4D, self.w(0xCF4D) + 1)"),
-    ("self.setw(0xCF51, self.stub('04C0', 0, 1, 0, self.w(0xCF51) >> 2))", "self.setw(0xCF51, self.stub('04C0', 0, 1, 0, self.w(0xCF51) >> 1))"),
-    ("self.setw(0xCF51, self.stub('04C0', 0, 1, 0, self.w(0xCF51) >> 2))", "self.setw(0xCF51, self.stub('04C0', 1, 0, 0, self.w(0xCF51) >> 2))"),
-    ("            self.stub('1DB7', args[0])\n            self.flag = 1", "            self.stub('1DB7', args[0] + 1)\n            self.flag = 1"),
-    ("            self.flag = 1\n            self.setb(0xD0B7, 0)", "            self.flag = 0\n            self.setb(0xD0B7, 0)"),
-    ("            self.flag = 1\n            self.setb(0xD0B7, 0)", "            self.flag = 1\n            self.setb(0xD0B7, 1)"),
-    ("if self.b(0xD0B8) != 0 or self.b(0xD0B7) != 0:", "if self.b(0xD0B8) != 0 and self.b(0xD0B7) != 0:"),
-    ("if self.stub('0000', self.b(ACTOR)) & 0xFF == 0 and self.w(0xCF51) != 0:", "if self.stub('0000', self.b(ACTOR)) & 0xFF == 0 or self.w(0xCF51) != 0:"),
-    ("if self.stub('0000', self.b(ACTOR)) & 0xFF == 0 and self.w(0xCF51) != 0:", "if self.stub('0000', self.b(ACTOR)) & 0xFF != 0 and self.w(0xCF51) != 0:"),
-    ("if abs(s8(self.b(0xCF47))) == 0x25 and abs(s8(self.b(0xCF46))) <= 1:", "if abs(self.b(0xCF47)) == 0x25 and abs(s8(self.b(0xCF46))) <= 1:"),
-    ("if abs(s8(self.b(0xCF47))) == 0x25 and abs(s8(self.b(0xCF46))) <= 1:", "if abs(s8(self.b(0xCF47))) == 0x25 and abs(s8(self.b(0xCF46))) <= 2:"),
-    ("if abs(s8(self.b(0xCF47))) == 0x25 and abs(s8(self.b(0xCF46))) <= 1:", "if abs(s8(self.b(0xCF47))) >= 0x25 and abs(s8(self.b(0xCF46))) <= 1:"),
-    ("if abs(s8(self.b(0xCF46))) == 0 or self.stub('0D1C', 4) & 0xFF != 0:", "if abs(s8(self.b(0xCF46))) == 1 or self.stub('0D1C', 4) & 0xFF != 0:"),
-    ("if abs(s8(self.b(0xCF46))) == 0 or self.stub('0D1C', 4) & 0xFF != 0:", "if abs(s8(self.b(0xCF46))) == 0 or self.stub('0D1C', 4) & 0xFF == 0:"),
-    ("if abs(s8(self.b(0xCF46))) == 0 or self.stub('0D1C', 4) & 0xFF != 0:", "if abs(s8(self.b(0xCF46))) == 0 or self.stub('0D1C', 3) & 0xFF != 0:"),
-    ("self.r4665([self.b(0xA96 + kind)])", "self.r4665([self.b(0xA95 + kind)])"),
-    ("first = self.stub('076D', self.stub('1AE2', self.b(0xA92 + s8(self.b(POINT_KIND))), DS, self.actor_record()))", "first = self.stub('076D', self.stub('1AE2', self.b(0xA92 + s8(self.b(POINT_KIND))), DS, self.actor_record() + 1))"),
-    ("self.b(0xA92 + s8(self.b(POINT_KIND)))", "self.b(0xA92 + self.b(POINT_KIND))"),
-    ("if self.b(POINT_KIND) == 0 and self.stub('1F33', *PTR) & 0xFF != 0:", "if self.b(POINT_KIND) == 0 or self.stub('1F33', *PTR) & 0xFF != 0:"),
-    ("if self.b(POINT_KIND) == 0 and self.stub('1F33', *PTR) & 0xFF != 0:", "if self.b(POINT_KIND) == 0 and self.stub('1F33', *PTR) & 0xFF == 0:"),
-    ("second = self.stub('076D', self.stub('1AE2', self.b(0xA90 + s8(self.b(POINT_KIND))), *PTR) * self.b(0xA94 + kind))", "second = self.stub('076D', self.stub('1AE2', self.b(0xA90 + s8(self.b(POINT_KIND))), *PTR) + self.b(0xA94 + kind))"),
-    ("second = self.stub('076D', self.stub('1AE2', self.b(0xA90 + s8(self.b(POINT_KIND))), *PTR) * self.b(0xA94 + kind))", "second = self.stub('076D', self.stub('1AE2', self.b(0xA90 + s8(self.b(POINT_KIND))), *PTR) * self.b(0xA94 + 1 - kind))"),
-    ("if (second & 0xFFFF) ^ 0x8000 > (first & 0xFFFF) ^ 0x8000:", "if second & 0xFFFF > first & 0xFFFF:"),
-    ("if (second & 0xFFFF) ^ 0x8000 > (first & 0xFFFF) ^ 0x8000:", "if (second & 0xFFFF) ^ 0x8000 >= (first & 0xFFFF) ^ 0x8000:"),
-    ("if (second & 0xFFFF) ^ 0x8000 > (first & 0xFFFF) ^ 0x8000:", "if (second & 0xFF) ^ 0x80 > (first & 0xFF) ^ 0x80:"),
-    ("        if self.stub('3B5A', *PTR) & 0xFF != 0:\n            if self.stub('0D3F') & 0xFF != 0:", "        if self.stub('3B5A', *PTR) != 0:\n            if self.stub('0D3F') & 0xFF != 0:"),
-    ("            if self.stub('0D3F') & 0xFF != 0:\n                self.stub('6CCE', self.rec[7])", "            if self.stub('0D3F') & 0xFF == 0:\n                self.stub('6CCE', self.rec[7])"),
-    ("self.stub('6CCE', self.rec[7])", "self.stub('6CCE', self.rec[8])"),
-    ("if self.stub('0000', self.rec[7]) & 0xFF != 0 or self.stub('1E4E', *PTR) & 0xFF != 0:\n            return 0", "if self.stub('0000', self.rec[7]) & 0xFF != 0 and self.stub('1E4E', *PTR) & 0xFF != 0:\n            return 0"),
-    ("if self.stub('20F5', self.w(POINTERS), *PTR) & 0xFF == 0:", "if self.stub('20F5', self.w(POINTERS), *PTR) & 0xFF != 0:"),
-    ("if self.stub('20F5', self.w(POINTERS), *PTR) & 0xFF == 0:", "if self.stub('20F5', self.w(0xCF47), *PTR) & 0xFF == 0:"),
-    ("return 1 if self.stub('2129', self.rw(0), *PTR) & 0xFF != 0 or self.stub('1A4C', 6, *PTR) & 0xFF == 0 else 0", "return 1 if self.stub('2129', self.rw(0), *PTR) & 0xFF != 0 and self.stub('1A4C', 6, *PTR) & 0xFF == 0 else 0"),
-    ("return 1 if self.stub('2129', self.rw(0), *PTR) & 0xFF != 0 or self.stub('1A4C', 6, *PTR) & 0xFF == 0 else 0", "return 1 if self.stub('2129', self.rw(0), *PTR) & 0xFF != 0 or self.stub('1A4C', 6, *PTR) & 0xFF != 0 else 0"),
-    ("return 1 if self.stub('2129', self.rw(0), *PTR) & 0xFF != 0 or self.stub('1A4C', 6, *PTR) & 0xFF == 0 else 0", "return 1 if self.stub('2129', self.rw(0), *PTR) & 0xFF != 0 or self.stub('1A4C', 5, *PTR) & 0xFF == 0 else 0"),
-    ("        if self.b(FREE) != 0:\n            self.setw(0xCF51, 0)", "        if self.b(FREE) == 0:\n            self.setw(0xCF51, 0)"),
-    ("self.stub('474B', 0x1D)", "self.stub('474B', 0x1C)"),
-    ("if self.stub('20F5', self.rw(0), *PTR) & 0xFF != 0:\n            self.stub('3B21', *PTR)", "if self.stub('20F5', self.rw(0), *PTR) & 0xFF == 0:\n            self.stub('3B21', *PTR)"),
-    ("self.stub('2FAA', 9, *PTR)", "self.stub('2FAA', 8, *PTR)"),
-    ("if kind != 0 and self.stub('4B4C') & 0xFF == 0:", "if kind != 0 and self.stub('4B4C') & 0xFF != 0:"),
-    ("if kind != 0 and self.stub('4B4C') & 0xFF == 0:", "if kind == 0 and self.stub('4B4C') & 0xFF == 0:"),
-    ("if kind != 0 and self.stub('4B4C') & 0xFF == 0:", "if kind != 0 and self.stub('4B4C') == 0:"),
-    ("            self.stub('1DB7', 0x20)", "            self.stub('1DB7', 0x21)"),
-    ("self.stub('1DB7', self.b(0xAA2 + s8(near)))", "self.stub('1DB7', self.b(0xAA2 + near))"),
-    ("self.setb(POINT_KIND, self.stub('0D3F'))", "self.setb(POINT_KIND, self.stub('0D3F') & 1)"),
-    ("self.setb(ACTOR, self.b(SLOTS + s8(self.stub('1CD6'))) + 10)", "self.setb(ACTOR, self.b(SLOTS + s8(self.stub('1CD6'))) + 9)"),
-    ("self.setb(ACTOR, self.b(SLOTS + s8(self.stub('1CD6'))) + 10)", "self.setb(ACTOR, self.b(SLOTS + (self.stub('1CD6') & 0xFF)) + 10)"),
-    ("self.setb(ACTOR, self.b(SLOTS + (0 if self.stub('1CD6') & 0xFF != 0 else 1)) + 10)", "self.setb(ACTOR, self.b(SLOTS + (1 if self.stub('1CD6') & 0xFF != 0 else 0)) + 10)"),
-    ("self.setb(ACTOR, self.b(SLOTS + (0 if self.stub('1CD6') & 0xFF != 0 else 1)) + 10)", "self.setb(ACTOR, self.b(SLOTS + (0 if self.stub('1CD6') != 0 else 1)) + 10)"),
-    ("        self.setb(0xD0B8, 0)\n        self.stub('6B2F')", "        self.setb(0xD0B8, 1)\n        self.stub('6B2F')"),
-    ("        self.setb(0xD1CA, 0)\n        self.stub('1D3A')", "        self.setb(0xD1CA, 1)\n        self.stub('1D3A')"),
-    ("self.stub('1C7E', 1)", "self.stub('1C7E', 2)"),
-    ("self.setb(0xCF47, TABLE[1 if s8(self.b(0xCF47)) > 0 else 0] * 0x27)", "self.setb(0xCF47, TABLE[1 if self.b(0xCF47) > 0 else 0] * 0x27)"),
-    ("self.setb(0xCF47, TABLE[1 if s8(self.b(0xCF47)) > 0 else 0] * 0x27)", "self.setb(0xCF47, TABLE[1 if s8(self.b(0xCF47)) >= 0 else 0] * 0x27)"),
-    ("self.setb(0xCF47, TABLE[1 if s8(self.b(0xCF47)) > 0 else 0] * 0x27)", "self.setb(0xCF47, TABLE[1 if s8(self.b(0xCF47)) > 0 else 0] * 0x26)"),
-    ("self.stub('1DB7', 0x28 if self.b(POINTERS) == 0 else 0x29)", "self.stub('1DB7', 0x28 if self.b(POINTERS) != 0 else 0x29)"),
-    ("self.stub('1DB7', 0x28 if self.b(POINTERS) == 0 else 0x29)", "self.stub('1DB7', 0x28 if self.w(POINTERS) == 0 else 0x29)"),
-    ("self.setw(0xD0BE, 0x14)", "self.setw(0xD0BE, 0x15)"),
-    ("if self.b(0xD0A1) == 0 or self.stub('6D83') & 0xFF != 0:", "if self.b(0xD0A1) == 0 and self.stub('6D83') & 0xFF != 0:"),
-    ("if self.b(0xD0A1) == 0 or self.stub('6D83') & 0xFF != 0:", "if self.b(0xD0A1) != 0 or self.stub('6D83') & 0xFF != 0:"),
-    ("if self.b(0xD0A1) == 0 or self.stub('6D83') & 0xFF != 0:", "if self.b(0xD0A1) == 0 or self.stub('6D83') & 0xFF == 0:"),
-    ("self.stub('5A81', 0 if self.stub('1CD6') & 0xFF != 0 else 1, 0)", "self.stub('5A81', 1 if self.stub('1CD6') & 0xFF != 0 else 0, 0)"),
-    ("self.stub('5A81', 0 if self.stub('1CD6') & 0xFF != 0 else 1, 0)", "self.stub('5A81', 0 if self.stub('1CD6') & 0xFF != 0 else 1, 1)"),
+    ('DRAWS = 0xD12A', 'DRAWS = 0xD12C'),
+    ('SIDE_SPLIT = 12', 'SIDE_SPLIT = 13'),
+    ('TAKERS = (0xD0A4, 0xD0A2)', 'TAKERS = (0xD0A5, 0xD0A2)'),
+    ('ID_TABLES = (0xAA0, 0xA9E)', 'ID_TABLES = (0xA9E, 0xAA0)'),
+    ('OBLIQUE = (0x14, 3)', 'OBLIQUE = (0x15, 3)'),
+    ('OBLIQUE = (0x14, 3)', 'OBLIQUE = (0x14, 4)'),
+    ('KICK_DRAWS = (4, 0x19, 3)', 'KICK_DRAWS = (5, 0x19, 3)'),
+    ('KICK_DRAWS = (4, 0x19, 3)', 'KICK_DRAWS = (4, 0x1A, 3)'),
+    ('KICK_DRAWS = (4, 0x19, 3)', 'KICK_DRAWS = (4, 0x19, 4)'),
+    ('ROLE_SLOT = 2', 'ROLE_SLOT = 3'),
+    ('ROLE = 1', 'ROLE = 2'),
+    ('LIMITS = (10, 5)', 'LIMITS = (11, 5)'),
+    ('WORDS = (0xA, 0xF, 7)', 'WORDS = (0xB, 0xF, 7)'),
+    ('WORDS = (0xA, 0xF, 7)', 'WORDS = (0xA, 0xE, 7)'),
+    ('WORDS = (0xA, 0xF, 7)', 'WORDS = (0xA, 0xF, 8)'),
+    ('LIMIT_DRAW = 4', 'LIMIT_DRAW = 3'),
+    ('EVENTS = (0x19, 0x23, 0x22)', 'EVENTS = (0x1A, 0x23, 0x22)'),
+    ('EVENTS = (0x19, 0x23, 0x22)', 'EVENTS = (0x19, 0x24, 0x22)'),
+    ('EVENTS = (0x19, 0x23, 0x22)', 'EVENTS = (0x19, 0x23, 0x21)'),
+    ('BOX = (25, 5)', 'BOX = (24, 5)'),
+    ('BOX = (25, 5)', 'BOX = (25, 6)'),
+    ('REACH = 12', 'REACH = 13'),
+    ('LIMIT = (2, 4, 28)', 'LIMIT = (3, 4, 28)'),
+    ('LIMIT = (2, 4, 28)', 'LIMIT = (2, 4, 27)'),
+    ("        for stub in ('43D2', '3D66', '406A', '4267'):", "        for stub in ('3D66', '43D2', '406A', '4267'):"),
+    ("        for stub in ('43D2', '3D66', '406A', '4267'):", "        for stub in ('43D2', '3D66', '406A'):"),
+    ("        if goalkeeper(ds[ACTOR]) and ds[FLAG53] == 0:\n            ask('3977', 'rec')", "        if goalkeeper(ds[ACTOR]) or ds[FLAG53] == 0:\n            ask('3977', 'rec')"),
+    ("        if goalkeeper(ds[ACTOR]) and ds[FLAG53] == 0:\n            ask('3977', 'rec')", "        if goalkeeper(ds[ACTOR]):\n            ask('3977', 'rec')"),
+    ('        if not behind(rec) and agree(rec) and abs(s8(ds[POINT_Y])) > OBLIQUE[0] and abs(s8(ds[POINT])) > OBLIQUE[1]:', '        if behind(rec) and agree(rec) and abs(s8(ds[POINT_Y])) > OBLIQUE[0] and abs(s8(ds[POINT])) > OBLIQUE[1]:'),
+    ('        if not behind(rec) and agree(rec) and abs(s8(ds[POINT_Y])) > OBLIQUE[0] and abs(s8(ds[POINT])) > OBLIQUE[1]:', '        if not behind(rec) and agree(rec) and abs(s8(ds[POINT])) > OBLIQUE[0] and abs(s8(ds[POINT_Y])) > OBLIQUE[1]:'),
+    ('        if not behind(rec) and agree(rec) and abs(s8(ds[POINT_Y])) > OBLIQUE[0] and abs(s8(ds[POINT])) > OBLIQUE[1]:', '        if not behind(rec) and abs(s8(ds[POINT_Y])) > OBLIQUE[0] and abs(s8(ds[POINT])) > OBLIQUE[1]:'),
+    ("            across = (facing(rec) & 0xFFFF) * (ask('0D01', KICK_DRAWS[0]) + KICK_DRAWS[1])", "            across = (ask('0D01', KICK_DRAWS[0]) + KICK_DRAWS[1])"),
+    ('            rec[9] = across & 0xFF', '            rec[8] = across & 0xFF'),
+    ('            rec[8] = (second - first) & 0xFF', '            rec[8] = (first - second) & 0xFF'),
+    ('        elif ds[MODE] == 5 and w16(ds, STEP) > 0:', '        elif ds[MODE] == 5:'),
+    ('        elif ds[MODE] == 5 and w16(ds, STEP) > 0:', '        elif ds[MODE] == 4 and w16(ds, STEP) > 0:'),
+    ("            if ds[WIDE] == 0:\n                route = 'rest'", "            if ds[WIDE] != 0:\n                route = 'rest'"),
+    ('                if ds[SECONDARY] != 0:\n                    slot', '                if ds[SECONDARY] == 0:\n                    slot'),
+    ('                    if slot != ROLE_SLOT and rows[ROW_BYTES * w16(rec, 0xE) + PLAYERS_ROLE] != ROLE:', '                    if slot != ROLE_SLOT or rows[ROW_BYTES * w16(rec, 0xE) + PLAYERS_ROLE] != ROLE:'),
+    ('                    if ds[FLAG53] == 0 and agree(rec):', '                    if ds[FLAG53] != 0 and agree(rec):'),
+    ('                    if ds[FLAG53] == 0 and agree(rec):', '                    if ds[FLAG53] == 0 and not agree(rec):'),
+    ("                    elif ask('4416') & 0xFF:\n                        route = 'point'", "                    elif not ask('4416') & 0xFF:\n                        route = 'point'"),
+    ('ds[(TAKERS[1] + side_of(rec)) & 0xFFFF] == rec[7]:', 'ds[(TAKERS[1] + 1 - side_of(rec)) & 0xFFFF] == rec[7]:'),
+    ("            if route == 'point':\n                put16(rec, 8, w16(ds, POINT))", "            if route == 'point':\n                put16(rec, 8, w16(ds, POINT + 2))"),
+    ("        ask('35F8', 'rec')\n        if ds[FLAG53]:", "        ask('35F8', 'rec')\n        if not ds[FLAG53]:"),
+    ('        if not agree(rec) and goalkeeper(ds[ACTOR]) and w16(ds, STEP) > 0:\n            return', '        if agree(rec) and goalkeeper(ds[ACTOR]) and w16(ds, STEP) > 0:\n            return'),
+    ('        if not agree(rec) and goalkeeper(ds[ACTOR]) and w16(ds, STEP) > 0:\n            return', '        if not agree(rec) and goalkeeper(ds[ACTOR]):\n            return'),
+    ('        if ds[WIDE] == 0 and ds[WIDE2] == 0:\n            return', '        if ds[WIDE] == 0 or ds[WIDE2] == 0:\n            return'),
+    ('        distance = (abs(s16(w16(ds, POINT + 7))) + abs(s16(w16(ds, POINT + 9)))) * w16(ds, POINT + 0xB) & 0xFFFF', '        distance = (abs(s16(w16(ds, POINT + 7))) + abs(s16(w16(ds, POINT + 9)))) * w16(ds, POINT + 0xD) & 0xFFFF'),
+    ('        distance = (abs(s16(w16(ds, POINT + 7))) + abs(s16(w16(ds, POINT + 9)))) * w16(ds, POINT + 0xB) & 0xFFFF', '        distance = (abs(s16(w16(ds, POINT + 7))) + (s16(w16(ds, POINT + 9)))) * w16(ds, POINT + 0xB) & 0xFFFF'),
+    ('        local = 1 if distance > LIMITS[0] else 0', '        local = 1 if distance >= LIMITS[0] else 0'),
+    ('            if local == 0 and beaten(WORDS[0]):', '            if local != 0 and beaten(WORDS[0]):'),
+    ("                if toward(w16(ds, POINT), -1):\n                    ask('3070', 'rec')", "                if toward(w16(ds, POINT), 1):\n                    ask('3070', 'rec')"),
+    ("                elif toward(w16(ds, POINT), 1):\n                    if not ask('4B4C') & 0xFF:", "                elif toward(w16(ds, POINT), 1):\n                    if ask('4B4C') & 0xFF:"),
+    ('        if local != 0:\n            if beaten(WORDS[2]):', '        if local == 0:\n            if beaten(WORDS[2]):'),
+    ("            if (beaten(WORDS[1]) and ask('0D1C', LIMIT_DRAW) & 0xFF) or agree(rec):", "            if (beaten(WORDS[1]) or ask('0D1C', LIMIT_DRAW) & 0xFF) or agree(rec):"),
+    ("            if (beaten(WORDS[1]) and ask('0D1C', LIMIT_DRAW) & 0xFF) or agree(rec):", "            if (beaten(WORDS[1]) and ask('0D1C', LIMIT_DRAW) & 0xFF):"),
+    ('                if agree(rec) and w16(ds, STEP) > 0 and ds[MODE] != 2:', '                if agree(rec) and w16(ds, STEP) > 0 and ds[MODE] != 3:'),
+    ('                if agree(rec) and w16(ds, STEP) > 0 and ds[MODE] != 2:', '                if agree(rec) and ds[MODE] != 2:'),
+    ("                    ask('2ED4', 'rec', ds[ID_TABLES[0] + agree(rec)])", "                    ask('2ED4', 'rec', ds[ID_TABLES[0] + 1 - agree(rec)])"),
+    ('        if w16(ds, STEP) != 0 and not beaten_id():', '        if w16(ds, STEP) == 0 and not beaten_id():'),
+    ('        return beaten(ds[ID_TABLES[1] + agree(rec)])', '        return beaten(ds[ID_TABLES[0] + agree(rec)])'),
+    ('            event(EVENTS[0] if ds[ACTOR] == rec[7] else EVENTS[1])', '            event(EVENTS[1] if ds[ACTOR] == rec[7] else EVENTS[0])'),
+    ('        reset(rec)\n\n    def beaten_id', '        pass\n\n    def beaten_id'),
+    ('        return 1 if s16(r) < 0 or rating > (r & 0xFFFF) else 0', '        return 1 if rating > (r & 0xFFFF) else 0'),
+    ('        return 1 if s16(r) < 0 or rating > (r & 0xFFFF) else 0', '        return 1 if s16(r) < 0 or rating >= (r & 0xFFFF) else 0'),
+    ("        r = ask('0D01', w16(ds, DRAWS + 2 * side_of(rec)))", "        r = ask('0D01', w16(ds, DRAWS + 2 * side_of_actor()))"),
+    ('        return in_box(point) if (product < 0 if sign < 0 else product > 0) else 0', '        return in_box(point) if (product > 0 if sign < 0 else product < 0) else 0'),
+    ('        return 1 if side_of(r) == side_of_actor() else 0', '        return 1 if side_of(r) != side_of_actor() else 0'),
+    ('        return 1 if s8(r[1]) * facing(r) < 0 else 0', '        return 1 if s8(r[1]) * facing(r) > 0 else 0'),
+    ('        return i == 1 or i == 12', '        return i == 1 or i == 11'),
 ]
 
 
@@ -178,7 +173,7 @@ def test_the_record_holds():
 
 def test_a_changed_record_is_found():
     record = json.loads(json.dumps(RECORD))
-    record['cases'][0]['calls'].append([0])
+    record['cases'][0]['balanced'] = not record['cases'][0]['balanced']
     assert check.record_problems(record) != []
     assert check.record_problems({**RECORD, 'cases': RECORD['cases'][:-1]}) == ['the record and the cases differ in number']
 
