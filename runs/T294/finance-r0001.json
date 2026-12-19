@@ -1,0 +1,183 @@
+{
+ "task": "T294",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 06E8:0596, 1B55:53C6 and 1B55:19CD run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "0596: in a week that is not a multiple of 6 the dword at +0xE of the manager's record is cleared",
+   "routine": "0596",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "fin": [
+     [
+      236,
+      0
+     ],
+     [
+      237,
+      0
+     ],
+     [
+      238,
+      0
+     ],
+     [
+      239,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0596: in a week that is a multiple of 6 the dword is (the byte DS:02FE[level of the manager's club] + 17 - the byte +0x36 of the club) x 1000",
+   "routine": "0596",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "fin": [
+     [
+      236,
+      176
+     ],
+     [
+      237,
+      54
+     ],
+     [
+      238,
+      0
+     ],
+     [
+      239,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0596: the level byte is signed (0x80 reads DS:02FE - 128); week 0 is a multiple of 6",
+   "routine": "0596",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "fin": [
+     [
+      236,
+      64
+     ],
+     [
+      237,
+      31
+     ],
+     [
+      238,
+      0
+     ],
+     [
+      239,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0596: the second term is a 16-bit product (a byte +0x36 above 17 wraps: 255 gives (17 - 255) x 1000 mod 65536)",
+   "routine": "0596",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "fin": [
+     [
+      236,
+      168
+     ],
+     [
+      237,
+      121
+     ],
+     [
+      238,
+      0
+     ],
+     [
+      239,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "53C6: bit 8 (the value 0x80) of the byte +0xA of the player's 15-byte record is set (00D5(8, ...)), then bit 4 (the value 0x08) is cleared (00F8(4, ...))",
+   "routine": "53C6",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "00D5",
+     8,
+     24576,
+     133
+    ],
+    [
+     "00F8",
+     4,
+     24576,
+     133
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "19CD: the calendar byte +2 of the club's week, its low nibble equal to the argument: the week is returned",
+   "routine": "19CD",
+   "args": [
+    3
+   ],
+   "value": 5,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "19CD: another nibble: the word at bp + 6 is returned",
+   "routine": "19CD",
+   "args": [
+    3
+   ],
+   "value": 99,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "19CD: the argument is compared as a word (0x103 is not 3)",
+   "routine": "19CD",
+   "args": [
+    259
+   ],
+   "value": 99,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  }
+ ]
+}
