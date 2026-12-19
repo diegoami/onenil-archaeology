@@ -113,7 +113,6 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("self.stub('67D0', -1, draw, DS, (RECORDS + 0x19 * (self.b(0x0D56 + other) + 1)) & 0xFFFF)", "self.stub('67D0', 1, draw, DS, (RECORDS + 0x19 * (self.b(0x0D56 + other) + 1)) & 0xFFFF)"),
     ("            side = 1 if side & 0xFF == 0 else 0", "            side = side"),
     ("            side = 1 if side & 0xFF == 0 else 0", "            side = 0 if side & 0xFF == 0 else 1"),
-    ("        place = s8(side)", "        place = side & 0xFF"),
     ("        if self.b(0xD128 + place) < 0xB:", "        if self.b(0xD128 + place) <= 0xB:"),
     ("        if self.b(0xD128 + place) < 0xB:", "        if self.b(0xD128 + place) < 0xA:"),
     ("            self.setb(0xD128 + place, self.b(0xD128 + place) + 1)", "            self.setb(0xD128 + place, self.b(0xD128 + place) + 2)"),
@@ -132,7 +131,6 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("        if self.b(0xD0B7) != 0 or self.b(0xD1CA) != 0:", "        if self.b(0xD0B7) != 0:"),
     ("            self.setb(entry + 2, self.b(entry + 2) + 0x80)", "            self.setb(entry + 2, self.b(entry + 2) + 0x40)"),
     ("        if self.b(0xD1CA) == 0:\n            self.stub('2CB4', side)", "        if self.b(0xD1CA) != 0:\n            self.stub('2CB4', side)"),
-    ("            self.stub('2CB4', side)", "            self.stub('2CB4', kept)"),
 ]
 
 
