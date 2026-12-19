@@ -20,10 +20,6 @@ def s8(v):
     return ((v + 128) & 0xFF) - 128
 
 
-class Spin(Exception):
-    pass
-
-
 class Machine:
     def __init__(self, regions, table, bank, rets, effects):
         self.mem = {lo + i: v for lo, raw in regions.items() for i, v in enumerate(raw)}
@@ -70,8 +66,6 @@ class Machine:
                     self.frame[effect[1]] = effect[2] & 0xFF
                 else:
                     self.setb(effect[0], effect[1])
-        if len(self.calls) > 4000:
-            raise Spin()
 
     def far(self, a):
         """The far pointer variable at `a`: (segment, offset) as `les di, [a]` pushes them (the segment first)."""
@@ -195,8 +189,5 @@ class Machine:
 
 def rule(args=(), regions=None, table=b'', bank=b'', rets=None, effects=None):
     m = Machine(regions or {}, table, bank, rets or {}, effects or {})
-    try:
-        m.rD5D6(args[0] if args else 0)
-    except Spin:
-        return {'error': 'spin'}
+    m.rD5D6(args[0] if args else 0)
     return {'value': None, 'calls': m.calls, 'regions': {lo: bytes(m.mem[lo + i] for i in range(n)) for lo, n in m.sizes.items()}}
