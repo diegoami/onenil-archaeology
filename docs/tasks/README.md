@@ -368,3 +368,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T322 The cup tail 0AB9:E87A and the week step 1B55:73D5 (F317), and the second suspension path of the league week: run as machine code from the committed listing's bytes with 72D6 stubbed](T322.md) (#692).
 - [T327 The forced sale over the debt limit (1B55:378A): the players it marks for sale, the notice it shows, and whether the shipped save reaches it (F322)](T327.md)
 - [T329 Four leaves of the watched engine run as machine code: a player's notice (0AB9:ABD9), the pause prompt (DB68), two numbers in a window (1998:02DF) and a table sum (0B76) (F324)](T329.md)
+- [T330 The goal routine 0AB9:5083 (F325, A8): the goal list of the side, the scorers' counters and the coin of the score's side, run as machine code from the committed listing's bytes with 5 callees stubbed](T330.md) (#699).
