@@ -78,7 +78,8 @@ class Machine:
         run = True
         if self.stub('1E4E', DS, p) & 0xFF == 0:
             speed = s8(self.stub('1ECC', DS, actor) & 0xFF)
-            if a9 * speed > 0 and abs(a9) - abs(a8) > 10:      # the product of two signed bytes fits 16 bits: the unsigned `mul`'s low word has its sign
+            product = a9 * speed                   # two signed bytes: it fits 16 bits, so the unsigned `mul`'s low word has its sign
+            if product == abs(product) != 0 and abs(a9) - abs(a8) > 10:      # positive
                 reach = self.stub('1E9F', DS, p) & 0xFF
                 if 7 <= reach <= 0xB:
                     run = False
