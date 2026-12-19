@@ -1,0 +1,150 @@
+{
+ "task": "T310",
+ "what": "the bytes written by the routine 1998:0A16 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "0A16: an old cell holding the tile 7 is given back from the second map; the new cell takes the record's tile",
+   "routine": "0A16",
+   "record_changed": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     7
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [
+    [
+     2480,
+     52
+    ],
+    [
+     2481,
+     18
+    ],
+    [
+     2802,
+     7
+    ]
+   ],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0A16: an old cell holding another tile is left",
+   "routine": "0A16",
+   "record_changed": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     7
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [
+    [
+     2802,
+     7
+    ]
+   ],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0A16: the old cell is the no-position word: nothing is given back; the new cell is the no-position word: nothing is placed",
+   "routine": "0A16",
+   "record_changed": [
+    [
+     4,
+     7
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0A16: a record that did not move gives nothing back",
+   "routine": "0A16",
+   "record_changed": [
+    [
+     4,
+     7
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0A16: the distance byte set and the weighted distance above 2: the second kind",
+   "routine": "0A16",
+   "record_changed": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [
+    [
+     2802,
+     9
+    ]
+   ],
+   "map_b_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0A16: the distance byte set and the distance 2: the first kind",
+   "routine": "0A16",
+   "record_changed": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     7
+    ]
+   ],
+   "data_changed": [],
+   "map_a_changed": [
+    [
+     2802,
+     7
+    ]
+   ],
+   "map_b_changed": [],
+   "balanced": true
+  }
+ ]
+}
