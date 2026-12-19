@@ -26,7 +26,7 @@ def _load(name):
 
 ORACLE = _load('best_oracle')
 MODEL = _load('model')
-RECORD = HERE / 'best-r0001.json'
+RECORD = HERE / 'best-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
@@ -160,7 +160,7 @@ def listing_problems(pins=None, cited=None, read=read_listing):
 
 
 CALL_SITES = {
-    '1455': ('call 0x(?:ffff)?1455\\b', [('seg_0AB9_02.asm', '15B3'), ('seg_0AB9_09.asm', '594F')]),
+    '1455': ('call 0x(?:1455|11455|ffff1455)\\b', [('seg_0AB9_02.asm', '15B3'), ('seg_0AB9_09.asm', '594F'), ('seg_0AB9_18.asm', 'B71E'), ('seg_0AB9_18.asm', 'B7F7'), ('seg_0AB9_18.asm', 'BA46')]),
 }
 OPERAND = re.compile(r'^([0-9A-F]{4})  (?:[0-9A-F]{2} )+\s*(.*)$')
 
