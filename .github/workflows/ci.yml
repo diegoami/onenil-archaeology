@@ -247,3 +247,5 @@ jobs:
           python3 runs/T310/check.py --check
           python3 runs/T313/check.py --check
           python3 runs/T316/check.py --check
+          python3 runs/T321/check.py --check
+          python3 runs/T321/reach.py --check
