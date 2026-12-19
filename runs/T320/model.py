@@ -7,7 +7,6 @@
 TABLE, TEAMS = 0xD7D2, 0xD7C2                   # the far pointers in the data segment (the offset word; the segment is the word after it)
 MANAGER_CLUB = 0xDCB9                           # the club of the manager m is the byte `DCB9 + m`
 CLUB_IDS = 0xD7D5                               # the club of the place i is the byte `D7D5 + i`
-FRAME = 32
 ENTRY_CALLS = ('26C9:0000', '24BC:1EEE', '245A:000D', '232A:12C0', '2317:0000', '2316:0000', '1B55:7BDE', '0AB9:ED8F', '0006:1E82')
 
 
@@ -43,10 +42,14 @@ def rule(name, args, st, script):
             club = ds[(CLUB_IDS + i) & 0xFFFF]
             reg['teams'][(record(club) + 0x39) & 0xFFFF] = ds[(0x93F7 + ds[(0xD885 + club) & 0xFFFF]) & 0xFFFF]
         block = table + 0xA8
-        put(reg['table'], block + 0x1D, [1] * 8)                              # `24BC:0222(game + 0xC5, 8, 1)`: a fill
+        n = 0x25
+        src = [reg['table'][(block + k) & 0xFFFF] for k in range(n)]
+        for k in range(n - 8, n):                                            # `24BC:0222(game + 0xC5, 8, 1)`: a fill of the block's last 8 bytes
+            src[k] = 1
         for k in (0x18, 0x19, 0x15, 0x04):
-            reg['table'][(block + k) & 0xFFFF] = 1
-        put(reg['table'], table + 0xCD, [reg['table'][(block + k) & 0xFFFF] for k in range(0x25)])     # `26C9:0A12(game + 0xA8, game + 0xCD, 0x25)`: a move
+            src[k] = 1
+        put(reg['table'], block, src)
+        put(reg['table'], block + n, src)                                    # `26C9:0A12(game + 0xA8, game + 0xCD, 0x25)`: a move of the block
         for stub in ('01EF:25FD', '01EF:3CB1', '01EF:2CD1'):
             calls.append((stub,))
 

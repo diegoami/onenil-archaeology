@@ -198,7 +198,7 @@ CLUBS = [1, 2, 3, 4, 5, 6]
 
 def world(rng, count=None, managers=None):
     """A new game's state before the builder: the clubs of the 176 places, the two tables `3CDA` reads, the managers' clubs, the game record's count and the staff words of the clubs."""
-    ds = {0xD7D5 + i: rng.choice(CLUBS) for i in range(1, 0xB1)}
+    ds = {0xD7D5 + i: (i if rng.random() < 0.5 else rng.choice(CLUBS)) for i in range(1, 0xB1)}      # the clubs of the places: the place's own number, or few clubs
     for c in CLUBS + [0, 0xFF]:
         ds[0xD885 + c] = rng.randrange(0, 0x20)
     for i in range(0, 0x40):
@@ -272,6 +272,9 @@ def boundary_cases():
             if stop < count:
                 clubs[stop] = 0
             cases.append(call('0B57', (), script=sc(clubs), **fixed(count=count)))
+    cases.append(call('ENTRY', (), script=sc((1,)), **fixed(count=1)))                 # no answer to the question: the stub's 0, a new game
+    cases.append(call('0B57', (), **fixed(count=2)))                                    # no club from the browser: the program halts at the first manager
+    cases.append(call('0B57', (), script=sc((1,)), **fixed(count=2)))                   # the second manager has none
     for answer in range(0, 258, 17):
         cases.append(call('ENTRY', (), script=sc((1,), {'1B55:0CF2': [answer]}), **fixed(count=1)))
     return cases
