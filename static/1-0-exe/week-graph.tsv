@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 341, uncited 227
+; game routines (not runtime/library): anchored 103, cited 342, uncited 226
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	cited
@@ -604,7 +604,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:1E4E	6	0AB9:7CD4	match	roots: 0AB9:5267 0AB9:52B6 0AB9:7A02 0AB9:7CD4 ...	0	cited
 0AB9:4F95	6	0AB9:7CD4	match	callers: 0AB9:5267 0AB9:7CD4	0	cited
 0AB9:57E3	6	0AB9:7CD4	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
-0AB9:7A02	6	0AB9:7CD4	match	callers: 0AB9:7C3F 0AB9:7CD4 0AB9:7D53 0AB9:8354	0	uncited
+0AB9:7A02	6	0AB9:7CD4	match	callers: 0AB9:7C3F 0AB9:7CD4 0AB9:7D53 0AB9:8354	0	cited
 0AB9:7C3F	6	0AB9:7D86	match	callers: 0AB9:7D86 0AB9:7DD3 0AB9:7E73 0AB9:7EBE	0	cited
 0AB9:7EF0	6	0AB9:8434	match	callers: 0AB9:8434	0	cited
 0AB9:8256	6	0AB9:8434	match	callers: 0AB9:8434	0	uncited
