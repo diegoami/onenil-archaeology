@@ -1,0 +1,154 @@
+{
+ "task": "T325",
+ "what": "the values, the calls to the stub and the bytes written by the routines 01EF:29CE and 1B55:26BD run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "29CE: the switch byte (table + 0xF3) is 0: nothing",
+   "routine": "29CE",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "29CE: the manager holds no club (DS:DCB9 + i = 0): nothing",
+   "routine": "29CE",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "29CE: the counter is below 0x14: it is incremented, nothing else",
+   "routine": "29CE",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "table": [
+     [
+      51,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "29CE: the counter at 0x14 and the entry week equal to the week: the expectation 26BD(club) goes to the entry byte",
+   "routine": "29CE",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "table": [
+     [
+      47,
+      33
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "29CE: another week than 0x3A: nothing",
+   "routine": "29CE",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "29CE: the week 0x3A, the entry above the club expectation + 5 and the floor above 3: the manager is dismissed (291E(i)) and the club record's class byte becomes (byte >> 1) + 1",
+   "routine": "29CE",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "291E",
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "cls": [
+     [
+      18,
+      114
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "29CE: the week 0x3A, the entry not above the expectation + 5: nothing",
+   "routine": "29CE",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "29CE: the week 0x3A, the entry above, the floor 3 or less: nothing",
+   "routine": "29CE",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "291E",
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "cls": [
+     [
+      18,
+      114
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "26BD: the expectation 0x11 - skill + the table byte at DS:101C + the signed index",
+   "routine": "26BD",
+   "args": [
+    5
+   ],
+   "value": 46,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "26BD: a negative index byte reads the table below DS:101C",
+   "routine": "26BD",
+   "args": [
+    5
+   ],
+   "value": 94,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  }
+ ]
+}
