@@ -1,12 +1,12 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 332, uncited 236
+; game routines (not runtime/library): anchored 103, cited 337, uncited 231
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	cited
 0006:0F7B	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	cited
 0006:10BF	1	0006:1B52	season	callers: 0006:1B52	0	cited
 0006:1197	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	cited
-0006:144B	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	uncited
+0006:144B	1	0006:1B52	season	callers: 0006:14E2 0006:1B52	0	cited
 0006:1A67	1	0006:1B52	season	anchor	0	anchored
 01EF:0EA4	1	0006:1B52	season	callers: 0006:1B52	0	cited
 01EF:1569	1	0006:1B52	transfers	anchor	0	anchored
@@ -38,8 +38,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0006:01D0	2	0006:07A1	career	anchor	0	anchored
 0006:02CA	2	0006:07A1	unknown	unknown	0	cited
 0006:060F	2	0006:07A1	unknown	unknown	0	cited
-0006:0645	2	0006:07A1	unknown	unknown	0	uncited
-0006:0685	2	0006:07A1	unknown	unknown	0	uncited
+0006:0645	2	0006:07A1	unknown	unknown	0	cited
+0006:0685	2	0006:07A1	unknown	unknown	0	cited
 0006:075D	2	0006:07A1	unknown	unknown	0	cited
 0006:0C1E	2	0006:0F7B	season	callers: 0006:0F7B	0	cited
 0006:108F	2	0006:10BF	season	callers: 0006:10BF	0	cited
@@ -47,7 +47,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0006:17DC	2	0006:1A67	season	callers: 0006:1A67	0	cited
 01EF:01B2	2	01EF:4D08	transfers	anchor	1	anchored
 01EF:0D49	2	01EF:0EA4	transfers	anchor	0	anchored
-01EF:0DB2	2	01EF:0EA4	unknown	unknown	0	uncited
+01EF:0DB2	2	01EF:0EA4	unknown	unknown	0	cited
 01EF:0E7D	2	01EF:0EA4	season	callers: 01EF:0EA4	0	cited
 01EF:0F98	2	0006:07A1	unknown	unknown	0	cited
 01EF:13BD	2	01EF:1569	transfers	callers: 01EF:1569	0	cited
@@ -358,7 +358,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 01EF:1207	4	01EF:1324	transfers	callers: 01EF:1324	0	uncited
 01EF:1278	4	01EF:1324	transfers	callers: 01EF:1324	0	uncited
 01EF:1EAA	4	01EF:2142	season	callers: 01EF:2142	0	uncited
-01EF:1FF2	4	01EF:2142	season	callers: 01EF:2142	0	uncited
+01EF:1FF2	4	01EF:2142	season	callers: 01EF:2142	0	cited
 01EF:21F0	4	01EF:22CE	season	callers: 01EF:22CE	0	uncited
 01EF:23B9	4	01EF:38C0	unknown	unknown	0	cited
 01EF:27E1	4	01EF:38C0	unknown	unknown	0	cited
