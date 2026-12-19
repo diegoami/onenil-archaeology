@@ -1,0 +1,577 @@
+{
+ "task": "T297",
+ "what": "the calls to the stubs and the bytes written by the routines 01EF:0EA4, 0E7D and 1B55:6EDF run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "0EA4: a manager without a club: nothing is done",
+   "routine": "0EA4",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "0EA4: the set-up 0E7D with the kind 1 (the club's level in 1 ... 4), then 0DB2; the done byte ends the loop",
+   "routine": "0EA4",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ],
+    [
+     "0DB2",
+     1,
+     1,
+     1,
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0FD7",
+     2,
+     20,
+     [
+      "ss"
+     ],
+     [
+      "ss"
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "0EA4: the kind is 0 for the level 5",
+   "routine": "0EA4",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     0
+    ],
+    [
+     "0DB2",
+     1,
+     1,
+     0,
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0FD7",
+     2,
+     20,
+     [
+      "ss"
+     ],
+     [
+      "ss"
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "0EA4: the key 2 with a listed player of the manager's own club: 0D49(the id at the cursor) and the set-up again",
+   "routine": "0EA4",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ],
+    [
+     "0DB2",
+     1,
+     1,
+     1,
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0D49",
+     5
+    ],
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56968,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0EA4: the key 2 with a player of another club: 0D49 only",
+   "routine": "0EA4",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ],
+    [
+     "0DB2",
+     1,
+     1,
+     1,
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0D49",
+     5
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56968,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0EA4: the key 2 with an empty list: nothing",
+   "routine": "0EA4",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ],
+    [
+     "0DB2",
+     1,
+     1,
+     1,
+     [
+      "ss"
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56968,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0EA4: the keys 7 and 8 flip the kind and run the set-up again",
+   "routine": "0EA4",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ],
+    [
+     "0DB2",
+     1,
+     1,
+     1,
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     0
+    ],
+    [
+     "0DB2",
+     1,
+     1,
+     0,
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56968,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0EA4: any other key goes to the navigator 0FD7(the count, 0x14, ...) which moves the two locals",
+   "routine": "0EA4",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ],
+    [
+     "0DB2",
+     1,
+     1,
+     1,
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0FD7",
+     2,
+     20,
+     [
+      "ss"
+     ],
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0DB2",
+     4,
+     3,
+     1,
+     [
+      "ss"
+     ]
+    ],
+    [
+     "0D49",
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56968,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0E7D: the screen 0085 and 0572(the byte at bp - 6); the word at bp - 2 and the byte at bp - 5 are 1",
+   "routine": "0E7D",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ],
+    [
+     "0572",
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      27,
+      1
+     ],
+     [
+      30,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6EDF: the string is copied (at most 0x50 letters), the screens 2B70 and 4EDA, the club's colour 0EE3(DS:DCB9[the word at bp + 8], 1, 1), the line at row 23",
+   "routine": "6EDF",
+   "args": [
+    [
+     24576,
+     16
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      11120
+     ]
+    ],
+    [
+     "0EE3",
+     9,
+     1,
+     1
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20186
+     ]
+    ],
+    [
+     "041B",
+     15,
+     [
+      "str",
+      [
+       5,
+       65,
+       66,
+       67,
+       68,
+       69
+      ]
+     ],
+     23,
+     1,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "6EDF: a length above 0x50 is cut to 0x50",
+   "routine": "6EDF",
+   "args": [
+    [
+     24576,
+     16
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      11120
+     ]
+    ],
+    [
+     "0EE3",
+     0,
+     1,
+     1
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20186
+     ]
+    ],
+    [
+     "041B",
+     15,
+     [
+      "str",
+      [
+       80,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       65,
+       66
+      ]
+     ],
+     23,
+     1,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  }
+ ]
+}
