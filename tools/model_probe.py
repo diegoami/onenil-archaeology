@@ -28,8 +28,12 @@ cache = {}
 TIMEOUT = int(os.environ.get('MODEL_PROBE_TIMEOUT', '300'))
 
 
+class MutantTimeout(BaseException):          # not an Exception: the checkers' own `except Exception` must not swallow it
+    pass
+
+
 def _timeout(signum, frame):
-    raise TimeoutError('mutant timed out')
+    raise MutantTimeout('mutant timed out')
 
 
 signal.signal(signal.SIGALRM, _timeout)
