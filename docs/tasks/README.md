@@ -358,3 +358,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T313 The match engine's weekly player steps (1998:11EC, 13F9, 14A5): the clamp of a rating, the injury step and the per-player step (F308), run as machine code from the committed listing's bytes with the draw stubbed](T313.md)
 - [T316 The cross-reference of the finance, transfers, career, squad and unknown-area routines the week graph lists as uncited (F311): who covers or reads each of the 39, every address written as SEG:ADDR](T316.md)
 - [T303 The cross-reference of the season and competitions routines named or covered but not written as SEG:ADDR (F298): the findings whose source lists cover the 33 and the task checkers that pin them](T303.md) (#683).
+- [T322 The cup tail 0AB9:E87A and the week step 1B55:73D5 (F317), and the second suspension path of the league week: run as machine code from the committed listing's bytes with 72D6 stubbed](T322.md) (#692).
