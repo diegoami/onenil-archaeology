@@ -342,6 +342,9 @@ def boundary_cases():
             world = scout_state(rng2, 1, 2)
             world['teams'].update({off('teams') + c * 0x3E - 7: level for c in CLUBS + [0]})
             cases.append(call('0572', (kind,), **world))
+    for first, second in ((9, 1), (1, 9), (4, 4)):                       # `0572`: a list of exactly two ids is sorted (the sort runs from a count of 2)
+        cases.append(call('0572', (1,), ds={0xD7D5 + 1: 1, 0xDCB9 + 1: 2}, table={off('table') + 4: 1}, teams={**put_words(squad_at(1), [5, 6]), off('teams') + 1 * 0x3E - 7: 3},
+                          p8={off('p8') + 8 * 5: 0xEE, off('p8') + 8 * 5 + 1: 0x14, off('p8') + 8 * 5 + 7: first, off('p8') + 8 * 6: 0xEE, off('p8') + 8 * 6 + 1: 0x14, off('p8') + 8 * 6 + 7: second}))
     return cases
 
 

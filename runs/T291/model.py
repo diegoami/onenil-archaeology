@@ -31,7 +31,6 @@ def rule(name, args, st, script):
     def sort(lo, hi):
         i, j = lo, hi
         pivot = key(((lo + hi) & 0xFFFF) >> 1)
-        rounds = set()
         while True:
             seen = set()
             while key(i) < pivot and i not in seen:           # a place that comes round again ends a scan (the routine's never does: a wrong reading must not loop)
@@ -47,9 +46,8 @@ def rule(name, args, st, script):
                 put(LIST + 2 * j, a)
                 i = i + 1 & 0xFFFF
                 j = j - 1 & 0xFFFF
-            if i > j or (i, j) in rounds:
+            if i > j:
                 break
-            rounds.add((i, j))
         if range(lo, j):                              # a non-empty range: lo < j (the routine's test; a range of one place is not sorted again)
             sort(lo, j)
         if range(i, hi):
