@@ -3,7 +3,7 @@
 
     python3 runs/T338/check.py --check       the listing (digests of the routine and of the bit routines `232A:00D5` and `00F8`, every instruction of them, the `ret` of the stubbed callees), the machine code
                                              on the named calls and on seeded random states (the data windows, the 15-byte rows, the calls to the routines outside the batch, the stack), the record
-    python3 runs/T338/check.py --record      write record-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T338/check.py --record      write record-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -31,7 +31,7 @@ def _load(name):
 
 ORACLE = _load('oracle')
 MODEL = _load('model')
-RECORD = HERE / 'record-r0001.json'
+RECORD = HERE / 'record-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
@@ -413,8 +413,8 @@ def N(claim, args=(3, 0), regions=None, rows8=ROWS8, rows15=bytes(0x400), clubs=
 
 NAMED = [   # (claim, routine, args, regions, rows8, rows15, clubs, rets, effects)
     N('B271: the screen strings 052F (twice), 95B3(player), 0203(selection + 0xD, 2, 0x23), the menu 0F8B(DS:0C74, flag + 4); key 1 ends it and leaves DS:9A2A 0'),
-    N('B271: key 0xD ends it and turns DS:9A2A over (0 -> 1)', keys=((0xD,),)),
-    N('B271: key 0xD with DS:9A2A set leaves it 0 (the entry clears it first)', regions=W(b={0x9A2A: 1}), keys=((0xD,),)),
+    N('B271: key 0xD ends it and sets DS:9A2A (the byte cleared at the entry, turned over)', keys=((0xD,),)),
+    N('B271: key 0xD with DS:9A2A set before the call still leaves it 1 (the entry clears it first, the toggle sets it)', regions=W(b={0x9A2A: 1}), keys=((0xD,),)),
     N('B271: another key (3) goes round again until the key 1', keys=((3,), (0,), (1,))),
     N('B271: a row byte +6 above 1, DS:0D91 set and DS:037E below 0xC: 4F89(player) false makes the menu\'s flag 1 (0F8B(..., 5))', regions=W(b={0x0D91: 1, 0x037E: 5}), rows8=rows({3 * 8 + 6: 2, **{k * 8: 2 for k in range(0, 0x80)}}), rets={'4F89': [0]}),
     N('B271: 4F89 true leaves the flag 0', regions=W(b={0x0D91: 1, 0x037E: 5}), rows8=rows({3 * 8 + 6: 2, **{k * 8: 2 for k in range(0, 0x80)}}), rets={'4F89': [1]}),

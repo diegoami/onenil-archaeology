@@ -122,9 +122,8 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("self.stub('011D', line, ROWS15_SEG, at & 0xFFFF, mark)", "self.stub('011D', line, ROWS15_SEG, at + 1 & 0xFFFF, mark)"),
     ("            if self.b(0xDE88) in (1, 0xD):\n                break", "            if self.b(0xDE88) in (1, 0xC):\n                break"),
     ("            if self.b(0xDE88) in (1, 0xD):\n                break", "            if self.b(0xDE88) in (0, 0xD):\n                break"),
-    ("        if self.b(0xDE88) == 0xD:\n            self.setb(0x9A2A, 1 if self.b(0x9A2A) == 0 else 0)", "        if self.b(0xDE88) == 1:\n            self.setb(0x9A2A, 1 if self.b(0x9A2A) == 0 else 0)"),
-    ("            self.setb(0x9A2A, 1 if self.b(0x9A2A) == 0 else 0)", "            self.setb(0x9A2A, 1)"),
-    ("            self.setb(0x9A2A, 1 if self.b(0x9A2A) == 0 else 0)", "            self.setb(0x9A2A, 0 if self.b(0x9A2A) == 0 else 1)"),
+    ("        if self.b(0xDE88) == 0xD:\n            self.setb(0x9A2A, 1)", "        if self.b(0xDE88) == 1:\n            self.setb(0x9A2A, 1)"),
+    ("            self.setb(0x9A2A, 1)", "            self.setb(0x9A2A, 0)"),
 ]
 
 

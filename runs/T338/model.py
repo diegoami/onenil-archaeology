@@ -81,7 +81,7 @@ class Machine:
             if self.b(0xDE88) in (1, 0xD):
                 break
         if self.b(0xDE88) == 0xD:
-            self.setb(0x9A2A, 1 if self.b(0x9A2A) == 0 else 0)
+            self.setb(0x9A2A, 1)                                  # the routine's toggle of the byte it cleared at its entry (no callee writes it here)
 
 
 def rule(args, regions, rows8, rows15, clubs, rets, effects):
