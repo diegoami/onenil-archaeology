@@ -202,6 +202,7 @@ def screen_ds(rng):
     """The 176 places' clubs, the list's stale bytes."""
     ds = {0xD7D5 + i: rng.choice([0, 1, 2, 3, 4, 5, 6, 7, 0xFF]) for i in range(1, 0xB1)}
     ds.update({LIST_AT + i: rng.randrange(256) for i in range(0, 0x50)})
+    ds[0], ds[1] = rng.randrange(1, 256), rng.randrange(1, 256)          # the first bytes of the segment: a wrong index into it shows
     return ds
 
 
