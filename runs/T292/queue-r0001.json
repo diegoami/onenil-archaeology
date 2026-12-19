@@ -1,0 +1,609 @@
+{
+ "task": "T292",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:0F94, 0F42, 0E45, 0D7E, 4F95, 0207, 02D7 and 03BB run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "0F42: the weight of the code is added to the word of the side and the player",
+   "routine": "0F42",
+   "args": [
+    32,
+    0,
+    2,
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0D7E: an empty queue is not a duplicate (1)",
+   "routine": "0D7E",
+   "args": [
+    32,
+    3,
+    2,
+    1
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0D7E: the last record equal to the event: 0",
+   "routine": "0D7E",
+   "args": [
+    32,
+    3,
+    2,
+    1
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0D7E: the last record with another code: 1",
+   "routine": "0D7E",
+   "args": [
+    33,
+    3,
+    2,
+    1
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0E45: the first event: the count, the record, the end mark",
+   "routine": "0E45",
+   "args": [
+    1,
+    2,
+    3,
+    32
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     896,
+     1
+    ],
+    [
+     42288,
+     32
+    ],
+    [
+     42293,
+     1
+    ],
+    [
+     42294,
+     255
+    ],
+    [
+     53698,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "0E45: a duplicate is refused (0)",
+   "routine": "0E45",
+   "args": [
+    1,
+    2,
+    3,
+    32
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     896,
+     6
+    ],
+    [
+     42318,
+     32
+    ],
+    [
+     42323,
+     1
+    ],
+    [
+     42324,
+     255
+    ],
+    [
+     53698,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "0E45: the count wraps past 0x6A4",
+   "routine": "0E45",
+   "args": [
+    1,
+    0,
+    0,
+    32
+   ],
+   "value": 1,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     896,
+     1
+    ],
+    [
+     897,
+     0
+    ],
+    [
+     42288,
+     32
+    ],
+    [
+     42293,
+     1
+    ],
+    [
+     42294,
+     255
+    ],
+    [
+     53698,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "0F94: the weight, the record and the three calls of 09BD",
+   "routine": "0F94",
+   "args": [
+    1,
+    2,
+    3,
+    32
+   ],
+   "value": null,
+   "calls": [
+    [
+     "09BD",
+     42,
+     4,
+     1
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     896,
+     1
+    ],
+    [
+     42288,
+     32
+    ],
+    [
+     42293,
+     1
+    ],
+    [
+     42294,
+     255
+    ],
+    [
+     53405,
+     80
+    ],
+    [
+     53698,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "0F94: a duplicate: only the weight",
+   "routine": "0F94",
+   "args": [
+    1,
+    2,
+    3,
+    32
+   ],
+   "value": null,
+   "calls": [
+    [
+     "09BD",
+     42,
+     4,
+     6
+    ],
+    [
+     "09BD",
+     42,
+     3,
+     5
+    ],
+    [
+     "09BD",
+     42,
+     2,
+     4
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     896,
+     6
+    ],
+    [
+     42318,
+     32
+    ],
+    [
+     42323,
+     1
+    ],
+    [
+     42324,
+     255
+    ],
+    [
+     53405,
+     80
+    ],
+    [
+     53698,
+     1
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "4F95: a goalkeeper actor: his aim, a new actor of the side, the draws",
+   "routine": "4F95",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     10
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     25
+    ],
+    [
+     "0D3F"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     52596,
+     249
+    ],
+    [
+     52597,
+     17
+    ],
+    [
+     53407,
+     5
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "4F95: D074 set: the aim is the position",
+   "routine": "4F95",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4F95: the draw of one: the long aim",
+   "routine": "4F95",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     25
+    ],
+    [
+     "0D3F"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     52546,
+     7
+    ],
+    [
+     52547,
+     16
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "4F95: the draw of zero: the short aim",
+   "routine": "4F95",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     5
+    ],
+    [
+     "0D3F"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [
+    [
+     52546,
+     3
+    ],
+    [
+     52547,
+     36
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "0207: the mode 0",
+   "routine": "0207",
+   "args": [
+    3
+   ],
+   "value": 156,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0207: the mode 1",
+   "routine": "0207",
+   "args": [
+    3
+   ],
+   "value": 68,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0207: the mode 2",
+   "routine": "0207",
+   "args": [
+    3
+   ],
+   "value": 16,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0207: the mode 3",
+   "routine": "0207",
+   "args": [
+    3
+   ],
+   "value": 72,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "0207: the mode 4",
+   "routine": "0207",
+   "args": [
+    13
+   ],
+   "value": 48,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "02D7: a goalkeeper (scene index 1): the high byte of the side and 1",
+   "routine": "02D7",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [
+    [
+     4,
+     1
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "02D7: another scene index: the high byte and the value of 0207",
+   "routine": "02D7",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [
+    [
+     4,
+     72
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "03BB: the 22 records, then 033E",
+   "routine": "03BB",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [
+    [
+     52492,
+     72
+    ],
+    [
+     52517,
+     72
+    ],
+    [
+     52542,
+     72
+    ],
+    [
+     52567,
+     72
+    ],
+    [
+     52592,
+     72
+    ],
+    [
+     52617,
+     72
+    ],
+    [
+     52642,
+     72
+    ],
+    [
+     52667,
+     72
+    ],
+    [
+     52692,
+     72
+    ],
+    [
+     52717,
+     72
+    ],
+    [
+     52742,
+     72
+    ],
+    [
+     52767,
+     72
+    ],
+    [
+     52792,
+     72
+    ],
+    [
+     52817,
+     72
+    ],
+    [
+     52842,
+     72
+    ],
+    [
+     52867,
+     72
+    ],
+    [
+     52892,
+     72
+    ],
+    [
+     52917,
+     72
+    ],
+    [
+     52942,
+     72
+    ],
+    [
+     52967,
+     72
+    ],
+    [
+     52992,
+     72
+    ],
+    [
+     53017,
+     72
+    ],
+    [
+     53042,
+     156
+    ],
+    [
+     53043,
+     5
+    ],
+    [
+     53049,
+     156
+    ],
+    [
+     53050,
+     5
+    ],
+    [
+     53056,
+     156
+    ],
+    [
+     53057,
+     5
+    ]
+   ],
+   "balanced": true
+  }
+ ]
+}

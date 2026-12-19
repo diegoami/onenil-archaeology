@@ -1,5 +1,5 @@
 ; the week's call graph (tools/static/weekgraph.py; method in its docstring): every routine reachable from the weekly loop 0006:1B52
-; game routines (not runtime/library): anchored 103, cited 299, uncited 269
+; game routines (not runtime/library): anchored 103, cited 326, uncited 242
 routine	depth	first_caller	area	basis	draw_sites	status
 0006:1B52	0	-	season	anchor	0	anchored
 0006:07A1	1	0006:1B52	unknown	unknown	0	cited
@@ -33,7 +33,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 232A:0783	1	0006:1B52	library	segment	0	anchored
 232A:0F8B	1	0006:1B52	library	segment	0	anchored
 26C9:1986	1	0006:1B52	runtime	segment	0	anchored
-0006:0112	2	0006:07A1	unknown	unknown	0	uncited
+0006:0112	2	0006:07A1	unknown	unknown	0	cited
 0006:0149	2	0006:07A1	career	anchor	0	anchored
 0006:01D0	2	0006:07A1	career	anchor	0	anchored
 0006:02CA	2	0006:07A1	unknown	unknown	0	cited
@@ -81,7 +81,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:3A1D	2	01EF:4D08	transfers	anchor	0	anchored
 0AB9:10B9	2	0AB9:966F	unknown	unknown	0	cited
 0AB9:95D1	2	0AB9:CBF0	match	callers: 0AB9:CBF0	0	uncited
-0AB9:9702	2	0006:07A1	unknown	unknown	0	uncited
+0AB9:9702	2	0006:07A1	unknown	unknown	0	cited
 0AB9:A0A4	2	0AB9:CBF0	squad	anchor	0	anchored
 0AB9:ABD9	2	0AB9:CBF0	tactics	anchor	0	anchored
 0AB9:AC52	2	0AB9:CBF0	match	callers: 0AB9:C4CD 0AB9:CBF0	0	uncited
@@ -168,8 +168,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 01EF:232F	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
 01EF:24E4	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
 01EF:25BC	3	01EF:25FD	season	callers: 01EF:25FD	0	uncited
-01EF:28E1	3	01EF:2FF3	unknown	unknown	0	uncited
-01EF:291E	3	01EF:29CE	unknown	unknown	0	uncited
+01EF:28E1	3	01EF:2FF3	unknown	unknown	0	cited
+01EF:291E	3	01EF:29CE	unknown	unknown	0	cited
 01EF:2AB4	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
 01EF:2B18	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
 01EF:2D98	3	01EF:2FF3	staff	callers: 01EF:2FF3 01EF:311D	0	cited
@@ -224,13 +224,13 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:95B3	3	01EF:0DB2	unknown	unknown	0	cited
 0AB9:9840	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	uncited
 0AB9:9CAC	3	0AB9:EAB6	match	callers: 0AB9:E1F2 0AB9:EAB6	0	cited
-0AB9:9FD0	3	0AB9:9702	unknown	unknown	0	uncited
+0AB9:9FD0	3	0AB9:9702	unknown	unknown	0	cited
 0AB9:AEB8	3	0AB9:C866	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:B0F5	3	0AB9:B271	match	callers: 0AB9:B271	0	cited
 0AB9:BBE2	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
 0AB9:BD5B	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
 0AB9:BEA4	3	0AB9:C0A3	transfers	anchor	0	anchored
-0AB9:C056	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	uncited
+0AB9:C056	3	0AB9:C0A3	squad	callers: 0AB9:C0A3	0	cited
 0AB9:C4B3	3	0AB9:C4CD	match	callers: 0AB9:C4CD	0	uncited
 0AB9:E1F2	3	0AB9:EAB6	match	anchor	0	anchored
 0AB9:E479	3	0AB9:EAB6	match	callers: 0AB9:EAB6	0	cited
@@ -264,7 +264,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:26BD	3	01EF:29CE	unknown	unknown	0	cited
 1B55:2700	3	1B55:2EFA	unknown	unknown	0	cited
 1B55:2A7C	3	01EF:2CD1	season	callers: 01EF:2CD1	0	cited
-1B55:2ACF	3	1B55:2DB9	finance	callers: 1B55:2DB9	0	uncited
+1B55:2ACF	3	1B55:2DB9	finance	callers: 1B55:2DB9	0	cited
 1B55:2B43	3	1B55:2DB9	finance	anchor	0	anchored
 1B55:311E	3	1B55:3323	unknown	unknown	0	cited
 1B55:321F	3	1B55:3323	unknown	unknown	0	cited
@@ -272,7 +272,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:357B	3	1B55:2EFA	unknown	unknown	0	cited
 1B55:35F5	3	1B55:364E	unknown	unknown	0	cited
 1B55:3673	3	1B55:36B5	finance	callers: 1B55:2B43 1B55:2DB9 1B55:36B5 1B55:3875	0	uncited
-1B55:3714	3	1B55:378A	finance	callers: 1B55:378A	0	uncited
+1B55:3714	3	1B55:378A	finance	callers: 1B55:378A	0	cited
 1B55:3875	3	0AB9:A0A4	finance	anchor	0	anchored
 1B55:3B02	3	0006:02CA	unknown	unknown	0	cited
 1B55:3B99	3	06E8:1384	unknown	unknown	0	cited
@@ -412,8 +412,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:ADD0	4	0AB9:AEB8	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 0AB9:B570	4	0AB9:E1F2	match	callers: 0AB9:E1F2	0	cited
 0AB9:BAF6	4	0AB9:BEA4	transfers	anchor	0	anchored
-0AB9:BB79	4	0AB9:BBE2	squad	callers: 0AB9:BBE2	0	uncited
-0AB9:BBA8	4	0AB9:BBE2	squad	callers: 0AB9:BBE2	0	uncited
+0AB9:BB79	4	0AB9:BBE2	squad	callers: 0AB9:BBE2	0	cited
+0AB9:BBA8	4	0AB9:BBE2	squad	callers: 0AB9:BBE2	0	cited
 0AB9:D5D6	4	0AB9:E1F2	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 0AB9:D904	4	0AB9:E8F3	match	callers: 0AB9:E008 0AB9:E8F3	0	uncited
 0AB9:D983	4	0AB9:E8F3	match	callers: 0AB9:DD02 0AB9:E8F3	6	cited
@@ -453,7 +453,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:53C6	4	1B55:53FB	unknown	unknown	0	uncited
 1B55:5634	4	1998:0B9E	unknown	unknown	0	cited
 1B55:56E7	4	1B55:6284	season	callers: 1B55:6284	0	cited
-1B55:59C1	4	1B55:5A60	squad	callers: 1B55:5A60	0	uncited
+1B55:59C1	4	1B55:5A60	squad	callers: 1B55:5A60	0	cited
 1B55:5C6E	4	06E8:2DC6	unknown	unknown	0	cited
 1B55:5D5D	4	1B55:5DC7	transfers	callers: 1B55:5DC7	0	cited
 1B55:6170	4	06E8:2DC6	finance	anchor	0	anchored
@@ -500,19 +500,19 @@ routine	depth	first_caller	area	basis	draw_sites	status
 06E8:2FB1	5	06E8:3082	unknown	unknown	0	cited
 06E8:30CB	5	06E8:3123	squad	callers: 06E8:3123	0	cited
 0AB9:0000	5	0AB9:8663	match	anchor	0	anchored
-0AB9:02D7	5	0AB9:03BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:02D7	5	0AB9:03BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:033E	5	0AB9:03BB	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:0577	5	0AB9:E008	match	anchor	0	anchored
 0AB9:09BD	5	0AB9:0F94	match	anchor	0	anchored
 0AB9:0B53	5	0AB9:E008	match	callers: 0AB9:78B7 0AB9:E008	0	cited
-0AB9:0E45	5	0AB9:0F94	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
+0AB9:0E45	5	0AB9:0F94	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	cited
 0AB9:0F42	5	0AB9:0F94	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
 0AB9:13B8	5	0AB9:1539	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:1455	5	0AB9:1539	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:1CBB	5	0AB9:8599	match	anchor	0	anchored
 0AB9:1E9F	5	0AB9:8599	match	roots: 0AB9:4665 0AB9:5083 0AB9:52B6 0AB9:537C ...	0	uncited
 0AB9:1ECC	5	0AB9:21D7	match	roots: 0AB9:4F95 0AB9:537C 0AB9:53D7 0AB9:59B7 ...	0	cited
-0AB9:577F	5	0AB9:1539	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:577F	5	0AB9:1539	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:7CD4	5	0AB9:E008	match	callers: 0AB9:E008	0	uncited
 0AB9:7D53	5	0AB9:E008	match	callers: 0AB9:E008	0	uncited
 0AB9:7D86	5	0AB9:E008	match	callers: 0AB9:E008	0	cited
@@ -529,7 +529,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:D1DD	5	0AB9:D5D6	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:D29E	5	0AB9:D5D6	match	anchor	0	anchored
 0AB9:E4CA	5	0AB9:E532	match	callers: 0AB9:E532	0	uncited
-1998:0058	5	1998:00BA	match	callers: 1998:00AB 1998:00BA	0	uncited
+1998:0058	5	1998:00BA	match	callers: 1998:00AB 1998:00BA	0	cited
 1998:0085	5	1998:00BA	match	callers: 1998:00BA	0	cited
 1998:0096	5	1998:00BA	match	callers: 1998:00AB 1998:00BA	0	uncited
 1998:00AB	5	1998:00CD	match	callers: 0AB9:78B7 1998:00CD	0	uncited
@@ -542,7 +542,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1998:0987	5	0AB9:86E9	match	callers: 0AB9:86E9	0	cited
 1998:09E9	5	0AB9:86E9	match	callers: 0AB9:86E9	0	cited
 1998:0C23	5	0AB9:A23C	match	callers: 0AB9:A23C 0AB9:A34D 0AB9:A3D6 0AB9:A464 ...	0	cited
-1998:0F06	5	1998:1126	match	callers: 1998:1126	0	uncited
+1998:0F06	5	1998:1126	match	callers: 1998:1126	0	cited
 1998:10CA	5	1998:1126	match	callers: 1998:1126	0	uncited
 1998:1394	5	0AB9:97E6	match	roots: 0AB9:7A02 0AB9:97E6 0AB9:DBC6	0	cited
 1B55:0258	5	1B55:02A9	save-load	callers: 1B55:02A9	0	uncited
@@ -564,7 +564,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:500B	5	0AB9:9B42	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 1B55:54A6	5	06E8:3123	unknown	unknown	0	cited
 1B55:5516	5	1B55:56E7	season	callers: 1B55:56E7	0	cited
-1B55:5975	5	1B55:59C1	squad	callers: 1B55:59C1	0	uncited
+1B55:5975	5	1B55:59C1	squad	callers: 1B55:59C1	0	cited
 1B55:5B7E	5	1B55:6170	finance	callers: 1B55:6170	0	uncited
 1B55:68EB	5	01EF:368A	unknown	unknown	0	cited
 1B55:6EDF	5	1B55:6F7F	competitions	callers: 1B55:6F7F	0	uncited
@@ -602,7 +602,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:1CD6	6	0AB9:7D86	match	roots: 0AB9:4665 0AB9:4F95 0AB9:5083 0AB9:5267 ...	0	cited
 0AB9:1E14	6	0AB9:7E73	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
 0AB9:1E4E	6	0AB9:7CD4	match	roots: 0AB9:5267 0AB9:52B6 0AB9:7A02 0AB9:7CD4 ...	0	cited
-0AB9:4F95	6	0AB9:7CD4	match	callers: 0AB9:5267 0AB9:7CD4	0	uncited
+0AB9:4F95	6	0AB9:7CD4	match	callers: 0AB9:5267 0AB9:7CD4	0	cited
 0AB9:57E3	6	0AB9:7CD4	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 0AB9:7A02	6	0AB9:7CD4	match	callers: 0AB9:7C3F 0AB9:7CD4 0AB9:7D53 0AB9:8354	0	uncited
 0AB9:7C3F	6	0AB9:7D86	match	callers: 0AB9:7D86 0AB9:7DD3 0AB9:7E73 0AB9:7EBE	0	cited
@@ -616,8 +616,8 @@ routine	depth	first_caller	area	basis	draw_sites	status
 1B55:19CD	6	1B55:1A1C	unknown	unknown	0	uncited
 1B55:20B1	6	1B55:210F	squad	anchor	0	anchored
 1B55:67E6	6	1B55:68EB	unknown	unknown	0	cited
-1B55:680B	6	1B55:68EB	unknown	unknown	0	uncited
-1B55:6835	6	1B55:68EB	unknown	unknown	0	uncited
+1B55:680B	6	1B55:68EB	unknown	unknown	0	cited
+1B55:6835	6	1B55:68EB	unknown	unknown	0	cited
 24BC:0534	6	24BC:00E4	library	segment	0	anchored
 24BC:0784	6	24BC:10A4	library	segment	0	anchored
 24BC:082F	6	24BC:14EE	library	segment	0	anchored
@@ -633,7 +633,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 26C9:0C81	6	0AB9:0577	runtime	segment	0	anchored
 26C9:0CFB	6	24BC:14EE	runtime	segment	0	anchored
 0AB9:00D6	7	0AB9:8354	match	callers: 0AB9:7B7B 0AB9:8354 0AB9:DD02	0	cited
-0AB9:19A0	7	0AB9:57E3	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:19A0	7	0AB9:57E3	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:1D3A	7	0AB9:4F95	match	roots: 0AB9:4F95 0AB9:537C 0AB9:53D7 0AB9:59B7 ...	0	uncited
 0AB9:1F5E	7	0AB9:4F95	match	roots: 0AB9:4F95 0AB9:7A02 0AB9:DBC6	0	cited
 0AB9:1FB6	7	0AB9:7A02	match	roots: 0AB9:7A02 0AB9:DBC6	0	cited
@@ -668,7 +668,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:4665	8	0AB9:46D4	match	callers: 0AB9:46D4	0	uncited
 0AB9:47F1	8	0AB9:4DFF	match	roots: 0AB9:7A02 0AB9:DBC6	0	cited
 0AB9:4BE5	8	0AB9:4DFF	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
-0AB9:4EAA	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4EAA	8	0AB9:72BB	match	roots: 0AB9:7A02 0AB9:DBC6	0	cited
 0AB9:5083	8	0AB9:DD02	match	anchor	1	anchored
 0AB9:52B6	8	0AB9:DD02	match	callers: 0AB9:53D7 0AB9:DD02	0	cited
 0AB9:54E2	8	0AB9:7423	match	callers: 0AB9:55EF 0AB9:7423	0	uncited
@@ -704,10 +704,10 @@ routine	depth	first_caller	area	basis	draw_sites	status
 24BC:0402	8	0AB9:770E	library	segment	0	anchored
 24BC:1BE8	8	24BC:1C96	library	segment	0	anchored
 0AB9:0020	9	0AB9:0060	match	callers: 0AB9:0060	0	uncited
-0AB9:1A18	9	0AB9:59B7	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
+0AB9:1A18	9	0AB9:59B7	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
 0AB9:1A4C	9	0AB9:DBC6	match	roots: 0AB9:7A02 0AB9:DBC6	0	cited
 0AB9:1BD6	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
-0AB9:1D89	9	0AB9:1DE2	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
+0AB9:1D89	9	0AB9:1DE2	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	cited
 0AB9:1DB7	9	0AB9:4665	match	roots: 0AB9:4665 0AB9:5083 0AB9:537C 0AB9:53D7 ...	0	uncited
 0AB9:1E28	9	0AB9:47F1	match	roots: 0AB9:53D7 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:1F0C	9	0AB9:6E28	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
@@ -727,7 +727,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:3B5A	9	0AB9:47F1	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:3D66	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:406A	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	cited
-0AB9:4267	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
+0AB9:4267	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	cited
 0AB9:43D2	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:4416	9	0AB9:448C	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:474B	9	0AB9:47F1	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
@@ -735,7 +735,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:4B4C	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:4B6B	9	0AB9:4BE5	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
 0AB9:4E5C	9	0AB9:4EAA	match	roots: 0AB9:7A02 0AB9:DBC6	0	uncited
-0AB9:5267	9	0AB9:52B6	match	callers: 0AB9:52B6	0	uncited
+0AB9:5267	9	0AB9:52B6	match	callers: 0AB9:52B6	0	cited
 0AB9:537C	9	0AB9:54E2	match	callers: 0AB9:54E2	0	uncited
 0AB9:53D7	9	0AB9:54E2	match	callers: 0AB9:54E2	0	cited
 0AB9:5902	9	0AB9:5A06	match	roots: 0AB9:537C 0AB9:53D7 0AB9:5A06 0AB9:7423 ...	0	uncited
@@ -753,7 +753,7 @@ routine	depth	first_caller	area	basis	draw_sites	status
 0AB9:A4F2	9	0AB9:52B6	match	callers: 0AB9:52B6	0	cited
 0AB9:A837	9	0AB9:A94B	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	uncited
 0AB9:A8A0	9	0AB9:A94B	match	roots: 0AB9:537C 0AB9:53D7 0AB9:59B7 0AB9:5A06 ...	0	cited
-1998:015A	9	1998:01E0	match	roots: 0AB9:52B6 0AB9:537C 0AB9:53D7 0AB9:7423 ...	0	uncited
+1998:015A	9	1998:01E0	match	roots: 0AB9:52B6 0AB9:537C 0AB9:53D7 0AB9:7423 ...	0	cited
 232A:0240	9	1998:01E0	library	segment	0	anchored
 0AB9:1A38	10	0AB9:5B52	match	roots: 0AB9:537C 0AB9:53D7 0AB9:7423 0AB9:7A02 ...	0	cited
 0AB9:1E71	10	0AB9:3846	match	roots: 0AB9:7A02 0AB9:DBC6	0	cited
