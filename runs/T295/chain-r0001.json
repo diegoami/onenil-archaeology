@@ -1,0 +1,214 @@
+{
+ "task": "T295",
+ "what": "the values, the calls to the stubs and the bytes written by the routines 0AB9:4AB1, 40C3 and 4267 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "4AB1: the two bytes of the word move by the draws, the record is reset, the aim is passed on",
+   "routine": "4AB1",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "2625",
+     "rec",
+     6,
+     1547
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "40C3: a goalkeeper actor: nothing",
+   "routine": "40C3",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "40C3: the kick flag clear and the beaten gamble: the reset and the id 0xE",
+   "routine": "40C3",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "3B21",
+     [
+      "ds",
+      52538
+     ]
+    ],
+    [
+     "0134",
+     5,
+     100
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     6
+    ],
+    [
+     "0F94",
+     14,
+     0,
+     0,
+     1
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "40C3: the kick flag set and the point behind in the box: 3070",
+   "routine": "40C3",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "3B21",
+     [
+      "ds",
+      52538
+     ]
+    ],
+    [
+     "3070",
+     "rec"
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "40C3: otherwise the aim and the two ids",
+   "routine": "40C3",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "3B21",
+     [
+      "ds",
+      52538
+     ]
+    ],
+    [
+     "0134",
+     5,
+     100
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1AE2",
+     "rec",
+     6
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "0D01",
+     4
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "2625",
+     "rec",
+     6,
+     63993
+    ],
+    [
+     "0F94",
+     14,
+     0,
+     0,
+     1
+    ],
+    [
+     "0F94",
+     33,
+     0,
+     0,
+     1
+    ]
+   ],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4267: D0B8 clear: 0",
+   "routine": "4267",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4267: the first branch: a chosen mate: 6DC0 and 1",
+   "routine": "4267",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4267: the kick flag 0: the code of 1E28, then the three tests, 3B21 and the id or the score",
+   "routine": "4267",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4267: the kick flag 1: the code of 1E28, then the three tests, 3B21 and the id or the score",
+   "routine": "4267",
+   "args": [],
+   "value": 0,
+   "calls": [],
+   "record_changed": [],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}
