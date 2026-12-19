@@ -2,7 +2,7 @@
 """T327: the forced sale `1B55:378A(m)` and its worker `1B55:3714`: the listing they are run from, the rule the finding states (`model.py`) and the routines' own machine code run by Unicorn (`sale_oracle.py`) with the screen layer stubbed.
 
     python3 runs/T327/check.py --check       the listing (digests of the routines, every instruction of 378A and 3714, the caller's loop), the rule against the machine code on the named cases and on seeded random states, the records
-    python3 runs/T327/check.py --record      write forced-sale-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T327/check.py --record      write forced-sale-r0002.json (append-only: refuses to overwrite)
 
 `runs/T327/reach.py` holds the run of the original (the shipped save's first weeks); its record `reach-r0001.json` is validated here, and repeated byte for byte when the originals are under `.cache`.
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code), as rule 14 allows (the loader is T256's).
@@ -32,7 +32,7 @@ def _load(name):
 
 ORACLE = _load('sale_oracle')
 MODEL = _load('model')
-RECORD = HERE / 'forced-sale-r0001.json'
+RECORD = HERE / 'forced-sale-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
@@ -202,7 +202,7 @@ def listing_problems(pins=None, cited=None, read=read_listing):
 
 
 FUZZ = [(1, 150), (2, 150), (3, 150)]          # (seed, cases) of the random states
-PIDS = 40                                       # the ids used: few, so that the two lists collide
+IDS = list(range(1, 25)) + [255, 256, 257, 512, 1000, 3100]    # the ids used: few, so that the two lists collide, and some above 255 (the word's high byte)
 SCREENS = {'dd58': (0x0100, 0x7000), 'dd5c': (0x0200, 0x7400)}
 
 
@@ -222,7 +222,7 @@ def random_state(rng):
     club = rng.randrange(1, 177)
     record = bytearray(rng.randrange(256) for _ in range(62))
     game = bytearray(rng.randrange(256) for _ in range(0x40 + 0x28 * 3))
-    ids = list(range(1, PIDS + 1))
+    ids = IDS
     for lst, off in ((record, 0), (game, 0x28 * m + MODEL.SECOND_LIST)):
         for i in range(20):
             pid = rng.choice([0, 0] + ids) if rng.random() < 0.8 else 0
