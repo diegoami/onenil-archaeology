@@ -93,3 +93,14 @@ fold or close. Status lives in GitHub labels and issues, not in documents.
 | the session that did T268 | 2 | T275 (F270), T278 (F273), T281, ... (its pending T272 / F267 fits) |
 
 A session skips a number rather than shares one, and never takes another class's number even when it looks free. Issue and PR numbers are GitHub's own counter: take what it gives. Nothing already merged or open is renumbered. A new parallel session is given the next free residue by the main session (with `mod 4` or more when there are four sessions or more: the table is then rewritten from a number past every taken one, in a docs-only PR, and every running session is told). The numbers before T273 were taken first come, first served.
+
+[designed: owner, 2026-12-19, the playable-season fast track (onenil `docs/playable-season.md`, milestone diegoami/onenil#303): a fourth session for the new-game oracle record] **From T320 on, numbers are dealt by `T mod 4`** (finding still `F = T - 5`). Every number up to T319 stays with whoever took it under the `mod 3` table above (T290, T303, T306 and T319 included); the `mod 3` numbers announced but not opened (T293, T296, T299, T309 and the like) are released and not used.
+
+| Session | `T mod 4` | From T320 on | Fast-track items (onenil `docs/playable-season.md`, A1-A11) |
+| --- | --- | --- | --- |
+| the session that did T273 / T279 | 0 | T320 (F315), T324 (F319), T328, ... | Gate N's static reading: A9 `1B55:0BA1`, A10 `0006:07A1(0)` |
+| the session that did T267 | 1 | T321 (F316), T325 (F320), T329, ... | Gate B: A2 `01EF:3A66`, A1 `01EF:29CE` with `1B55:26BD` |
+| the session that did T268 | 2 | T322 (F317), T326 (F321), T330, ... | A4-A7 (`0AB9:E87A`; `1B55:1735`, `1ADA`, `6B5A`; `06E8:117C`; `1B55:378A`; the callers of `1B55:36EA`), then A8 from onenil T205's list (diegoami/onenil#343) |
+| the session started on 2026-12-19 for the new-game record | 3 | T323 (F318), T327 (F322), T331, ... | A11: the original's new games, week 0 and weeks 1-4 (runs the original under the capture lock, rule 18) |
+
+The main session still takes no task number: it assigns, integrates and merges (each PR after the owner approves it in the main session), and posts each merged finding on diegoami/onenil#303.
