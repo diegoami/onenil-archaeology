@@ -89,7 +89,7 @@ class Machine:
                 for k in (1, 2):
                     other = 1 if k == 1 else 0
                     for j in range(1, self.b(0xD085 + k) + 1):
-                        if self.f(-0x26) != 0 or self.f(11 * k + j - 0x26) != self.w(0xD0B2) or self.f(-3 + k) >= 0xF:
+                        if self.f(-0x26) or self.f(11 * k + j - 0x26) != self.w(0xD0B2) or self.f(-3 + k) >= 0xF:
                             continue
                         club = self.w(CLUBS + 2 * other)
                         while True:

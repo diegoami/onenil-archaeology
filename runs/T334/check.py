@@ -533,7 +533,9 @@ def boundary_cases():
                 cases.append(B(regions=W(w={0xD0C4: counters, 0xD0B2: minute}), rets={'076D': [20] * 5 + [4, 9], '4F89': [0], '5C6E': [0]}, effects=goals(target, target)))
     for count in (0xD, 0xE, 0xF, 0x10):
         for side in (0, 1):
-            cases.append(B(regions=W(w={0xD0C4: count << (8 if side == 0 else 0)}), rets={'076D': [20] * 8, '4F89': [0], '5C6E': [0]}, effects=goals(16, 16)))
+            for minute in (19, 20):
+                cases.append(B(regions=W(w={0xD0C4: count << (8 if side == 0 else 0), 0xD0B2: minute}), rets={'076D': [20] * 8, '4F89': [0], '5C6E': [0]},
+                               effects=goals(16, 0) if side == 0 else goals(0, 16)))
     for d0ae in (0, 1, 4, 5, 6, 10, 0x5B):
         for row in (0, 1, 2, 0x80, 0xFF):
             cases.append(B(regions=W(w={0xD0AE: d0ae}), rows15=bytes([0, 0, 0, 0, 0, 0, 0, 0, row] * 120), rets={'1CA1': [0, 1] * 12}))
