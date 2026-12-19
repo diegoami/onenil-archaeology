@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """T327: does the shipped `SAVE1.1-0` reach the forced sale `1B55:378A` in its first weeks? A run of the week oracle (T160, F160) with Watch match off through the original's menu (T167),
-with code hooks on the debt test `1B55:36B5` (its return site in the week advance, `01EF:4E4B`) and on the forced sale's entry. One row per week: what the test answered for each
+with code hooks on the debt test `1B55:36B5` (every call with its return address; the answers are read at the week advance's own site, `01EF:4E4B`; any other call is a screen's, F208) and on the forced sale's entry. One row per week: what the test answered for each
 human manager, how often `378A` was entered, and the money and the debt limit read from the week's end image by `1B55:3673` and `364E`.
 
     python3 runs/T327/reach.py --run [--weeks N]    append the weeks to reach-r0001.json (refuses to overwrite)
@@ -72,7 +72,7 @@ def run(weeks):
     def at_return(guest):
         hooks['answers'].append(guest.reg('ax') & 0xFF)
     def at_test(guest):
-        hooks['test'].append(guest.stack_word(4))
+        hooks['test'].append([guest.stack_word(4), guest.image_address(guest.stack_word(2), guest.stack_word(0))])
     g.code_hook(DEBT_TEST, at_test)
     g.code_hook(SALE, at_sale)
     g.code_hook(TEST_RETURN, at_return)
@@ -100,7 +100,8 @@ def problems(rec):
     if [w['week'] for w in rec['weeks']] != list(range(1, len(rec['weeks']) + 1)):
         out.append('the weeks are not 1 to n')
     for w in rec['weeks']:
-        if len(w['test_calls']) != len(w['test_answers']) or len(w['image_sha256']) != 64:
+        weekly = [c for c in w['test_calls'] if c[1] == TEST_RETURN]
+        if len(weekly) != len(w['test_answers']) or [c[0] for c in weekly] != [1, 2] or len(w['image_sha256']) != 64:
             out.append(f'week {w["week"]}: the test calls and answers disagree')
         if w['sale_entries'] != sum(1 for a in w['test_answers'] if a):
             out.append(f'week {w["week"]}: the forced sale was entered {w["sale_entries"]} times for {w["test_answers"]}')

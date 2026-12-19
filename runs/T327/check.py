@@ -228,8 +228,20 @@ def random_state(rng):
             pid = rng.choice([0, 0] + ids) if rng.random() < 0.8 else 0
             lst[off + 2 * i:off + 2 * i + 2] = pid.to_bytes(2, 'little')
     p8, p15 = {}, {}
+    quiet = rng.random() < 0.3          # a state in which no listed player can be marked: the walk ends without the notice
     for pid in ids:
         p8[pid], p15[pid] = player(rng)
+        if quiet:
+            spoil = rng.choice('age contract mark'.split())
+            if spoil == 'age':
+                p8[pid] = bytes([0, rng.choice([0, 16, 17]), 0, 0, 0, 0, 0, 0])
+            else:
+                rec = bytearray(p15[pid])
+                if spoil == 'contract':
+                    rec[0xC] = 0
+                else:
+                    rec[0xD] = 2
+                p15[pid] = bytes(rec)
     other = 3 - m
     return {'dcb9': {m: club, other: rng.randrange(0, 177)}, 'clubs': {club: bytes(record)}, 'game': bytes(game), 'p8': p8, 'p15': p15, 'screens': SCREENS}, m
 
@@ -268,7 +280,11 @@ def forced_problems(model=MODEL, cases=None):
         if 'error' in out:
             problems.append(f'case {n}: the machine stopped: {out["error"]}')
             continue
-        events, marked, p15 = model.forced_sale(state, m)
+        try:
+            events, marked, p15 = model.forced_sale(state, m)
+        except Exception as error:                  # a wrong reading may name a player the state does not hold
+            problems.append(f'case {n}: the model failed: {error!r}')
+            continue
         if normalised(out['events']) != events:
             problems.append(f'case {n}: events {normalised(out["events"])} != model {events}')
         for pid in range(ORACLE.MAXPID + 1):
@@ -321,7 +337,11 @@ def claim_problems(claims=None, model=MODEL):
     for name, args, m, marked, shown in (CLAIMS if claims is None else claims):
         state = named_state(**{'m': m, **args})
         out = run_machine(state, m)
-        events, got, _ = model.forced_sale(state, m)
+        try:
+            events, got, _ = model.forced_sale(state, m)
+        except Exception as error:
+            problems.append(f'{name}: the model failed: {error!r}')
+            continue
         if got != marked or bool(events) != shown:
             problems.append(f'{name}: the model marks {got} and shows {bool(events)}, the claim is {marked} and {shown}')
         if forced_problems(model, [(state, m)]):
@@ -345,7 +365,7 @@ def build_record():
         claims.append({'name': name, 'marked': marked, 'notice': notice, 'events': [e[0] for e in normalised(out['events'])]})
     return {'schema': 'forced-sale/1',
             'code_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
-            'routines': [f'{seg}:{addr}' for seg, addr in PINS], 'fuzz': FUZZ, 'cases': len(cases), 'cases_with_a_mark': sum(1 for c in marked_counts if c),
+            'routines': [f'{seg}:{addr}' for seg, addr in PINS], 'fuzz': [list(f) for f in FUZZ], 'cases': len(cases), 'cases_with_a_mark': sum(1 for c in marked_counts if c),
             'cases_with_the_notice': shown, 'marked_total': sum(marked_counts), 'max_marked': max(marked_counts), 'claims': claims}
 
 

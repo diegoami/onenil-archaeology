@@ -63,7 +63,7 @@ MUTANTS = [
     ("state['p8'][pid][1] <= 0x11", "state['p8'][pid][1] <= 0x12"),
     ("state['p8'][pid][1] <= 0x11", "state['p8'][pid][1] < 0x11"),
     ('if pid == 0:\n            continue', 'if pid == 0:\n            break'),
-    ('for i in range(20)] for i in range(20)]', 'for i in range(19)] for i in range(20)]'),
+    ('word(record, 2 * i) for i in range(20)', 'word(record, 2 * i) for i in range(19)'),
     ('base = 0x28 * m + SECOND_LIST', 'base = 0x28 * m + SECOND_LIST + 2'),
     ('SECOND_LIST = 0x30', 'SECOND_LIST = 0x2E'),
     ('if not marked:', 'if marked:'),
