@@ -26,7 +26,7 @@ def _load(name):
 
 ORACLE = _load('small_oracle')
 MODEL = _load('model')
-RECORD = HERE / 'small-r0001.json'
+RECORD = HERE / 'small-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
@@ -199,9 +199,9 @@ def listing_problems(pins=None, cited=None, read=read_listing):
 
 
 CALL_SITES = {
-    '1E14': ('call 0x(?:ffff)?1e14\\b', [('seg_0AB9_07.asm', '4407'), ('seg_0AB9_11.asm', '6DAF'), ('seg_0AB9_13.asm', '7C07'), ('seg_0AB9_13.asm', '7C0E'), ('seg_0AB9_13.asm', '7E93'), ('seg_0AB9_14.asm', '846C')]),
-    '1000': ('call 0x(?:ffff)?1000\\b', [('seg_0AB9_02.asm', '12AD'), ('seg_0AB9_02.asm', '12B5'), ('seg_0AB9_02.asm', '12BD'), ('seg_0AB9_02.asm', '12C5'), ('seg_0AB9_02.asm', '12CD')]),
-    '13B8': ('call 0x(?:ffff)?13b8\\b', [('seg_0AB9_02.asm', '1588')]),
+    '1E14': ('call 0x(?:1e14|11e14|ffff1e14)\\b', [('seg_0AB9_07.asm', '4407'), ('seg_0AB9_11.asm', '6DAF'), ('seg_0AB9_13.asm', '7C07'), ('seg_0AB9_13.asm', '7C0E'), ('seg_0AB9_13.asm', '7E93'), ('seg_0AB9_14.asm', '846C')]),
+    '1000': ('call 0x(?:1000|11000|ffff1000)\\b', [('seg_0AB9_02.asm', '12AD'), ('seg_0AB9_02.asm', '12B5'), ('seg_0AB9_02.asm', '12BD'), ('seg_0AB9_02.asm', '12C5'), ('seg_0AB9_02.asm', '12CD')]),
+    '13B8': ('call 0x(?:13b8|113b8|ffff13b8)\\b', [('seg_0AB9_02.asm', '1588'), ('seg_0AB9_18.asm', 'B6F4'), ('seg_0AB9_18.asm', 'B79E'), ('seg_0AB9_18.asm', 'BA1C')]),
 }
 OPERAND = re.compile(r'^([0-9A-F]{4})  (?:[0-9A-F]{2} )+\s*(.*)$')
 
