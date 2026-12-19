@@ -103,8 +103,9 @@ class Machine:
                 self.call('0EE3')
             self.push(self.local(-4), 1, 1)
             self.call('0EE3')
-            high = self.w(0xD6E6) * 0xAE >> 8                            # the high byte of the product (D6E6 is 1 ... 5: it fits 16 bits) stays in AH under the two bytes that follow
-            at = (self.w(0xD6E6) * 0xAE + 3 * self.bank[0] - 0xB1) & 0xFFFF
+            row = self.w(0xD6E6) * 0xAE                                  # the row of the table (D6E6 is 1 ... 5: it fits 16 bits)
+            high = row >> 8                                              # its high byte stays in AH under the two bytes that follow
+            at = (row + 3 * self.bank[0] - 0xB1) & 0xFFFF
             self.push(7, SS, BP - 0x106, high << 8 | self.table[at], high << 8 | self.bank[0])
             self.call('142B')
             self.push(3, 2, DS, 0xDD5C)

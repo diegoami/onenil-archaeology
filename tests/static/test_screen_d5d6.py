@@ -84,6 +84,8 @@ def test_the_named_calls_hold():
 
 
 MUTANTS = [     # (a piece of the model's source, its replacement): each is a wrong reading, and each must be found
+    ("            row = self.w(0xD6E6) * 0xAE ", "            row = self.w(0xD6E6) * 0xAD "),
+    ("            row = self.w(0xD6E6) * 0xAE ", "            row = self.w(0xD6E6) * 0xAF "),
     ("        self.push(self.dx, self.ax, SS, BP + buffer, 0)", "        self.push(self.ax, self.dx, SS, BP + buffer, 0)"),
     ("        self.push(self.dx, self.ax, SS, BP + buffer, 0)", "        self.push(self.dx, self.ax, SS, BP + buffer, 1)"),
     ("        di, _es, ax, dx = (self.stack.pop() for _ in range(4))", "        di, _es, ax, dx = (self.stack.pop() for _ in range(3))"),
@@ -111,11 +113,11 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("            for k in (0, 1):\n                self.push(self.w(0xD6E4 + 2 * k), self.b(0x0CDC + k), 3)", "            for k in (0, 1):\n                self.push(self.w(0xD6E4 + 2 * k), self.b(0x0CDC + k), 2)"),
     ("self.push(self.w(0xD6E4 + 2 * k), self.b(0x0CDC + k), 3)", "self.push(self.w(0xD6E4 + 2 * k), self.b(0x0CDB + k), 3)"),
     ("            self.push(self.local(-4), 1, 1)\n            self.call('0EE3')", "            self.push(self.local(-4), 1, 0)\n            self.call('0EE3')"),
-    ("high = self.w(0xD6E6) * 0xAE >> 8", "high = 0"),
-    ("high = self.w(0xD6E6) * 0xAE >> 8", "high = self.w(0xD6E6) * 0xAE & 0xFF"),
-    ("at = (self.w(0xD6E6) * 0xAE + 3 * self.bank[0] - 0xB1) & 0xFFFF", "at = (self.w(0xD6E6) * 0xAE + 2 * self.bank[0] - 0xB1) & 0xFFFF"),
-    ("at = (self.w(0xD6E6) * 0xAE + 3 * self.bank[0] - 0xB1) & 0xFFFF", "at = (self.w(0xD6E6) * 0xAE + 3 * self.bank[0] - 0xB0) & 0xFFFF"),
-    ("at = (self.w(0xD6E6) * 0xAE + 3 * self.bank[0] - 0xB1) & 0xFFFF", "at = (self.w(0xD6E4) * 0xAE + 3 * self.bank[0] - 0xB1) & 0xFFFF"),
+    ("high = row >> 8", "high = 0"),
+    ("high = row >> 8", "high = row & 0xFF"),
+    ("at = (row + 3 * self.bank[0] - 0xB1) & 0xFFFF", "at = (row + 2 * self.bank[0] - 0xB1) & 0xFFFF"),
+    ("at = (row + 3 * self.bank[0] - 0xB1) & 0xFFFF", "at = (row + 3 * self.bank[0] - 0xB0) & 0xFFFF"),
+    ("at = (row + 3 * self.bank[0] - 0xB1) & 0xFFFF", "at = (row + 3 * self.bank[0] - 0xB1) & 0xFFFE"),
     ("self.push(7, SS, BP - 0x106, high << 8 | self.table[at], high << 8 | self.bank[0])", "self.push(7, SS, BP - 0x106, high << 8 | self.bank[0], high << 8 | self.table[at])"),
     ("self.push(7, SS, BP - 0x106,", "self.push(6, SS, BP - 0x106,"),
     ("            self.push(3, 2, DS, 0xDD5C)", "            self.push(2, 3, DS, 0xDD5C)"),
