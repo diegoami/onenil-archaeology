@@ -357,3 +357,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T310 The match engine's tile restore and placement (1998:0A16): an entity record's old cell, its kind byte by the weighted distance and its new cell on the two pitch maps (F305), run as machine code from the committed listing's bytes](T310.md)
 - [T313 The match engine's weekly player steps (1998:11EC, 13F9, 14A5): the clamp of a rating, the injury step and the per-player step (F308), run as machine code from the committed listing's bytes with the draw stubbed](T313.md)
 - [T316 The cross-reference of the finance, transfers, career, squad and unknown-area routines the week graph lists as uncited (F311): who covers or reads each of the 39, every address written as SEG:ADDR](T316.md)
+- [T323 An oracle record of new games: the original builds a game from declared answers (ENGL-95.DAT, one player, a declared club and nationality) and plays weeks 1-4 with Watch match off (F318)](T323.md)
