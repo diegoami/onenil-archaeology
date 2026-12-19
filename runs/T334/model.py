@@ -54,7 +54,7 @@ class Machine:
         assert len(words) == len(POPS[name])
         self.calls.append((name,) + tuple(x & 0xFFFF for x in words))
         script = self.rets.get(name)
-        value = script.pop(0) & 0xFFFF if script else None          # the answers that are used (the draws, `4F89`, `5C6E`, `1CA1`) are scripted
+        value = script.pop(0) & 0xFFFF if script else 0
         queue = self.effects.get(name)
         if queue:
             for kind, off, byte in queue.pop(0):
