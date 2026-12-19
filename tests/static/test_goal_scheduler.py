@@ -120,7 +120,7 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("                        self.setb(0xD09F, total)", "                        self.setb(0xD09E, total)"),
     ("                        self.stub('5083', (total & 0xFF00) | other, self.b(0xD09F), self.f(11 * k + j - 0x26))", "                        self.stub('5083', other, self.b(0xD09F), self.f(11 * k + j - 0x26))"),
     ("                        self.stub('5083', (total & 0xFF00) | other, self.b(0xD09F), self.f(11 * k + j - 0x26))", "                        self.stub('5083', (total & 0xFF00) | other, self.f(11 * k + j - 0x26), self.b(0xD09F))"),
-    ("                        self.frame[-0x26] = 1\n                        side = 2", "                        self.frame[-0x26] = 1"),
+    ("                        self.frame[-0x26] = True\n                        side = 2", "                        self.frame[-0x26] = True"),
     ("            if side == 2:\n                break", "            if side == 3:\n                break"),
     ("        self.setw(0xD086, self.f(-2) + 256 * self.f(-1))", "        self.setw(0xD086, self.f(-1) + 256 * self.f(-2))"),
     ("        self.setw(0xD0C4, swap(self.w(0xD086)))", "        self.setw(0xD0C4, self.w(0xD086))"),

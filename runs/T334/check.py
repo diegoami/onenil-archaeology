@@ -429,7 +429,9 @@ def random_case(rng):
     bank = bytes([rng.randrange(256)] + [0] * 15)
     rets = {'076D': [rng.choice([0x20, 1, 2, 3, rng.randrange(0, 30)]) for _ in range(400)], '4F89': [rng.choice([0, 0, 1]) for _ in range(40)],
             '5C6E': [rng.choice([0, 1, 0x100, 0x1FF, 5]) for _ in range(5)], '1CA1': [rng.choice([0, 1]) for _ in range(30)]}
-    effects = {'50EB': [[('ds', 0xD086, rng.randrange(0, 5)), ('ds', 0xD087, rng.randrange(0, 5))], [('ds', 0xD086, rng.randrange(0, 5))]]}
+    put(0xD086, rng.randrange(0, 5))
+    put(0xD087, rng.randrange(0, 5))
+    effects = rng.choice([{'50EB': [[(0xD086, rng.randrange(0, 5)), (0xD087, rng.randrange(0, 5))], [(0xD086, rng.randrange(0, 5))]]}, {'50EB': [[(0xD087, rng.randrange(0, 5))], []]}, {}])
     return 'DD02', [], {lo: bytes(raw) for lo, raw in regions.items()}, rows15, clubs, bank, rets, effects
 
 
@@ -497,7 +499,7 @@ def N(claim, regions=None, rows15=bytes(0x400), clubs=CLUBS, bank=BANK, rets=Non
 
 def goals(home, away):
     """The targets the call of `50EB` leaves: DS:D086 and D087."""
-    return {'50EB': [[('ds', 0xD086, home), ('ds', 0xD087, away)], []]}
+    return {'50EB': [[(0xD086, home), (0xD087, away)], []]}
 
 
 NAMED = [   # (claim, routine, args, regions, rows15, clubs, bank, rets, effects)

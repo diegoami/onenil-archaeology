@@ -48,7 +48,7 @@ class Machine:
         self.setb(a + 1, v >> 8)
 
     def f(self, off):
-        return self.frame.get(off, 0)
+        return self.frame[off]                                  # a KeyError: a byte of the frame that was not written
 
     def stub(self, name, *words):
         assert len(words) == len(POPS[name])
@@ -57,11 +57,8 @@ class Machine:
         value = script.pop(0) & 0xFFFF if script else 0
         queue = self.effects.get(name)
         if queue:
-            for kind, off, byte in queue.pop(0):
-                if kind == 'bp':
-                    self.frame[off] = byte & 0xFF
-                else:
-                    self.setb(off, byte)
+            for off, byte in queue.pop(0):
+                self.setb(off, byte)
         return value
 
     def far(self, a):
@@ -106,7 +103,7 @@ class Machine:
                         total = self.b(0x0D56 + other) + sent
                         self.setb(0xD09F, total)
                         self.stub('5083', (total & 0xFF00) | other, self.b(0xD09F), self.f(11 * k + j - 0x26))
-                        self.frame[-0x26] = 1
+                        self.frame[-0x26] = True
                         side = 2
             if side == 2:
                 break

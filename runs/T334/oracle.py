@@ -2,7 +2,7 @@
 rebuilt from the committed listings)
 
 Every routine that is not `DD02` is replaced by a `ret n` / `retf n` at its entry that Python watches (`STUBS`): it records the arguments it was called with (the words it pops, in the order pushed) and
-answers from a script (the value in AX; a draw `232A:076D(n)` answers a value the script gives) and may write bytes of the routine's own frame (`('bp', offset, byte)`). The tables the routine reaches through
+answers from a script (the value in AX; a draw `232A:076D(n)` answers a value the script gives) and may write bytes of the data segment (`effects`). The tables the routine reaches through
 far pointers in the data segment (`DS:D7BE` the 15-byte rows, `D7C2` the 62-byte club rows, `D7D2` the bank, `D7CE` a table whose address is only passed on) are the harness's own, above the data segment's
 end (linear 0x38640). The routine's stack frame is zero when it is entered (the harness clears the stack), as the memory fill `24BC:0222` of its 22 bytes needs.
 """
@@ -88,16 +88,12 @@ class Scene:
         uc.reg_write(X.UC_X86_REG_AX, script.pop(0) if script else 0)
         queue = self.effects.get(name)
         if queue:
-            bp = uc.reg_read(X.UC_X86_REG_BP)
-            for kind, off, byte in queue.pop(0):
-                if kind == 'bp':
-                    uc.mem_write(SS_SEG * 16 + ((bp + off) & 0xFFFF), bytes([byte]))
-                else:
-                    uc.mem_write(DS_SEG * 16 + off, bytes([byte]))
+            for off, byte in queue.pop(0):
+                uc.mem_write(DS_SEG * 16 + off, bytes([byte]))
 
     def run(self, name, args=(), regions=None, rows15=b'', clubs=b'', bank=b'', rets=None, effects=None, ax0=0xBEEF, max_steps=800000):
         """`args` the words pushed, `regions` {DS offset: bytes} of REGIONS' windows, `rows15` / `clubs` / `bank` the tables `DS:D7BE` / `D7C2` / `D7D2` point at; `rets` {stub: [AX values]};
-        `effects` {stub: [[('bp', frame offset, byte) | ('ds', DS offset, byte), ...], ...]} the bytes of the routine's frame or of the data segment a stub writes at its successive calls."""
+        `effects` {stub: [[(DS offset, byte), ...], ...]} the bytes of the data segment a stub writes at its successive calls."""
         if self.uc is None:
             self.uc = self._build()
         uc = self.uc
