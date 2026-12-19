@@ -28,8 +28,8 @@ def _load(name, path):
 T256 = _load('t279_t256_oracle', ROOT / 'runs/T256/oracle.py')
 DS_SEG, SS_SEG = T256.DS_SEG, T256.SS_SEG
 REGIONS = {         # name: (segment, size, the offset the data segment's far pointer holds, the data segment's offset of that pointer): every region lies above the data segment (linear 0x38640)
-    'table': (0x5400, 0x4000, 0x14, 0xD7D2),       # the game record: the words at +0xF and +0x11 receive two clubs
-    'cal': (0x8000, 0x10000, 0x70, 0xD7CA),        # the calendars: 0xAE bytes for each club, 3 bytes for each week
+    'table': (0x5401, 0x4000, 0x14, 0xD7D2),       # the game record: the words at +0xF and +0x11 receive two clubs
+    'cal': (0x7FF3, 0x10000, 0x70, 0xD7CA),        # the calendars: 0xAE bytes for each club, 3 bytes for each week
 }
 DS_SIZE = 0x10000
 FP = 0xE000                                        # the frame pointer the nested routines are given (the caller's `bp`)
