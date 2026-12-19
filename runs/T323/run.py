@@ -39,6 +39,7 @@ sys.path.insert(0, str(ROOT / "runtime" / "driver"))
 sys.path.insert(0, str(ROOT / "tools" / "data"))
 
 RECORD = HERE / "newgame-r0001.jsonl"
+BLOCKS = HERE / "blocks-r0001.jsonl"        # derived from the private images: each block's digest
 IMAGES = CACHE / "oracle" / "T323"
 LOCK = CACHE / "capture.lock"
 SCHEMA = "newgame-oracle/1"
@@ -316,6 +317,44 @@ def verify(row, declared=None):
         raise SystemExit(where + "the final image is not the last week's")
 
 
+def image_files(set_id, weeks):
+    """The private images of a set, week 0 to `weeks`, under .cache/oracle/T323/<set>."""
+    return [next((IMAGES / set_id).glob(f"week-{n:02d}-*.1-0"), None) for n in range(weeks + 1)]
+
+
+def block_row(row):
+    """The per-block digests of a set's images, derived from the private files; None when one is missing."""
+    import save
+    paths = image_files(row["declared"]["id"], WEEKS)
+    if any(p is None for p in paths):
+        return None
+    want = [row["week0"]["image_sha256"]] + [w["image_sha256"] for w in row["weeks"]]
+    out = []
+    for n, (path, digest) in enumerate(zip(paths, want)):
+        raw = path.read_bytes()
+        if sha(raw) != digest:
+            raise SystemExit(f"T323 FAILED: {path} is not the recorded week-{n} image")
+        o, blocks = 0, []
+        for dest, size in save.BLOCKS:
+            blocks.append({"dest": dest, "size": size, "sha256": sha(raw[o:o + size])})
+            o += size
+        out.append({"week": n, "image_sha256": digest, "blocks": blocks})
+    return {"schema": "newgame-blocks/1", "set": row["declared"]["id"], "images": out}
+
+
+def verify_blocks(rec, row):
+    import save
+    where = f"T323 FAILED: blocks of set {rec.get('set')}: "
+    want = [row["week0"]["image_sha256"]] + [w["image_sha256"] for w in row["weeks"]]
+    if rec.get("schema") != "newgame-blocks/1" or rec["set"] != row["declared"]["id"] or \
+            [i["image_sha256"] for i in rec["images"]] != want or [i["week"] for i in rec["images"]] != list(range(WEEKS + 1)):
+        raise SystemExit(where + "the images are not the row's week 0 to " + str(WEEKS))
+    for image in rec["images"]:
+        if [(b["dest"], b["size"]) for b in image["blocks"]] != list(save.BLOCKS) or \
+                sum(b["size"] for b in image["blocks"]) != IMAGE_SIZE or any(len(b["sha256"]) != 64 for b in image["blocks"]):
+            raise SystemExit(where + "a block list is not the save's 28 blocks")
+
+
 SAME = ("declared", "start_state_sha256", "stages", "final_sha256")
 
 
@@ -331,6 +370,16 @@ def check(replay=True):
         verify(row, plan[row["declared"]["id"]])
     print(f"T323 record ok: {len(lines)} answer sets ({', '.join(ids)}); week-0 images "
           + "; ".join(f"{r['declared']['id']} {r['week0']['draws']} draws" for r in lines))
+    rows = {r["declared"]["id"]: r for r in lines}
+    blocks = recorded(BLOCKS)
+    for rec in blocks:
+        verify_blocks(rec, rows[rec["set"]])
+    print(f"T323 blocks ok: {len(blocks)} sets of per-block digests (weeks 0-{WEEKS}, 28 blocks each)")
+    if replay:
+        for rec in blocks:
+            again = block_row(rows[rec["set"]])
+            if again is not None and again != rec:
+                raise SystemExit(f"T323 FAILED: set {rec['set']}: the private images' block digests differ")
     try:
         import match
         match.find_state(STATE)
@@ -365,6 +414,7 @@ def main():
     p.add_argument("--run", action="store_true")
     p.add_argument("--check", action="store_true")
     p.add_argument("--commit", action="store_true")
+    p.add_argument("--blocks", action="store_true", help="derive the per-block digests of recorded sets")
     p.add_argument("--set", action="append")
     a = p.parse_args()
     if a.plan:
@@ -383,6 +433,17 @@ def main():
                   f"{row['week0']['draws']} draws; final {row['final_sha256'][:16]}")
             if a.commit:
                 commit(len(recorded()), s["id"])
+    if a.blocks:
+        have = {r["set"] for r in recorded(BLOCKS)}
+        for row in recorded():
+            if row["declared"]["id"] in have:
+                continue
+            rec = block_row(row)
+            if rec is None:
+                raise SystemExit(f"T323: set {row['declared']['id']}: the private images are not under {IMAGES}")
+            with BLOCKS.open("a") as out:
+                out.write(json.dumps(rec) + "\n")
+            print(f"blocks of set {rec['set']} recorded")
     if a.check:
         check()
 
