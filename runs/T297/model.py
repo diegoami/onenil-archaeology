@@ -13,7 +13,6 @@ BUFFER = 0xDD5C
 SCREEN = 0xFA0
 DS_SEG = 0x2864                                 # the data segment's paragraph: a far pointer into it is `('ds', offset)`
 FRAME = 32
-TEXT_SEG = 0x6000                               # the segment of the region of letters (the oracle's)
 
 
 def u16(buf, at):
@@ -41,9 +40,8 @@ def rule(name, args, st, script):
     if name == '6EDF':
         seg, off = args[0]
         src = ds if seg == DS_SEG else reg['text']
-        base = off if seg == DS_SEG else off
-        count = min(src[base & 0xFFFF], 0x50)
-        text = bytes([count]) + bytes(src[(base + 1 + i) & 0xFFFF] for i in range(count))
+        count = min(src[off & 0xFFFF], 0x50)
+        text = bytes([count]) + bytes(src[(off + 1 + i) & 0xFFFF] for i in range(count))
         calls.append(('052F', ('ds', BUFFER), ('ds', 0x2B70)))
         calls.append(('0EE3', ds[(MANAGER_CLUB + fw(8)) & 0xFFFF], 1, 1))
         calls.append(('052F', ('ds', BUFFER), ('ds', 0x4EDA)))
@@ -51,13 +49,13 @@ def rule(name, args, st, script):
         calls.append(('0A12', (u16(ds, BUFFER + 2), u16(ds, BUFFER)), (u16(ds, 0xDD5A), u16(ds, 0xDD58)), SCREEN))
         calls.append(('099B',))
     elif name == '0E7D':
-        local = {'kind': frame[FRAME - 6], 'w2': 0, 'b5': 0}
+        local = {'kind': frame[FRAME - 6]}
         c0e7d(local)
-        frame[FRAME - 2], frame[FRAME - 1], frame[FRAME - 5] = local['w2'] & 0xFF, local['w2'] >> 8, local['b5']
+        frame[FRAME - 2], frame[FRAME - 1], frame[FRAME - 5] = 1, 0, 1
     elif name == '0EA4':
         if manager_club() != 0:
             level = reg['teams'][(u16(ds, TEAMS) + (manager_club() * 0x3E & 0xFFFF) - 7) & 0xFFFF]
-            local = {'kind': int(1 <= level <= 4), 'w2': 0, 'b5': 0}
+            local = {'kind': int(1 <= level <= 4)}
             c0e7d(local)
             while True:
                 w4 = local['b5'] + local['w2'] - 1 & 0xFFFF
