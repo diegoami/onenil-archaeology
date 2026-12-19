@@ -367,3 +367,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T325 The board's verdict and counter (01EF:29CE) and the expectation (1B55:26BD) run as machine code, and what weeks 1-4 of the shipped save reach (F320): the manager's counter, the week-0x3A dismissal test; the oracle's trace reaches only the counter's step in those weeks](T325.md)
 - [T322 The cup tail 0AB9:E87A and the week step 1B55:73D5 (F317), and the second suspension path of the league week: run as machine code from the committed listing's bytes with 72D6 stubbed](T322.md) (#692).
 - [T327 The forced sale over the debt limit (1B55:378A): the players it marks for sale, the notice it shows, and whether the shipped save reaches it (F322)](T327.md)
+- [T355 The European Cup's final draw and its payments (A5): 06E8:117C, run as machine code, and when it fires in the original (F350)](T355.md)
