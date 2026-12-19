@@ -1,0 +1,296 @@
+{
+ "task": "T341",
+ "what": "the calls to the stubs and the bytes written by the routine 0AB9:C866 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "C866: first click, the place holds no player (the list word 0): the message cs:C7CB, flag 1; an answer 1 ends it",
+   "routine": "C866",
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      51147
+     ],
+     1
+    ]
+   ],
+   "data_changed": [],
+   "list_changed": [],
+   "frame": "00000000010000000000004f000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "C866: first click, a player in the place: the message cs:C7CB with 0, then cs:C7E3: the click is kept (the parent's byte -0xC := the place, byte -0xA := 1)",
+   "routine": "C866",
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      51147
+     ],
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51171
+     ],
+     0
+    ]
+   ],
+   "data_changed": [],
+   "list_changed": [],
+   "frame": "00000000020001000000004f000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "C866: first click refused by the second message (answer 1): nothing kept",
+   "routine": "C866",
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      51147
+     ],
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51171
+     ],
+     0
+    ]
+   ],
+   "data_changed": [],
+   "list_changed": [],
+   "frame": "00000000010000000000004f000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "C866: second click: the state byte is cleared; the places on the same side of 12: flag 1 (cs:C80E)",
+   "routine": "C866",
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      51214
+     ],
+     1
+    ]
+   ],
+   "data_changed": [],
+   "list_changed": [],
+   "frame": "00000000030000000000004f000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "C866: second click across the substitutes line: flag 0",
+   "routine": "C866",
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      51214
+     ],
+     0
+    ]
+   ],
+   "data_changed": [],
+   "list_changed": [],
+   "frame": "00000000030000000000004f000000000000000000000000",
+   "balanced": true
+  },
+  {
+   "claim": "C866: second click: the swap goes through (the list, the two tables, the call AEB8 and the reset of DS:D6E2)",
+   "routine": "C866",
+   "calls": [
+    [
+     "0098",
+     [
+      "cs",
+      51214
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51235
+     ],
+     1
+    ],
+    [
+     "4F89",
+     5
+    ],
+    [
+     "44DC",
+     "buf",
+     5
+    ],
+    [
+     "0098",
+     [
+      "name+cs",
+      "426f62",
+      51280
+     ],
+     0
+    ],
+    [
+     "0098",
+     [
+      "cs",
+      51293
+     ],
+     0
+    ],
+    [
+     "AEB8",
+     0,
+     13,
+     5
+    ]
+   ],
+   "data_changed": [
+    [
+     55010,
+     0
+    ]
+   ],
+   "list_changed": [
+    [
+     2,
+     5
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "frame": "00000000020000000000004f000000000000000000000000",
+   "balanced": true
+  }
+ ]
+}
