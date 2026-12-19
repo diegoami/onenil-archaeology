@@ -90,8 +90,7 @@ class Scene:
         script = self.rets.get(name)
         uc.reg_write(X.UC_X86_REG_AX, script.pop(0) if script else 0)
         dx = self.rets.get(name + '.dx')
-        if dx is not None:
-            uc.reg_write(X.UC_X86_REG_DX, dx.pop(0) if dx else 0)
+        uc.reg_write(X.UC_X86_REG_DX, dx.pop(0) if dx else 0)
         queue = self.effects.get(name)
         if queue:
             bp = uc.reg_read(X.UC_X86_REG_BP)

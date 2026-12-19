@@ -4,7 +4,7 @@ the record.
 
     python3 runs/T290/check.py --check       the listing (digests of the routines, every instruction of `D5D6`, the `ret` of the stubbed callees), the machine code on the named calls and on
                                              seeded random states (the data windows, the rows, the calls to the routines outside the batch, the stack), the record
-    python3 runs/T290/check.py --record      write record-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T290/check.py --record      write record-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -32,7 +32,7 @@ def _load(name):
 
 ORACLE = _load('oracle')
 MODEL = _load('model')
-RECORD = HERE / 'record-r0001.json'
+RECORD = HERE / 'record-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines)
@@ -562,6 +562,9 @@ def NM(claim, first, second, **kw):
 
 
 NAMED = [   # (claim, routine, args, regions, table, bank, rets, effects)
+    N('with no DX script the runtime answers DX = 0: the bit at the table itself counts', (0,), rets={'0E1F': [1, 1]}, effects={'0D94': [[('bp', -0x26, 1)], []]}),
+    N('the side 0 (the second test finds D6E4) turned over by key 2, selection 1 becomes 1', (0,), W(b={0xD6E4: 4, 0xD6E6: 2}), effects={'0D94': [[], [('bp', -0x46, 1)]], '0F8B': keys((2, 1)) + END}, rets={'0E1F': [1, 1]}),
+    N('key 2 with selection 5 and D18 set does not leave (only key 1 does)', (0,), W(b={0x0D18: 1}), effects={'0F8B': keys((2, 5)) + END}),
     N('D5D6(1): the screen block DD58 is copied to DD60 first (0A12), then 164F; D5D6(0) copies nothing first', (1,), W(w={0xDD58: 0x1111, 0xDD5A: 0x2222, 0xDD60: 0x3333, 0xDD62: 0x4444})),
     N('D5D6(0): no copy before the first 164F', (0,)),
     NM('the first set test finds D6E6: the side is 1 and the second test is not made', True, False),
@@ -621,6 +624,8 @@ def boundary_cases():
             cases.append(B(regions=W(b={0x0D18: d18}), effects={'0F8B': keys((key, 3), (key, 3)) + END}, rets={'D29E': [0, 1], '1986': [0x54, 0x20, 0]}))
     for arg in (0, 1, 0x100, 0x1FF):
         cases.append(B(args=(arg,)))
+    for exit_test in ([0x100, 1], [0x101, 0x100, 1], [0xFF00, 1], [1]):
+        cases.append(B(regions=W(b={0x0D18: 1}), rets={'D29E': exit_test}, effects={'0F8B': keys((1, 3), (1, 3), (1, 3))}))
     return cases
 
 

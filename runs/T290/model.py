@@ -16,10 +16,6 @@ POPS = {        # the routines outside the batch: the words each pops (`retf n`)
 }
 
 
-def s8(v):
-    return ((v + 128) & 0xFF) - 128
-
-
 class Machine:
     def __init__(self, regions, table, bank, rets, effects):
         self.mem = {lo + i: v for lo, raw in regions.items() for i, v in enumerate(raw)}
@@ -30,7 +26,6 @@ class Machine:
         self.calls = []
         self.stack = []                 # the words pushed and not yet popped by a callee
         self.frame = {}                 # the routine's own frame, {offset from BP: byte}: the locals and the set tables the callees fill
-        self.ax = self.dx = 0
 
     def b(self, a):
         return self.mem[a & 0xFFFF]             # a KeyError: the address is outside the windows
@@ -56,9 +51,7 @@ class Machine:
         self.calls.append((name,) + tuple(w & 0xFF if k == 'b' else w for w, k in zip(taken, kinds)) + tuple(regs[:len(logged)]))
         script = self.rets.get(name)
         self.ax = (script.pop(0) if script else 0) & 0xFFFF
-        dx = self.rets.get(name + '.dx')
-        if dx is not None:
-            self.dx = (dx.pop(0) if dx else 0) & 0xFFFF
+        self.dx = (self.rets.get(name + '.dx') or [0]).pop(0) & 0xFFFF
         queue = self.effects.get(name)
         if queue:
             for effect in queue.pop(0):
@@ -74,14 +67,13 @@ class Machine:
     def member(self, element, buffer):
         """The set test the Pascal runtime makes: `element in [DCBA, DCBB]` through the set tables `0E1F`, `0D94` and `0DAA` build in the frame at `buffer`."""
         self.call('0E1F', 0x100 | element, 0x20)
-        ax, dx = self.ax, self.dx
-        self.push(dx, ax, SS, BP + buffer, 0)
+        self.push(self.dx, self.ax, SS, BP + buffer, 0)
         self.call('0D94')
         for a in (0xDCBA, 0xDCBB):
             self.push(self.b(a))
             self.call('0DAA')
-        del self.stack[-4:]                                               # the four words 0D94 left: popped into DI, ES, AX, DX
-        return self.local(buffer + dx) & ax & 0xFF != 0
+        di, _es, ax, dx = (self.stack.pop() for _ in range(4))          # the four words 0D94 left: popped into DI, ES, AX, DX
+        return self.local(di - BP + dx) & ax != 0                         # the byte at the table plus DX, against the mask AX (the byte is below 0x100: AL's bits only)
 
     def copy(self, source, target):
         self.push(*self.far(source), *self.far(target), 0xFA0)
@@ -94,12 +86,9 @@ class Machine:
             self.copy(0xDD58, 0xDD60)
         self.call('164F')
         self.frame[-5] = 3
-        if self.member(self.b(0xD6E6), -0x26):
-            self.frame[-2] = 1
-        elif self.member(self.b(0xD6E4), -0x46):
-            self.frame[-2] = 0
-        else:
-            self.frame[-2] = 1
+        first = self.member(self.b(0xD6E6), -0x26)
+        second = not first and self.member(self.b(0xD6E4), -0x46)
+        self.frame[-2] = 0 if second else 1
         while True:                                                     # D67B
             side = self.local(-2)
             self.frame[-4] = self.b(0xD6E4 + 2 * side)
@@ -114,7 +103,7 @@ class Machine:
                 self.call('0EE3')
             self.push(self.local(-4), 1, 1)
             self.call('0EE3')
-            high = (self.w(0xD6E6) * 0xAE & 0xFFFF) >> 8                 # the high byte of the product stays in AH under the two bytes that follow
+            high = self.w(0xD6E6) * 0xAE >> 8                            # the high byte of the product (D6E6 is 1 ... 5: it fits 16 bits) stays in AH under the two bytes that follow
             at = (self.w(0xD6E6) * 0xAE + 3 * self.bank[0] - 0xB1) & 0xFFFF
             self.push(7, SS, BP - 0x106, high << 8 | self.table[at], high << 8 | self.bank[0])
             self.call('142B')
@@ -131,7 +120,7 @@ class Machine:
             self.push(self.local(-4))
             self.call('0E7A')
             if self.ax & 0xFF != 0:
-                where = (self.w(0xDD5C) + self.b(0x0CDB) * 0xA0 + 0xFF62) & 0xFFFF
+                where = self.w(0xDD5C) + self.b(0x0CDB) * 0xA0 + 0xFF62          # the push keeps its low 16 bits
                 self.push(self.w(0xDD5E), where, 0xC, 0x11)
                 self.call('034B')
             if self.b(0xDD56) != 0:
@@ -142,7 +131,7 @@ class Machine:
             self.push(SS, BP - 5, 4)
             self.call('0F8B')
             key = self.b(0xDE88)
-            self.frame[-1] = 1 if key == 1 and self.b(0x0D18) != 0 else 0
+            self.frame[-1] = key == 1 and self.b(0x0D18) != 0
             if key == 0xD:
                 self.call('3108')
             else:
@@ -161,7 +150,7 @@ class Machine:
                         self.push(1, 0)
                         self.call('045C')
                     elif choice == 3:
-                        self.frame[-1] = 1
+                        self.frame[-1] = True
                     elif choice == 4:
                         self.leave_here()
             if self.local(-1) == 0:
@@ -189,5 +178,5 @@ class Machine:
 
 def rule(args=(), regions=None, table=b'', bank=b'', rets=None, effects=None):
     m = Machine(regions or {}, table, bank, rets or {}, effects or {})
-    m.rD5D6(args[0] if args else 0)
+    m.rD5D6(args[0])
     return {'value': None, 'calls': m.calls, 'regions': {lo: bytes(m.mem[lo + i] for i in range(n)) for lo, n in m.sizes.items()}}
