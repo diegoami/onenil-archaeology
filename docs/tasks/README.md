@@ -363,3 +363,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T321 The weekly job offers to human managers (01EF:3A66) run as machine code, and what weeks 1-4 of the shipped save reach (F316): the pending offers, the two draws, the club pick and the announcement; the oracle's trace shows no draw is reached in those weeks](T321.md)
 - [T320 The new game's order 0000:0000, 01EF:3CDA and 0006:0B57: the entry, the builder and the manager loop (F315), run as machine code from the committed listing's bytes with the callees stubbed](T320.md) (#691).
 - [T323 An oracle record of new games: the original builds a game from declared answers (ENGL-95.DAT, one player, a declared club and nationality) and plays weeks 1-4 with Watch match off (F318)](T323.md)
+- [T333 The match engine's per-team set-up loop (0AB9:1539) run as machine code (F328): the pick renewal, the skill calls and the record bonus](T333.md)
