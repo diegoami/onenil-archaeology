@@ -1,0 +1,675 @@
+{
+ "task": "T321",
+ "what": "the calls to the stubs and the bytes written by the routine 01EF:3A66 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "3A66: no managers (the count byte 0): nothing is called",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3A66: an offer pending (the byte 0x18 + i): the question 3A21 is asked; yes: 38C0(i, club) and the byte is cleared",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      5224
+     ]
+    ],
+    [
+     "1EF4",
+     3,
+     25,
+     4
+    ],
+    [
+     "0EE3",
+     5,
+     25,
+     39
+    ],
+    [
+     "0A12",
+     [
+      64895,
+      39354
+     ],
+     [
+      10728,
+      31994
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ],
+    [
+     "38C0",
+     1,
+     5
+    ],
+    [
+     "0D1C",
+     65489
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56676,
+      15
+     ],
+     [
+      56677,
+      0
+     ],
+     [
+      56968,
+      89
+     ]
+    ],
+    "table": [
+     [
+      45,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3A66: an offer pending and the answer no: 38C0 is not called, the byte is cleared",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      5224
+     ]
+    ],
+    [
+     "1EF4",
+     3,
+     25,
+     4
+    ],
+    [
+     "0EE3",
+     5,
+     25,
+     39
+    ],
+    [
+     "0A12",
+     [
+      64895,
+      39354
+     ],
+     [
+      10728,
+      31994
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56676,
+      15
+     ],
+     [
+      56677,
+      0
+     ],
+     [
+      56968,
+      110
+     ]
+    ],
+    "table": [
+     [
+      45,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3A66: the limit 0x37 or more: no draw for a manager without an offer",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3A66: the first draw 0D1C(5) comes up: 3622 picks the club offered, 39F7 announces it",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     5
+    ],
+    [
+     "0D01",
+     80
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3A66: the held byte is set: no first draw; the limit 6 or less: no second draw either",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3A66: the held byte is set and the limit above 6: the second draw 0D1C(0xB0 - class + 0x20) of the club's class",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     65529
+    ],
+    [
+     "0D01",
+     80
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3A66: the draws fail: nothing changes",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     5
+    ],
+    [
+     "0D1C",
+     65529
+    ],
+    [
+     "0D1C",
+     65489
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3A66: 3622 finds no club (6C6B refuses all): the byte stays 0 and 39F7 is not called",
+   "routine": "3A66",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0D1C",
+     5
+    ],
+    [
+     "0D01",
+     80
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     128
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     128
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     255
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     2
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     255
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     128
+    ],
+    [
+     "6C6B",
+     3,
+     128
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     255
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     2
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     2
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     255
+    ],
+    [
+     "6C6B",
+     3,
+     128
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     128
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     2
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     128
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     0
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     128
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     255
+    ],
+    [
+     "6C6B",
+     3,
+     2
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     32
+    ],
+    [
+     "6C6B",
+     3,
+     7
+    ],
+    [
+     "6C6B",
+     3,
+     2
+    ],
+    [
+     "6C6B",
+     3,
+     2
+    ],
+    [
+     "6C6B",
+     3,
+     1
+    ],
+    [
+     "6C6B",
+     3,
+     255
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3A66: the question never gets y or n: the routine never returns",
+   "routine": "3A66",
+   "args": [],
+   "value": "loops",
+   "calls": null,
+   "balanced": null,
+   "changed": null
+  }
+ ]
+}
