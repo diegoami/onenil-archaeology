@@ -57,7 +57,7 @@ def rule(name, args, st, script):
             level = reg['teams'][(u16(ds, TEAMS) + (manager_club() * 0x3E & 0xFFFF) - 7) & 0xFFFF]
             local = {'kind': int(1 <= level <= 4)}
             c0e7d(local)
-            for key, done in queue.get('0DB2', []) + [(0, 1)]:               # the stub's answers, then its default (0, 1): the loop ends when the done byte is not 0
+            for key, done in queue.get('0DB2', []) + [(0, True)]:               # the stub's answers, then its default (0, 1): the loop ends when the done byte is not 0
                 w4 = local['b5'] + local['w2'] - 1 & 0xFFFF
                 calls.append(('0DB2', local['w2'], local['b5'], local['kind'], ('ss',)))
                 ds[KEY] = key & 0xFF
