@@ -1,0 +1,226 @@
+{
+ "task": "T342",
+ "what": "the effects of the routine 0AB9:B42E run as machine code from the listing bytes (the call to the stubbed routine with the word it pops, digests of the data windows after)",
+ "cases": [
+  {
+   "claim": "B42E: no word above 0x3C and DS:D142 0 leaves everything and calls nothing",
+   "routine": "B42E",
+   "calls": [],
+   "regions": {
+    "D140": "2ea9ab9198d16380",
+    "D6E0": "5a905b6990cc3450",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: a word above 0x3C on side 0 slot 5 puts the club row word of side 0 (62 * D6E4 + 2 * slot - 0x40) into DS:D142; the 8-byte row of that player is checked by 1B55:0E7A(row byte 0)",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ]
+   ],
+   "regions": {
+    "D140": "fb554cb7b3b57667",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: side 1 reads its club word through DS:D6E6",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ]
+   ],
+   "regions": {
+    "D140": "76f47d22cf8d5392",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: a word of 0x3C is not above the start; 0x3D is",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ]
+   ],
+   "regions": {
+    "D140": "95f22efd994ba904",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: an equal later word does not replace the best (the first stays)",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ]
+   ],
+   "regions": {
+    "D140": "5e04f37b1f7e62f0",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: the best carries across the sides: a lower word on side 1 leaves side 0's",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ]
+   ],
+   "regions": {
+    "D140": "bd9542c73f4bd6e0",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: a word above 0x1388 has 0x2710 taken off in place (and is then compared)",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ]
+   ],
+   "regions": {
+    "D140": "7ef6c2c65ca7e42e",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: a word of exactly 0x1388 is left as it is (and is the best)",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ]
+   ],
+   "regions": {
+    "D140": "7ef6c2c65ca7e42e",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: a word of 0x1389 has 0x2710 taken off, leaving a negative: not the best",
+   "routine": "B42E",
+   "calls": [],
+   "regions": {
+    "D140": "91e63e64e6362ed4",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: the compare is signed (0x8000 is negative)",
+   "routine": "B42E",
+   "calls": [],
+   "regions": {
+    "D140": "8999bff89d7223f0",
+    "D6E0": "6c6bce92afc02da2",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: DS:D142 set before and no best found: the old word is used for the row check",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     7
+    ]
+   ],
+   "regions": {
+    "D140": "bdb5d7b20ce4020f",
+    "D6E0": "5a905b6990cc3450",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: the row check 1B55:0E7A answers 0: nothing is written",
+   "routine": "B42E",
+   "calls": [],
+   "regions": {
+    "D140": "6a2af577752047c9",
+    "D6E0": "5a905b6990cc3450",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: the row byte +1 of 0x11 is not above 0x11: nothing is written",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     7
+    ]
+   ],
+   "regions": {
+    "D140": "bdb5d7b20ce4020f",
+    "D6E0": "5a905b6990cc3450",
+    "DCB0": "374708fff7719dd5"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: the row byte +1 of 0x12 and a row byte 0 other than DS:DCBA: the word goes to DS:D146",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     7
+    ]
+   ],
+   "regions": {
+    "D140": "65cdd224f6bfb408",
+    "D6E0": "5a905b6990cc3450",
+    "DCB0": "c52bdebea60c4259"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B42E: the row byte 0 equal to DS:DCBA: the word goes to DS:D144",
+   "routine": "B42E",
+   "calls": [
+    [
+     "0E7A",
+     7
+    ]
+   ],
+   "regions": {
+    "D140": "fbfb36dea33c552e",
+    "D6E0": "5a905b6990cc3450",
+    "DCB0": "cf16142cb0daa2d0"
+   },
+   "balanced": true
+  }
+ ]
+}
