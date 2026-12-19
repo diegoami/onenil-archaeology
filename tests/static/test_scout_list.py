@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import random
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -14,6 +15,14 @@ spec = importlib.util.spec_from_file_location("t291_check", ROOT / "runs/T291/ch
 check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 RECORD = json.loads(check.RECORD.read_text())
+
+
+class MutantTimeout(BaseException):         # not an Exception: the checker's own `except Exception` must not swallow it
+    pass
+
+
+def _timeout(signum, frame):
+    raise MutantTimeout('a mutant ran too long')
 
 
 def small_cases():
@@ -134,7 +143,15 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
 
 @pytest.mark.parametrize('old,new', MUTANTS, ids=[str(i) for i in range(len(MUTANTS))])
 def test_a_wrong_rule_is_found(old, new):
-    assert check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
+    signal.signal(signal.SIGALRM, _timeout)
+    signal.alarm(120)                       # a wrong reading of the quicksort's scans may never end: that too is a rule found wrong
+    try:
+        found = check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
+    except MutantTimeout:
+        found = True
+    finally:
+        signal.alarm(0)
+    assert found
 
 
 # ---------------------------------------------------------------- the record
