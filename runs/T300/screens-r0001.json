@@ -1,0 +1,705 @@
+{
+ "task": "T300",
+ "what": "the calls to the stubs and the bytes written by the routines 0006:0645, 0685, 144B and 01EF:1FF2 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "0645: the manager number (the byte [DS:D7D2] + 4, as a long) is converted (07C9) and written at row 25, column 78 in the attribute 0x4F",
+   "routine": "0645",
+   "args": [
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      29000
+     ]
+    ],
+    [
+     "07C9",
+     0,
+     7
+    ],
+    [
+     "041B",
+     79,
+     [
+      "ss"
+     ],
+     25,
+     78,
+     [
+      "ds",
+      56668
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "144B: a manager without a seasonal flag (the byte [DS:D7D2] + m + 0x18 is 0) gets the screen 516E",
+   "routine": "144B",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20582
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20846
+     ]
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "144B: with a flag the screen 55D6 and the club colour 0EE3(the flag, 14, 29)",
+   "routine": "144B",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      20582
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      21974
+     ]
+    ],
+    [
+     "0EE3",
+     4,
+     14,
+     29,
+     9
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "0685: mode 4: the club is the calendar byte of the next week (the third byte of the calendar entry + 0xB0 back); the page and cursor are those of its place in the 176 clubs: place 19 is page 17, cursor 3",
+   "routine": "0685",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      19,
+      3
+     ],
+     [
+      24,
+      17
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0685: another mode: the club is the manager's own",
+   "routine": "0685",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      19,
+      3
+     ],
+     [
+      24,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0685: a club of 0 gives the page 0x11 and the cursor 1",
+   "routine": "0685",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      19,
+      1
+     ],
+     [
+      24,
+      17
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0685: a club that is not among the places gives the page 1 and the cursor 1",
+   "routine": "0685",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      19,
+      1
+     ],
+     [
+      24,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0685: a club in two places: the last one counts",
+   "routine": "0685",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      19,
+      6
+     ],
+     [
+      24,
+      17
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "1FF2: 5 divisions in two columns: the title of each (041B with the attribute DS:A23C[g], the name DS:DCE6 + 16 g, the row - 1, the column DS:0214[g]), its clubs from the grid (0EE3 with the byte +0x37 of the record set to g), then the screen is copied and a key read; any key but 0xD ends it",
+   "routine": "1FF2",
+   "args": [
+    [
+     24576,
+     32
+    ],
+    [
+     10340,
+     23158
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      23158
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      23158
+     ]
+    ],
+    [
+     "041B",
+     14,
+     [
+      "ds",
+      56550
+     ],
+     3,
+     5,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     3,
+     [
+      "ds",
+      56566
+     ],
+     3,
+     20,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "0EE3",
+     3,
+     5,
+     20,
+     1
+    ],
+    [
+     "041B",
+     2,
+     [
+      "ds",
+      56582
+     ],
+     3,
+     35,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     12,
+     [
+      "ds",
+      56598
+     ],
+     5,
+     5,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     6,
+     [
+      "ds",
+      56614
+     ],
+     5,
+     20,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "0EE3",
+     4,
+     7,
+     20,
+     4
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1FF2: the key 0xD draws the whole screen again; 2 and 0xC become 6, 0xB and 0xE ... 0xF become 5",
+   "routine": "1FF2",
+   "args": [
+    [
+     24576,
+     32
+    ],
+    [
+     10340,
+     16
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      16
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      23158
+     ]
+    ],
+    [
+     "041B",
+     14,
+     [
+      "ds",
+      56550
+     ],
+     4,
+     6,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     3,
+     [
+      "ds",
+      56566
+     ],
+     4,
+     33,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     2,
+     [
+      "ds",
+      56582
+     ],
+     4,
+     60,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     12,
+     [
+      "ds",
+      56598
+     ],
+     15,
+     6,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     6,
+     [
+      "ds",
+      56614
+     ],
+     15,
+     33,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      16
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      23158
+     ]
+    ],
+    [
+     "041B",
+     14,
+     [
+      "ds",
+      56550
+     ],
+     4,
+     6,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     3,
+     [
+      "ds",
+      56566
+     ],
+     4,
+     33,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     2,
+     [
+      "ds",
+      56582
+     ],
+     4,
+     60,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     12,
+     [
+      "ds",
+      56598
+     ],
+     15,
+     6,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     6,
+     [
+      "ds",
+      56614
+     ],
+     15,
+     33,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      16
+     ]
+    ],
+    [
+     "052F",
+     [
+      "ds",
+      56668
+     ],
+     [
+      "ds",
+      23158
+     ]
+    ],
+    [
+     "041B",
+     14,
+     [
+      "ds",
+      56550
+     ],
+     4,
+     6,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     3,
+     [
+      "ds",
+      56566
+     ],
+     4,
+     33,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     2,
+     [
+      "ds",
+      56582
+     ],
+     4,
+     60,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     12,
+     [
+      "ds",
+      56598
+     ],
+     15,
+     6,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "041B",
+     6,
+     [
+      "ds",
+      56614
+     ],
+     15,
+     33,
+     [
+      "ds",
+      56668
+     ]
+    ],
+    [
+     "0A12",
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     4000
+    ],
+    [
+     "099B"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      56968,
+      6
+     ]
+    ]
+   }
+  }
+ ]
+}
