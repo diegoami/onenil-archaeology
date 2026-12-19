@@ -27,8 +27,8 @@ T256 = _load('t330_t256_oracle', ROOT / 'runs/T256/oracle.py')
 DS_SEG, SS_SEG = T256.DS_SEG, T256.SS_SEG
 SEG = 0x0AB9
 TRAMPOLINE = 0xFE00
-ROWS_SEG, ROWS15_SEG, CLUBS_SEG = 0x3A00, 0x3B00, 0x3C00      # what `DS:D7BA` (8-byte rows), `D7BE` (15-byte rows) and `D7C2` (62-byte club rows) point at
-TABLE_SIZE = 0x400
+ROWS_SEG, ROWS15_SEG, CLUBS_SEG = 0x3A00, 0x3C00, 0x3E00      # what `DS:D7BA` (8-byte rows), `D7BE` (15-byte rows) and `D7C2` (62-byte club rows) point at
+TABLE_SIZE = 0x2000
 REGIONS = {0x0D00: 0x130, 0xCC00: 0x5E0, 0xD6D0: 0x40}      # the data segment's bytes the routine reads or writes (DS offset: size)
 # name: (segment, offset, far return, the arguments in the order pushed: 'w' a word, 'b' a byte pushed from AL (the stub logs its low byte))
 STUBS = {

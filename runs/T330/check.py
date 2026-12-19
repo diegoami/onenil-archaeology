@@ -300,10 +300,10 @@ def random_case(rng):
             regions[0x0D00][k] = rng.randrange(256)
     put(0x0D56, rng.randrange(0, 12))
     put(0x0D57, rng.randrange(0, 12))
-    rows8 = bytes(rng.choice([0, 0, 1, 2, 5, rng.randrange(256)]) for _ in range(ORACLE.TABLE_SIZE))
-    rows15 = bytes(rng.choice([0, 1, 0xFF, rng.randrange(256)]) for _ in range(ORACLE.TABLE_SIZE))
-    clubs = bytearray(rng.randrange(256) for _ in range(ORACLE.TABLE_SIZE))
-    for i in range(0, ORACLE.TABLE_SIZE, 2):          # the words the club rows hold name the players' rows: below 0x40
+    rows8 = bytes(rng.choice([0, 0, 1, 2, 5, rng.randrange(256)]) for _ in range(0x400))
+    rows15 = bytes(rng.choice([0, 1, 0xFF, rng.randrange(256)]) for _ in range(0x400))
+    clubs = bytearray(rng.randrange(256) for _ in range(0x400))
+    for i in range(0, 0x400, 2):          # the words the club rows hold name the players' rows: below 0x40
         clubs[i], clubs[i + 1] = rng.randrange(0, 40), 0
     args = [rng.choice([0, 1, 0, 1, 0x100]), rng.randrange(1, 23), rng.randrange(256)]
     rets = {'0D3F': [rng.choice([0, 1, 0x100, 0x101])], '1E9F': [rng.choice([0, 1, 5, 0x1F, 0x100])]}
@@ -415,6 +415,11 @@ def boundary_cases():
     for draw in (0, 1, 0xFF, 0x100, 0xFFFF):
         for spot in (0, 1, 5, 0x1F, 0x100, 0x1FF):
             cases.append(B(rets={'0D3F': [draw], '1E9F': [spot]}))
+    for high in (0x100, 0x101):                       # the words above 0xFF: the player's word +0xE and the club row's word name rows 0x800 and more
+        for d6dd in (0, 1):
+            cases.append(B(regions=W(b={0xD6DD: d6dd}, w={0xCCEF + 25 * 5 + 0xE: high}), rows8=rows({high * 8 + 7: 1, high * 8 + 6: 3, 7 * 8 + 7: 1}, 0x1000), rows15=bytes([0x7F] * 0x1000),
+                           clubs=clubwords({62 * 2 - 62: high, 62 * 3 - 62: high, 62 * 2 - 0x40 + 2 * 5: 0x1234, 62 * 3 - 0x40 + 2 * 5: 0x5678})))
+            cases.append(B(regions=W(b={0xD6DD: d6dd}), rows8=rows({high * 8 + 7: 0}, 0x1000), rows15=bytes([0x7F] * 0x1000), clubs=clubwords({62 * 2 - 62: high, 62 * 3 - 62: high})))
     for extra in (0, 1, 0x7F, 0x80, 0xFF, 0x100):
         cases.append(B([0, 5, extra], W(b={0xD0B7: 1})))
     return cases

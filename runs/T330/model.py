@@ -43,7 +43,7 @@ class Machine:
         kinds = ARGS[name]
         self.calls.append((name,) + tuple(args[i] & 0xFF if kind == 'b' else args[i] & 0xFFFF for i, kind in enumerate(kinds)))
         script = self.rets.get(name)
-        return (script.pop(0) if script else 0) & 0xFFFF
+        return script.pop(0) & 0xFFFF if script else None          # the routines whose answer is used (the coin, the spot) are scripted
 
     def count_goal(self, who):
         """The counters of the player whose row is `who`: the word +2 and the byte +5 of the 15-byte row rise by 1."""
