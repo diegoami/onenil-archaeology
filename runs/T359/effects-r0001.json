@@ -1,0 +1,41 @@
+{
+ "schema": "effects/1",
+ "code_commit": "685eb96beb818a2aae58086550ccee4b58980e1a",
+ "routines": [
+  "0AB9:6305",
+  "0AB9:63E3",
+  "0AB9:6489",
+  "0AB9:6549",
+  "1B55:0E7A",
+  "232A:00D5",
+  "232A:00F8"
+ ],
+ "fuzz": [
+  [
+   1,
+   300
+  ]
+ ],
+ "cases": {
+  "fire": 300,
+  "may_lose": 300,
+  "swap_flags": 300,
+  "remove": 300
+ },
+ "call_sites": {
+  "6305": [
+   "seg_0AB9_11.asm 65E3",
+   "seg_0AB9_11.asm 688F"
+  ],
+  "6489": [
+   "seg_0AB9_11.asm 65A5",
+   "seg_0AB9_11.asm 6864"
+  ],
+  "6549": [
+   "seg_0AB9_11.asm 65D6"
+  ],
+  "63E3": [
+   "seg_0AB9_11.asm 6A09"
+  ]
+ }
+}
