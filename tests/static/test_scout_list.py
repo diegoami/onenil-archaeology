@@ -27,7 +27,7 @@ def _timeout(signum, frame):
 
 def small_cases():
     rng = random.Random(77)
-    return [check.random_case(rng, name) for name in check.NAMES for _ in range(40)] + [n[1:4] for n in check.NAMED] + check.boundary_cases()
+    return [check.random_case(rng, name) for name in check.NAMES for _ in range(40)] + [check.random_case(rng, '03BD') for _ in range(250)] + [n[1:4] for n in check.NAMED] + check.boundary_cases()
 
 
 SMALL = small_cases()
@@ -107,7 +107,7 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ('                put(LIST + 2 * i, b)\n                put(LIST + 2 * j, a)', '                put(LIST + 2 * i, a)\n                put(LIST + 2 * j, b)'),
     ('                i = i + 1 & 0xFFFF\n                j = j - 1 & 0xFFFF', '                i = i + 2 & 0xFFFF\n                j = j - 1 & 0xFFFF'),
     ('        if range(lo, j):', '        if range(lo, i):'),
-    ('        if range(i, hi):', '        if range(j, hi):'),
+    ('        if range(i, hi):', '        if range(i + 1, hi):'),
     ('        if u16(ds, COUNT) < 0x190:', '        if u16(ds, COUNT) <= 0x190:'),
     ('        if u16(ds, COUNT) < 0x190:', '        if u16(ds, COUNT) < 0x18F:'),
     ('            put(LIST + 2 * u16(ds, COUNT), w)', '            put(LIST + 2 * u16(ds, COUNT) + 2, w)'),
