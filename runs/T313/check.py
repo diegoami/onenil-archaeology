@@ -362,9 +362,9 @@ def random_case(rng, name=None):
     rows = bytearray(ORACLE.ROWS_SIZE)
     rows15 = bytearray(ORACLE.ROWS15_SIZE)
     teams = bytearray(ORACLE.TEAMS_SIZE)
-    for team in range(1, 14):                                                               # the word at the team record - 0x12: the team's class (below 64: the table holds 256 bytes)
+    for team in range(1, 14):                                                               # the word at the team record - 0x12: the team's class (the table holds 256 bytes, the region beyond reads 0)
         at = team * 62 - 0x12
-        teams[at:at + 2] = rng.choice([0, 1, 2, 3, 7, 0x20, 62, 63, rng.randrange(0, 64)]).to_bytes(2, 'little')
+        teams[at:at + 2] = rng.choice([0, 1, 2, 3, 7, 0x20, 62, 63, 0x100, 0x101, 0x1FF, rng.randrange(0, 64)]).to_bytes(2, 'little')
     for who in range(0, 60):
         rows[who * 8] = rng.choice([1, 2, 3, 4, 7, 12])
         rows[who * 8 + 1] = rng.choice([17, 18, 19, 20, 21, 25, 30, 33, rng.randrange(16, 40)])

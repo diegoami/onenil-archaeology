@@ -32,6 +32,7 @@ def w16(b, offset):
 
 def rule(name, args, rows, rows15, teams, table, ds, script):
     rows15 = bytearray(rows15)
+    table = bytes(table).ljust(0x1000, b'\0')              # (the region beyond the table the harness holds reads 0)
     queue = {k: list(v) for k, v in script.items()}
     calls = []
 
