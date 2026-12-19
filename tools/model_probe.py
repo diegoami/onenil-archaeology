@@ -14,6 +14,8 @@ import ast
 import copy
 import importlib.util
 import json
+import os
+import signal
 import sys
 
 sys.dont_write_bytecode = True
@@ -23,6 +25,18 @@ check = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = check
 spec.loader.exec_module(check)
 cache = {}
+TIMEOUT = int(os.environ.get('MODEL_PROBE_TIMEOUT', '300'))
+
+
+class MutantTimeout(BaseException):          # not an Exception: the checkers' own `except Exception` must not swallow it
+    pass
+
+
+def _timeout(signum, frame):
+    raise MutantTimeout('mutant timed out')
+
+
+signal.signal(signal.SIGALRM, _timeout)
 
 
 def memo(owner, name):
@@ -62,11 +76,16 @@ for k, (kind, node) in enumerate(sites):
     else:
         target.op = ast.Or() if isinstance(target.op, ast.And) else ast.And()
     module = type(sys)('mutant')
+    signal.alarm(TIMEOUT)                    # a mutant that loops (or crawls) for longer than TIMEOUT seconds fails the comparison: it is killed, not a survivor
     try:
         exec(compile(ast.fix_missing_locations(mutant_tree), 'mutant', 'exec'), module.__dict__)
         killed = any(getattr(check, name)(model=module) for name in names)
-    except Exception:
+    except BaseException as e:
+        if isinstance(e, KeyboardInterrupt):
+            raise
         killed = True
+    finally:
+        signal.alarm(0)
     print(k, kind, node.lineno, 'KILLED' if killed else 'SURVIVED', '' if killed else lines[node.lineno - 1].strip()[:90], flush=True)
     if not killed:
         survivors.append((k, node.lineno))
