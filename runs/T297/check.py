@@ -221,6 +221,8 @@ def scout_screen(rng, club=None, mgr=None):
 def random_script(rng):
     n = rng.choice([0, 1, 2, 3, 5])
     keys = [(rng.choice(KEYS), 0) for _ in range(n)] + [(rng.choice(KEYS), 1)]
+    if rng.random() < 0.25 and n:
+        keys[rng.randrange(n)] = (rng.choice(KEYS), 1)                    # the loop ends early: the answers after it are not used
     if rng.random() < 0.15:
         keys[-1] = (keys[-1][0], rng.choice([2, 0x100, 0xFF]))        # the done byte: only the low byte, any non-zero value ends it
     moves = [(rng.choice([1, 2, 5, 0x14, 0xFF, rng.randrange(256)]), rng.choice([0, 1, 2, 0x14, 0x7FFF, 0xFFFF, rng.randrange(0x10000)])) for _ in range(rng.choice([0, 1, 2, 3, 6]))]
