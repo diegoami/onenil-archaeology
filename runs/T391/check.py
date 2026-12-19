@@ -26,7 +26,7 @@ def _load(name):
 
 ORACLE = _load('sort_oracle')
 MODEL = _load('model')
-RECORD = HERE / 'sort-r0001.json'
+RECORD = HERE / 'sort-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines); 24BC:0203 and 26C9:0A67 run for real
@@ -396,7 +396,7 @@ def listing_problems(pins=None, cited=None, read=read_listing):
 
 
 CALL_SITES = {
-    '164F': ('call 0x(?:ffff)?164f\\b', [('seg_0AB9_14.asm', '8884')]),
+    '164F': ('call 0x(?:164f|1164f|ffff164f)\\b', [('seg_0AB9_14.asm', '8884'), ('seg_0AB9_16.asm', 'A899'), ('seg_0AB9_17.asm', 'B0C6'), ('seg_0AB9_19.asm', 'C42D'), ('seg_0AB9_20.asm', 'D5F4'), ('seg_0AB9_20.asm', 'D8FD')]),
 }
 OPERAND = re.compile(r'^([0-9A-F]{4})  (?:[0-9A-F]{2} )+\s*(.*)$')
 
