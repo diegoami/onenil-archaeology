@@ -21,7 +21,7 @@ class Machine:
         self.mem = {lo + i: v for lo, raw in regions.items() for i, v in enumerate(raw)}
         self.sizes = {lo: len(raw) for lo, raw in regions.items()}
         self.clubs, self.bank = bytearray(clubs), bytes(bank)
-        self.store = bytearray(16)
+        self.store = bytearray(b'\0\0')                   # the word 19CA stores
         self.rets = {k: list(v) for k, v in rets.items()}
         self.calls = []
 
@@ -56,8 +56,8 @@ class Machine:
         self.setw(0xD072, self.w(0xD6E6))
 
     def bit(self, at, n, op):
-        """The library's bit routine: bit n - 1 of the byte (n from 1 to 8; any other n leaves the byte as it is)."""
-        if 1 <= n <= 8:
+        """The library's bit routine: bit n - 1 of the byte (the draws are 0 ... 5: a draw of 0 leaves the byte as it is)."""
+        if n >= 1:
             self.clubs[at] = self.clubs[at] & ~(1 << n - 1) & 0xFF if op else self.clubs[at] | 1 << n - 1
 
     def rA34D(self, args):
