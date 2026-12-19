@@ -879,7 +879,10 @@ def boundary_cases():
             for speed in (0, 1, 0x7F, 0x80, 0xFF):
                 for reach in (6, 7, 0xB, 0xC):
                     for stop in (0, 1):
-                        cases.append(B('60CA', P(rec(5)), mv(d8=d8, d9=d9, p8=d8, p9=d9), rets={'1ECC': [speed, 1, 1, 1, 1, 1, 1, 1], '1E9F': [reach, 8, 9], '1E4E': [stop, 0], '1F99': [1], '0D3F': [1]}))
+                        cases.append(B('60CA', P(rec(5)), mv(d8=d8, d9=d9, p8=d8, p9=d9), rets={'1ECC': [speed, 1, 1, 1, 1, 1, 1, 1], '1E9F': [reach, 8, 10], '1E4E': [stop, 0], '1F99': [1], '0D3F': [1]}))
+    for d8, d9 in ((4, 14), (4, 15), (4, 16), (0x14, 0x1E), (0x13, 0x1E), (0x15, 0x1E), (0, 10), (0, 11), (0, 12), (1, 11), (1, 12), (0xFC, 14), (0xFC, 15), (0xFC, 16)):
+        for speed in (1, 0xFF):
+            cases.append(B('60CA', P(rec(5)), mv(d8=d8, d9=d9 if speed == 1 else (-d9) & 0xFF), rets={'1ECC': [speed, 2, 2, 2], '1E9F': [8, 8, 10], '1F99': [0]}))
     for p9 in (0, 5, 0x1A, 0x1C, 0x1E, 0x7F, 0x80, 0xE0, 0xFF):
         for d9 in (0, 0x1A, 0xE6, 0x80):
             for inc in (1, 3, 0x80, 0xFF):

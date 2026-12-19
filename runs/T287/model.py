@@ -18,7 +18,6 @@ ARGS = {        # the routines outside the batch: the kind of each argument in t
 KINDS = {5: '448C', 0xD: '4613', 1: '561E', 2: '56EE', 3: '5728', 6: '4EAA', 7: '5BC2', 8: '5DA3', 9: '5CA1', 0xA: '5EB3'}       # the byte +13 of the player's record: the routine that moves it
 FRAME_72BB = 6 + 10                    # the locals of 72BB and the arguments, return and saved BP of a far call: the frame of a callee below it
 FRAME_7A02 = 8 + 10
-SPIN = 400                             # the most turns of the loop at 62A7 the model follows: the machine code is stopped by the harness's step limit
 
 
 class Spin(Exception):
@@ -27,10 +26,6 @@ class Spin(Exception):
 
 def s8(v):
     return ((v + 128) & 0xFF) - 128
-
-
-def s16(v):
-    return ((v + 0x8000) & 0xFFFF) - 0x8000
 
 
 class Machine:
@@ -83,8 +78,7 @@ class Machine:
         run = True
         if self.stub('1E4E', DS, p) & 0xFF == 0:
             speed = s8(self.stub('1ECC', DS, actor) & 0xFF)
-            product = (a9 & 0xFFFF) * (speed & 0xFFFF) & 0xFFFF
-            if s16(product) > 0 and abs(a9) - abs(a8) > 10:
+            if a9 * speed > 0 and abs(a9) - abs(a8) > 10:      # the product of two signed bytes fits 16 bits: the unsigned `mul`'s low word has its sign
                 reach = self.stub('1E9F', DS, p) & 0xFF
                 if 7 <= reach <= 0xB:
                     run = False
@@ -97,7 +91,7 @@ class Machine:
             else:
                 b4, b3 = 0, 1
                 b2 = a8 + 3 * s8(STEP[1 if a8 < 0 else 0])
-                t = s8(STEP[1 if a9 < 0 else 0])
+                t = -(a9 // abs(a9))                # the step byte A338[a9 < 0]: -1 for a positive a9, +1 for a negative one
                 b1 = (int((abs(a9) - 26) / 2) + 0x1C) * t
             self.setb(p + 9, s8(b1) + b3 * ((self.stub('1E9F', DS, p) & 0xFF) - 7))
             self.setb(p + 8, s8(b2) + b4 * ((self.stub('1E9F', DS, p) & 0xFF) - 7))
@@ -107,12 +101,11 @@ class Machine:
         self.stub('3977', DS, p)
         if self.stub('1E4E', DS, p) & 0xFF != 0:
             return
-        turns = 0
         while abs(s8(self.b(p + 9))) - abs(a9) < 4:
-            turns += 1
-            if turns > SPIN:
-                raise Spin()
-            self.setb(p + 9, self.b(p + 9) + (self.stub('1ECC', DS, actor) & 0xFF))
+            add = self.stub('1ECC', DS, actor) & 0xFF
+            if add == 0 and not self.rets.get('1ECC'):
+                raise Spin()                    # the answers are out: every further one is 0 and the byte never moves
+            self.setb(p + 9, self.b(p + 9) + add)
         if self.b(p + 8) == self.b(0xD0A8):
             self.setb(p + 8, self.b(p + 8) + STEP[s8(self.stub('0D3F') & 0xFF)])
 
@@ -162,7 +155,7 @@ class Machine:
             return
         if self.b(0xCF47) != 0:
             first = self.stub('1ECC', DS, 0xCD08) & 0xFF
-            same = 1 if STEP[1 if s8(self.b(0xCF47)) > 0 else 0] == first else 0
+            same = 1 if STEP[1 if self.b(0xCF47) < 0x80 else 0] == first else 0
             self.setw(0xD1C4 + 2 * same, self.w(0xD1C4 + 2 * same) + 1)
         self.stub('7423', DS, 0xCF46)
         self.stub('21D7')
@@ -195,9 +188,9 @@ def rule(name, args=(), regions=None, rows15=b'', bank=b'', rets=None, effects=N
         if name == '7A02':
             m.r7A02(BP_STANDALONE['7A02'])
         elif name == '72BB':
-            m.r72BB(args[1] if len(args) > 1 else 0, BP_STANDALONE['72BB'])
+            m.r72BB(args[1], BP_STANDALONE['72BB'])
         else:
-            m.r60CA(args[1] if len(args) > 1 else 0, BP_STANDALONE['60CA'])
+            m.r60CA(args[1], BP_STANDALONE['60CA'])
     except Spin:
         return {'error': 'spin'}
     return {'value': None, 'rows15': bytes(m.rows15), 'calls': m.calls,
