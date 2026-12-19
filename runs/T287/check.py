@@ -776,6 +776,22 @@ def differs(want, got, name, model=MODEL):
     return want['regions'] != got['regions'] or want['rows15'] != got['rows15'] or want['calls'] != got['calls'] or not want['balanced']
 
 
+CALL_LIMIT = 20000      # a wrong rule that loops forever (a mutant) is stopped here, not by the memory of the machine: the right rule makes a few hundred calls
+
+
+def guarded(model):
+    """The model's `Machine.stub` with a limit on the calls one run may make (set once, outside the rule's source)."""
+    stub = model.Machine.stub
+    if not getattr(stub, 'guarded', False):
+        def limited(self, *args):
+            if len(self.calls) > CALL_LIMIT:
+                raise RuntimeError('too many calls')
+            return stub(self, *args)
+        limited.guarded = True
+        model.Machine.stub = limited
+    return model
+
+
 def comparison_problems(model=MODEL, cases=None):
     """The rule (`model`) against the machine code: every data window, the rows, the calls to the routines outside the batch, the stack balanced."""
     if cases is None:
@@ -785,6 +801,7 @@ def comparison_problems(model=MODEL, cases=None):
             cases += [random_case(rng) for _ in range(count)]
         cases += [named[1:] for named in NAMED] + boundary_cases()
     problems = []
+    guarded(model)
     for name, args, regions, rows15, bank, rets, effects in cases:
         want = machine(name, args, regions, rows15, bank, rets, effects)
         try:
