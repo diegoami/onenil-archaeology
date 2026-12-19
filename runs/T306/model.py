@@ -11,7 +11,7 @@ FRAME = 32
 
 
 def u16(buf, at):
-    return buf[at & 0xFFFF] | buf[(at + 1) & 0xFFFF] << 8
+    return int.from_bytes(bytes([buf[at & 0xFFFF], buf[(at + 1) & 0xFFFF]]), 'little')
 
 
 def rule(name, args, st, script):
@@ -22,10 +22,10 @@ def rule(name, args, st, script):
     calls = []
 
     def fw(k):                                      # the word at f + k
-        return frame[FRAME + k] | frame[FRAME + k + 1] << 8
+        return int.from_bytes(frame[FRAME + k:FRAME + k + 2], 'little')
 
     def put_fw(k, value):
-        frame[FRAME + k], frame[FRAME + k + 1] = value & 0xFF, value >> 8
+        frame[FRAME + k:FRAME + k + 2] = (value & 0xFFFF).to_bytes(2, 'little')
 
     def ask(stub, *call_args):
         calls.append((stub, *call_args))
