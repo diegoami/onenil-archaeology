@@ -3,7 +3,7 @@
 
     python3 runs/T304/check.py --check       every row of the three tables of F299: the routine is in the week graph; a finding named as a reader has a source list that covers it; a task named as a reader pins an
                                              instruction of it (`CITED` of `runs/T<n>/check.py`); a routine named only by mention is named in each finding or doc given; the tables equal the record
-    python3 runs/T304/check.py --record      write xref-r0001.tsv, the derivation at this commit (append-only: refuses to overwrite)
+    python3 runs/T304/check.py --record      write xref-r0002.tsv, the derivation (`T304_GRAPH` names the week graph of the commit it is derived at; xref-r0001.tsv is superseded: its derivation missed the CITED lists that are in a module of their own)
 
 The derivation is `derive.py` (the audit's method, `docs/uncited-audit.md`). Nothing of the executable is read.
 """
@@ -28,7 +28,7 @@ def _load(name):
 
 DERIVE = _load('derive')
 FINDING = ROOT / 'findings/F299.md'
-RECORD = HERE / 'xref-r0001.tsv'
+RECORD = HERE / 'xref-r0002.tsv'
 TABLES = ('range', 'bare-read', 'bare-named')
 
 

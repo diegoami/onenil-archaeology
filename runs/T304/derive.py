@@ -10,6 +10,7 @@ address (*range*) or its four hex digits stand alone in a finding or doc (*bare*
 **named** when only a bare mention names it (the other numbers, `CONFIG:0058`, a step id ..., are not told apart here).
 """
 import glob
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,7 +24,8 @@ SEG_ROUTINES = {}
 
 def graph_rows():
     out = []
-    for ln in (ROOT / 'static/1-0-exe/week-graph.tsv').read_text().splitlines():
+    graph = Path(os.environ.get('T304_GRAPH') or ROOT / 'static/1-0-exe/week-graph.tsv')       # the graph of the commit the table is derived at (F299: `main` at e4cb2a7d)
+    for ln in graph.read_text().splitlines():
         if ln.startswith(';') or ln.startswith('routine\t'):
             continue
         f = ln.split('\t')
@@ -65,7 +67,7 @@ def routine_of(seg, address):
 def checkers():
     """{routine 'SEG:ADDR': [task]} for the routines of which a task checker pins an instruction (`CITED`: (listing file, address, text))."""
     got = {}
-    for path in sorted(glob.glob(str(ROOT / 'runs/T*/check.py'))):
+    for path in sorted(glob.glob(str(ROOT / 'runs/T*/*.py'))):                  # the CITED list is in check.py or, in some tasks, in a module of its own (`pins.py`)
         task = Path(path).parent.name
         text = Path(path).read_text()
         m = re.search(r'^CITED = \[(.*?)^\]', text, flags=re.S | re.M)

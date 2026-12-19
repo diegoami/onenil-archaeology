@@ -16,7 +16,7 @@ TABLES = check.parse(check.FINDING.read_text())
 
 
 def test_the_finding_has_the_three_tables():
-    assert {t: len(TABLES[t]) for t in check.TABLES} == {'range': 104, 'bare-read': 19, 'bare-named': 19}
+    assert {t: len(TABLES[t]) for t in check.TABLES} == {'range': 104, 'bare-read': 19, 'bare-named': 18}
 
 
 def test_every_routine_is_written_as_segment_address():
