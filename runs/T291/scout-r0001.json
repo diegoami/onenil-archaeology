@@ -1,0 +1,181 @@
+{
+ "task": "T291",
+ "what": "the calls to the stubs and the bytes written by the routines 01EF:03BD, 04A4, 0572, 0E7D and 1B55:453D run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "03BD: a list sorted ascending by the key byte (+7 of the 8-byte record) of each id: 5 ids with the keys 9 1 7 3 5",
+   "routine": "03BD",
+   "args": [
+    1,
+    5
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53724,
+      11
+     ],
+     [
+      53726,
+      13
+     ],
+     [
+      53728,
+      14
+     ],
+     [
+      53730,
+      12
+     ],
+     [
+      53732,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "03BD: a list already sorted is not changed (equal keys are not an order)",
+   "routine": "03BD",
+   "args": [
+    1,
+    4
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53724,
+      11
+     ],
+     [
+      53726,
+      10
+     ],
+     [
+      53728,
+      13
+     ],
+     [
+      53730,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "03BD: a range of one place does nothing; a range inside the list sorts only that range",
+   "routine": "03BD",
+   "args": [
+    2,
+    4
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53726,
+      13
+     ],
+     [
+      53730,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "453D: an id is appended at the count + 1 and the count rises, up to 400",
+   "routine": "453D",
+   "args": [
+    77
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53728,
+      77
+     ],
+     [
+      54918,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "453D: at 400 nothing is appended",
+   "routine": "453D",
+   "args": [
+    77
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "04A4: a player of another club, aged 18 or more, with the byte +0xD at 2 or the byte +0xC at 0 is offered (appended)",
+   "routine": "04A4",
+   "args": [
+    [
+     19456,
+     814
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53724,
+      5
+     ],
+     [
+      53726,
+      9
+     ],
+     [
+      54918,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "0E7D: the frame's word at bp - 2 is 1, the byte at bp - 5 is 1, the stored screen 0085 is drawn and 0572 is run with the byte at bp - 6",
+   "routine": "0E7D",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0085"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      27,
+      1
+     ],
+     [
+      30,
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}
