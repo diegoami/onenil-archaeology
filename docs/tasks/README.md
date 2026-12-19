@@ -373,3 +373,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T324 The club browser 0006:07A1 with the sort of the places, page and cursor, the keys and the choice (F319), run as machine code from the committed listing's bytes with the screens, keys and cup tests stubbed](T324.md) (#702).
 - [T333 The match engine's per-team set-up loop (0AB9:1539) run as machine code (F328): the pick renewal, the skill calls and the record bonus](T333.md)
 - [T337 The match engine's text builder (0AB9:03E4) run as machine code (F332): a table entry's text with its two names placed by the marks 1 and 2](T337.md)
+- [T341 The match engine's substitution-swap check (0AB9:C866) run as machine code (F336): the two-click swap of two places of a side with its five notices](T341.md)
