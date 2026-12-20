@@ -1,0 +1,30 @@
+{
+ "schema": "message/1",
+ "code_commit": "18a8273440b1c3f153245a556536a536d70d990d",
+ "routines": [
+  "0AB9:0577",
+  "26C9:0B53",
+  "26C9:0BD2",
+  "26C9:0B6D",
+  "26C9:0B91",
+  "26C9:0C81"
+ ],
+ "fuzz": [
+  [
+   1,
+   200
+  ]
+ ],
+ "cases": 200,
+ "reached": {
+  "alert 0702": 152,
+  "refused at once": 30,
+  "trimmed lines": 34,
+  "sentinel list": 57
+ },
+ "call_sites": {
+  "0577": [
+   "seg_0AB9_21.asm E1D1"
+  ]
+ }
+}
