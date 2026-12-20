@@ -55,3 +55,23 @@ def test_the_record_is_the_one_the_code_gives():
     assert rec['cases'] == {'shuffle': 200, 'pick': 200, 'wrapper': 200}
     broken = dict(rec, cases={'shuffle': 1, 'pick': 200, 'wrapper': 200})
     assert check.record_problems(broken)
+
+
+def test_the_week_guard_is_in_the_listing_and_the_weeks_follow_it():
+    assert check.week_problems() == []
+    rec = json.loads(check.WEEK_RECORD.read_text())
+    rows = rec['rows']
+    assert rows['8']['class'] == 3 and rows['8']['rest'] == 0 and rows['8']['events'] == 0
+    assert all(rows[str(w)]['rest'] > 0 for w in (5, 6, 7, 9, 11)) and rows['6']['shuffle'] == 40
+    bad = json.loads(json.dumps(rows))
+    bad['8']['rest'] = 5
+    assert check.week_row_problems(bad)
+    bad = json.loads(json.dumps(rows))
+    bad['6']['shuffle'] = 39
+    assert check.week_row_problems(bad)
+    bad = json.loads(json.dumps(rows))
+    bad['7']['class'] = 3
+    assert check.week_row_problems(bad)
+    bad_cited = [(f, a, 'nop' if i == 4 else t) for i, (f, a, t) in enumerate(check.WEEK_CITED)]
+    assert check.listing_problems(pins={}, cited=bad_cited)
+    assert check.caller_problems({'9840': (r'call 0x(?:9840|19840|ffff9840)\b', [('seg_0AB9_22.asm', 'ECE6')])})

@@ -25,8 +25,10 @@ def _load(name):
 
 
 ORACLE = _load('pick_oracle')
+WEEKS = _load('weeks')
 MODEL = _load('model')
 RECORD = HERE / 'pick-r0001.json'
+WEEK_RECORD = HERE / 'weeks-r0001.json'
 CODE = ROOT / 'static/1-0-exe/code'
 
 PINS = {    # (segment, routine): (listing file, sha256 of the routine's listing lines, number of lines); 232A:076D and 24BC:0259 are stubbed, the others run for real
@@ -322,6 +324,76 @@ def claim_problems(model=MODEL):
     return problems
 
 
+# ---- the weeks: why a week of class 3 draws less (the guard `0AB9:ECDB`) -------------------------------------------------------------------------------------------------------------------
+
+WEEK_CITED = [  # (file, address, the listing's text): the week advance calls the matchday loop with the week; the matchday loop's rest block is skipped when the week's class is not 0
+    ('seg_01EF_07.asm', '4D2D', 'cmp byte ptr [di - 0x5d96], 0'),
+    ('seg_01EF_07.asm', '4D5B', 'mov al, byte ptr es:[di]'),
+    ('seg_01EF_07.asm', '4D61', 'call far 0AB9:EAB6'),
+    ('seg_0AB9_22.asm', 'ECD8', 'mov di, word ptr [bp + 6]'),
+    ('seg_0AB9_22.asm', 'ECDB', 'cmp byte ptr [di - 0x5d96], 0'),
+    ('seg_0AB9_22.asm', 'ECE0', 'je 0xece5'),
+    ('seg_0AB9_22.asm', 'ECE2', 'jmp 0xed62'),
+    ('seg_0AB9_22.asm', 'ECE5', 'call 0x9840'),
+    ('seg_0AB9_22.asm', 'ECE8', 'mov word ptr [bp - 2], 0x51'),
+    ('seg_0AB9_22.asm', 'ED16', 'cmp byte ptr es:[di + 1], 0'),
+    ('seg_0AB9_22.asm', 'ED1B', 'jne 0xed5b'),
+    ('seg_0AB9_22.asm', 'ED1F', 'call far 232A:076D'),
+    ('seg_0AB9_22.asm', 'ED2A', 'call far 232A:076D'),
+    ('seg_0AB9_22.asm', 'ED56', 'call far 1998:1897'),
+    ('seg_0AB9_22.asm', 'ED5B', 'cmp word ptr [bp - 2], 0xb0'),
+    ('seg_0AB9_22.asm', 'ED60', 'jne 0xecef'),
+    ('seg_0AB9_22.asm', 'ED62', 'cmp byte ptr [0xd084], 0'),
+    ('seg_01EF_07.asm', '4E69', 'idiv cx'),
+    ('seg_01EF_07.asm', '4E6E', 'jne 0x4e75'),
+    ('seg_01EF_07.asm', '4E70', 'call far 1B55:6E74'),
+]
+WEEK_SITES = {
+    '9840': ('call 0x(?:9840|19840|ffff9840)\\b', [('seg_0AB9_22.asm', 'ECE5')]),
+    'EAB6': ('call far 0AB9:EAB6\\b', [('seg_01EF_07.asm', '4D61')]),
+}
+WEEK_RECORDED = tuple(range(1, 12))
+
+
+def week_row_problems(rows, classes=None):
+    """The claims over the weeks' rows (`weeks.week_rows`): the class is the table's; the rest block (the squad pass over the clubs without a match, the events pass) runs in the weeks of class 0 and in no other;
+    the shuffle draws 40 times (two 20-player lists of the one human club) in the weeks that are multiples of 6 and never otherwise, the pick at most 40."""
+    classes = WEEKS.classes() if classes is None else classes
+    problems = []
+    for w, row in rows.items():
+        w = int(w)
+        if row['class'] != classes[w]:
+            problems.append(f'week {w}: the class {row["class"]} is not the table\'s {classes[w]}')
+        if (row['class'] == 0) != (row['rest'] > 0):
+            problems.append(f'week {w}: class {row["class"]} and {row["rest"]} rest-block draws')
+        if (row['class'] == 0) != (row['events'] > 0):
+            problems.append(f'week {w}: class {row["class"]} and {row["events"]} events-pass draws')
+        if row['shuffle'] != (40 if w % 6 == 0 else 0):
+            problems.append(f'week {w}: {row["shuffle"]} shuffle draws')
+        if not 0 <= row['pick'] <= (40 if w % 6 == 0 else 0):
+            problems.append(f'week {w}: {row["pick"]} pick draws')
+    return problems
+
+
+def week_problems(record=None, derive=True):
+    record = json.loads(WEEK_RECORD.read_text()) if record is None else record
+    problems = listing_problems(pins={}, cited=WEEK_CITED) + caller_problems(WEEK_SITES)
+    if record['classes'] != WEEKS.classes() or sorted(record['rows'], key=int) != [str(w) for w in WEEK_RECORDED]:
+        problems.append('the record\'s class table or weeks are not the code\'s')
+    problems += week_row_problems(record['rows'])
+    if derive and all((WEEKS.CAPTURES / f'week-{w:02d}.json.gz').exists() for w in WEEK_RECORDED):
+        fresh = WEEKS.week_rows(WEEK_RECORDED)
+        if fresh != record['rows']:
+            problems.append('the capture gives other rows than the record')
+    return problems
+
+
+def build_week_record():
+    rows = WEEKS.week_rows(WEEK_RECORDED)
+    return {'schema': 'pick-weeks/1', 'code_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), 'source': 'T431 captures (weeks 1-11, Watch match off)',
+            'classes': WEEKS.classes(), 'rows': rows}
+
+
 def build_record():
     cases = [case(kind, random.Random(seed * 7919 + i * 3 + n)) for seed, count in FUZZ for i in range(count) for n, kind in enumerate(KINDS)]
     counts = {k: 0 for k in KINDS}
@@ -348,18 +420,23 @@ def record_problems(record=None):
 
 
 def check():
-    problems = listing_problems() + caller_problems() + all_problems() + claim_problems() + record_problems()
+    problems = listing_problems() + caller_problems() + all_problems() + claim_problems() + record_problems() + week_problems()
     if problems:
         raise SystemExit('T427 FAILED:\n' + '\n'.join(problems[:20]))
     rec = json.loads(RECORD.read_text())
-    print(f'T427 ok: {len(PINS)} routines pinned, {len(CITED)} instructions cited, the call sites as stated, random cases against the machine code {rec["cases"]} (reached {rec["reached"]}), {len(CLAIMS)} named claims, the record')
+    print(f'T427 ok: {len(PINS)} routines pinned, {len(CITED)} instructions cited, the call sites as stated, random cases against the machine code {rec["cases"]} (reached {rec["reached"]}), {len(CLAIMS)} named claims, the record; {len(WEEK_CITED)} instructions of the week guard cited, weeks {WEEK_RECORDED[0]}-{WEEK_RECORDED[-1]} by their class')
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--check', action='store_true')
     p.add_argument('--record', action='store_true')
+    p.add_argument('--record-weeks', action='store_true')
     a = p.parse_args()
+    if a.record_weeks:
+        if WEEK_RECORD.exists():
+            raise SystemExit(f'{WEEK_RECORD} exists: records are never overwritten')
+        WEEK_RECORD.write_text(json.dumps(build_week_record(), indent=1) + '\n')
     if a.record:
         if RECORD.exists():
             raise SystemExit(f'{RECORD} exists: records are never overwritten')
