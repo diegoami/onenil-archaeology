@@ -1,0 +1,36 @@
+read	0AB9:0000	match		T267 T269 T270 T271 T274 T277 T289 T292 T295 T298	
+read	0AB9:19A0	match		T267 T269 T270 T271 T274 T277	
+partial	0AB9:1E14	match		T268 T281 T284	
+partial	0AB9:A0A4	squad		T210	
+partial	0AB9:E679	match		T226	
+covered	0AB9:3155	match	F269		
+named	0AB9:0577	match			F02-static-base
+named	0AB9:0B53	match			F02-static-base F213 F222 F224
+named	0AB9:1000	unknown			F03-data-layouts F183 F201 F202
+named	0AB9:10B9	unknown			F230 F268 F283 F29-role-pairing
+named	0AB9:13B8	match			F249 F31-player-cache F32-cache-selection F328
+named	0AB9:1455	match			F263 F31-player-cache F32-cache-selection F328
+named	0AB9:164F	match			F25-replacement-effects F26-scene-rebuild F27-rating-flags F279
+named	0AB9:1A4C	match			F262 F264 F265 F266
+named	0AB9:1AE2	match			F17-extra-event-contract F262 F264 F266
+named	0AB9:293A	match			F265 F266 F269 F272
+named	0AB9:4EAA	match			F183 F248 F282 F284
+named	0AB9:53D7	match			F156 F273
+named	0AB9:6E28	match			F267 F281 F282
+named	0AB9:7C3F	match			F07-match-structure F276 F278 F279
+named	0AB9:7EF0	match			F276
+named	0AB9:8434	match			F02-static-base
+named	0AB9:8663	match			F161 F25-replacement-effects F26-scene-rebuild F321
+named	0AB9:9FD0	unknown			F254 F277 F279
+named	0AB9:A8A0	match			F23-ai-selection ai-selection substitution
+named	0AB9:AEB8	match			F161 F200 F22-substitution-dispatcher F23-ai-selection
+named	0AB9:B570	match			F178
+named	0AB9:C3C6	match			F163
+named	0AB9:C4CD	match			F02-static-base F268
+named	0AB9:D1DD	match			F254 halftime-editor-support halftime-replacement
+named	0AB9:E008	match			F02-static-base F07-match-structure F268 F40
+named	1998:0100	match			F261 F284 handover
+named	1998:0134	match			F261 F266 F269 F272
+named	1998:093F	match			F12-quick-step F16-step-tail-clock F262 F281
+named	1998:1394	match			F194 F198 F199 event-effects
+named	1998:1B99	match			F02-static-base F158 F199 F223
