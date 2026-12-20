@@ -375,3 +375,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T337 The match engine's text builder (0AB9:03E4) run as machine code (F332): a table entry's text with its two names placed by the marks 1 and 2](T337.md)
 - [T341 The match engine's substitution-swap check (0AB9:C866) run as machine code (F336): the two-click swap of two places of a side with its five notices](T341.md)
 - [T331 Who makes offers for the human's players: the one caller of 06E8:36EA, the producers of the list it works through (01EF:0000, 01EF:01B2, 0AB9:B42E) and the pass 06E8:3A1D, run as machine code (F326)](T331.md)
+- [T354 The "HANG ON" screen 0AB9:DA41 (F349, A8): two club lines, a text line and a final call, run as machine code from the committed listing's bytes with 8 callees stubbed](T354.md) (#730).
