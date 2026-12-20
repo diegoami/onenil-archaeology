@@ -1,0 +1,159 @@
+{
+ "task": "T328",
+ "what": "the values and the bytes written by the cup ties' winner 1B55:1735, 1ADA and the helpers 17F9, 1A1C, 1A8B, 19CD run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "1735: a leg won on goals (the low nibble above the high nibble)",
+   "routine": "1735",
+   "args": [
+    2,
+    5
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1735: a leg drawn is won by the tie-break flag (the venue's high nibble 8)",
+   "routine": "1735",
+   "args": [
+    2,
+    5
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1735: a leg lost without the flag",
+   "routine": "1735",
+   "args": [
+    2,
+    5
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1ADA: the aggregate of two legs decides",
+   "routine": "1ADA",
+   "args": [
+    2,
+    5,
+    6
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1ADA: a lost aggregate",
+   "routine": "1ADA",
+   "args": [
+    2,
+    5,
+    6
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1ADA: a level aggregate is decided by the goals away (1A8B)",
+   "routine": "1ADA",
+   "args": [
+    2,
+    5,
+    6
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1ADA: a level aggregate and level away goals is decided by the flag of the second leg",
+   "routine": "1ADA",
+   "args": [
+    2,
+    5,
+    6
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1ADA: the same without the flag",
+   "routine": "1ADA",
+   "args": [
+    2,
+    5,
+    6
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "17F9: the goals of two weeks added bytewise",
+   "routine": "17F9",
+   "args": [
+    2,
+    5,
+    6,
+    [
+     36864,
+     57344
+    ]
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      32,
+      3
+     ],
+     [
+      33,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "1A1C: the figures are level",
+   "routine": "1A1C",
+   "args": [
+    2,
+    5,
+    6
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1A8B: the week whose entry's low nibble is the argument",
+   "routine": "1A8B",
+   "args": [
+    1
+   ],
+   "value": 5,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  }
+ ]
+}
