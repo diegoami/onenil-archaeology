@@ -407,3 +407,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
 - [T384 The timer restore `1998:00CD` and the computer clubs' match preparation `1998:0C7A` with `0C23` (F379), run as machine code from the committed listing's bytes](T384.md)
 - [T388 The match set-up's screen routine `1998:045C` (F383): the line-up screen's call sequence, the data it reads and the two bytes it writes, run as machine code from the committed listing's bytes](T388.md)
+- [T415 The squad pass of the watched engine (named by T403): 1998:1897 and 154E, run as machine code (F410)](T415.md)
