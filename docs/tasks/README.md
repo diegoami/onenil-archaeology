@@ -395,6 +395,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T345 Four leaves of the match engine's lineup and condition code run as machine code: 0AB9:6489, 6549, 67D0, 6A7A (F340): the short-side test, the status bits, the form clamp and the notice window](T345.md)
 - [T342 The best-of-two-lists picker 0AB9:B42E (F337, A8): the highest of two lists of twenty words into DS:D142 and its row checks, run as machine code from the committed listing's bytes with 1 callee stubbed](T342.md) (#717).
 - [T387 The marking assignment of the watched engine (the (c) list of F362): 0AB9:10B9, run as machine code (F382)](T387.md)
+- [T374 The routine 0AB9:B570 (F369, A8): two passes over the two sides' players, the position byte of the 15-byte rows set and adjusted, run as machine code from the committed listing's bytes with 2 callees stubbed](T374.md) (#764).
 - [T391 The lineup sort of the watched engine (the (c) list of F362): 0AB9:164F, run as machine code (F386)](T391.md)
 - [T332 The match end 0AB9:E008: the result, the penalty decision of a drawn knockout tie, the tie-break flag's writer and the result screen (F327), run as machine code from the committed listing's bytes with the callees stubbed](T332.md) (#721).
 - [T346 The screen-header routine 0AB9:BBE2 (F341, A8): a nested routine that reads its parent's frame, run as machine code from the committed listing's bytes with 10 callees stubbed](T346.md) (#722).
