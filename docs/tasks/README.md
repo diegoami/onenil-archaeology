@@ -377,6 +377,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T337 The match engine's text builder (0AB9:03E4) run as machine code (F332): a table entry's text with its two names placed by the marks 1 and 2](T337.md)
 - [T341 The match engine's substitution-swap check (0AB9:C866) run as machine code (F336): the two-click swap of two places of a side with its five notices](T341.md)
 - [T331 Who makes offers for the human's players: the one caller of 06E8:36EA, the producers of the list it works through (01EF:0000, 01EF:01B2, 0AB9:B42E) and the pass 06E8:3A1D, run as machine code (F326)](T331.md)
+- [T354 The "HANG ON" screen 0AB9:DA41 (F349, A8): two club lines, a text line and a final call, run as machine code from the committed listing's bytes with 8 callees stubbed](T354.md) (#730).
 - [T335 The human's Sell action (1B55:66EE), the seventh writer of the sale mark: the question, the youth refusal, the market mark and its two callers (F330)](T335.md)
 - [T339 Three small routines of the watched engine (A8, first third): the lookup 0AB9:9F6E, the scene-record fill 0AB9:8599 and the half-time call sequence 0AB9:7D86, run as machine code (F334)](T339.md)
 - [T343 The post-score strategy routines of the watched engine (A8, second third): 0AB9:A23C and 0AB9:A4F2, run as machine code (F338)](T343.md)
@@ -399,3 +400,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T346 The screen-header routine 0AB9:BBE2 (F341, A8): a nested routine that reads its parent's frame, run as machine code from the committed listing's bytes with 10 callees stubbed](T346.md) (#722).
 - [T395 The match-message routine of the watched engine (the (c) list of F362): 0AB9:0577, run as machine code (F390)](T395.md)
 - [T378 The routine 0AB9:AEB8 (F373, A8): a cell of the table at DS:CCEF set up after a change of player, run as machine code from the committed listing's bytes with 11 callees stubbed](T378.md) (#773).
+- [T352 The timer install 1998:00BA and the word fill 232A:026C: the saved interrupt vector, the new handler, the timer reload and the fill (F347), run as machine code from the committed listing's bytes with nothing stubbed](T352.md) (#768).
+- [T356 The league file loader 1B55:0730: the header and table reads and the 3920 player pairs that become p8[1] (age) and p8[3] (base rating) (F351), run as machine code from the committed listing's bytes with the screen, the allocation and the file reads stubbed](T356.md) (#771).
+- [T360 The corrections onenil's lanes found, read against the listing: nine confirmed, one open (F355; pointer lines in F182, F186-F188, F191, F195, F196, F198, F208)](T360.md) (#772).
