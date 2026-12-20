@@ -1,0 +1,436 @@
+{
+ "task": "T360",
+ "what": "the corrections of onenil's lanes read against the listing: the verdicts, the instructions they rest on",
+ "routines": {
+  "1998:186C": [
+   "9370291268557d25a62a2b731b01c59081f52b851d3109edc1ed1dd89cadbb87",
+   17
+  ],
+  "1998:0DAE": [
+   "2b77d88ebca58d6dff68cbae4514f7817482030e71ac0d093c96387025753833",
+   16
+  ],
+  "1998:11EC": [
+   "61e8e49fd4b6df03784df4e33c14193ef324b688c3e950859c3c560d1f5ef8a8",
+   88
+  ],
+  "232A:076D": [
+   "c7cfa4584855c8d10759682de208ec503e5b23f9d2e86b56460c3672b8af28d2",
+   8
+  ],
+  "24BC:0D01": [
+   "a10200bbec7668806e42f42fe6b6f5d0e9183bb4a5c45944102e105f2d307ff4",
+   12
+  ],
+  "24BC:0CDC": [
+   "6b2a6e4c5ccfb453a10b4a0f0993472c7ed95915a6f8aae77e8f261c576968c5",
+   20
+  ],
+  "24BC:0D1C": [
+   "add3ed86280d56df977f834ded55a17fe27dd226b72f914f4d25616cd4becac8",
+   17
+  ],
+  "1B55:34B1": [
+   "66dbedf07f4bce711dcfab41a46e9a0955a24816b5cfc8d039ee67d6278eb787",
+   74
+  ],
+  "1B55:6447": [
+   "ab3e3da8f02913a5ab41d92fc47217ff20eb2750f8c7c17c2b4d04fc0382b568",
+   73
+  ],
+  "06E8:2593": [
+   "1d13d819f642287ac0a2c024b195410a4c0514290ebbe472b8a377fc50d7a61b",
+   33
+  ],
+  "06E8:1D4F": [
+   "d44c3b409b7805ce36b7b027c283f460159870e786920d34cc3eb0ae8db739f1",
+   28
+  ],
+  "06E8:26C3": [
+   "23018de413d04d61c87e131ba92d96fc319707fb623b3e61aaabd729a638e45f",
+   92
+  ],
+  "1B55:535B": [
+   "e55b379b08896a221d0744f8a45784616fb2f9059aaf767575bd1b475218ad92",
+   44
+  ],
+  "1B55:5516": [
+   "a1043457d5e38c787b517322fa620cfa2e6cdff7ff52a2bef99010c58fd11619",
+   114
+  ],
+  "0AB9:E8F3": [
+   "09ebe80d38e934d519a139c7f8c9ddc49553f340f8d830c438beae11b062aa05",
+   162
+  ],
+  "01EF:07CC": [
+   "1bbb0bb663ec82c15b71fbcfdb82e42b100ad9c7f12447cbe661331b6d4310ef",
+   298
+  ],
+  "01EF:0B1F": [
+   "ea3187fa87553405724dbf26981558c6d6a90865c17b612f300ae9dbf3cacaf2",
+   188
+  ]
+ },
+ "items": [
+  {
+   "id": "C1",
+   "finding": "F195",
+   "where": "the loop",
+   "claim": "an empty slot skips to the loop test (slot 20 ends the loop), the loop does not stop at the first empty word",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_1998_03.asm",
+     "address": "18CE",
+     "text": "cmp word ptr es:[di - 2], 0"
+    },
+    {
+     "file": "seg_1998_03.asm",
+     "address": "18D3",
+     "text": "jne 0x18d8"
+    },
+    {
+     "file": "seg_1998_03.asm",
+     "address": "18D5",
+     "text": "jmp 0x1a6f"
+    },
+    {
+     "file": "seg_1998_03.asm",
+     "address": "1A6F",
+     "text": "cmp word ptr [bp - 2], 0x14"
+    },
+    {
+     "file": "seg_1998_03.asm",
+     "address": "1A73",
+     "text": "je 0x1a78"
+    },
+    {
+     "file": "seg_1998_03.asm",
+     "address": "1A75",
+     "text": "jmp 0x18c1"
+    }
+   ],
+   "note": "jmp 1A6F then cmp 0x14 / jmp 18C1"
+  },
+  {
+   "id": "C2",
+   "finding": "F195",
+   "where": "the clamps",
+   "claim": "0DAE and 11EC take signed byte arguments",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_1998_02.asm",
+     "address": "0DB2",
+     "text": "cmp byte ptr [bp + 6], 1"
+    },
+    {
+     "file": "seg_1998_02.asm",
+     "address": "0DB6",
+     "text": "jge 0xdbe"
+    },
+    {
+     "file": "seg_1998_02.asm",
+     "address": "0DBE",
+     "text": "cmp byte ptr [bp + 6], 0x20"
+    },
+    {
+     "file": "seg_1998_02.asm",
+     "address": "0DC2",
+     "text": "jle 0xdc8"
+    },
+    {
+     "file": "seg_1998_02.asm",
+     "address": "1202",
+     "text": "cmp byte ptr [bp + 4], 1"
+    },
+    {
+     "file": "seg_1998_02.asm",
+     "address": "1206",
+     "text": "jge 0x120c"
+    }
+   ],
+   "note": "cmp byte ptr [bp+n] with jge / jle: signed"
+  },
+  {
+   "id": "C3",
+   "finding": "F195",
+   "where": "item 3",
+   "claim": "random(0) = 1: a clean-sheet goalkeeper gets +1 form",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_1998_03.asm",
+     "address": "1ACF",
+     "text": "push word ptr [bp + 6]"
+    },
+    {
+     "file": "seg_1998_03.asm",
+     "address": "1AD2",
+     "text": "call far 232A:076D"
+    },
+    {
+     "file": "seg_1998_03.asm",
+     "address": "1AE1",
+     "text": "add ax, dx"
+    },
+    {
+     "file": "seg_24BC_02.asm",
+     "address": "0CF2",
+     "text": "mul word ptr [bp + 6]"
+    },
+    {
+     "file": "seg_24BC_02.asm",
+     "address": "0CF6",
+     "text": "inc dx"
+    }
+   ],
+   "note": "random(n) = high word of (seed * n) + 1: n = 0 gives 1"
+  },
+  {
+   "id": "C4",
+   "finding": "F186/F198",
+   "where": "34B1",
+   "claim": "1B55:34B1 pays a prize; it is not a screen",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_1B55_05.asm",
+     "address": "34B8",
+     "text": "cmp byte ptr [di - 0x2347], 0"
+    },
+    {
+     "file": "seg_1B55_05.asm",
+     "address": "34DF",
+     "text": "cmp byte ptr es:[di - 0xb0], 0"
+    },
+    {
+     "file": "seg_1B55_05.asm",
+     "address": "350C",
+     "text": "cmp al, byte ptr [bp + 6]"
+    },
+    {
+     "file": "seg_1B55_05.asm",
+     "address": "353D",
+     "text": "mov ax, word ptr [di + 0x108a]"
+    },
+    {
+     "file": "seg_1B55_05.asm",
+     "address": "3554",
+     "text": "call far 26C9:0A2A"
+    },
+    {
+     "file": "seg_1B55_05.asm",
+     "address": "356F",
+     "text": "add word ptr es:[di - 0x3c], cx"
+    },
+    {
+     "file": "seg_1B55_05.asm",
+     "address": "3573",
+     "text": "adc word ptr es:[di - 0x3a], bx"
+    }
+   ],
+   "note": "prize = DS:[0x108A + 2 kind] * 1000 (26C9:0A2A) added to the long at [DS:DCC4] + 0x5E m - 0x3C, when the club has an entry of that kind with an opponent"
+  },
+  {
+   "id": "C5",
+   "finding": "F191",
+   "where": "item 1",
+   "claim": "the +0x1C entry takes byte +5 of the 15-byte record",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_1B55_10.asm",
+     "address": "6463",
+     "text": "les di, ptr [0xd7be]"
+    },
+    {
+     "file": "seg_1B55_10.asm",
+     "address": "6469",
+     "text": "mov word ptr [bp - 8], di"
+    },
+    {
+     "file": "seg_1B55_10.asm",
+     "address": "64B8",
+     "text": "les di, ptr [bp - 8]"
+    },
+    {
+     "file": "seg_1B55_10.asm",
+     "address": "64BB",
+     "text": "mov al, byte ptr es:[di + 5]"
+    }
+   ],
+   "note": "[bp-8] is [DS:D7BE] + 0xF id (6463-6469); 64B8 loads it, 64BB reads byte +5"
+  },
+  {
+   "id": "C6",
+   "finding": "F182",
+   "where": "item 6",
+   "claim": "2593 counts the weeks 1 ... 0x3A",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "259C",
+     "text": "mov word ptr [bp - 6], 1"
+    },
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "25D4",
+     "text": "cmp word ptr [bp - 6], 0x3a"
+    },
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "25D8",
+     "text": "jne 0x25a3"
+    }
+   ],
+   "note": "the loop ends when the counter is 0x3A"
+  },
+  {
+   "id": "C7",
+   "finding": "F182",
+   "where": "item 7",
+   "claim": "the second-squad loop passes State+4 (the active manager) every time",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "2770",
+     "text": "cmp byte ptr [di - 0x2347], 0"
+    },
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "277A",
+     "text": "mov al, byte ptr es:[di + 4]"
+    },
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "2782",
+     "text": "mov al, byte ptr [di - 0x2347]"
+    },
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "2790",
+     "text": "xor ah, ah"
+    },
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "2795",
+     "text": "add di, ax"
+    },
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "27A3",
+     "text": "cmp ax, word ptr [bp - 8]"
+    },
+    {
+     "file": "seg_06E8_04.asm",
+     "address": "27A6",
+     "text": "jne 0x276a"
+    }
+   ],
+   "note": "the loop index only gates (DS:DCB9[index] != 0); the club and the squad pointer come from the byte [DS:D7D2] + 4"
+  },
+  {
+   "id": "C8",
+   "finding": "F187/F188",
+   "where": "535B",
+   "claim": "DS:12CF[0] = DS:12CE[1] (both 29: the goalkeeper's rating base)",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_1B55_08.asm",
+     "address": "5392",
+     "text": "mov al, byte ptr [di + 0x12ce]"
+    },
+    {
+     "file": "seg_1B55_08.asm",
+     "address": "55E8",
+     "text": "mov al, byte ptr [di + 0x12cf]"
+    }
+   ],
+   "note": "535B reads [12CE + kp], 5516 reads [12CF + p8[7]]: the byte at 0x12CF is DS:12CE[1] (data 26, 29)"
+  },
+  {
+   "id": "C9",
+   "finding": "F196",
+   "where": "item 5",
+   "claim": "24BC:0D1C(n) tests the draw against 1",
+   "verdict": "confirmed",
+   "evidence": [
+    {
+     "file": "seg_24BC_02.asm",
+     "address": "0D2A",
+     "text": "call 0xcdc"
+    },
+    {
+     "file": "seg_24BC_02.asm",
+     "address": "0D2D",
+     "text": "cmp ax, 1"
+    },
+    {
+     "file": "seg_0AB9_22.asm",
+     "address": "EA5E",
+     "text": "call far 24BC:0D1C"
+    },
+    {
+     "file": "seg_0AB9_22.asm",
+     "address": "EA63",
+     "text": "or al, al"
+    },
+    {
+     "file": "seg_0AB9_22.asm",
+     "address": "EA65",
+     "text": "je 0xea7b"
+    }
+   ],
+   "note": "returns 1 when random(n) = 1 (n = 2: a draw of 1 of 2); F196 reads it so"
+  },
+  {
+   "id": "C10",
+   "finding": "F208",
+   "where": "item 2",
+   "claim": "the price rule against the witnessed Gould purchase (bid 370,000 accepted, price >= 825,000 by the rule)",
+   "verdict": "open",
+   "evidence": [
+    {
+     "file": "seg_01EF_01.asm",
+     "address": "0841",
+     "text": "mov di, word ptr [bp + 4]"
+    },
+    {
+     "file": "seg_01EF_01.asm",
+     "address": "0848",
+     "text": "mov dx, word ptr ss:[di - 6]"
+    },
+    {
+     "file": "seg_01EF_01.asm",
+     "address": "084C",
+     "text": "cmp dx, word ptr ss:[di - 2]"
+    },
+    {
+     "file": "seg_01EF_01.asm",
+     "address": "0858",
+     "text": "jae 0x85e"
+    },
+    {
+     "file": "seg_01EF_01.asm",
+     "address": "0B7F",
+     "text": "mov word ptr [bp - 4], ax"
+    },
+    {
+     "file": "seg_01EF_01.asm",
+     "address": "0BAA",
+     "text": "mov word ptr [bp - 4], ax"
+    },
+    {
+     "file": "seg_01EF_01.asm",
+     "address": "0BC0",
+     "text": "call far 1B55:485D"
+    }
+   ],
+   "note": "the listing accepts a bid at or above [bp-4..-2] of 0B1F (the price of 0B7F or 0BAA, scaled by 342F); the default bid is 485D(pid) unscaled (0BC0); whether the price can be 825,000 for a bid of 370,000 to pass is not decided by the listing alone: a run must show the price"
+  }
+ ]
+}
