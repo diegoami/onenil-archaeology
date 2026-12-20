@@ -1,0 +1,25 @@
+{
+ "schema": "best/1",
+ "code_commit": "18a8273440b1c3f153245a556536a536d70d990d",
+ "routines": [
+  "0AB9:1455"
+ ],
+ "fuzz": [
+  [
+   1,
+   600
+  ]
+ ],
+ "cases": 600,
+ "outcomes": {
+  "nothing to do": 301,
+  "cached": 282,
+  "empty": 17
+ },
+ "call_sites": {
+  "1455": [
+   "seg_0AB9_02.asm 15B3",
+   "seg_0AB9_09.asm 594F"
+  ]
+ }
+}
