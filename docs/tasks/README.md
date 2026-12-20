@@ -372,3 +372,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T330 The goal routine 0AB9:5083 (F325, A8): the goal list of the side, the scorers' counters and the coin of the score's side, run as machine code from the committed listing's bytes with 5 callees stubbed](T330.md) (#699).
 - [T324 The club browser 0006:07A1 with the sort of the places, page and cursor, the keys and the choice (F319), run as machine code from the committed listing's bytes with the screens, keys and cup tests stubbed](T324.md) (#702).
 - [T333 The match engine's per-team set-up loop (0AB9:1539) run as machine code (F328): the pick renewal, the skill calls and the record bonus](T333.md)
+- [T349 The match engine's per-side substitution pass (0AB9:6B2F) run as machine code (F344): the human side's notice offer and the computer side's tired-player substitutions](T349.md)
