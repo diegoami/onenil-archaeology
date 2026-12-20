@@ -383,3 +383,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T347 The entity's step of the watched engine (A8, third part): 0AB9:7423, run as machine code (F342)](T347.md)
 - [T351 The substitution routine of the watched engine (A8, last part): 0AB9:A94B, run as machine code (F346)](T351.md)
 - [T355 The European Cup's final draw and its payments (A5): 06E8:117C, run as machine code, and when it fires in the original (F350)](T355.md)
+- [T359 Four quick-event routines of the watched engine (A8, the 0AB9:6xxx cluster, part one): 0AB9:63E3, 6489, 6549 and 6305, run as machine code (F354)](T359.md)
