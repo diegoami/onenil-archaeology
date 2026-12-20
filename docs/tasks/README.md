@@ -382,3 +382,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T403 The draw-site census of the watched week (F398), for Gate G](T403.md)
 - [T407 The draw-site census of weeks 1-4 of the watched shipped save (F402), for Gate G](T407.md)
 - [T423 Weeks 1-9 of the shipped save with Watch match off: onenil's Gate A oracle, the draw sites and week 8 (F418)](T423.md)
+- [T431 Weeks 1-56 of the shipped save with Watch match off: draws, week classes, new draw sites, the weeks without a human match (F426)](T431.md)

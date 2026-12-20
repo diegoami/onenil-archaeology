@@ -51,7 +51,15 @@ def capture(week):
 
 
 def week_record(doc, digest):
-    c = DERIVE.census(doc)
+    wh = {m[2].get('what') for m in doc['marks'] if m[1] == 'mark'}
+    if DERIVE.ENTRY_MARK in wh and DERIVE.RETURN_MARK in wh:
+        c = DERIVE.census(doc)
+    else:                                   # the human club plays no match this week: no match window, every draw is outside it
+        n = len(doc['draw_chain_n'])
+        doc = dict(doc, marks=list(doc['marks']) + [[n, 'mark', {'what': DERIVE.ENTRY_MARK}], [n, 'mark', {'what': DERIVE.RETURN_MARK}]])
+        c = DERIVE.census(doc)
+        c['window'] = None
+        c['no_human_match'] = True
     c.update(capture_sha256=digest, image_sha256=doc['image_sha256'], oracle_draws=doc['info_draws'], key_waits=doc['key_waits'], policy=doc['policy'], setting=doc['setting'])
     c['team_selections'] = [{'club': t['club'], 'manager': t['manager'], 'rule': t['rule'], 'choices': [{k: ch[k] for k in ('number', 'outgoing_slot', 'incoming_slot', 'outgoing_player', 'incoming_player')} for ch in t['choices']]}
                             for t in doc['team_selections']]
