@@ -380,3 +380,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T343 The post-score strategy routines of the watched engine (A8, second third): 0AB9:A23C and 0AB9:A4F2, run as machine code (F338)](T343.md)
 - [T347 The entity's step of the watched engine (A8, third part): 0AB9:7423, run as machine code (F342)](T347.md)
 - [T403 The draw-site census of the watched week (F398), for Gate G](T403.md)
+- [T407 The draw-site census of weeks 1-4 of the watched shipped save (F402), for Gate G](T407.md)
