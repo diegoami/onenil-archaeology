@@ -1,0 +1,50 @@
+{
+ "schema": "start-pairs/1",
+ "code_commit": "47cf1f31a5437f6a6ed35b80541173fca09e55f2",
+ "league_file": "ENGL-95.DAT",
+ "players": 3920,
+ "loader_reads": {
+  "count": 7840,
+  "bytes_each": [
+   1
+  ],
+  "files": [
+   "ENGL-95.DAT"
+  ],
+  "first_position": 59114,
+  "last_position": 66953,
+  "first": [
+   [
+    59114,
+    9
+   ],
+   [
+    59115,
+    11
+   ],
+   [
+    59116,
+    17
+   ],
+   [
+    59117,
+    19
+   ],
+   [
+    59118,
+    25
+   ],
+   [
+    59119,
+    27
+   ]
+  ],
+  "equal_bytes": 7840
+ },
+ "guest_writes_to_plus1_and_plus3": 0,
+ "players_differing": {
+  "at_the_loaders_offset_59114": 0,
+  "at_f03_offset_59084": 3484
+ },
+ "week0_table_sha256": "88ad40cd4cefda890d27b3246486fa5452b870ab416282ae5ecec9fb70683c66"
+}

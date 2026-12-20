@@ -53,3 +53,38 @@ MUTATIONS = {
 def test_a_changed_field_is_refused(name):
     with pytest.raises(SystemExit):
         run.verify(changed(MUTATIONS[name]))
+
+
+PAIRS = json.loads((ROOT / "runs/T404/pairs-r0001.json").read_text())
+spec_pairs = importlib.util.spec_from_file_location("t404_pairs", ROOT / "runs/T404/pairs.py")
+pairs = importlib.util.module_from_spec(spec_pairs)
+sys.modules["t404_pairs"] = pairs
+spec_pairs.loader.exec_module(pairs)
+
+
+def test_the_pairs_record_holds():
+    pairs.verify(PAIRS)
+
+
+def test_the_loaders_values_survive_to_week_0():
+    assert PAIRS["players_differing"]["at_the_loaders_offset_59114"] == 0 and PAIRS["guest_writes_to_plus1_and_plus3"] == 0
+    assert PAIRS["players_differing"]["at_f03_offset_59084"] == 3484
+
+
+PAIR_MUTATIONS = {
+    "schema": lambda r: r.update(schema="x"),
+    "read count": lambda r: r["loader_reads"].update(count=7839),
+    "first position": lambda r: r["loader_reads"].update(first_position=59084),
+    "equal bytes": lambda r: r["loader_reads"].update(equal_bytes=7839),
+    "a guest write": lambda r: r.update(guest_writes_to_plus1_and_plus3=1),
+    "differing": lambda r: r["players_differing"].update(at_the_loaders_offset_59114=1),
+    "the wrong offset shows no difference": lambda r: r["players_differing"].update(at_f03_offset_59084=0),
+}
+
+
+@pytest.mark.parametrize("name", sorted(PAIR_MUTATIONS))
+def test_a_changed_pairs_field_is_refused(name):
+    rec = copy.deepcopy(PAIRS)
+    PAIR_MUTATIONS[name](rec)
+    with pytest.raises(SystemExit):
+        pairs.verify(rec)
