@@ -415,3 +415,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T385 The shown match's set-up (0AB9:E1F2): sides, home and away, the managed byte, run as machine code (F380)](T385.md) (#785)
 - [T415 The squad pass of the watched engine (named by T403): 1998:1897 and 154E, run as machine code (F410)](T415.md)
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
+- [T436 The callees that T380-T400 stubbed: which a finding or checker reads (F431, Gates A and B A11-A12)](T436.md)
