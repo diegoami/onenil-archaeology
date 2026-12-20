@@ -411,3 +411,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T448 Three stubbed callees read as machine code: 0AB9:99C4, 0AB9:9B42 and 1B55:4B4A (F443)](T448.md)
 - [T452 Two stubbed callees read as machine code: the key-loop step 0AB9:78B7 and the calendar writer 1B55:3B99 (F447)](T452.md)
 - [T456 Five stubbed callees that draw from the generator read as machine code: 2BA1, 535B, 5C2F, 5E5C and 6170 (F451)](T456.md)
+- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
+- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
+- [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
