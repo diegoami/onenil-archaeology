@@ -403,3 +403,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T356 The league file loader 1B55:0730: the header and table reads and the 3920 player pairs that become p8[1] (age) and p8[3] (base rating) (F351), run as machine code from the committed listing's bytes with the screen, the allocation and the file reads stubbed](T356.md) (#771).
 - [T360 The corrections onenil's lanes found, read against the listing: nine confirmed, one open (F355; pointer lines in F182, F186-F188, F191, F195, F196, F198, F208)](T360.md) (#772).
 - [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
+- [T412 The Gould purchase run (F407, F355 C10): the T50 session replayed in the Unicorn machine, every screen equal to the original's, the price 350,000 and the bids at 01EF:0844](T412.md)

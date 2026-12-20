@@ -1,0 +1,222 @@
+{
+ "schema": "gould-purchase/1",
+ "code_commit": "e44ec82e5e8290774c74c5ddfdbf894b41118397",
+ "unpacked_sha256": "887ed2a92767950e5309b2052409f875668605939b69e00737aa3047022b9f51",
+ "title_state_sha256": "bb28736b1ff8ab053834c4fa6f3deefb9ef3e2815867cddc2f7efbed48d576e9",
+ "session": "runs/T50/session-r0001",
+ "steps": [
+  {
+   "number": 1,
+   "id": "S002",
+   "keys": [
+    "y"
+   ],
+   "screen_text_sha256": "a5c74ea6dbb9c7aa5730c08f0f8b1ba80cc624ca1b73460c8185b52235e5f81d",
+   "original_text_sha256": "a5c74ea6dbb9c7aa5730c08f0f8b1ba80cc624ca1b73460c8185b52235e5f81d",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 2,
+   "id": "S003",
+   "keys": [
+    "Down"
+   ],
+   "screen_text_sha256": "a5c74ea6dbb9c7aa5730c08f0f8b1ba80cc624ca1b73460c8185b52235e5f81d",
+   "original_text_sha256": "a5c74ea6dbb9c7aa5730c08f0f8b1ba80cc624ca1b73460c8185b52235e5f81d",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 3,
+   "id": "S004",
+   "keys": [
+    "Down"
+   ],
+   "screen_text_sha256": "a5c74ea6dbb9c7aa5730c08f0f8b1ba80cc624ca1b73460c8185b52235e5f81d",
+   "original_text_sha256": "a5c74ea6dbb9c7aa5730c08f0f8b1ba80cc624ca1b73460c8185b52235e5f81d",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 4,
+   "id": "S005",
+   "keys": [
+    "Down"
+   ],
+   "screen_text_sha256": "a5c74ea6dbb9c7aa5730c08f0f8b1ba80cc624ca1b73460c8185b52235e5f81d",
+   "original_text_sha256": "a5c74ea6dbb9c7aa5730c08f0f8b1ba80cc624ca1b73460c8185b52235e5f81d",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 5,
+   "id": "S048-market",
+   "keys": [
+    "Return"
+   ],
+   "screen_text_sha256": "e88886bf47e109a310481dd6d1e0605484ac6b507d045d20073a09c88d4c6a2a",
+   "original_text_sha256": "e88886bf47e109a310481dd6d1e0605484ac6b507d045d20073a09c88d4c6a2a",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 6,
+   "id": "S053-market-details",
+   "keys": [
+    "Insert"
+   ],
+   "screen_text_sha256": "d722c6a7bf00e15f81984fa497972f0622679a90d96f83e1087b2256c50cc415",
+   "original_text_sha256": "d722c6a7bf00e15f81984fa497972f0622679a90d96f83e1087b2256c50cc415",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 7,
+   "id": "S054-market-league",
+   "keys": [
+    "Right"
+   ],
+   "screen_text_sha256": "9b9258db2477de544f9e3b94c9346c4c1cca72815ce0c132510a6e70fd03bc76",
+   "original_text_sha256": "9b9258db2477de544f9e3b94c9346c4c1cca72815ce0c132510a6e70fd03bc76",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 8,
+   "id": "S055-market-domestic",
+   "keys": [
+    "Left"
+   ],
+   "screen_text_sha256": "d722c6a7bf00e15f81984fa497972f0622679a90d96f83e1087b2256c50cc415",
+   "original_text_sha256": "d722c6a7bf00e15f81984fa497972f0622679a90d96f83e1087b2256c50cc415",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 9,
+   "id": "S056-market-bid",
+   "keys": [
+    "Return"
+   ],
+   "screen_text_sha256": "24caefafd8f047c942809e6f29917cb92ade93a38bd67244ab09d02675a1403a",
+   "original_text_sha256": "24caefafd8f047c942809e6f29917cb92ade93a38bd67244ab09d02675a1403a",
+   "equal": true,
+   "events": [
+    {
+     "at": "01EF:0B7F 485D after 49D7 (the price)",
+     "pid": 2118,
+     "value": 360000
+    },
+    {
+     "at": "01EF:0BBD",
+     "pid": 2118,
+     "price": 360000
+    },
+    {
+     "at": "01EF:0BC5 485D (the default bid)",
+     "pid": 2118,
+     "value": 370000
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "id": "S064-offer-cancel",
+   "keys": [
+    "Escape"
+   ],
+   "screen_text_sha256": "d722c6a7bf00e15f81984fa497972f0622679a90d96f83e1087b2256c50cc415",
+   "original_text_sha256": "d722c6a7bf00e15f81984fa497972f0622679a90d96f83e1087b2256c50cc415",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 11,
+   "id": "S065-offer-again",
+   "keys": [
+    "Return"
+   ],
+   "screen_text_sha256": "24caefafd8f047c942809e6f29917cb92ade93a38bd67244ab09d02675a1403a",
+   "original_text_sha256": "24caefafd8f047c942809e6f29917cb92ade93a38bd67244ab09d02675a1403a",
+   "equal": true,
+   "events": [
+    {
+     "at": "01EF:0B7F 485D after 49D7 (the price)",
+     "pid": 2118,
+     "value": 350000
+    },
+    {
+     "at": "01EF:0BBD",
+     "pid": 2118,
+     "price": 350000
+    },
+    {
+     "at": "01EF:0BC5 485D (the default bid)",
+     "pid": 2118,
+     "value": 370000
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "id": "S066-offer-seventy",
+   "keys": [
+    "End",
+    "End",
+    "End"
+   ],
+   "screen_text_sha256": "839717ae42bd59f25937d2fa5b5582bf6f3e56dd5781e8cdc429994904c73dce",
+   "original_text_sha256": "839717ae42bd59f25937d2fa5b5582bf6f3e56dd5781e8cdc429994904c73dce",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 13,
+   "id": "S072-low-offer-submit",
+   "keys": [
+    "Return"
+   ],
+   "screen_text_sha256": "d24fa30ca5e7649bcf26fc2994468e9aea408a061ad03cfe157138fc4bd8ab64",
+   "original_text_sha256": "d24fa30ca5e7649bcf26fc2994468e9aea408a061ad03cfe157138fc4bd8ab64",
+   "equal": true,
+   "events": [
+    {
+     "at": "01EF:0844",
+     "bid": 70000,
+     "price": 350000
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "id": "S073-offer-value",
+   "keys": [
+    "Home",
+    "Home",
+    "Home"
+   ],
+   "screen_text_sha256": "24caefafd8f047c942809e6f29917cb92ade93a38bd67244ab09d02675a1403a",
+   "original_text_sha256": "24caefafd8f047c942809e6f29917cb92ade93a38bd67244ab09d02675a1403a",
+   "equal": true,
+   "events": []
+  },
+  {
+   "number": 15,
+   "id": "S074-offer-value-submit",
+   "keys": [
+    "Return"
+   ],
+   "screen_text_sha256": "9db297aa9ecd5f487879908d0833d94664ad1aa0dfa5cfb5ed8eb9731e6eee6f",
+   "original_text_sha256": "9db297aa9ecd5f487879908d0833d94664ad1aa0dfa5cfb5ed8eb9731e6eee6f",
+   "equal": true,
+   "events": [
+    {
+     "at": "01EF:0844",
+     "bid": 370000,
+     "price": 350000
+    }
+   ]
+  }
+ ]
+}
