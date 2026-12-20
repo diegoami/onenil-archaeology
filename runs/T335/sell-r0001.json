@@ -1,0 +1,22 @@
+{
+ "schema": "sell/1",
+ "code_commit": "cf8a71d79a1d641d0396893928a273c01b6c49af",
+ "routines": [
+  "1B55:66EE",
+  "232A:0098"
+ ],
+ "fuzz": [
+  [
+   1,
+   200
+  ]
+ ],
+ "cases": 200,
+ "asked": 71,
+ "refused_youth": 40,
+ "newly_marked": 58,
+ "call_sites": [
+  "seg_0AB9_19.asm C754",
+  "seg_0AB9_19.asm D090"
+ ]
+}
