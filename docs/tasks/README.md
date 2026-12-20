@@ -385,3 +385,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T355 The European Cup's final draw and its payments (A5): 06E8:117C, run as machine code, and when it fires in the original (F350)](T355.md)
 - [T359 Four quick-event routines of the watched engine (A8, the 0AB9:6xxx cluster, part one): 0AB9:63E3, 6489, 6549 and 6305, run as machine code (F354)](T359.md)
 - [T363 The sent-off handler of the watched engine (A8, the 0AB9:6xxx cluster, part two): 0AB9:6589, run as machine code (F358)](T363.md)
+- [T411 The goal-chance contest of the watched engine (named by T403): 0AB9:D983, run as machine code (F406)](T411.md)
