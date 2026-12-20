@@ -407,3 +407,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
 - [T384 The timer restore `1998:00CD` and the computer clubs' match preparation `1998:0C7A` with `0C23` (F379), run as machine code from the committed listing's bytes](T384.md)
 - [T436 The callees that T380-T400 stubbed: which a finding or checker reads (F431, Gates A and B A11-A12)](T436.md)
+- [T440 Six stubbed callees read as machine code: 2FB1, 1998:1394, 3CE5, 724A, 53FB and 24BC:0D3F (F435)](T440.md)
