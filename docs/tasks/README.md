@@ -400,3 +400,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T346 The screen-header routine 0AB9:BBE2 (F341, A8): a nested routine that reads its parent's frame, run as machine code from the committed listing's bytes with 10 callees stubbed](T346.md) (#722).
 - [T395 The match-message routine of the watched engine (the (c) list of F362): 0AB9:0577, run as machine code (F390)](T395.md)
 - [T352 The timer install 1998:00BA and the word fill 232A:026C: the saved interrupt vector, the new handler, the timer reload and the fill (F347), run as machine code from the committed listing's bytes with nothing stubbed](T352.md) (#768).
+- [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
