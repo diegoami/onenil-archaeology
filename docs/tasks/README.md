@@ -412,3 +412,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T416 The league files' record offsets R01-R20 for ENGL-94, ENGL-95, ITAL-94 and SCOT-94 (F411): F03's table is ENGL-94's, R13 on moves with the file's N](T416.md)
 - [T405 The marking assignment's frame strings and the runtime's 0C6F and 0BFE: the end-to-end rule to placed[k] (F400)](T405.md) (#805)
 - [T412 The Gould purchase run (F407, F355 C10): the T50 session replayed in the Unicorn machine, every screen equal to the original's, the price 350,000 and the bids at 01EF:0844](T412.md)
+- [T402 Two routines of 0AB9 run as machine code (F397, Gate B): 3155 and 21D7, with the correction of F366's signedness for 13B8, from the committed listings' bytes with 2 callees stubbed](T402.md) (#814).
