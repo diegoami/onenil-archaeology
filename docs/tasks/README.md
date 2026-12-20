@@ -368,6 +368,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T322 The cup tail 0AB9:E87A and the week step 1B55:73D5 (F317), and the second suspension path of the league week: run as machine code from the committed listing's bytes with 72D6 stubbed](T322.md) (#692).
 - [T334 The match goal scheduler 0AB9:DD02 (F329, A8): the minutes of the goals the score still needs, the scorers chosen by draws, the goal routine and the tail, run as machine code from the committed listing's bytes with 18 callees stubbed](T334.md) (#708).
 - [T327 The forced sale over the debt limit (1B55:378A): the players it marks for sale, the notice it shows, and whether the shipped save reaches it (F322)](T327.md)
+- [T338 The menu screen 0AB9:B271 (F333, A8): the eight position bits of a player's byte +0xA, run as machine code from the committed listing's bytes with 8 callees stubbed and the bit routines as the listing has them](T338.md) (#711).
 - [T329 Four leaves of the watched engine run as machine code: a player's notice (0AB9:ABD9), the pause prompt (DB68), two numbers in a window (1998:02DF) and a table sum (0B76) (F324)](T329.md)
 - [T330 The goal routine 0AB9:5083 (F325, A8): the goal list of the side, the scorers' counters and the coin of the score's side, run as machine code from the committed listing's bytes with 5 callees stubbed](T330.md) (#699).
 - [T324 The club browser 0006:07A1 with the sort of the places, page and cursor, the keys and the choice (F319), run as machine code from the committed listing's bytes with the screens, keys and cup tests stubbed](T324.md) (#702).
@@ -379,3 +380,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T339 Three small routines of the watched engine (A8, first third): the lookup 0AB9:9F6E, the scene-record fill 0AB9:8599 and the half-time call sequence 0AB9:7D86, run as machine code (F334)](T339.md)
 - [T343 The post-score strategy routines of the watched engine (A8, second third): 0AB9:A23C and 0AB9:A4F2, run as machine code (F338)](T343.md)
 - [T358 The routine 0AB9:52B6 (F353, A8): the copy of the 22 club-row words and the pass over the 22 rows, run as machine code from the committed listing's bytes with 6 callees stubbed](T358.md) (#739).
+- [T347 The entity's step of the watched engine (A8, third part): 0AB9:7423, run as machine code (F342)](T347.md)
+- [T351 The substitution routine of the watched engine (A8, last part): 0AB9:A94B, run as machine code (F346)](T351.md)
