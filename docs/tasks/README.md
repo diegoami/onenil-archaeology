@@ -383,6 +383,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T343 The post-score strategy routines of the watched engine (A8, second third): 0AB9:A23C and 0AB9:A4F2, run as machine code (F338)](T343.md)
 - [T347 The entity's step of the watched engine (A8, third part): 0AB9:7423, run as machine code (F342)](T347.md)
 - [T351 The substitution routine of the watched engine (A8, last part): 0AB9:A94B, run as machine code (F346)](T351.md)
+- [T362 The menu 0AB9:B6BD (F357, A8): the screen where a club's player is picked, with its key loop, run as machine code from the committed listing's bytes with 17 callees stubbed](T362.md) (#745).
 - [T355 The European Cup's final draw and its payments (A5): 06E8:117C, run as machine code, and when it fires in the original (F350)](T355.md)
 - [T359 Four quick-event routines of the watched engine (A8, the 0AB9:6xxx cluster, part one): 0AB9:63E3, 6489, 6549 and 6305, run as machine code (F354)](T359.md)
 - [T363 The sent-off handler of the watched engine (A8, the 0AB9:6xxx cluster, part two): 0AB9:6589, run as machine code (F358)](T363.md)
