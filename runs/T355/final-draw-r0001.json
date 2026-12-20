@@ -1,0 +1,22 @@
+{
+ "schema": "final-draw-rule/1",
+ "code_commit": "4b2d8132440d98fe46204cd347ef9819ad72d1c9",
+ "routines": [
+  "06E8:117C",
+  "1B55:4B1C"
+ ],
+ "fuzz": [
+  [
+   1,
+   300
+  ]
+ ],
+ "cases": 300,
+ "cases_with_a_payment_above_255": 286,
+ "call_sites": {
+  "117C": [
+   "seg_06E8_02.asm 1497"
+  ],
+  "1384": []
+ }
+}
