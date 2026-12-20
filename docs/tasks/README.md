@@ -379,3 +379,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T339 Three small routines of the watched engine (A8, first third): the lookup 0AB9:9F6E, the scene-record fill 0AB9:8599 and the half-time call sequence 0AB9:7D86, run as machine code (F334)](T339.md)
 - [T343 The post-score strategy routines of the watched engine (A8, second third): 0AB9:A23C and 0AB9:A4F2, run as machine code (F338)](T343.md)
 - [T347 The entity's step of the watched engine (A8, third part): 0AB9:7423, run as machine code (F342)](T347.md)
+- [T351 The substitution routine of the watched engine (A8, last part): 0AB9:A94B, run as machine code (F346)](T351.md)
