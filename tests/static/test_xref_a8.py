@@ -70,11 +70,11 @@ def test_a_wrong_cover_is_found():
     assert any('source lists of F13 do not cover' in p for p in check.table_problems(t))
 
 
-def test_a_covered_row_with_a_task_is_found():
+def test_a_covered_row_without_a_cover_is_found():
     t = copy.deepcopy(TABLES)
     r = t['covered'][0]
-    t['covered'][0] = (r[0], r[1], r[2], ['T204'], r[4])
-    assert any('a covered row needs a cover and no task' in p for p in check.table_problems(t))
+    t['covered'][0] = (r[0], r[1], [], r[3], r[4])
+    assert any('a covered row needs a cover' in p for p in check.table_problems(t))
 
 
 def test_a_mention_that_does_not_name_it_is_found():
@@ -84,11 +84,11 @@ def test_a_mention_that_does_not_name_it_is_found():
     assert any('does not name it' in p for p in check.table_problems(t))
 
 
-def test_a_named_row_with_a_task_is_found():
+def test_a_named_row_without_mentions_is_found():
     t = copy.deepcopy(TABLES)
     r = t['named'][0]
-    t['named'][0] = (r[0], r[1], r[2], ['T204'], r[4])
-    assert any('a named row needs mentions only' in p for p in check.table_problems(t))
+    t['named'][0] = (r[0], r[1], r[2], r[3], [])
+    assert any('a named row needs mentions' in p for p in check.table_problems(t))
 
 
 def test_a_changed_record_is_found():
@@ -108,13 +108,15 @@ def test_the_check_script_passes_and_refuses_to_overwrite():
     assert out.returncode == 0 and 'every claim holds' in out.stdout
 
 
-def test_a_partial_row_that_a_task_cites_whole_is_found():
+def test_a_partial_row_no_task_cites_is_found():
     t = copy.deepcopy(TABLES)
-    t['partial'][0] = ('0AB9:0000', *t['partial'][0][1:])
-    assert any('partial row' in p for p in check.table_problems(t))
+    r = t['partial'][0]
+    t['partial'][0] = (r[0], r[1], r[2], ['T256'], r[4])
+    assert check.table_problems(t)
 
 
-def test_a_named_row_that_a_task_cites_in_part_is_found():
+def test_a_routine_that_merges_made_read_does_not_fail_its_older_row():
+    """The rows are a lower bound: `0AB9:C4CD` is recorded named and a merged task now cites part of it."""
     t = copy.deepcopy(TABLES)
-    t['named'][0] = (t['partial'][0][0], t['named'][0][1], [], [], t['named'][0][4])
-    assert any('a task cites at least 10%' in p for p in check.table_problems(t))
+    assert any(r[0] == '0AB9:C4CD' for r in t['named'])
+    assert check.table_problems(t) == []

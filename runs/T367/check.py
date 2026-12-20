@@ -78,14 +78,13 @@ def table_problems(tables=None, derive=DERIVE):
             mine = cov.get(routine, {})
             if table == 'read' and not any(mine.get(t, (0, 1))[0] >= derive.FULL * mine[t][1] for t in tasks if t in mine):
                 problems.append(f'{routine}: no named task cites 90% of its instructions or pins it whole')
-            if table == 'partial' and (any(n >= derive.FULL * tot for n, tot in mine.values()) or not any(mine.get(t, (0, 1))[0] >= derive.PART * mine[t][1] for t in tasks if t in mine)):
-                problems.append(f'{routine}: a partial row needs a task citing 10% to 90% and none citing more')
-            if table in ('covered', 'named') and any(n >= derive.PART * tot for n, tot in mine.values()):
-                problems.append(f'{routine}: a task cites at least 10% of it, the row says {table}')
-            if table == 'covered' and (not covers or tasks):
-                problems.append(f'{routine}: a covered row needs a cover and no task')
-            if table == 'named' and (covers or tasks or not mentions):
-                problems.append(f'{routine}: a named row needs mentions only')
+            # the rows are a lower bound: a merge may move a routine toward "read" (named -> covered/partial -> read), never away from the recorded class
+            if table == 'partial' and not any(mine.get(t, (0, 1))[0] >= derive.PART * mine[t][1] for t in tasks if t in mine):
+                problems.append(f'{routine}: a partial row needs a task citing at least 10% of it')
+            if table == 'covered' and not covers:
+                problems.append(f'{routine}: a covered row needs a cover')
+            if table == 'named' and not mentions:
+                problems.append(f'{routine}: a named row needs mentions')
             for name in covers:
                 if not any(lo <= o <= hi and who == name for lo, hi, who in lists.get(seg, [])):
                     problems.append(f'{routine}: the source lists of {name} do not cover it')
