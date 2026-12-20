@@ -1,4 +1,4 @@
-"""T424 (F419): the save-load diff record (runs/T424/saveload-r0001.json): the checker accepts it and refuses a changed field; every toucher is a routine of the committed listings; the boot and the question do not depend on the save. No originals are read."""
+"""T424 (F419): the save-load diff record (runs/T424/saveload-r0002.json): the checker accepts it and refuses a changed field; every toucher is a routine of the committed listings; the boot and the question do not depend on the save. No originals are read."""
 import copy
 import importlib.util
 import json
@@ -57,8 +57,20 @@ def test_the_one_byte_reads_of_p8_are_7840():
 
 
 def test_the_boot_fill_gives_the_array_lengths():
-    sizes = {r["array"]: r["bytes"] for r in DEFAULT["phases"][0]["writers"] if r["routine"] == "24BC:0222"}
-    assert sizes["calendar"] == 40832 and sizes["p15_player_records"] == 58815 and sizes["club_records"] == 13024
+    sizes = {r["array"]: r["bytes"] for r in DEFAULT["phases"][0]["writers"] if r["routine"] == "24BC:0222" and r["array"] != "DS"}
+    assert sizes["calendar"] == 30624 and sizes["block_D7CE"] == 10208 and sizes["p15_player_records"] == 58815 and sizes["club_records"] == 10912 and sizes["block_D7C6"] == 2112
+    assert len(sizes) == 25 and sum(sizes.values()) == 4000 * 3 + 7844 + 3921 * 2 + 2816 + 176 + 31368 + 58815 + 10912 + 2112 + 30624 + 10208 + 247 + 96 + 1770 + 8096 + 188 + 4004 + 11011 + 1001 * 2 + 464 + 18036
+
+
+def test_the_blocks_are_contiguous_where_the_calendar_is():
+    starts = {"calendar": 0x63F60, "block_D7CE": 0x6B700, "game_record": 0x6DEE0}
+    assert starts["calendar"] + 30624 == starts["block_D7CE"] and starts["block_D7CE"] + 10208 == starts["game_record"]
+    assert int(DEFAULT["phases"][0]["pointers"]["calendar"], 16) == starts["calendar"]
+
+
+def test_the_stack_is_not_the_whole_window():
+    assert any(r["array"] == "screen_D08E" for r in DEFAULT["phases"][2]["writers"])
+    assert any(r["array"] == "player_name_offsets" for r in DEFAULT["phases"][2]["net"] + DEFAULT["phases"][2]["dos_reads"])
 
 
 def changed(mutate):

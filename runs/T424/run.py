@@ -30,18 +30,20 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CACHE = ROOT / ".cache"
 sys.path[:0] = [str(ROOT / "runtime" / "emul"), str(ROOT / "runtime" / "driver"), str(ROOT / "tools" / "static"), str(ROOT / "tools" / "data")]
-RECORD = HERE / "saveload-r0001.json"
+RECORD = HERE / "saveload-r0002.json"
 LOCK = CACHE / "capture.lock"
 SCHEMA = "save-load-diff/1"
 DEFAULT = "One-Nil96"
 PHASES = [("boot", None), ("question", "Return"), ("load", "y")]
 STEPS = 400_000_000
 MEM = 0xA0000
-POINTERS = [            # (DS offset of the far pointer, the array's name): the arrays of F03 and T420, as the load sets them
-    (0xD7A2, "player_name_pool"), (0xD7A6, "player_name_offsets"), (0xD7AA, "player_block_a"), (0xD7AE, "player_block_b"), (0xD7B2, "club_names"), (0xD7B6, "club_block_a"),
-    (0xD7BA, "p8_player_records"), (0xD7BE, "p15_player_records"), (0xD7C2, "club_records"), (0xD7CA, "calendar"), (0xD7D2, "game_record"), (0xDCC8, "staff"),
-    (0xDCCC, "names_1001"), (0xDCD0, "block_1001_b"), (0xDCD4, "block_1001_a"), (0xDCE2, "ptr_DCE2"), (0xDE84, "ptr_DE84"), (0xD08E, "screen_D08E"), (0xD092, "screen_D092"),
-    (0xD096, "screen_D096"), (0xDD5C, "screen_DD5C")]
+STACK_TOP = 0x4000        # the initial SP of the cold start (SS = 403F)
+BLOCKS = [              # (DS offset of the far pointer, name, count): the heap blocks the allocator wrapper `24BC:14DB` fills with `24BC:0222` at the boot (the call arguments: F419); a block is [start, start + count)
+    (0xD08E, "screen_D08E", 4000), (0xD096, "screen_D096", 4000), (0xD7A6, "player_name_offsets", 7844), (0xD7AA, "player_block_a", 3921), (0xD7AE, "player_block_b", 3921),
+    (0xD7B2, "club_names", 2816), (0xD7B6, "club_block_a", 176), (0xD7BA, "p8_player_records", 31368), (0xD7BE, "p15_player_records", 58815), (0xD7C2, "club_records", 10912),
+    (0xD7C6, "block_D7C6", 2112), (0xD7CA, "calendar", 30624), (0xD7CE, "block_D7CE", 10208), (0xD7D2, "game_record", 247), (0xDCB6, "block_DCB6", 96), (0xDCBC, "block_DCBC", 1770),
+    (0xDCC0, "block_DCC0", 8096), (0xDCC4, "block_DCC4", 188), (0xDCC8, "staff", 4004), (0xDCCC, "names_1001", 11011), (0xDCD0, "block_1001_b", 1001), (0xDCD4, "block_1001_a", 1001),
+    (0xDCDC, "block_DCDC", 464), (0xDCE2, "ptr_DCE2", 18036), (0xD092, "screen_D092", 4000), (0xD7A2, "player_name_pool", 26073)]
 MAX_RUNS = 12
 ALL_RUNS = 64            # a row with up to this many runs lists them all; a longer one lists the first 12 and the digest of all
 
@@ -91,12 +93,15 @@ def capture(t408, name, savepath):
     g, unpacked = t408.cold_guest(files)
     ds = g.DS * 16
     ss = g.reg("ss") * 16
+    stack_top = g.reg("sp")
+    assert stack_top == STACK_TOP, hex(stack_top)
+    # the stack proper is SS:0 to the initial SP (F419: the heap starts above it, inside the same 64 KiB window)
     asked = {"who": None}
     cs_r, ip_r = X.UC_X86_REG_CS, X.UC_X86_REG_IP
     st = {"writes": defaultdict(lambda: [0, set(), None, None]), "last": {}, "reads": []}
 
     def hook(uc, access, address, size, value, user):
-        if ss <= address < ss + 0x10000:
+        if ss <= address < ss + stack_top:
             return
         key = (uc.reg_read(cs_r), uc.reg_read(ip_r))
         e = st["writes"][key]
@@ -139,7 +144,7 @@ def capture(t408, name, savepath):
             g.press(key)
         ok = g.run(max_steps=STEPS)
         after = bytes(g.mem(0, MEM))
-        pointers = {n: g.far(o) for o, n in POINTERS}
+        pointers = {n: g.far(o) for o, n, c in BLOCKS}
         text = g.screen().text()
         out.append({"phase": phase, "key": key, "ok": bool(ok), "stopped_at": g.where(), "writes": {k: (v[0], v[1], v[2], v[3]) for k, v in st["writes"].items()},
                     "last": dict(st["last"]), "reads": list(st["reads"]), "before": before, "after": after, "pointers": pointers, "text": text})
@@ -152,6 +157,7 @@ def analyse(g, phase_data, name):
     import numpy as np
     ds = g.DS * 16
     ss = g.reg("ss") * 16
+    stack_top = STACK_TOP
     routine = {}
 
     def routine_of(cs, ip):
@@ -162,14 +168,16 @@ def analyse(g, phase_data, name):
         return routine[k]
     res = []
     for p in phase_data:
-        names = {v: n for n, v in p["pointers"].items() if v and ds + 0x10000 <= v < MEM}
-        starts = sorted(names)
+        extents = sorted((p["pointers"][n], p["pointers"][n] + c, n) for o, n, c in BLOCKS if p["pointers"][n])
+        starts = [e[0] for e in extents]
 
         def area_of(a):
             if ds <= a < ds + 0x10000:
                 return "DS", ds
             i = bisect.bisect_right(starts, a) - 1
-            return (names[starts[i]], starts[i]) if i >= 0 else ("heap_below_first_pointer", ds + 0x10000)
+            if i >= 0 and a < extents[i][1]:
+                return extents[i][2], extents[i][0]
+            return "heap_other", ds + 0x10000
         rows = defaultdict(lambda: {"writes": 0, "bytes": set(), "first": None, "last": None})
         for (cs, ip), (n, addrs, first, last) in p["writes"].items():
             r = routine_of(cs, ip)
@@ -190,7 +198,7 @@ def analyse(g, phase_data, name):
         a = np.frombuffer(p["before"], dtype=np.uint8)
         b = np.frombuffer(p["after"], dtype=np.uint8)
         changed = np.nonzero(a != b)[0]
-        changed = [int(x) for x in changed if not (ss <= x < ss + 0x10000)]
+        changed = [int(x) for x in changed if not (ss <= x < ss + stack_top)]
         by = defaultdict(lambda: defaultdict(set))
         outside = defaultdict(int)
         for addr in changed:
@@ -256,6 +264,11 @@ def verify(rec):
             for r in p["writers"] + p["net"] + p["dos_reads"]:
                 if r["runs"] <= 0 or len(r["first_runs"]) != (r["runs"] if r["runs"] <= ALL_RUNS else MAX_RUNS) or r["bytes"] <= 0:
                     raise SystemExit(where + f"{name} {p['phase']}: a bad row {r}")
+    counts = {n: c for o, n, c in BLOCKS}
+    for name, s in rec["saves"].items():            # the boot's fill of each block is its whole extent: the count of the allocator's FillChar call
+        fills = {r["array"]: r["bytes"] for r in s["phases"][0]["writers"] if r["routine"] == "24BC:0222" and r["array"] != "DS"}
+        if fills != {n: c for n, c in counts.items() if n != "player_name_pool"}:
+            raise SystemExit(where + f"{name}: the boot's fills are not the blocks' extents")
     a = rec["saves"][rec["default"]]["phases"][:2]
     for name, s in rec["saves"].items():            # the boot and the question do not depend on the save
         if [p["changed_sha256"] for p in s["phases"][:2]] != [p["changed_sha256"] for p in a]:
