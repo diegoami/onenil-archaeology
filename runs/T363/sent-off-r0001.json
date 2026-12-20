@@ -1,0 +1,27 @@
+{
+ "schema": "sent-off/1",
+ "code_commit": "685eb96beb818a2aae58086550ccee4b58980e1a",
+ "routines": [
+  "0AB9:6589",
+  "1B55:0E7A"
+ ],
+ "fuzz": [
+  [
+   1,
+   600
+  ]
+ ],
+ "cases": 600,
+ "outcomes": {
+  "human": 128,
+  "no replacement": 34,
+  "refused": 239,
+  "replaced": 199
+ },
+ "call_sites": {
+  "6589": [
+   "seg_0AB9_11.asm 69FE",
+   "seg_0AB9_11.asm 6A1F"
+  ]
+ }
+}
