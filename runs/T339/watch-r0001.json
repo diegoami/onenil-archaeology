@@ -1,0 +1,54 @@
+{
+ "schema": "watch-small/1",
+ "code_commit": "8a019f462b13544efb60fd2bd5c072157047c9a0",
+ "routines": [
+  "0AB9:9F6E",
+  "0AB9:8599",
+  "0AB9:7D86"
+ ],
+ "fuzz": [
+  [
+   1,
+   150
+  ],
+  [
+   2,
+   150
+  ],
+  [
+   3,
+   150
+  ]
+ ],
+ "lookup": {
+  "cases": 150,
+  "answers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8
+  ]
+ },
+ "scene": {
+  "cases": 150
+ },
+ "half": {
+  "cases": 150
+ },
+ "call_sites": {
+  "9F6E": [
+   "seg_0AB9_03.asm 1B60"
+  ],
+  "8599": [
+   "seg_0AB9_03.asm 1971",
+   "seg_0AB9_14.asm 866F"
+  ],
+  "7D86": [
+   "seg_0AB9_21.asm E05B"
+  ]
+ }
+}
