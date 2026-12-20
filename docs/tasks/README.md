@@ -401,3 +401,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T395 The match-message routine of the watched engine (the (c) list of F362): 0AB9:0577, run as machine code (F390)](T395.md)
 - [T352 The timer install 1998:00BA and the word fill 232A:026C: the saved interrupt vector, the new handler, the timer reload and the fill (F347), run as machine code from the committed listing's bytes with nothing stubbed](T352.md) (#768).
 - [T356 The league file loader 1B55:0730: the header and table reads and the 3920 player pairs that become p8[1] (age) and p8[3] (base rating) (F351), run as machine code from the committed listing's bytes with the screen, the allocation and the file reads stubbed](T356.md) (#771).
+- [T360 The corrections onenil's lanes found, read against the listing: nine confirmed, one open (F355; pointer lines in F182, F186-F188, F191, F195, F196, F198, F208)](T360.md) (#772).
