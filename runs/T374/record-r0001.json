@@ -1,0 +1,131 @@
+{
+ "task": "T374",
+ "what": "the effects of the routine 0AB9:B570 run as machine code from the listing bytes (the call to the stubbed routine with the word it pops, digests of the data windows after)",
+ "cases": [
+  {
+   "claim": "B570: no player: nothing is written and nothing called",
+   "routine": "B570",
+   "calls": [],
+   "rows15": "9f1dcbc35c350d60",
+   "regions": {
+    "D140": "38723a2e5e8a17aa",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B570: the player 5 of side 0 slot 2: the byte DS:D197 + 0x14 side + slot goes into the 15-byte row 5 at +6",
+   "routine": "B570",
+   "calls": [],
+   "rows15": "d45a0b124d9efce1",
+   "regions": {
+    "D140": "e5f392c1ca44aab6",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B570: side 1 reads DS:D6E6 for its club row and the byte at D197 + 0x14 + slot",
+   "routine": "B570",
+   "calls": [],
+   "rows15": "ae545fdf1d5488f7",
+   "regions": {
+    "D140": "c609b87401edcf2b",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B570: the second pass: the 8-byte row byte +6 is 0xD, the rating word below 0x1388: B52C(player, frame pointer); a false answer leaves the row",
+   "routine": "B570",
+   "calls": [
+    [
+     "B52C",
+     9,
+     65516
+    ]
+   ],
+   "rows15": "9f1dcbc35c350d60",
+   "regions": {
+    "D140": "38723a2e5e8a17aa",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B570: B52C true: the row byte +6 (signed) - 3 goes to 1998:0DAE, its low byte is stored",
+   "routine": "B570",
+   "calls": [
+    [
+     "B52C",
+     9,
+     65516
+    ],
+    [
+     "0DAE",
+     65533
+    ]
+   ],
+   "rows15": "869e9dc084323408",
+   "regions": {
+    "D140": "38723a2e5e8a17aa",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B570: a rating word of 0x1388 or more (signed) skips the player",
+   "routine": "B570",
+   "calls": [],
+   "rows15": "9f1dcbc35c350d60",
+   "regions": {
+    "D140": "c5297ff91d793e1a",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B570: a rating word above 0x7FFF (negative) does not skip it",
+   "routine": "B570",
+   "calls": [
+    [
+     "B52C",
+     9,
+     65516
+    ],
+    [
+     "0DAE",
+     65533
+    ]
+   ],
+   "rows15": "9f1dcbc35c350d60",
+   "regions": {
+    "D140": "8c7cface6795c430",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B570: the second pass looks at the slots 1 ... 0xB only",
+   "routine": "B570",
+   "calls": [],
+   "rows15": "9f1dcbc35c350d60",
+   "regions": {
+    "D140": "38723a2e5e8a17aa",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "B570: a row byte +6 other than 0xD skips the player",
+   "routine": "B570",
+   "calls": [],
+   "rows15": "9f1dcbc35c350d60",
+   "regions": {
+    "D140": "38723a2e5e8a17aa",
+    "D6E0": "6c6bce92afc02da2"
+   },
+   "balanced": true
+  }
+ ]
+}

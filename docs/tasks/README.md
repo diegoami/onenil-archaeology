@@ -390,11 +390,13 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T328 The cup ties' winner 1B55:1735 and 1ADA with 17F9, 1A1C, 1A8B and 19CD (F323), run as machine code from the committed listing's bytes with nothing stubbed](T328.md) (#715).
 - [T375 Two scene-entry routines of the watched engine (the (c) list of F362): 0AB9:1A4C and 1AE2, run as machine code (F370)](T375.md)
 - [T379 The best-of-role search of the watched engine (the (c) list of F362): 0AB9:1455, run as machine code (F374)](T379.md)
+- [T370 Three small routines of 0AB9 (F365, A8): 8663 (a record's set-up), 9FD0 (a list of twenty lines), A8A0 (a pass over a list in the parent's frame), run as machine code from the committed listings' bytes with 7 callees stubbed](T370.md) (#757).
 - [T367 The cross-reference of the 36 watched-engine routines of onenil T205's A8 list (F362)](T367.md)
 - [T383 The list-screen loop of the watched engine (the (c) list of F362): 0AB9:0B53, run as machine code (F378)](T383.md)
 - [T345 Four leaves of the match engine's lineup and condition code run as machine code: 0AB9:6489, 6549, 67D0, 6A7A (F340): the short-side test, the status bits, the form clamp and the notice window](T345.md)
 - [T342 The best-of-two-lists picker 0AB9:B42E (F337, A8): the highest of two lists of twenty words into DS:D142 and its row checks, run as machine code from the committed listing's bytes with 1 callee stubbed](T342.md) (#717).
 - [T387 The marking assignment of the watched engine (the (c) list of F362): 0AB9:10B9, run as machine code (F382)](T387.md)
+- [T374 The routine 0AB9:B570 (F369, A8): two passes over the two sides' players, the position byte of the 15-byte rows set and adjusted, run as machine code from the committed listing's bytes with 2 callees stubbed](T374.md) (#764).
 - [T391 The lineup sort of the watched engine (the (c) list of F362): 0AB9:164F, run as machine code (F386)](T391.md)
 - [T332 The match end 0AB9:E008: the result, the penalty decision of a drawn knockout tie, the tie-break flag's writer and the result screen (F327), run as machine code from the committed listing's bytes with the callees stubbed](T332.md) (#721).
 - [T346 The screen-header routine 0AB9:BBE2 (F341, A8): a nested routine that reads its parent's frame, run as machine code from the committed listing's bytes with 10 callees stubbed](T346.md) (#722).
@@ -403,3 +405,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T356 The league file loader 1B55:0730: the header and table reads and the 3920 player pairs that become p8[1] (age) and p8[3] (base rating) (F351), run as machine code from the committed listing's bytes with the screen, the allocation and the file reads stubbed](T356.md) (#771).
 - [T360 The corrections onenil's lanes found, read against the listing: nine confirmed, one open (F355; pointer lines in F182, F186-F188, F191, F195, F196, F198, F208)](T360.md) (#772).
 - [T382 The release pay-off 0AB9:A0A4 run in full as machine code (F377, A8): the 42 instructions T210/F207 do not cite and the rest, from the committed listing's bytes with 11 callees stubbed](T382.md) (#789).
+- [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
+- [T384 The timer restore `1998:00CD` and the computer clubs' match preparation `1998:0C7A` with `0C23` (F379), run as machine code from the committed listing's bytes](T384.md)
