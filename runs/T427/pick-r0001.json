@@ -1,0 +1,44 @@
+{
+ "schema": "pick/1",
+ "code_commit": "649d3c62919f706273193915decd6c8357637913",
+ "routines": [
+  "1B55:6D04",
+  "1B55:6DE4",
+  "1B55:6E40",
+  "232A:00D5",
+  "24BC:01C2",
+  "24BC:0203"
+ ],
+ "fuzz": [
+  [
+   1,
+   200
+  ]
+ ],
+ "cases": {
+  "shuffle": 200,
+  "pick": 200,
+  "wrapper": 200
+ },
+ "reached": {
+  "picks made": 387,
+  "cases with a pick": 219,
+  "cases that stopped at 5": 66,
+  "shuffles that moved a word": 200
+ },
+ "call_sites": {
+  "6D04": [
+   "seg_1B55_11.asm 6E58"
+  ],
+  "6DE4": [
+   "seg_1B55_11.asm 6E4C"
+  ],
+  "6E40": [
+   "seg_1B55_11.asm 6EC0",
+   "seg_1B55_11.asm 6ED4"
+  ],
+  "6E74": [
+   "seg_01EF_07.asm 4E70"
+  ]
+ }
+}
