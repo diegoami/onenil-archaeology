@@ -1,0 +1,27 @@
+{
+ "schema": "sort/1",
+ "code_commit": "b34bef647e9c2b981db35552072ef295a8312515",
+ "routines": [
+  "0AB9:164F",
+  "24BC:0203",
+  "26C9:0A67"
+ ],
+ "fuzz": [
+  [
+   1,
+   400
+  ]
+ ],
+ "cases": 400,
+ "club_records_reordered": 800,
+ "call_sites": {
+  "164F": [
+   "seg_0AB9_14.asm 8884",
+   "seg_0AB9_16.asm A899",
+   "seg_0AB9_17.asm B0C6",
+   "seg_0AB9_19.asm C42D",
+   "seg_0AB9_20.asm D5F4",
+   "seg_0AB9_20.asm D8FD"
+  ]
+ }
+}
