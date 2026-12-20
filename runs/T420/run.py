@@ -27,18 +27,20 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CACHE = ROOT / ".cache"
 sys.path[:0] = [str(ROOT / "runtime" / "emul"), str(ROOT / "runtime" / "driver"), str(ROOT / "tools" / "static"), str(ROOT / "tools" / "data")]
-RECORD = HERE / "build-r0001.json"
+RECORD = HERE / "build-r0002.json"
 LOCK = CACHE / "capture.lock"
 SCHEMA = "build-writers/1"
 CLOCK = {"date": (1995, 8, 1, 2), "time": (10, 0, 0, 0)}
 SEEDED = 1977           # F399: the first draw seeded by the clock
 DRAWS = 61495           # F318
 BUILD_STAGE = 4         # the key that answers the players box (stage index 4 of T323's route)
-POINTERS = [            # (DS offset of the far pointer, the array's name)
-    (0xD7A2, "player_name_pool"), (0xD7A6, "player_name_offsets"), (0xD7AA, "player_block_a"), (0xD7AE, "player_block_b"), (0xD7B2, "club_names"), (0xD7B6, "club_block_a"),
-    (0xD7BA, "p8_player_records"), (0xD7BE, "p15_player_records"), (0xD7C2, "club_records"), (0xD7CA, "calendar"), (0xD7D2, "game_record"), (0xDCC8, "staff"),
-    (0xDCCC, "names_1001"), (0xDCD0, "block_1001_b"), (0xDCD4, "block_1001_a"), (0xDCE2, "ptr_DCE2"), (0xDE84, "ptr_DE84"), (0xD08E, "screen_D08E"), (0xD092, "screen_D092"),
-    (0xD096, "screen_D096"), (0xDD5C, "screen_DD5C")]
+BLOCKS = [              # (DS offset of the far pointer, name, count): the heap blocks the allocator wrapper `24BC:14DB` fills with `24BC:0222` at the boot (the call arguments: F419); a block is [start, start + count)
+    (0xD08E, "screen_D08E", 4000), (0xD096, "screen_D096", 4000), (0xD7A6, "player_name_offsets", 7844), (0xD7AA, "player_block_a", 3921), (0xD7AE, "player_block_b", 3921),
+    (0xD7B2, "club_names", 2816), (0xD7B6, "club_block_a", 176), (0xD7BA, "p8_player_records", 31368), (0xD7BE, "p15_player_records", 58815), (0xD7C2, "club_records", 10912),
+    (0xD7C6, "block_D7C6", 2112), (0xD7CA, "calendar", 30624), (0xD7CE, "block_D7CE", 10208), (0xD7D2, "game_record", 247), (0xDCB6, "block_DCB6", 96), (0xDCBC, "block_DCBC", 1770),
+    (0xDCC0, "block_DCC0", 8096), (0xDCC4, "block_DCC4", 188), (0xDCC8, "staff", 4004), (0xDCCC, "names_1001", 11011), (0xDCD0, "block_1001_b", 1001), (0xDCD4, "block_1001_a", 1001),
+    (0xDCDC, "block_DCDC", 464), (0xDCE2, "ptr_DCE2", 18036), (0xD092, "screen_D092", 4000), (0xD7A2, "player_name_pool", 26073)]
+STACK_TOP = 0x4000        # the stack proper is SS:0 to the initial SP; the heap starts above it, inside the same 64 KiB window (F415, F419)
 RUNTIME = ("24BC", "232A", "26B8")
 MAX_RUNS = 12           # the runs listed in full per writer and area; the rest by count and digest
 
@@ -77,7 +79,7 @@ def capture(t323):
     cs_r, ip_r = X.UC_X86_REG_CS, X.UC_X86_REG_IP
 
     def hook(uc, access, address, size, value, user):
-        if not state["on"] or state["ss"] <= address < state["ss"] + 0x10000:
+        if not state["on"] or state["ss"] <= address < state["ss"] + STACK_TOP:
             return
         key = ("build" if len(ng.stages) == BUILD_STAGE else "tail", 0 if w.draws < SEEDED else 1, uc.reg_read(cs_r), uc.reg_read(ip_r))
         e = seen[key]
@@ -99,9 +101,8 @@ def capture(t323):
 def analyse(ng, g, w, seen):
     import listing
     ds = g.DS * 16
-    starts = sorted({g.far(o) for o, _ in POINTERS})
-    names = {g.far(o): n for o, n in POINTERS}
-    extents = {s: (starts[i + 1] if i + 1 < len(starts) else None) for i, s in enumerate(starts)}
+    ext = sorted((g.far(o), g.far(o) + c, n) for o, n, c in BLOCKS if g.far(o))
+    starts = [e[0] for e in ext]
     routine = {}
 
     def routine_of(cs, ip):
@@ -115,7 +116,7 @@ def analyse(ng, g, w, seen):
         if ds <= address < ds + 0x10000:
             return "DS", ds
         i = bisect.bisect_right(starts, address) - 1
-        return (names[starts[i]], starts[i]) if i >= 0 else ("?", 0)
+        return (ext[i][2], ext[i][0]) if i >= 0 and address < ext[i][1] else ("heap_other", ds + 0x10000)
 
     table = defaultdict(lambda: {"writes": 0, "bytes": set()})
     for (window, phase, cs, ip), (n, addresses) in seen.items():
@@ -134,8 +135,9 @@ def analyse(ng, g, w, seen):
         runs = runs_of(e["bytes"])
         rows.append({"window": window, "phase": "before-1977" if phase == 0 else "from-1977", "routine": r, "array": name, "writes": e["writes"],
                      "distinct_bytes": len(e["bytes"]), "runs": len(runs), "first_runs": [[f"{a:X}", f"{b:X}"] for a, b in runs[:MAX_RUNS]],
-                     "runs_sha256": sha(json.dumps(runs).encode())})
-    blocks = {names[s]: {"start_linear": f"{s:X}", "next_block_linear": None if extents[s] is None else f"{extents[s]:X}"} for s in starts}
+                     "runs_sha256": sha(json.dumps(runs).encode()),
+                     "loader_bytes_written": sum(1 for o in e["bytes"] if (o - 8) % 8 in (1, 3) and o >= 8) if name == "p8_player_records" else None})
+    blocks = {n: {"start_linear": f"{s:X}", "end_linear": f"{e:X}", "length": e - s} for s, e, n in ext}
     draws = [e for e in w.events if e["kind"] == "draw"]
 
     def site(e):
@@ -183,6 +185,8 @@ def verify(rec):
             raise SystemExit(where + f"the runs of {r['routine']} {r['array']} are not ordered")
         if r["phase"] == "before-1977" and r["window"] != "build":
             raise SystemExit(where + "draws before 1,977 are in the build")
+    if any(r["array"] == "p8_player_records" and r["loader_bytes_written"] for r in rec["writers"]):
+        raise SystemExit(where + "a writer of the loader's bytes (+1, +3) of the player records (F399, F411)")
     if not any(r["array"] == "p8_player_records" and r["window"] == "build" for r in rec["writers"]):
         raise SystemExit(where + "no writer of the player records in the build")
 
