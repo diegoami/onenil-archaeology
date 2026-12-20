@@ -410,3 +410,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T388 The match set-up's screen routine `1998:045C` (F383): the line-up screen's call sequence, the data it reads and the two bytes it writes, run as machine code from the committed listing's bytes](T388.md)
 - [T404 The program's start seed (F399, A11): the clock and a new game's draws, and week 0's player pairs against the league file, an oracle record](T404.md)
 - [T416 The league files' record offsets R01-R20 for ENGL-94, ENGL-95, ITAL-94 and SCOT-94 (F411): F03's table is ENGL-94's, R13 on moves with the file's N](T416.md)
+- [T405 The marking assignment's frame strings and the runtime's 0C6F and 0BFE: the end-to-end rule to placed[k] (F400)](T405.md) (#805)

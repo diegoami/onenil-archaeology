@@ -1,0 +1,31 @@
+{
+ "schema": "mark/1",
+ "code_commit": "d96fa4def39f5141550d76adef12ce95b812e0f4",
+ "routines": [
+  "0AB9:10B9",
+  "0AB9:1000",
+  "26C9:0C6F",
+  "26C9:0BFE",
+  "24BC:0222"
+ ],
+ "fuzz": [
+  [
+   1,
+   300
+  ]
+ ],
+ "cases": 900,
+ "reached": {
+  "placements": 3534,
+  "cases that wrote a mark": 900
+ },
+ "call_sites": {
+  "10B9": [
+   "seg_0AB9_03.asm 1985",
+   "seg_0AB9_15.asm 96F4",
+   "seg_0AB9_17.asm AC4B",
+   "seg_0AB9_17.asm AC80",
+   "seg_0AB9_17.asm B26A"
+  ]
+ }
+}
