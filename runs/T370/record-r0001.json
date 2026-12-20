@@ -1,0 +1,407 @@
+{
+ "task": "T370",
+ "what": "the effects of the routine 0AB9:8663, 9FD0 and A8A0 run as machine code from the listing bytes (the call to the stubbed routine with the word it pops, digests of the data windows after)",
+ "cases": [
+  {
+   "claim": "8663: 8599(word, record pointer); the word DS:0D32 into the record at +0 and +2; 0000(the byte +7); 1CBB(record pointer)",
+   "routine": "8663",
+   "calls": [
+    [
+     "8599",
+     5,
+     14848,
+     16
+    ],
+    [
+     "0000",
+     0
+    ],
+    [
+     "1CBB",
+     14848,
+     16
+    ]
+   ],
+   "record": "16aaf795af421b61",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "7b6436b0c98f6238",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "8663: the byte +7 non-zero: 0000 answers non-zero: the byte +5 is DS:[D0CA + 1CBB's signed byte]",
+   "routine": "8663",
+   "calls": [
+    [
+     "8599",
+     5,
+     14848,
+     16
+    ],
+    [
+     "0000",
+     0
+    ],
+    [
+     "1CBB",
+     14848,
+     16
+    ]
+   ],
+   "record": "3ffc3adc364cdc96",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "c49e7bc86649cbcf",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "8663: 0000 answering 0: the byte +5 is DS:[D0C8 + the signed byte]",
+   "routine": "8663",
+   "calls": [
+    [
+     "8599",
+     5,
+     14848,
+     16
+    ],
+    [
+     "0000",
+     0
+    ],
+    [
+     "1CBB",
+     14848,
+     16
+    ]
+   ],
+   "record": "d36e2391d859d771",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "63f0967a303de569",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "8663: the word DS:0D2C into +0xC; +0x14, +0x15, +0x11, +0x17, +0x18, +6 cleared; +0x10 := 5",
+   "routine": "8663",
+   "calls": [
+    [
+     "8599",
+     5,
+     14848,
+     16
+    ],
+    [
+     "0000",
+     238
+    ],
+    [
+     "1CBB",
+     14848,
+     16
+    ]
+   ],
+   "record": "b4047a711f8bf466",
+   "regions": {
+    "0D20": "df474101e91a9cbd",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "7b6436b0c98f6238",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "9FD0: the string 052F(DS:3D72, DS:DD5C), then 1FF1(word i, i + 1, 0x3C) for i = 1 ... 0xB, i + 2 for 0xC ... 0xE, i + 3 for 0xF ... 0x14",
+   "routine": "9FD0",
+   "calls": [
+    [
+     "052F",
+     10340,
+     15730,
+     10340,
+     56668
+    ],
+    [
+     "1FF1",
+     256,
+     2,
+     60
+    ],
+    [
+     "1FF1",
+     257,
+     3,
+     60
+    ],
+    [
+     "1FF1",
+     258,
+     4,
+     60
+    ],
+    [
+     "1FF1",
+     259,
+     5,
+     60
+    ],
+    [
+     "1FF1",
+     260,
+     6,
+     60
+    ],
+    [
+     "1FF1",
+     261,
+     7,
+     60
+    ],
+    [
+     "1FF1",
+     262,
+     8,
+     60
+    ],
+    [
+     "1FF1",
+     263,
+     9,
+     60
+    ],
+    [
+     "1FF1",
+     264,
+     10,
+     60
+    ],
+    [
+     "1FF1",
+     265,
+     11,
+     60
+    ],
+    [
+     "1FF1",
+     266,
+     12,
+     60
+    ],
+    [
+     "1FF1",
+     267,
+     14,
+     60
+    ],
+    [
+     "1FF1",
+     268,
+     15,
+     60
+    ],
+    [
+     "1FF1",
+     269,
+     16,
+     60
+    ],
+    [
+     "1FF1",
+     270,
+     18,
+     60
+    ],
+    [
+     "1FF1",
+     271,
+     19,
+     60
+    ],
+    [
+     "1FF1",
+     272,
+     20,
+     60
+    ],
+    [
+     "1FF1",
+     273,
+     21,
+     60
+    ],
+    [
+     "1FF1",
+     274,
+     22,
+     60
+    ],
+    [
+     "1FF1",
+     275,
+     23,
+     60
+    ]
+   ],
+   "record": "f5a5fd42d16a2030",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "7b6436b0c98f6238",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A8A0: 0B76 below 0xC ends the routine at once",
+   "routine": "A8A0",
+   "calls": [
+    [
+     "0B76"
+    ]
+   ],
+   "record": "f5a5fd42d16a2030",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "7b6436b0c98f6238",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A8A0: the word i = 0xC differs from the cell word and 4F89 is false: DS:D076 + the row byte +7 := 0xC",
+   "routine": "A8A0",
+   "calls": [
+    [
+     "0B76"
+    ],
+    [
+     "4F89",
+     32
+    ]
+   ],
+   "record": "f5a5fd42d16a2030",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "b413f47d13ee2fe6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "c94565f01d612931",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A8A0: a word equal to the cell word (DS:CCFD + 0x19 (word - DS:0D56 + side)) is skipped without 4F89",
+   "routine": "A8A0",
+   "calls": [
+    [
+     "0B76"
+    ]
+   ],
+   "record": "f5a5fd42d16a2030",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "6a53f0e8e4eace0a",
+    "D040": "7b6436b0c98f6238",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A8A0: 4F89 true skips the entry",
+   "routine": "A8A0",
+   "calls": [
+    [
+     "0B76"
+    ],
+    [
+     "4F89",
+     32
+    ]
+   ],
+   "record": "f5a5fd42d16a2030",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "7b6436b0c98f6238",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A8A0: the loop runs from 0xC to the count (inclusive)",
+   "routine": "A8A0",
+   "calls": [
+    [
+     "0B76"
+    ],
+    [
+     "4F89",
+     33
+    ],
+    [
+     "4F89",
+     34
+    ],
+    [
+     "4F89",
+     35
+    ]
+   ],
+   "record": "f5a5fd42d16a2030",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "0ed9e26c3f1435e4",
+    "D040": "fd65267ad57cb011",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A8A0: the side picks the byte DS:0D56 + side taken from the frame word",
+   "routine": "A8A0",
+   "calls": [
+    [
+     "0B76"
+    ]
+   ],
+   "record": "f5a5fd42d16a2030",
+   "regions": {
+    "0D20": "66687aadf862bd77",
+    "0D56": "fcf0a6c700dd13e2",
+    "CCE0": "b061b07824ba8d22",
+    "D040": "7b6436b0c98f6238",
+    "D180": "a772a3952dbf12df",
+    "D7BE": "3ee967713d80b0c8"
+   },
+   "balanced": true
+  }
+ ]
+}

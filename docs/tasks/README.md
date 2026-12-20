@@ -390,6 +390,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T328 The cup ties' winner 1B55:1735 and 1ADA with 17F9, 1A1C, 1A8B and 19CD (F323), run as machine code from the committed listing's bytes with nothing stubbed](T328.md) (#715).
 - [T375 Two scene-entry routines of the watched engine (the (c) list of F362): 0AB9:1A4C and 1AE2, run as machine code (F370)](T375.md)
 - [T379 The best-of-role search of the watched engine (the (c) list of F362): 0AB9:1455, run as machine code (F374)](T379.md)
+- [T370 Three small routines of 0AB9 (F365, A8): 8663 (a record's set-up), 9FD0 (a list of twenty lines), A8A0 (a pass over a list in the parent's frame), run as machine code from the committed listings' bytes with 7 callees stubbed](T370.md) (#757).
 - [T367 The cross-reference of the 36 watched-engine routines of onenil T205's A8 list (F362)](T367.md)
 - [T383 The list-screen loop of the watched engine (the (c) list of F362): 0AB9:0B53, run as machine code (F378)](T383.md)
 - [T345 Four leaves of the match engine's lineup and condition code run as machine code: 0AB9:6489, 6549, 67D0, 6A7A (F340): the short-side test, the status bits, the form clamp and the notice window](T345.md)
