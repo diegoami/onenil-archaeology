@@ -395,3 +395,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T342 The best-of-two-lists picker 0AB9:B42E (F337, A8): the highest of two lists of twenty words into DS:D142 and its row checks, run as machine code from the committed listing's bytes with 1 callee stubbed](T342.md) (#717).
 - [T387 The marking assignment of the watched engine (the (c) list of F362): 0AB9:10B9, run as machine code (F382)](T387.md)
 - [T391 The lineup sort of the watched engine (the (c) list of F362): 0AB9:164F, run as machine code (F386)](T391.md)
+- [T332 The match end 0AB9:E008: the result, the penalty decision of a drawn knockout tie, the tie-break flag's writer and the result screen (F327), run as machine code from the committed listing's bytes with the callees stubbed](T332.md) (#721).
