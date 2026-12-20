@@ -393,3 +393,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T383 The list-screen loop of the watched engine (the (c) list of F362): 0AB9:0B53, run as machine code (F378)](T383.md)
 - [T345 Four leaves of the match engine's lineup and condition code run as machine code: 0AB9:6489, 6549, 67D0, 6A7A (F340): the short-side test, the status bits, the form clamp and the notice window](T345.md)
 - [T342 The best-of-two-lists picker 0AB9:B42E (F337, A8): the highest of two lists of twenty words into DS:D142 and its row checks, run as machine code from the committed listing's bytes with 1 callee stubbed](T342.md) (#717).
+- [T387 The marking assignment of the watched engine (the (c) list of F362): 0AB9:10B9, run as machine code (F382)](T387.md)
