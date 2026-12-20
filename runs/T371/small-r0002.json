@@ -1,0 +1,44 @@
+{
+ "schema": "small/1",
+ "code_commit": "1ef43fecfad7a8415813d4af4d591d40e3bc13a5",
+ "routines": [
+  "0AB9:1E14",
+  "0AB9:1000",
+  "0AB9:13B8"
+ ],
+ "fuzz": [
+  [
+   1,
+   400
+  ]
+ ],
+ "cases": {
+  "wrapper": 400,
+  "placer": 400,
+  "best": 400
+ },
+ "placements_that_wrote": 368,
+ "call_sites": {
+  "1E14": [
+   "seg_0AB9_07.asm 4407",
+   "seg_0AB9_11.asm 6DAF",
+   "seg_0AB9_13.asm 7C07",
+   "seg_0AB9_13.asm 7C0E",
+   "seg_0AB9_13.asm 7E93",
+   "seg_0AB9_14.asm 846C"
+  ],
+  "1000": [
+   "seg_0AB9_02.asm 12AD",
+   "seg_0AB9_02.asm 12B5",
+   "seg_0AB9_02.asm 12BD",
+   "seg_0AB9_02.asm 12C5",
+   "seg_0AB9_02.asm 12CD"
+  ],
+  "13B8": [
+   "seg_0AB9_02.asm 1588",
+   "seg_0AB9_18.asm B6F4",
+   "seg_0AB9_18.asm B79E",
+   "seg_0AB9_18.asm BA1C"
+  ]
+ }
+}
