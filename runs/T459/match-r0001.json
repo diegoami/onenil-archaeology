@@ -1,0 +1,61 @@
+{
+ "schema": "match/1",
+ "code_commit": "7d4430cbba423bc63366f2382114bf10acc0e4d3",
+ "routines": [
+  "0AB9:E8F3",
+  "0AB9:D904",
+  "0AB9:D983",
+  "1B55:17C2",
+  "1B55:17F9",
+  "1B55:19CD",
+  "1B55:1A1C",
+  "1998:022B",
+  "232A:01C5",
+  "232A:01E3"
+ ],
+ "fuzz": [
+  [
+   1,
+   500
+  ]
+ ],
+ "reached": {
+  "cases": {
+   "e8f3": 500,
+   "d904": 500,
+   "d983": 500
+  },
+  "e8f3 with the shave": 90,
+  "e8f3 with status 1": 303,
+  "e8f3 that asked the coin": 14,
+  "e8f3 with 3 more chances": 14,
+  "d904 true": 105,
+  "d904 unmapped first leg": 120
+ },
+ "call_sites": {
+  "E8F3": [
+   "seg_0AB9_22.asm EC6C"
+  ],
+  "D904": [
+   "seg_0AB9_21.asm E0A9",
+   "seg_0AB9_21.asm E0F4",
+   "seg_0AB9_22.asm EA06",
+   "seg_0AB9_22.asm EA55"
+  ],
+  "D983": [
+   "seg_0AB9_21.asm DD79",
+   "seg_0AB9_22.asm E961",
+   "seg_0AB9_22.asm EA12"
+  ],
+  "022B": [
+   "seg_0AB9_09.asm 553D",
+   "seg_0AB9_20.asm D96B"
+  ],
+  "1A1C": [
+   "seg_0AB9_20.asm D974"
+  ],
+  "17C2": [
+   "seg_0AB9_20.asm D95B"
+  ]
+ }
+}
