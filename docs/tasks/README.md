@@ -386,3 +386,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T359 Four quick-event routines of the watched engine (A8, the 0AB9:6xxx cluster, part one): 0AB9:63E3, 6489, 6549 and 6305, run as machine code (F354)](T359.md)
 - [T363 The sent-off handler of the watched engine (A8, the 0AB9:6xxx cluster, part two): 0AB9:6589, run as machine code (F358)](T363.md)
 - [T371 Three small routines of the watched engine (the (c) list of F362): 0AB9:1E14, 1000 and 13B8, run as machine code (F366)](T371.md)
+- [T365 Two routines of the match engine's side change (0AB9:4EAA, 53D7) run as machine code (F360): the computer side's pick and the pitch's side swap with the clamps, the counter and the notice](T365.md)
