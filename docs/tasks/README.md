@@ -417,3 +417,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T436 The callees that T380-T400 stubbed: which a finding or checker reads (F431, Gates A and B A11-A12)](T436.md)
 - [T440 Six stubbed callees read as machine code: 2FB1, 1998:1394, 3CE5, 724A, 53FB and 24BC:0D3F (F435)](T440.md)
+- [T448 Three stubbed callees read as machine code: 0AB9:99C4, 0AB9:9B42 and 1B55:4B4A (F443)](T448.md)
