@@ -354,6 +354,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T297 The scout screen 01EF:0EA4 (with 0E7D) and the notice 1B55:6EDF: the key loop of the scout's list and a promotion notice (F292), run as machine code from the committed listing's bytes with ten helpers stubbed](T297.md) (#667).
 - [T300 The small screens 0006:0645, 0685, 144B and 01EF:1FF2: the browser's legend, page and cursor, the seasonal-information line and the divisions' club list (F295), run as machine code from the committed listing's bytes with six helpers stubbed](T300.md) (#671).
 - [T307 The match engine's timer and status-line leaves (1998:0096, 00AB, 0338, 039A, 03DB): the timer's divisor, the tick vector, the two status lines and the bar (F302), run as machine code from the committed listing's bytes with the port writes recorded and the library routines stubbed](T307.md)
+- [T290 The screen routine 0AB9:D5D6 (F285): the side test, the redraw and the key loop, run as machine code from the committed listing's bytes with 23 callees stubbed](T290.md) (#678).
 - [T310 The match engine's tile restore and placement (1998:0A16): an entity record's old cell, its kind byte by the weighted distance and its new cell on the two pitch maps (F305), run as machine code from the committed listing's bytes](T310.md)
 - [T313 The match engine's weekly player steps (1998:11EC, 13F9, 14A5): the clamp of a rating, the injury step and the per-player step (F308), run as machine code from the committed listing's bytes with the draw stubbed](T313.md)
 - [T316 The cross-reference of the finance, transfers, career, squad and unknown-area routines the week graph lists as uncited (F311): who covers or reads each of the 39, every address written as SEG:ADDR](T316.md)
@@ -382,3 +383,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T347 The entity's step of the watched engine (A8, third part): 0AB9:7423, run as machine code (F342)](T347.md)
 - [T351 The substitution routine of the watched engine (A8, last part): 0AB9:A94B, run as machine code (F346)](T351.md)
 - [T362 The menu 0AB9:B6BD (F357, A8): the screen where a club's player is picked, with its key loop, run as machine code from the committed listing's bytes with 17 callees stubbed](T362.md) (#745).
+- [T355 The European Cup's final draw and its payments (A5): 06E8:117C, run as machine code, and when it fires in the original (F350)](T355.md)
+- [T359 Four quick-event routines of the watched engine (A8, the 0AB9:6xxx cluster, part one): 0AB9:63E3, 6489, 6549 and 6305, run as machine code (F354)](T359.md)
+- [T363 The sent-off handler of the watched engine (A8, the 0AB9:6xxx cluster, part two): 0AB9:6589, run as machine code (F358)](T363.md)
+- [T371 Three small routines of the watched engine (the (c) list of F362): 0AB9:1E14, 1000 and 13B8, run as machine code (F366)](T371.md)
