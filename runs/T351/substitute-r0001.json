@@ -1,0 +1,29 @@
+{
+ "schema": "substitute/1",
+ "code_commit": "cf8a71d79a1d641d0396893928a273c01b6c49af",
+ "routines": [
+  "0AB9:A94B",
+  "24BC:0203"
+ ],
+ "fuzz": [
+  [
+   1,
+   500
+  ]
+ ],
+ "cases": 500,
+ "last_call": {
+  "after": 307,
+  "choose": 49,
+  "find": 14,
+  "nothing": 52,
+  "notice": 78
+ },
+ "call_sites": {
+  "A94B": [
+   "seg_0AB9_11.asm 6760",
+   "seg_0AB9_11.asm 690A",
+   "seg_0AB9_11.asm 6CA5"
+  ]
+ }
+}
