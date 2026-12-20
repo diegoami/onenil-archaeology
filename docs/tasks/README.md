@@ -405,3 +405,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T360 The corrections onenil's lanes found, read against the listing: nine confirmed, one open (F355; pointer lines in F182, F186-F188, F191, F195, F196, F198, F208)](T360.md) (#772).
 - [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
+- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
