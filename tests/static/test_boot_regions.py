@@ -21,7 +21,9 @@ def test_the_record_holds():
 
 
 def test_every_writer_is_a_routine_of_the_listings():
-    import listing
+    lspec = importlib.util.spec_from_file_location("t408_listing", ROOT / "runtime" / "emul" / "listing.py")
+    listing = importlib.util.module_from_spec(lspec)
+    lspec.loader.exec_module(listing)
     known = {"%04X:%04X" % key for key in listing.routines()}
     writers = {w for p in RECORD["phases"] for r in p["regions"].values() for w in list(r["writers"]) + list(r["service_changes"])}
     assert writers and writers <= known, sorted(writers - known)
