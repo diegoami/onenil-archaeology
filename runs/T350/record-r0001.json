@@ -1,0 +1,224 @@
+{
+ "task": "T350",
+ "what": "the effects of the routine 0AB9:BAF6 run as machine code from the listing bytes (the call to the stubbed routine with the word it pops, the value returned)",
+ "cases": [
+  {
+   "claim": "BAF6: the row byte 0 differs from the club: no 7B19; the flag word 0 goes to the last call with the buffer at [bp - 0x20a]; 0B53, 44DC(player), 0BD2 twice follow",
+   "routine": "BAF6",
+   "ax": 0,
+   "calls": [
+    [
+     "0B53",
+     2745,
+     47835
+    ],
+    [
+     "44DC",
+     3
+    ],
+    [
+     "0BD2",
+     36864,
+     65246
+    ],
+    [
+     "0BD2",
+     2745,
+     47846
+    ],
+    [
+     "0098",
+     0,
+     36864,
+     64990
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "BAF6: the row byte 0 equals the club: 7B19(player, club) is called; its answer 0 leaves the flag 0",
+   "routine": "BAF6",
+   "ax": 0,
+   "calls": [
+    [
+     "7B19",
+     3,
+     2
+    ],
+    [
+     "0B53",
+     2745,
+     47835
+    ],
+    [
+     "44DC",
+     3
+    ],
+    [
+     "0BD2",
+     36864,
+     65246
+    ],
+    [
+     "0BD2",
+     2745,
+     47846
+    ],
+    [
+     "0098",
+     0,
+     36864,
+     64990
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "BAF6: ... its answer non-zero (low byte) makes the flag 1",
+   "routine": "BAF6",
+   "ax": 0,
+   "calls": [
+    [
+     "7B19",
+     3,
+     2
+    ],
+    [
+     "0B53",
+     2745,
+     47835
+    ],
+    [
+     "44DC",
+     3
+    ],
+    [
+     "0BD2",
+     36864,
+     65246
+    ],
+    [
+     "0BD2",
+     2745,
+     47846
+    ],
+    [
+     "0098",
+     1,
+     36864,
+     64990
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "BAF6: only the low byte of the answer counts for the flag (0x100: flag 0), but its high byte stays in the word pushed",
+   "routine": "BAF6",
+   "ax": 0,
+   "calls": [
+    [
+     "7B19",
+     3,
+     2
+    ],
+    [
+     "0B53",
+     2745,
+     47835
+    ],
+    [
+     "44DC",
+     3
+    ],
+    [
+     "0BD2",
+     36864,
+     65246
+    ],
+    [
+     "0BD2",
+     2745,
+     47846
+    ],
+    [
+     "0098",
+     256,
+     36864,
+     64990
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "BAF6: the answer of the last call (0098) is the routine's",
+   "routine": "BAF6",
+   "ax": 4660,
+   "calls": [
+    [
+     "0B53",
+     2745,
+     47835
+    ],
+    [
+     "44DC",
+     3
+    ],
+    [
+     "0BD2",
+     36864,
+     65246
+    ],
+    [
+     "0BD2",
+     2745,
+     47846
+    ],
+    [
+     "0098",
+     0,
+     36864,
+     64990
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "BAF6: another player's row (8 * player)",
+   "routine": "BAF6",
+   "ax": 0,
+   "calls": [
+    [
+     "7B19",
+     9,
+     7
+    ],
+    [
+     "0B53",
+     2745,
+     47835
+    ],
+    [
+     "44DC",
+     9
+    ],
+    [
+     "0BD2",
+     36864,
+     65246
+    ],
+    [
+     "0BD2",
+     2745,
+     47846
+    ],
+    [
+     "0098",
+     1,
+     36864,
+     64990
+    ]
+   ],
+   "balanced": true
+  }
+ ]
+}
