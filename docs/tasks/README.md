@@ -405,3 +405,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T360 The corrections onenil's lanes found, read against the listing: nine confirmed, one open (F355; pointer lines in F182, F186-F188, F191, F195, F196, F198, F208)](T360.md) (#772).
 - [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
 - [T384 The timer restore `1998:00CD` and the computer clubs' match preparation `1998:0C7A` with `0C23` (F379), run as machine code from the committed listing's bytes](T384.md)
+- [T405 The marking assignment's frame strings and the runtime's 0C6F and 0BFE: the end-to-end rule to placed[k] (F400)](T405.md) (#805)
