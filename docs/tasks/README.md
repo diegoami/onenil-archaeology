@@ -385,3 +385,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T431 Weeks 1-56 of the shipped save with Watch match off: draws, week classes, new draw sites, the weeks without a human match (F426)](T431.md)
 - [T459 The headless match 0AB9:E8F3, D904 and D983 as machine code: F196 item by item (F454)](T459.md)
 - [T463 The matchday's random events 973E, 97E6, 9804, 9840 and the swap 9A67 as machine code (F458)](T463.md)
+- [T467 The Players screen 0AB9:CBF0 as machine code: F250's entry and exit and the key loop (F462)](T467.md)
