@@ -386,3 +386,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T359 Four quick-event routines of the watched engine (A8, the 0AB9:6xxx cluster, part one): 0AB9:63E3, 6489, 6549 and 6305, run as machine code (F354)](T359.md)
 - [T363 The sent-off handler of the watched engine (A8, the 0AB9:6xxx cluster, part two): 0AB9:6589, run as machine code (F358)](T363.md)
 - [T371 Three small routines of the watched engine (the (c) list of F362): 0AB9:1E14, 1000 and 13B8, run as machine code (F366)](T371.md)
+- [T366 The routine 0AB9:DBC6 (F361, A8): two club-row cells drawn and compared, two bytes left, run as machine code from the committed listing's bytes with 8 callees stubbed](T366.md) (#751).

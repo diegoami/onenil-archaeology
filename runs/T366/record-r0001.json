@@ -1,0 +1,518 @@
+{
+ "task": "T366",
+ "what": "the effects of the routine 0AB9:DBC6 run as machine code from the listing bytes (the call to the stubbed routine with the word it pops, digests of the data windows after)",
+ "cases": [
+  {
+   "claim": "DBC6: 076D(10) draws; the first cell number is the byte DS:0D00 + draw + 1 plus DS:0D56, the second the draw + 1 plus DS:0D57; 1CA1 is asked of the second cell then the first",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52638
+    ],
+    [
+     "1CA1",
+     10340,
+     52538
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     14,
+     10340,
+     52638
+    ],
+    [
+     "1AE2",
+     6,
+     10340,
+     52538
+    ]
+   ],
+   "regions": {
+    "0D00": "78554a3a0c8f62e3",
+    "0D56": "c79b932e1e1da3c0",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: a non-zero low byte of the first 1CA1 answer ends the routine",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52563
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: a non-zero low byte of the second 1CA1 answer ends it; a high byte alone does not",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52563
+    ],
+    [
+     "1CA1",
+     10340,
+     52463
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: 0D3F picks the side; 1AE2(0xE, the other cell) then 1AE2(6, the side's cell); the second answer not below the first ends it",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52563
+    ],
+    [
+     "1CA1",
+     10340,
+     52463
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     14,
+     10340,
+     52463
+    ],
+    [
+     "1AE2",
+     6,
+     10340,
+     52563
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: the second 1AE2 answer below the first goes on: 1A4C(4, the side's cell)",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52563
+    ],
+    [
+     "1CA1",
+     10340,
+     52463
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     14,
+     10340,
+     52563
+    ],
+    [
+     "1AE2",
+     6,
+     10340,
+     52463
+    ],
+    [
+     "1A4C",
+     4,
+     10340,
+     52463
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "076D",
+     0
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "076D",
+     0
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: 1A4C false: 0D1C(0x14) false ends the routine",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52563
+    ],
+    [
+     "1CA1",
+     10340,
+     52463
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     14,
+     10340,
+     52563
+    ],
+    [
+     "1AE2",
+     6,
+     10340,
+     52463
+    ],
+    [
+     "1A4C",
+     4,
+     10340,
+     52463
+    ],
+    [
+     "0D1C",
+     20
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: 1A4C false and 0D1C true goes on",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52563
+    ],
+    [
+     "1CA1",
+     10340,
+     52463
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     14,
+     10340,
+     52563
+    ],
+    [
+     "1AE2",
+     6,
+     10340,
+     52463
+    ],
+    [
+     "1A4C",
+     4,
+     10340,
+     52463
+    ],
+    [
+     "0D1C",
+     20
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "076D",
+     0
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "076D",
+     0
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: the words at +0xE of the two cells go through 4E0C and 076D; the side's result not above the other's (signed) ends it",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52563
+    ],
+    [
+     "1CA1",
+     10340,
+     52463
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     14,
+     10340,
+     52563
+    ],
+    [
+     "1AE2",
+     6,
+     10340,
+     52463
+    ],
+    [
+     "1A4C",
+     4,
+     10340,
+     52463
+    ],
+    [
+     "4E0C",
+     4369
+    ],
+    [
+     "076D",
+     1
+    ],
+    [
+     "4E0C",
+     8738
+    ],
+    [
+     "076D",
+     2
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "cffafb40bb90b67f",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: the side's result above the other's: DS:D0A0 := the side's cell number, DS:D09F := the other's, 69B8()",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52613
+    ],
+    [
+     "1CA1",
+     10340,
+     52463
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     14,
+     10340,
+     52613
+    ],
+    [
+     "1AE2",
+     6,
+     10340,
+     52463
+    ],
+    [
+     "1A4C",
+     4,
+     10340,
+     52463
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "076D",
+     0
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "076D",
+     0
+    ],
+    [
+     "69B8"
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "fcf0a6c700dd13e2",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "cea73baf58ef91c8"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "DBC6: the compare of the results is signed (0xFFFF is below 1)",
+   "routine": "DBC6",
+   "calls": [
+    [
+     "076D",
+     10
+    ],
+    [
+     "1CA1",
+     10340,
+     52563
+    ],
+    [
+     "1CA1",
+     10340,
+     52463
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1AE2",
+     14,
+     10340,
+     52563
+    ],
+    [
+     "1AE2",
+     6,
+     10340,
+     52463
+    ],
+    [
+     "1A4C",
+     4,
+     10340,
+     52463
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "076D",
+     0
+    ],
+    [
+     "4E0C",
+     0
+    ],
+    [
+     "076D",
+     0
+    ]
+   ],
+   "regions": {
+    "0D00": "f5a5fd42d16a2030",
+    "0D56": "96a296d224f285c6",
+    "CCE0": "1a0295f4bf5986c5",
+    "D09C": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  }
+ ]
+}
