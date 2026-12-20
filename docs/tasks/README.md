@@ -399,3 +399,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T332 The match end 0AB9:E008: the result, the penalty decision of a drawn knockout tie, the tie-break flag's writer and the result screen (F327), run as machine code from the committed listing's bytes with the callees stubbed](T332.md) (#721).
 - [T346 The screen-header routine 0AB9:BBE2 (F341, A8): a nested routine that reads its parent's frame, run as machine code from the committed listing's bytes with 10 callees stubbed](T346.md) (#722).
 - [T395 The match-message routine of the watched engine (the (c) list of F362): 0AB9:0577, run as machine code (F390)](T395.md)
+- [T372 The runtime's DOS boundaries (`26C9:0232`, `021F`, `0218`, `0602`; `26B8:00A7`, `00B2`): the console and hex output, the call through a file record's pointer and the interrupt call with a register record (F367), run as machine code from the committed listing's bytes](T372.md)
