@@ -382,3 +382,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T343 The post-score strategy routines of the watched engine (A8, second third): 0AB9:A23C and 0AB9:A4F2, run as machine code (F338)](T343.md)
 - [T347 The entity's step of the watched engine (A8, third part): 0AB9:7423, run as machine code (F342)](T347.md)
 - [T351 The substitution routine of the watched engine (A8, last part): 0AB9:A94B, run as machine code (F346)](T351.md)
+- [T361 The match engine's per-player action mark (0AB9:293A) run as machine code (F356): the mark's two adjustments, the 2625 call, the human side's second adjustment block and the commentary line](T361.md)
