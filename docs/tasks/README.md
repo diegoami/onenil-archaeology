@@ -391,3 +391,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T379 The best-of-role search of the watched engine (the (c) list of F362): 0AB9:1455, run as machine code (F374)](T379.md)
 - [T367 The cross-reference of the 36 watched-engine routines of onenil T205's A8 list (F362)](T367.md)
 - [T383 The list-screen loop of the watched engine (the (c) list of F362): 0AB9:0B53, run as machine code (F378)](T383.md)
+- [T345 Four leaves of the match engine's lineup and condition code run as machine code: 0AB9:6489, 6549, 67D0, 6A7A (F340): the short-side test, the status bits, the form clamp and the notice window](T345.md)
