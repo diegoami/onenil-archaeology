@@ -397,3 +397,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T391 The lineup sort of the watched engine (the (c) list of F362): 0AB9:164F, run as machine code (F386)](T391.md)
 - [T332 The match end 0AB9:E008: the result, the penalty decision of a drawn knockout tie, the tie-break flag's writer and the result screen (F327), run as machine code from the committed listing's bytes with the callees stubbed](T332.md) (#721).
 - [T346 The screen-header routine 0AB9:BBE2 (F341, A8): a nested routine that reads its parent's frame, run as machine code from the committed listing's bytes with 10 callees stubbed](T346.md) (#722).
+- [T377 The match engine's human selection screen (0AB9:7EF0) run as machine code (F372)](T377.md) (#769)
