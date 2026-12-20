@@ -93,6 +93,8 @@ class Runner:
         ds = DS_SEG * 16
         uc.mem_write(ds, bytes(data()))
         for name, (ptr, seg, off, size) in LAYOUT.items():
+            uc.mem_write(seg * 16, bytes(0x10000))                      # nothing is left over from an earlier run beyond the arrays
+        for name, (ptr, seg, off, size) in LAYOUT.items():
             uc.mem_write(ds + ptr, off.to_bytes(2, 'little') + seg.to_bytes(2, 'little'))
             buf = bytearray(size)
             given = state[name]
