@@ -1,0 +1,43 @@
+{
+ "schema": "strategy/1",
+ "code_commit": "cf8a71d79a1d641d0396893928a273c01b6c49af",
+ "routines": [
+  "0AB9:A23C",
+  "0AB9:A4F2",
+  "1B55:0E7A",
+  "232A:00D5"
+ ],
+ "fuzz": [
+  [
+   1,
+   200
+  ],
+  [
+   2,
+   200
+  ]
+ ],
+ "update": {
+  "cases": 200,
+  "with_draws": 52
+ },
+ "choose": {
+  "cases": 200,
+  "calls": {
+   "step_a": 35,
+   "step_b": 74,
+   "step_c": 72,
+   "update": 58
+  }
+ },
+ "call_sites": {
+  "A23C": [
+   "seg_0AB9_16.asm A372",
+   "seg_0AB9_16.asm A538",
+   "seg_0AB9_21.asm E2B9"
+  ],
+  "A4F2": [
+   "seg_0AB9_09.asm 5303"
+  ]
+ }
+}

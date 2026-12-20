@@ -377,3 +377,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T331 Who makes offers for the human's players: the one caller of 06E8:36EA, the producers of the list it works through (01EF:0000, 01EF:01B2, 0AB9:B42E) and the pass 06E8:3A1D, run as machine code (F326)](T331.md)
 - [T335 The human's Sell action (1B55:66EE), the seventh writer of the sale mark: the question, the youth refusal, the market mark and its two callers (F330)](T335.md)
 - [T339 Three small routines of the watched engine (A8, first third): the lookup 0AB9:9F6E, the scene-record fill 0AB9:8599 and the half-time call sequence 0AB9:7D86, run as machine code (F334)](T339.md)
+- [T343 The post-score strategy routines of the watched engine (A8, second third): 0AB9:A23C and 0AB9:A4F2, run as machine code (F338)](T343.md)
