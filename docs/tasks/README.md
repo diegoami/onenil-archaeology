@@ -427,3 +427,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T423 Weeks 1-9 of the shipped save with Watch match off: onenil's Gate A oracle, the draw sites and week 8 (F418)](T423.md)
 - [T427 The shuffle and pick 1B55:6DE4, 6D04, 6E40 as machine code, and week 8's cause (F422)](T427.md)
 - [T431 Weeks 1-56 of the shipped save with Watch match off: draws, week classes, new draw sites, the weeks without a human match (F426)](T431.md)
+- [T459 The headless match 0AB9:E8F3, D904 and D983 as machine code: F196 item by item (F454)](T459.md)
