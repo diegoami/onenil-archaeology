@@ -91,9 +91,20 @@ def resume(seed, keys):
     week.screen_keys = screen_keys
     SCRIPT[:] = keys
     week.g.put(week.g.DS * 16 + trial.SEED_AT, (seed & 0xFFFF).to_bytes(2, 'little'))      # the declared RandSeed for the shoot-out (the match is over: nothing else draws before 8434's takers)
-    state = {'events': []}
+    state = {'events': [], 'cur': {'club': 130, 'week': 37}}                    # the shown match is the one of the checkpoint: club 130's entry of week 37 (E1F2 is not entered again)
     trial.make_hooks(week.g, state, FORCE, seed)
+
+    def venues_at_8434(guest):
+        base = guest.far(0xD7CA)
+        state['events'].append({'at': 'venues_before_8434', 'venues': {str(c): guest.mem(base + 0xAE * c + 3 * 37 - 0xAF, 1)[0] for c in (102, 130)}})
+    week.g.code_hook('0AB9:E0FE', venues_at_8434)
     started = time.monotonic()
+    import signal
+
+    def progress(sig, frm, g=week.g):
+        print('  ..', round(time.monotonic() - started), 's at', g.where(), 'DE88', g.rd(0xDE88, 1), 'D0C4/5', g.rd(0xD0C4, 1), g.rd(0xD0C5, 1), 'keys left', len(SCRIPT), flush=True)
+    signal.signal(signal.SIGALRM, progress)
+    signal.setitimer(signal.ITIMER_REAL, 30, 30)
     result = {'task': 'T397', 'checkpoint_sha256': sha(CKPT.read_bytes()), 'seed': seed, 'keys': list(keys)}
     try:
         week.play(max_screens=oracle.MAX_KEY_WAITS)
@@ -103,6 +114,7 @@ def resume(seed, keys):
         text = week.g.screen().text()
         print('UNKNOWN SCREEN (private):\n' + text, flush=True)
         result['screen_digest'] = week.g.screen().digest()
+    signal.setitimer(signal.ITIMER_REAL, 0)
     result['seconds'] = round(time.monotonic() - started)
     result['events'] = state['events']
     result['screens'] = [{'i': e.get('i'), 'digest': e.get('digest'), 'action': e.get('action')} for e in events if e.get('kind') == 'screen']
