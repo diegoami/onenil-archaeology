@@ -1,0 +1,232 @@
+{
+ "task": "T364",
+ "what": "the values, the calls to the stubs and the bytes written by the seasonal value 1B55:4E0C, the long maximum 24BC:04C0 and the squad step 1998:16B1 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "04C0: the signed long maximum of (hi, lo) pairs: 5 against -65533",
+   "routine": "04C0",
+   "args": [
+    0,
+    5,
+    65535,
+    3
+   ],
+   "value": 5,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "04C0: equal highs compare the low words unsigned",
+   "routine": "04C0",
+   "args": [
+    0,
+    65535,
+    0,
+    1
+   ],
+   "value": 65535,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "04C0: a negative high is below a positive one",
+   "routine": "04C0",
+   "args": [
+    65535,
+    65531,
+    0,
+    0
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "4E0C: a player under 18: the byte +5 less 1 less three times the years to 18, not below 0",
+   "routine": "4E0C",
+   "args": [
+    4
+   ],
+   "value": 10,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "4E0C: a player of 18 or more: the byte +5 less the low bit of the byte +3",
+   "routine": "4E0C",
+   "args": [
+    4
+   ],
+   "value": 39,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "4E0C: a young player whose value would be negative gives 0",
+   "routine": "4E0C",
+   "args": [
+    4
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "16B1: a manager without a club: nothing",
+   "routine": "16B1",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "16B1: no match this week (no opponent): each squad slot with a player: the form step and 14A5(player, 1 for 18 or over), no 154E",
+   "routine": "16B1",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "232A:076D",
+     12
+    ],
+    [
+     "232A:076D",
+     2
+    ],
+    [
+     "1998:14A5",
+     3,
+     1
+    ],
+    [
+     "232A:076D",
+     12
+    ],
+    [
+     "232A:076D",
+     2
+    ],
+    [
+     "1998:14A5",
+     4,
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "extra": [
+     [
+      115,
+      8
+     ],
+     [
+      130,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "16B1: a match this week (an opponent): 14A5(player, 1) for the young, 154E and 12BE",
+   "routine": "16B1",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "232A:076D",
+     9
+    ],
+    [
+     "232A:076D",
+     2
+    ],
+    [
+     "1998:14A5",
+     3,
+     1
+    ],
+    [
+     "1998:154E",
+     3,
+     1
+    ],
+    [
+     "1998:12BE",
+     3
+    ],
+    [
+     "232A:076D",
+     9
+    ],
+    [
+     "232A:076D",
+     2
+    ],
+    [
+     "1998:14A5",
+     4,
+     1
+    ],
+    [
+     "1998:154E",
+     4,
+     1
+    ],
+    [
+     "1998:12BE",
+     4
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "extra": [
+     [
+      115,
+      8
+     ],
+     [
+      130,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "16B1: a player whose 15-byte byte +8 is 0: the form falls by 1 (no draw)",
+   "routine": "16B1",
+   "args": [
+    1
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1998:14A5",
+     3,
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "extra": [
+     [
+      115,
+      9
+     ]
+    ]
+   }
+  }
+ ]
+}
