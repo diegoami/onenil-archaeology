@@ -418,6 +418,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T436 The callees that T380-T400 stubbed: which a finding or checker reads (F431, Gates A and B A11-A12)](T436.md)
 - [T440 Six stubbed callees read as machine code: 2FB1, 1998:1394, 3CE5, 724A, 53FB and 24BC:0D3F (F435)](T440.md)
+- [T398 The asking-price rule behind the bid screen (F393): 01EF:0B1F's price path with 49D7, 485D, 265B, 070C, 342F and the library routines, run as machine code from the committed listings' bytes](T398.md) (#825).
 - [T448 Three stubbed callees read as machine code: 0AB9:99C4, 0AB9:9B42 and 1B55:4B4A (F443)](T448.md)
 - [T452 Two stubbed callees read as machine code: the key-loop step 0AB9:78B7 and the calendar writer 1B55:3B99 (F447)](T452.md)
 - [T456 Five stubbed callees that draw from the generator read as machine code: 2BA1, 535B, 5C2F, 5E5C and 6170 (F451)](T456.md)
@@ -438,3 +439,12 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
 - [T466 The routines `1998:00D6`, `015A` and `01E0` (F461), a wait, a note of the PC speaker and a jingle, run as machine code from the committed listing's bytes](T466.md) (#850).
+- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
+- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
+- [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
+- [T444 What the stubbed callees really do: a census of the real callees of the stub-based models, run in place (F439, Gates A and B A12)](T444.md)
+- [T336 The manager's squad set-up 1B55:68EB (with the call of 7777 the plan calls 6B5A) (F331), run as machine code from the committed listing's bytes with six callees stubbed](T336.md) (#726).
+- [T364 The seasonal value 1B55:4E0C, the long maximum 24BC:04C0 and the squad step 1998:16B1 (F359), run as machine code from the committed listing's bytes with the fitness, decay, card and random routines stubbed](T364.md) (#775).
+- [T392 The yes/no prompt `06E8:3082` and the club pairing `1B55:3D6D` (F387), run as machine code from the committed listing's bytes](T392.md)
+- [T349 The match engine's per-side substitution pass (0AB9:6B2F) run as machine code (F344): the human side's notice offer and the computer side's tired-player substitutions](T349.md)
+- [T399 The club browser of a new game, run in the original (F394)](T399.md)
