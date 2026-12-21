@@ -445,3 +445,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T336 The manager's squad set-up 1B55:68EB (with the call of 7777 the plan calls 6B5A) (F331), run as machine code from the committed listing's bytes with six callees stubbed](T336.md) (#726).
 - [T364 The seasonal value 1B55:4E0C, the long maximum 24BC:04C0 and the squad step 1998:16B1 (F359), run as machine code from the committed listing's bytes with the fitness, decay, card and random routines stubbed](T364.md) (#775).
 - [T392 The yes/no prompt `06E8:3082` and the club pairing `1B55:3D6D` (F387), run as machine code from the committed listing's bytes](T392.md)
+- [T401 The new-game oracle record for ENGL-94, ITAL-94 and SCOT-94: declared clock and answers, the build's draws, weeks 0-4 (F396)](T401.md) (#852)
