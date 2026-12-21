@@ -456,3 +456,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T471 The new game's main menu loop 0006:1B52, the page-keys screen 0006:0F7B and 26C9:1986 as machine code (F466)](T471.md)
 - [T357 The match engine's entity placement (0AB9:6E28) run as machine code (F352): the old cell restored, the new cell drawn on the map, the step byte of the placed record](T357.md)
 - [T411 The goal-chance contest of the watched engine (named by T403): 0AB9:D983, run as machine code (F406)](T411.md)
+- [T492 The player generator 1B55:5516 and the season routines 1B55:6F7F, 1B55:7432 and 1B55:7478 as machine code (F487)](T492.md) (#884)
