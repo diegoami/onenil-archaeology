@@ -418,3 +418,12 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T436 The callees that T380-T400 stubbed: which a finding or checker reads (F431, Gates A and B A11-A12)](T436.md)
 - [T440 Six stubbed callees read as machine code: 2FB1, 1998:1394, 3CE5, 724A, 53FB and 24BC:0D3F (F435)](T440.md)
 - [T398 The asking-price rule behind the bid screen (F393): 01EF:0B1F's price path with 49D7, 485D, 265B, 070C, 342F and the library routines, run as machine code from the committed listings' bytes](T398.md) (#825).
+- [T448 Three stubbed callees read as machine code: 0AB9:99C4, 0AB9:9B42 and 1B55:4B4A (F443)](T448.md)
+- [T452 Two stubbed callees read as machine code: the key-loop step 0AB9:78B7 and the calendar writer 1B55:3B99 (F447)](T452.md)
+- [T456 Five stubbed callees that draw from the generator read as machine code: 2BA1, 535B, 5C2F, 5E5C and 6170 (F451)](T456.md)
+- [T402 Two routines of 0AB9 run as machine code (F397, Gate B): 3155 and 21D7, with the correction of F366's signedness for 13B8, from the committed listings' bytes with 2 callees stubbed](T402.md) (#814).
+- [T403 The draw-site census of the watched week (F398), for Gate G](T403.md)
+- [T407 The draw-site census of weeks 1-4 of the watched shipped save (F402), for Gate G](T407.md)
+- [T423 Weeks 1-9 of the shipped save with Watch match off: onenil's Gate A oracle, the draw sites and week 8 (F418)](T423.md)
+- [T427 The shuffle and pick 1B55:6DE4, 6D04, 6E40 as machine code, and week 8's cause (F422)](T427.md)
+- [T431 Weeks 1-56 of the shipped save with Watch match off: draws, week classes, new draw sites, the weeks without a human match (F426)](T431.md)

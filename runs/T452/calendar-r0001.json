@@ -1,0 +1,1416 @@
+{
+ "task": "T452",
+ "what": "the calls to the stubbed callees (names and the words read, in order), the answers used and the bytes written by 0AB9:78B7 and 1B55:3B99 run as machine code from the listing bytes",
+ "counts": {
+  "named": 32,
+  "random": 1200,
+  "boundary": 854
+ },
+ "cases": [
+  {
+   "claim": "78B7: the number is 0: the text is the fixed string at 0AB9:78AC; 041B(0xE, cs, 78AC, 0x19, 0x17, DS, 0xDD58) is the one call before the key test",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "041B",
+     14,
+     2745,
+     30892,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: the number is 5: 07C9(0xE, SS, buffer, 0, 0x19) (0x1E - 5 as a long) then 0BD2(0xE, SS, buffer, cs, 78B2) then 041B(0xE, SS, buffer, 0x19, 0x17, DS, 0xDD58)",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: the number is 0x1F: the long 0x1E - 0x1F is -1 (cdq): 07C9 reads the low word 0xFFFF and the high word 0xFFFF",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     65535,
+     65535
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: no key (0C58 answers AL 0) and DS:D1CC set: only DB68; DS:D074 set: 022E at the end",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "DB68"
+    ],
+    [
+     "022E"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: a key: 022E, 099B, then 1986(the word AH of the 099B answer, DS:DE88) with the stale AH",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     4673
+    ],
+    [
+     "0B53"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: key 0x20: 0B53",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ],
+    [
+     "0B53"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: key 7 (up): the byte +2 of the record goes from 5 to 6",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "cfg": [
+     [
+      50,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "78B7: key 7 at 0x1E: the number stays (jae)",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     0
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: key 8 (down): the byte +2 goes from 5 to 4",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "cfg": [
+     [
+      50,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "78B7: key 8 at 0: the number stays (jbe)",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "041B",
+     14,
+     2745,
+     30892,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: the record at the offset 0xFFFE: the byte +2 wraps to offset 0 of the region",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     21
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "cfg": [
+     [
+      0,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "78B7: key 5 with DS:DE88 = 6: 048C(DS:D0C2, DS:D0C0, 0, 4, the signed byte DS:A339) then 03BB",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     6
+    ],
+    [
+     "048C",
+     22136,
+     4660,
+     0,
+     4,
+     34
+    ],
+    [
+     "03BB"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: key 6 with DS:DE88 = 5 (the index is the byte DE88 being 6, not the key): the byte DS:A338, sign-extended (0xF0 is 0xFFF0)",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     5
+    ],
+    [
+     "048C",
+     0,
+     0,
+     0,
+     4,
+     65520
+    ],
+    [
+     "03BB"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: keys 1 and 2: D5D6(1)",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ],
+    [
+     "D5D6",
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: key 0xD1: 0256",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ],
+    [
+     "0256"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: key 0x52: DB68",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ],
+    [
+     "DB68"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: key 0xD2: 00AB, then 0116 with AX = 0 (xor ax, ax)",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ],
+    [
+     "00AB"
+    ],
+    [
+     "0116",
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: another key (0x41): no action",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "78B7: only AL of 1986 counts (0x0107 is the key 7)",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     27
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "022E"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "1986",
+     65
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "cfg": [
+     [
+      50,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "78B7: only AL of 0C58 counts (0x0100 is no key)",
+   "routine": "78B7",
+   "args": [],
+   "calls": [
+    [
+     "07C9",
+     14,
+     36864,
+     65258,
+     0,
+     25
+    ],
+    [
+     "0BD2",
+     14,
+     36864,
+     65258,
+     2745,
+     30898
+    ],
+    [
+     "041B",
+     14,
+     36864,
+     65258,
+     25,
+     23,
+     10340,
+     56664
+    ],
+    [
+     "0C58"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "3B99: a plain fixture (kind 1, week 5, flag 0) of clubs 3 and 4: club 3 gets (kind, 4, DS:113C), club 4 gets (kind, 3, DS:113E) at the cells ptr + 0xAE club + 3 week - 0xB1",
+   "routine": "3B99",
+   "args": [
+    3,
+    4,
+    5,
+    1,
+    0
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      424,
+      1
+     ],
+     [
+      425,
+      4
+     ],
+     [
+      426,
+      1
+     ],
+     [
+      598,
+      1
+     ],
+     [
+      599,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: the flag is the high nibble of byte 2: flag 1 adds 0x10",
+   "routine": "3B99",
+   "args": [
+    3,
+    4,
+    5,
+    1,
+    1
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      424,
+      1
+     ],
+     [
+      425,
+      4
+     ],
+     [
+      426,
+      17
+     ],
+     [
+      598,
+      1
+     ],
+     [
+      599,
+      3
+     ],
+     [
+      600,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: the same club twice: the second write (venue DS:113E) is the one that stays",
+   "routine": "3B99",
+   "args": [
+    7,
+    7,
+    5,
+    1,
+    0
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      1120,
+      1
+     ],
+     [
+      1121,
+      7
+     ],
+     [
+      1122,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: kind 3 at week 0x1A (above 0x19) is a single match (DS:113D, DS:113F)",
+   "routine": "3B99",
+   "args": [
+    3,
+    4,
+    26,
+    3,
+    0
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      487,
+      3
+     ],
+     [
+      488,
+      4
+     ],
+     [
+      489,
+      2
+     ],
+     [
+      661,
+      3
+     ],
+     [
+      662,
+      3
+     ],
+     [
+      663,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: kind 3 at week 0x19 is not a single match",
+   "routine": "3B99",
+   "args": [
+    3,
+    4,
+    25,
+    3,
+    0
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      484,
+      3
+     ],
+     [
+      485,
+      4
+     ],
+     [
+      486,
+      1
+     ],
+     [
+      658,
+      3
+     ],
+     [
+      659,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: kind 4 at week 0x2A (above 0x29) is a single match",
+   "routine": "3B99",
+   "args": [
+    3,
+    4,
+    42,
+    4,
+    0
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      535,
+      4
+     ],
+     [
+      536,
+      4
+     ],
+     [
+      537,
+      2
+     ],
+     [
+      709,
+      4
+     ],
+     [
+      710,
+      3
+     ],
+     [
+      711,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: kind 6 at week 0x39 is a single match",
+   "routine": "3B99",
+   "args": [
+    3,
+    4,
+    57,
+    6,
+    0
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      580,
+      6
+     ],
+     [
+      581,
+      4
+     ],
+     [
+      582,
+      2
+     ],
+     [
+      754,
+      6
+     ],
+     [
+      755,
+      3
+     ],
+     [
+      756,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: kind 7 at week 0x30 is a single match",
+   "routine": "3B99",
+   "args": [
+    3,
+    4,
+    48,
+    7,
+    0
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      553,
+      7
+     ],
+     [
+      554,
+      4
+     ],
+     [
+      555,
+      2
+     ],
+     [
+      727,
+      7
+     ],
+     [
+      728,
+      3
+     ],
+     [
+      729,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: only the low byte of each argument counts (0x0103 is club 3)",
+   "routine": "3B99",
+   "args": [
+    259,
+    516,
+    773,
+    1030,
+    1287
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      424,
+      6
+     ],
+     [
+      425,
+      4
+     ],
+     [
+      426,
+      113
+     ],
+     [
+      598,
+      6
+     ],
+     [
+      599,
+      3
+     ],
+     [
+      600,
+      112
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: the offset wraps at 16 bits (the pointer 0xFFF0, club 0xFF, week 0xFF)",
+   "routine": "3B99",
+   "args": [
+    255,
+    254,
+    255,
+    0,
+    255
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      44769,
+      255
+     ],
+     [
+      44770,
+      240
+     ],
+     [
+      44943,
+      254
+     ],
+     [
+      44944,
+      241
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: byte 2 is the low byte of 16 * flag + venue (flag 0xFF gives 0xF0 + venue)",
+   "routine": "3B99",
+   "args": [
+    1,
+    2,
+    3,
+    0,
+    255
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      71,
+      2
+     ],
+     [
+      72,
+      241
+     ],
+     [
+      245,
+      1
+     ],
+     [
+      246,
+      240
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "3B99: club 0 and week 0 are the cell at ptr - 0xB1",
+   "routine": "3B99",
+   "args": [
+    0,
+    1,
+    0,
+    6,
+    0
+   ],
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "cal": [
+     [
+      61,
+      6
+     ],
+     [
+      65423,
+      6
+     ],
+     [
+      65424,
+      1
+     ],
+     [
+      65425,
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,2633 @@
+{
+ "task": "T456",
+ "what": "the answer, the calls to the stubbed callees (names and the words read, in order; the generator's draws 232A:076D among them), the answers used and the bytes written by 06E8:2BA1, 1B55:535B, 1B55:5C2F, 1B55:5E5C and 1B55:6170 run as machine code from the listing bytes",
+ "counts": {
+  "named": 53,
+  "random": 1200,
+  "boundary": 1771
+ },
+ "cases": [
+  {
+   "claim": "2BA1: a candidate that passes every test is the answer: 076D(0xB0), 0E7A(c), 0C6F(SS, buf, AH of c : position), 0BFE(SS, buf, DS, DS:9404 + 14 * DS:D885[c]), 2B23(c, position) in this order, and the value c",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the candidate is the player's own club (the byte p8[0], compared as a word with the draw): the answer is 0 after the draw, with no other call",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "076D",
+     176
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: a draw above 0xFF is never the own club (the word compare): p8[0] = 0x21 against the draw 0x121 goes on",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 289,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     289
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     259
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     289,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the human club (0E7A answers AL nonzero; the call reads the whole draw word): the answer is 0 after 0E7A(c)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     289
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: 0E7A answers AL 0 with AH nonzero: it is not the human club (only AL counts)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the club's size above the capacity DS:A262[level] is refused; at the capacity it is accepted",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: a club at its capacity still goes on (jae)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the level byte is signed: 0x80 reads DS:A262 - 0x80, not DS:A262 + 0x80",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the window value 11 (0x101 - rank - rating) is accepted, 12 is refused",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the window value 12 is refused (jl against 12 after the absolute value)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the window value -11 is accepted",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the window value -12 is refused",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the rating byte is read as a byte and 0x50 is subtracted: the rating 0x40 with the window value 3 is accepted",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the country of the player's club equals the buyer's: no 0D1C call",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the nationality byte of the player equals the buyer's country: no 0D1C call",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: neither country equals: 0D1C(10) decides, AL nonzero: accepted, and the AH of its answer is the high byte of the word 0C6F reads",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0D1C",
+     10
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     30467
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: neither country equals and 0D1C answers AL 0 (AH nonzero): refused after the call",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0D1C",
+     10
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the AH of the word 0C6F reads is that of the draw on the country paths A and B (c = 0x2B21 gives 0x2B00 | position)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 11041,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     11041
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     11011
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     11041,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: 0BFE answers 0: refused after its call; 0x100 is nonzero (the whole AX)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: 0BFE answers 0x100: accepted (or ax, ax)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: 2B23 answers AL 0 (AH nonzero): refused after its call",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 0,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the formation row of the club: the far pointer pushed for 0BFE is DS:9404 + 14 * DS:D885[c] (row 0xFF gives 0xA1F6, no wrap)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     41462
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the player record pointer wraps: pid 0x2000 is the record at the pointer",
+   "routine": "2BA1",
+   "args": [
+    8192
+   ],
+   "value": 33,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     33
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     3
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     33,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "2BA1: the club record offset wraps at 16 bits (c = 0x1B0 times 0x3E)",
+   "routine": "2BA1",
+   "args": [
+    5
+   ],
+   "value": 432,
+   "calls": [
+    [
+     "076D",
+     176
+    ],
+    [
+     "0E7A",
+     432
+    ],
+    [
+     "0C6F",
+     36864,
+     65242,
+     259
+    ],
+    [
+     "0BFE",
+     36864,
+     65242,
+     10340,
+     37948
+    ],
+    [
+     "2B23",
+     432,
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "535B: the first draw is subtracted, the second added: 076D(3), 076D(3), p8[2] = DS:12CE[kp] + second - first (kp = 0, a field player)",
+   "routine": "535B",
+   "args": [
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      106,
+      28
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "535B: kp = 1 for the position byte 0 (the goalkeeper base DS:12CE[1])",
+   "routine": "535B",
+   "args": [
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      106,
+      27
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "535B: the rating is raised to the age - 6 when rating + 6 < age",
+   "routine": "535B",
+   "args": [
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      106,
+      218
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "535B: rating + 6 = age is not raised (the loop stops at jge)",
+   "routine": "535B",
+   "args": [
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      106,
+      26
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "535B: one more year of age raises the rating by one",
+   "routine": "535B",
+   "args": [
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      106,
+      27
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "535B: the draws are words, the byte stored is the low byte of 26 + second - first (first 0xFFFF, second 0)",
+   "routine": "535B",
+   "args": [
+    9
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      106,
+      27
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "535B: the record is at the pointer + 8 * id with the id a whole word (0x2001 is the record 1)",
+   "routine": "535B",
+   "args": [
+    8193
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      42,
+      27
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "5C2F: p15[6] is the answer of random(0x20), p15[7] the answer of random(0x10) + 8, p15[8] the same as p15[7]",
+   "routine": "5C2F",
+   "args": [
+    4
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     32
+    ],
+    [
+     "076D",
+     16
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p15": [
+     [
+      130,
+      21
+     ],
+     [
+      131,
+      19
+     ],
+     [
+      132,
+      19
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "5C2F: the bytes are the low bytes (the draw 0x1FF stores 0xFF, 0x1F8 + 8 stores 0)",
+   "routine": "5C2F",
+   "args": [
+    4
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     32
+    ],
+    [
+     "076D",
+     16
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p15": [
+     [
+      130,
+      255
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "5C2F: the record is the pointer + 15 * id wrapped at 16 bits (15 * 0x1112 = 0x1000E: the record is at the pointer + 0xE)",
+   "routine": "5C2F",
+   "args": [
+    4370
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     32
+    ],
+    [
+     "076D",
+     16
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p15": [
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      14,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "5C2F: the three bytes go to the offsets 6, 7 and 8 of the record",
+   "routine": "5C2F",
+   "args": [
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "076D",
+     32
+    ],
+    [
+     "076D",
+     16
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p15": [
+     [
+      3,
+      17
+     ],
+     [
+      4,
+      42
+     ],
+     [
+      5,
+      42
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "5E5C: the draw is random(DS:12E2) (the word of the first class byte), the answer is the byte DS:12E2 + draw with the AH of the draw",
+   "routine": "5E5C",
+   "args": [],
+   "value": 67,
+   "calls": [
+    [
+     "076D",
+     21
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "5E5C: a draw with an AH (0x0103) keeps the AH in the answer",
+   "routine": "5E5C",
+   "args": [],
+   "value": 275,
+   "calls": [
+    [
+     "076D",
+     21
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "5E5C: the draw 0 reads the count byte itself",
+   "routine": "5E5C",
+   "args": [],
+   "value": 21,
+   "calls": [
+    [
+     "076D",
+     21
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "5E5C: the offset DS:12E2 + draw wraps at 16 bits (draw 0xFFFF reads DS:12E1)",
+   "routine": "5E5C",
+   "args": [],
+   "value": 65280,
+   "calls": [
+    [
+     "076D",
+     21
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "6170: the order of the calls: 5B7E(club), 5E5C(), the two clearings 0222(seg, off, 8, 0) and (seg, off, 0xF, 0), the three draws 076D(0x10), 076D(3), 076D(2), then 535B(id), 5284(id), 5C2F(id), 6557(id), 53FB(id)",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      20
+     ],
+     [
+      2365,
+      9
+     ],
+     [
+      2366,
+      5
+     ],
+     [
+      2367,
+      5
+     ]
+    ],
+    "club": [
+     [
+      318,
+      35
+     ],
+     [
+      319,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: the name class byte AL of 5E5C goes to the list at the pointer + id (AH not used)",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      20
+     ],
+     [
+      2365,
+      9
+     ],
+     [
+      2366,
+      5
+     ],
+     [
+      2367,
+      5
+     ]
+    ],
+    "club": [
+     [
+      318,
+      35
+     ],
+     [
+      319,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      65
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: the slot word: the club record at the pointer + 0x3E * (club - 1) + 2 * (slot - 1) holds the id as a word",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     24200,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4419,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     43981
+    ],
+    [
+     "5284",
+     43981
+    ],
+    [
+     "5C2F",
+     43981
+    ],
+    [
+     "6557",
+     43981
+    ],
+    [
+     "53FB",
+     43981
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      24200,
+      4
+     ],
+     [
+      24201,
+      20
+     ],
+     [
+      24205,
+      9
+     ],
+     [
+      24206,
+      5
+     ],
+     [
+      24207,
+      5
+     ]
+    ],
+    "club": [
+     [
+      318,
+      205
+     ],
+     [
+      319,
+      171
+     ]
+    ],
+    "plist": [
+     [
+      43997,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: the position byte is written to p8[7] and p8[6], the club byte to p8[0] (low bytes of the words pushed)",
+   "routine": "6170",
+   "args": [
+    260,
+    3,
+    261
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     260
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      20
+     ],
+     [
+      2365,
+      9
+     ],
+     [
+      2366,
+      5
+     ],
+     [
+      2367,
+      5
+     ]
+    ],
+    "club": [
+     [
+      16190,
+      35
+     ],
+     [
+      16191,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: p8[5] is the answer of the first draw (the low byte)",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      20
+     ],
+     [
+      2365,
+      254
+     ],
+     [
+      2366,
+      5
+     ],
+     [
+      2367,
+      5
+     ]
+    ],
+    "club": [
+     [
+      318,
+      35
+     ],
+     [
+      319,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: p8[1] = DS:1312[kp] + the third draw - the second draw (kp = 0, a field player)",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      20
+     ],
+     [
+      2365,
+      9
+     ],
+     [
+      2366,
+      5
+     ],
+     [
+      2367,
+      5
+     ]
+    ],
+    "club": [
+     [
+      318,
+      35
+     ],
+     [
+      319,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: kp = 1 for the position 0: the goalkeeper base DS:1312[1]",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      23
+     ],
+     [
+      2365,
+      9
+     ]
+    ],
+    "club": [
+     [
+      318,
+      35
+     ],
+     [
+      319,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: kp = 1 for the position 0x100 (the low byte 0)",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    256
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      23
+     ],
+     [
+      2365,
+      9
+     ]
+    ],
+    "club": [
+     [
+      318,
+      35
+     ],
+     [
+      319,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: p8[3] = 0xB0 - the club's byte at +0x33 + 0x50 (the rank byte of the club record)",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      23
+     ],
+     [
+      2365,
+      9
+     ]
+    ],
+    "club": [
+     [
+      318,
+      35
+     ],
+     [
+      319,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: the slot 0x1A writes the word over the club bytes +0x32 and +0x33: the rank is read after the write",
+   "routine": "6170",
+   "args": [
+    4,
+    26,
+    0
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     21240,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     39829,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     2651
+    ],
+    [
+     "5284",
+     2651
+    ],
+    [
+     "5C2F",
+     2651
+    ],
+    [
+     "6557",
+     2651
+    ],
+    [
+     "53FB",
+     2651
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      21240,
+      4
+     ],
+     [
+      21241,
+      23
+     ],
+     [
+      21243,
+      246
+     ],
+     [
+      21245,
+      9
+     ]
+    ],
+    "club": [
+     [
+      364,
+      91
+     ],
+     [
+      365,
+      10
+     ]
+    ],
+    "plist": [
+     [
+      2667,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: the id 0 (the sentinel): the records are the first ones, the list byte at the pointer",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     32,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     64,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     0
+    ],
+    [
+     "5284",
+     0
+    ],
+    [
+     "5C2F",
+     0
+    ],
+    [
+     "6557",
+     0
+    ],
+    [
+     "53FB",
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      32,
+      4
+     ],
+     [
+      33,
+      20
+     ],
+     [
+      37,
+      9
+     ],
+     [
+      38,
+      5
+     ],
+     [
+      39,
+      5
+     ]
+    ],
+    "plist": [
+     [
+      16,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: the id is a whole word: 0x2001 is the record 1 of the 8-byte list, 0xFFFF the record at -8",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     24,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     49,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     65535
+    ],
+    [
+     "5284",
+     65535
+    ],
+    [
+     "5C2F",
+     65535
+    ],
+    [
+     "6557",
+     65535
+    ],
+    [
+     "53FB",
+     65535
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      24,
+      4
+     ],
+     [
+      25,
+      20
+     ],
+     [
+      29,
+      9
+     ],
+     [
+      30,
+      5
+     ],
+     [
+      31,
+      5
+     ]
+    ],
+    "club": [
+     [
+      318,
+      255
+     ],
+     [
+      319,
+      255
+     ]
+    ],
+    "plist": [
+     [
+      15,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: the clearing calls carry the segment words of the two pointers and the wrapped offsets (id 0x2000 times 8 = 0)",
+   "routine": "6170",
+   "args": [
+    4,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     4
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     65528,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     57328,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     8192
+    ],
+    [
+     "5284",
+     8192
+    ],
+    [
+     "5C2F",
+     8192
+    ],
+    [
+     "6557",
+     8192
+    ],
+    [
+     "53FB",
+     8192
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      65528,
+      4
+     ],
+     [
+      65529,
+      20
+     ],
+     [
+      65533,
+      9
+     ],
+     [
+      65534,
+      5
+     ],
+     [
+      65535,
+      5
+     ]
+    ],
+    "club": [
+     [
+      319,
+      32
+     ]
+    ],
+    "plist": [
+     [
+      8208,
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6170: the club number is a word (0x100 + 4 is the club record 0x104; the club byte is the low byte 4)",
+   "routine": "6170",
+   "args": [
+    260,
+    3,
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "5B7E",
+     260
+    ],
+    [
+     "5E5C"
+    ],
+    [
+     "0222",
+     16384,
+     2360,
+     8,
+     0
+    ],
+    [
+     "0222",
+     20480,
+     4429,
+     15,
+     0
+    ],
+    [
+     "076D",
+     16
+    ],
+    [
+     "076D",
+     3
+    ],
+    [
+     "076D",
+     2
+    ],
+    [
+     "535B",
+     291
+    ],
+    [
+     "5284",
+     291
+    ],
+    [
+     "5C2F",
+     291
+    ],
+    [
+     "6557",
+     291
+    ],
+    [
+     "53FB",
+     291
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "p8": [
+     [
+      2360,
+      4
+     ],
+     [
+      2361,
+      20
+     ],
+     [
+      2365,
+      9
+     ],
+     [
+      2366,
+      5
+     ],
+     [
+      2367,
+      5
+     ]
+    ],
+    "club": [
+     [
+      16190,
+      35
+     ],
+     [
+      16191,
+      1
+     ]
+    ],
+    "plist": [
+     [
+      307,
+      85
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -280,6 +280,7 @@ jobs:
           python3 runs/T330/check.py --check
           python3 runs/T324/check.py --check
           python3 runs/T398/check.py --check
+          python3 runs/T402/check.py --check
           python3 runs/T374/check.py --check
           python3 runs/T346/check.py --check
           python3 runs/T354/check.py --check
@@ -325,3 +326,11 @@ jobs:
           python3 runs/T408/run.py --check
           python3 runs/T436/classify.py --check
           python3 runs/T440/check.py --check
+          python3 runs/T448/check.py --check
+          python3 runs/T452/check.py --check
+          python3 runs/T456/check.py --check
+          python3 runs/T403/check.py --check
+          python3 runs/T407/check.py --check
+          python3 runs/T423/check.py --check
+          python3 runs/T427/check.py --check
+          python3 runs/T431/check.py --check
