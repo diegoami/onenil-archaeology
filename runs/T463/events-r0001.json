@@ -1,0 +1,55 @@
+{
+ "schema": "events/1",
+ "code_commit": "fa12b331a9532019c85c67cb732cef5ddd867bf8",
+ "routines": [
+  "0AB9:973E",
+  "0AB9:97E6",
+  "0AB9:9804",
+  "0AB9:9840",
+  "0AB9:9A67",
+  "232A:00D5",
+  "24BC:0203"
+ ],
+ "fuzz": [
+  [
+   1,
+   400
+  ]
+ ],
+ "reached": {
+  "cases": {
+   "victim": 400,
+   "injury": 400,
+   "card": 400,
+   "round": 400,
+   "swap": 400
+  },
+  "victims chosen": 77,
+  "human clubs skipped": 141,
+  "opponent human skipped": 89,
+  "cards set": 2454,
+  "injury rolls": 473,
+  "swaps": 400
+ },
+ "call_sites": {
+  "973E": [
+   "seg_0AB9_15.asm 97ED",
+   "seg_0AB9_15.asm 980B"
+  ],
+  "97E6": [
+   "seg_0AB9_15.asm 9865"
+  ],
+  "9804": [
+   "seg_0AB9_15.asm 985B",
+   "seg_0AB9_15.asm 9871"
+  ],
+  "9840": [
+   "seg_0AB9_22.asm ECE5"
+  ],
+  "9A67": [
+   "seg_0AB9_15.asm 9C1D",
+   "seg_0AB9_15.asm 9C61",
+   "seg_0AB9_15.asm 9C9C"
+  ]
+ }
+}
