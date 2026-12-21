@@ -197,7 +197,7 @@ class Census:
         self.ds = g.DS * 16
         self.ss = g.reg("ss") * 16
         self.frames = []
-        self.stat = {r: {"calls": 0, "unmatched_exits": 0, "unwound": 0, "pops": Counter(), "ax": Counter(), "ah_dirty": 0, "dx": Counter(), "changed": defaultdict(set),
+        self.stat = {r: {"calls": 0, "unmatched_exits": 0, "unwound": 0, "pruned": 0, "pops": Counter(), "ax": Counter(), "ah_dirty": 0, "dx": Counter(), "changed": defaultdict(set),
                          "same": Counter(), "writes": 0, "nested_max": 0} for r in STUBBED}
         self.ptr = {}
         starts = []
@@ -220,9 +220,15 @@ class Census:
         g.mu.hook_add(UC_HOOK_MEM_WRITE, self.on_write, None, self.ds, MEM)
         self.sites = sites
 
+    def prune(self, sp):
+        """A frame is over once SP is above the slot it was entered at (a `ret` popped it): a routine entered by a jump or a fall-through has no call site, so its return is never seen."""
+        while self.frames and sp > self.frames[-1]["sp"]:
+            self.stat[self.frames.pop()["r"]]["pruned"] += 1
+
     def enter(self, r, far):
         g = self.g
         sp = g.reg("sp")
+        self.prune(sp)
         self.frames.append({"r": r, "sp": sp, "far": far, "ret_ip": g.stack_word(0)})
         st = self.stat[r]
         st["calls"] += 1
@@ -262,6 +268,9 @@ class Census:
     def on_write(self, uc, access, address, size, value, user):
         if not self.frames or self.ss <= address < self.ss + STACK_TOP:
             return
+        self.prune(self.g.reg("sp"))
+        if not self.frames:
+            return
         f = self.frames[-1]
         st = self.stat[f["r"]]
         st["writes"] += 1
@@ -282,7 +291,7 @@ class Census:
             if not st["calls"]:
                 continue
             ax = st["ax"].most_common(MAX_RUNS)
-            out[r] = {"calls": st["calls"], "unmatched_exits": st["unmatched_exits"], "unwound": st["unwound"],
+            out[r] = {"calls": st["calls"], "unmatched_exits": st["unmatched_exits"], "unwound": st["unwound"], "pruned": st["pruned"],
                       "pops": {str(k): v for k, v in sorted(st["pops"].items())},
                       "ax_top": [[f"{k:04X}", v] for k, v in ax], "ax_distinct": len(st["ax"]), "ah_dirty": st["ah_dirty"], "dx_distinct": len(st["dx"]),
                       "writes": st["writes"],
@@ -417,14 +426,70 @@ def check():
     print(f"T444 ok: {len(recs)} scenarios, {len({r for rec in recs for r in rec['routines']})} of {len(STUBBED)} stubbed routines called")
 
 
+# ---------------------------------------------------------------- the summary of the records (F439)
+
+def load_records():
+    return [json.loads(record_path(n).read_text()) for n in scenarios() if n != "week-watch-on" and record_path(n).exists()]
+
+
+def summarize(recs):
+    """Per routine over all scenarios: calls, returns seen (by popped bytes), AH-dirty returns, whether it wrote, and per task the answers outside the scripted domain."""
+    agg = {}
+    for rec in recs:
+        for r, v in rec["routines"].items():
+            a = agg.setdefault(r, {"calls": 0, "scenarios": 0, "pops": Counter(), "ah_dirty": 0, "writes": 0, "areas": set(), "tasks": {}})
+            a["calls"] += v["calls"]
+            a["scenarios"] += 1
+            a["ah_dirty"] += v["ah_dirty"]
+            a["writes"] += v["writes"]
+            for p, n in v["pops"].items():
+                a["pops"][int(p)] += n
+            a["areas"].update(v["changed"])
+            for t, d in v["domain"].items():
+                e = a["tasks"].setdefault(t, {"checked": False, "word": 0, "al": 0, "values": set(), "unchecked": False})
+                if "outside_word" in d:
+                    e["checked"] = True
+                    e["word"] += d["outside_word"]["calls"]
+                    e["al"] += d["outside_al"]["calls"]
+                    e["values"].update(d["outside_word"]["first"])
+                else:
+                    e["unchecked"] = True
+    return agg
+
+
+def findings(agg):
+    """The contradicted assumptions: a pop count other than the stub's; a write by a callee; an answer outside the scripted domain (whole word; AL only)."""
+    out = []
+    for r in sorted(agg):
+        a = agg[r]
+        for t, (name, pops, words, far) in sorted(STUBBED[r].items()):
+            e = a["tasks"].get(t)
+            bad_pops = sum(n for p, n in a["pops"].items() if p != pops)
+            out.append({"routine": r, "task": t, "calls": a["calls"], "returns_seen": sum(a["pops"].values()), "pops_other": bad_pops, "writes": a["writes"] > 0,
+                        "ah_dirty": a["ah_dirty"], "word_outside": e["word"] if e and e["checked"] else None, "al_outside": e["al"] if e and e["checked"] else None,
+                        "unchecked": (not e) or not e["checked"]})
+    return out
+
+
+def table(agg):
+    rows = ["| Routine | Task | Calls | Returns seen | Pops differ | Writes memory | AH dirty | Answers outside the scripted domain (word / AL) |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for f in findings(agg):
+        dom = "not checked (domain too large to list)" if f["unchecked"] else f"{f['word_outside']} / {f['al_outside']}"
+        rows.append(f"| `{f['routine']}` | {f['task']} | {f['calls']} | {f['returns_seen']} | {f['pops_other']} | {'yes' if f['writes'] else 'no'} | {f['ah_dirty']} | {dom} |")
+    return "\n".join(rows)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run", action="store_true")
     p.add_argument("--scenario")
     p.add_argument("--check", action="store_true")
     p.add_argument("--list", action="store_true")
+    p.add_argument("--table", action="store_true")
     a = p.parse_args()
-    if a.list:
+    if a.table:
+        print(table(summarize(load_records())))
+    elif a.list:
         print("\n".join(scenarios()))
     elif a.run:
         run(a.scenario)

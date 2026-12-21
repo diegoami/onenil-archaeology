@@ -414,3 +414,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
+- [T444 What the stubbed callees really do: a census of the real callees of the stub-based models, run in place (F439, Gates A and B A12)](T444.md)

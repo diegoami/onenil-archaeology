@@ -1,0 +1,2703 @@
+{
+ "schema": "stub-census/1",
+ "code_commit": "df0b432d2cc578700bf13b18ddcf650ef05ec2e6",
+ "scenario": "load-league24",
+ "ended": "main menu",
+ "routines": {
+  "1B55:0055": {
+   "calls": 1,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "4": 1
+   },
+   "ax_top": [
+    [
+     "0001",
+     1
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 14,
+   "changed": {
+    "DS": {
+     "bytes": 12,
+     "runs": 1,
+     "first_runs": [
+      [
+       "DF08",
+       "DF13"
+      ]
+     ],
+     "runs_sha256": "cf81d879c0fbdb39ecca14c1fd0c6565676e9e6853a6d8913665fe622f9cf04b",
+     "unchanged_writes": 4
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T356": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "0001"
+      ]
+     },
+     "outside_al": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "0001"
+      ]
+     }
+    }
+   }
+  },
+  "1B55:013C": {
+   "calls": 1,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "0": 1
+   },
+   "ax_top": [
+    [
+     "000B",
+     1
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 12,
+   "changed": {
+    "DS": {
+     "bytes": 12,
+     "runs": 1,
+     "first_runs": [
+      [
+       "D68C",
+       "D697"
+      ]
+     ],
+     "runs_sha256": "a42dd80ed67e616ce85d586e56235f99c71da0995dda2b44f56d56a208dc6681",
+     "unchanged_writes": 0
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T356": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "000B"
+      ]
+     },
+     "outside_al": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "000B"
+      ]
+     }
+    }
+   }
+  },
+  "1B55:0E7A": {
+   "calls": 2,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "2": 2
+   },
+   "ax_top": [
+    [
+     "0001",
+     2
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 0,
+   "dx_distinct": 2,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T384": {
+     "distinct_scripted": 6,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    },
+    "T392": {
+     "distinct_scripted": 4,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    },
+    "T400": {
+     "distinct_scripted": 7,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    },
+    "T456": {
+     "domain_truncated": true
+    }
+   }
+  },
+  "1B55:0EE3": {
+   "calls": 2,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "6": 2
+   },
+   "ax_top": [
+    [
+     "010B",
+     1
+    ],
+    [
+     "000B",
+     1
+    ]
+   ],
+   "ax_distinct": 2,
+   "ah_dirty": 1,
+   "dx_distinct": 2,
+   "writes": 2,
+   "changed": {
+    "DS": {
+     "bytes": 1,
+     "runs": 1,
+     "first_runs": [
+      [
+       "DD64",
+       "DD64"
+      ]
+     ],
+     "runs_sha256": "01df6c6154990d01dadd355106ef76fe79f31e764d6f6ac133d5dca6eb594f78",
+     "unchanged_writes": 2
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 2,
+      "distinct": 2,
+      "first": [
+       "000B",
+       "010B"
+      ]
+     },
+     "outside_al": {
+      "calls": 2,
+      "distinct": 2,
+      "first": [
+       "000B",
+       "010B"
+      ]
+     }
+    }
+   }
+  },
+  "1B55:4B4A": {
+   "calls": 11,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "4": 11
+   },
+   "ax_top": [
+    [
+     "00C1",
+     1
+    ],
+    [
+     "0090",
+     1
+    ],
+    [
+     "00AA",
+     1
+    ],
+    [
+     "00B9",
+     1
+    ],
+    [
+     "00BE",
+     1
+    ],
+    [
+     "00D8",
+     1
+    ],
+    [
+     "00B5",
+     1
+    ],
+    [
+     "00D4",
+     1
+    ],
+    [
+     "00BA",
+     1
+    ],
+    [
+     "00C3",
+     1
+    ],
+    [
+     "00CE",
+     1
+    ]
+   ],
+   "ax_distinct": 11,
+   "ah_dirty": 0,
+   "dx_distinct": 6,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T380": {
+     "distinct_scripted": 6,
+     "outside_word": {
+      "calls": 11,
+      "distinct": 11,
+      "first": [
+       "0090",
+       "00AA",
+       "00B5",
+       "00B9",
+       "00BA",
+       "00BE",
+       "00C1",
+       "00C3",
+       "00CE",
+       "00D4",
+       "00D8"
+      ]
+     },
+     "outside_al": {
+      "calls": 11,
+      "distinct": 11,
+      "first": [
+       "0090",
+       "00AA",
+       "00B5",
+       "00B9",
+       "00BA",
+       "00BE",
+       "00C1",
+       "00C3",
+       "00CE",
+       "00D4",
+       "00D8"
+      ]
+     }
+    },
+    "T448": {
+     "distinct_scripted": 16,
+     "outside_word": {
+      "calls": 11,
+      "distinct": 11,
+      "first": [
+       "0090",
+       "00AA",
+       "00B5",
+       "00B9",
+       "00BA",
+       "00BE",
+       "00C1",
+       "00C3",
+       "00CE",
+       "00D4",
+       "00D8"
+      ]
+     },
+     "outside_al": {
+      "calls": 11,
+      "distinct": 11,
+      "first": [
+       "0090",
+       "00AA",
+       "00B5",
+       "00B9",
+       "00BA",
+       "00BE",
+       "00C1",
+       "00C3",
+       "00CE",
+       "00D4",
+       "00D8"
+      ]
+     }
+    }
+   }
+  },
+  "1B55:4E0C": {
+   "calls": 11,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "2": 11
+   },
+   "ax_top": [
+    [
+     "000F",
+     2
+    ],
+    [
+     "0006",
+     2
+    ],
+    [
+     "0008",
+     1
+    ],
+    [
+     "0000",
+     1
+    ],
+    [
+     "000D",
+     1
+    ],
+    [
+     "0007",
+     1
+    ],
+    [
+     "000C",
+     1
+    ],
+    [
+     "0004",
+     1
+    ],
+    [
+     "000B",
+     1
+    ]
+   ],
+   "ax_distinct": 9,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T440": {
+     "distinct_scripted": 100,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    }
+   }
+  },
+  "1B55:4F05": {
+   "calls": 11,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "2": 11
+   },
+   "ax_top": [
+    [
+     "0000",
+     11
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 0,
+   "dx_distinct": 6,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T448": {
+     "distinct_scripted": 50,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    }
+   }
+  },
+  "1B55:4F89": {
+   "calls": 33,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "2": 33
+   },
+   "ax_top": [
+    [
+     "0000",
+     33
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T380": {
+     "distinct_scripted": 5,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    },
+    "T448": {
+     "distinct_scripted": 49,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    }
+   }
+  },
+  "232A:0283": {
+   "calls": 14,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "12": 14
+   },
+   "ax_top": [
+    [
+     "0500",
+     1
+    ],
+    [
+     "0A00",
+     1
+    ],
+    [
+     "0AA0",
+     1
+    ],
+    [
+     "0B40",
+     1
+    ],
+    [
+     "0BE0",
+     1
+    ],
+    [
+     "0C80",
+     1
+    ],
+    [
+     "0D20",
+     1
+    ],
+    [
+     "0DC0",
+     1
+    ],
+    [
+     "0E60",
+     1
+    ],
+    [
+     "0140",
+     1
+    ],
+    [
+     "0280",
+     1
+    ],
+    [
+     "0320",
+     1
+    ]
+   ],
+   "ax_distinct": 14,
+   "ah_dirty": 14,
+   "dx_distinct": 2,
+   "writes": 250,
+   "changed": {
+    "heap_other": {
+     "bytes": 241,
+     "runs": 23,
+     "first_runs": [
+      [
+       "3C80",
+       "3C89"
+      ],
+      [
+       "3DC2",
+       "3DC9"
+      ],
+      [
+       "3E5C",
+       "3E69"
+      ],
+      [
+       "3EF4",
+       "3F09"
+      ],
+      [
+       "3F9C",
+       "3FA9"
+      ],
+      [
+       "4000",
+       "4001"
+      ],
+      [
+       "4532",
+       "4539"
+      ],
+      [
+       "453B",
+       "4549"
+      ],
+      [
+       "45D2",
+       "45D9"
+      ],
+      [
+       "45DB",
+       "45E9"
+      ],
+      [
+       "4672",
+       "467B"
+      ],
+      [
+       "467D",
+       "4689"
+      ]
+     ],
+     "runs_sha256": "ad62a05bbd70b419a7df09e338f381d8034301e43ffe4400b52811594c41c66b",
+     "unchanged_writes": 9
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 14,
+      "distinct": 14,
+      "first": [
+       "0140",
+       "0280",
+       "0320",
+       "03C0",
+       "0460",
+       "0500",
+       "0A00",
+       "0AA0",
+       "0B40",
+       "0BE0",
+       "0C80",
+       "0D20"
+      ]
+     },
+     "outside_al": {
+      "calls": 12,
+      "distinct": 12,
+      "first": [
+       "0140",
+       "0280",
+       "0320",
+       "03C0",
+       "0460",
+       "0AA0",
+       "0B40",
+       "0BE0",
+       "0C80",
+       "0D20",
+       "0DC0",
+       "0E60"
+      ]
+     }
+    }
+   }
+  },
+  "232A:030C": {
+   "calls": 1,
+   "unmatched_exits": 1,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "14": 1
+   },
+   "ax_top": [
+    [
+     "05A0",
+     1
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 1,
+   "dx_distinct": 1,
+   "writes": 15,
+   "changed": {
+    "DS": {
+     "bytes": 1,
+     "runs": 1,
+     "first_runs": [
+      [
+       "DD64",
+       "DD64"
+      ]
+     ],
+     "runs_sha256": "01df6c6154990d01dadd355106ef76fe79f31e764d6f6ac133d5dca6eb594f78",
+     "unchanged_writes": 1
+    },
+    "heap_other": {
+     "bytes": 14,
+     "runs": 1,
+     "first_runs": [
+      [
+       "4094",
+       "40A1"
+      ]
+     ],
+     "runs_sha256": "081b0642edb4e8d6825408481f41e75c27e26473830fb37792b62e3fb8273eb2",
+     "unchanged_writes": 0
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "05A0"
+      ]
+     },
+     "outside_al": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "05A0"
+      ]
+     }
+    }
+   }
+  },
+  "232A:039D": {
+   "calls": 3,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "12": 3
+   },
+   "ax_top": [
+    [
+     "0409",
+     1
+    ],
+    [
+     "010B",
+     1
+    ],
+    [
+     "000B",
+     1
+    ]
+   ],
+   "ax_distinct": 3,
+   "ah_dirty": 2,
+   "dx_distinct": 2,
+   "writes": 62,
+   "changed": {
+    "heap_other": {
+     "bytes": 53,
+     "runs": 11,
+     "first_runs": [
+      [
+       "3BAC",
+       "3BC1"
+      ],
+      [
+       "3CC4",
+       "3CD9"
+      ],
+      [
+       "3F44",
+       "3F44"
+      ],
+      [
+       "3F46",
+       "3F46"
+      ],
+      [
+       "3F48",
+       "3F48"
+      ],
+      [
+       "3F4A",
+       "3F4A"
+      ],
+      [
+       "3F4C",
+       "3F4C"
+      ],
+      [
+       "3F4E",
+       "3F4E"
+      ],
+      [
+       "3F50",
+       "3F50"
+      ],
+      [
+       "3F52",
+       "3F52"
+      ],
+      [
+       "3F54",
+       "3F54"
+      ]
+     ],
+     "runs_sha256": "a9af57c9311f69e34e49ce275e5ebaef2080a679133657bb33a18dba53aa738c",
+     "unchanged_writes": 9
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 3,
+      "distinct": 3,
+      "first": [
+       "000B",
+       "010B",
+       "0409"
+      ]
+     },
+     "outside_al": {
+      "calls": 3,
+      "distinct": 3,
+      "first": [
+       "000B",
+       "010B",
+       "0409"
+      ]
+     }
+    },
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 3,
+      "distinct": 3,
+      "first": [
+       "000B",
+       "010B",
+       "0409"
+      ]
+     },
+     "outside_al": {
+      "calls": 3,
+      "distinct": 3,
+      "first": [
+       "000B",
+       "010B",
+       "0409"
+      ]
+     }
+    }
+   }
+  },
+  "232A:041B": {
+   "calls": 19,
+   "unmatched_exits": 1,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "14": 19
+   },
+   "ax_top": [
+    [
+     "0801",
+     10
+    ],
+    [
+     "0F50",
+     4
+    ],
+    [
+     "0105",
+     1
+    ],
+    [
+     "0308",
+     1
+    ],
+    [
+     "010F",
+     1
+    ],
+    [
+     "0D09",
+     1
+    ],
+    [
+     "000F",
+     1
+    ]
+   ],
+   "ax_distinct": 7,
+   "ah_dirty": 18,
+   "dx_distinct": 15,
+   "writes": 143,
+   "changed": {
+    "DS": {
+     "bytes": 1,
+     "runs": 1,
+     "first_runs": [
+      [
+       "DD64",
+       "DD64"
+      ]
+     ],
+     "runs_sha256": "01df6c6154990d01dadd355106ef76fe79f31e764d6f6ac133d5dca6eb594f78",
+     "unchanged_writes": 26
+    },
+    "heap_other": {
+     "bytes": 113,
+     "runs": 21,
+     "first_runs": [
+      [
+       "3BAC",
+       "3BC9"
+      ],
+      [
+       "3CAC",
+       "3CB5"
+      ],
+      [
+       "3CC4",
+       "3CE1"
+      ],
+      [
+       "3E04",
+       "3E04"
+      ],
+      [
+       "3E06",
+       "3E06"
+      ],
+      [
+       "3E08",
+       "3E08"
+      ],
+      [
+       "3E0A",
+       "3E0A"
+      ],
+      [
+       "3E0C",
+       "3E0C"
+      ],
+      [
+       "3E0E",
+       "3E0E"
+      ],
+      [
+       "3E10",
+       "3E10"
+      ],
+      [
+       "3E12",
+       "3E12"
+      ],
+      [
+       "43EE",
+       "43EF"
+      ]
+     ],
+     "runs_sha256": "5dec8224075b8218c162c4af1822a77c49b02b8e33c9775eb9021e09205b54bb",
+     "unchanged_writes": 11
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 19,
+      "distinct": 7,
+      "first": [
+       "000F",
+       "0105",
+       "010F",
+       "0308",
+       "0801",
+       "0D09",
+       "0F50"
+      ]
+     },
+     "outside_al": {
+      "calls": 19,
+      "distinct": 7,
+      "first": [
+       "000F",
+       "0105",
+       "010F",
+       "0308",
+       "0801",
+       "0D09",
+       "0F50"
+      ]
+     }
+    },
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 19,
+      "distinct": 7,
+      "first": [
+       "000F",
+       "0105",
+       "010F",
+       "0308",
+       "0801",
+       "0D09",
+       "0F50"
+      ]
+     },
+     "outside_al": {
+      "calls": 19,
+      "distinct": 7,
+      "first": [
+       "000F",
+       "0105",
+       "010F",
+       "0308",
+       "0801",
+       "0D09",
+       "0F50"
+      ]
+     }
+    },
+    "T452": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 19,
+      "distinct": 7,
+      "first": [
+       "000F",
+       "0105",
+       "010F",
+       "0308",
+       "0801",
+       "0D09",
+       "0F50"
+      ]
+     },
+     "outside_al": {
+      "calls": 19,
+      "distinct": 7,
+      "first": [
+       "000F",
+       "0105",
+       "010F",
+       "0308",
+       "0801",
+       "0D09",
+       "0F50"
+      ]
+     }
+    }
+   }
+  },
+  "232A:0507": {
+   "calls": 2,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "14": 2
+   },
+   "ax_top": [
+    [
+     "1019",
+     2
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 2,
+   "dx_distinct": 2,
+   "writes": 538,
+   "changed": {
+    "DS": {
+     "bytes": 1,
+     "runs": 1,
+     "first_runs": [
+      [
+       "DD64",
+       "DD64"
+      ]
+     ],
+     "runs_sha256": "01df6c6154990d01dadd355106ef76fe79f31e764d6f6ac133d5dca6eb594f78",
+     "unchanged_writes": 3
+    },
+    "heap_other": {
+     "bytes": 498,
+     "runs": 498,
+     "first_runs": [
+      [
+       "43D3",
+       "43D3"
+      ],
+      [
+       "43D5",
+       "43D5"
+      ],
+      [
+       "43D7",
+       "43D7"
+      ],
+      [
+       "43D9",
+       "43D9"
+      ],
+      [
+       "43DB",
+       "43DB"
+      ],
+      [
+       "43DD",
+       "43DD"
+      ],
+      [
+       "43DF",
+       "43DF"
+      ],
+      [
+       "43E1",
+       "43E1"
+      ],
+      [
+       "43E3",
+       "43E3"
+      ],
+      [
+       "43E5",
+       "43E5"
+      ],
+      [
+       "43E7",
+       "43E7"
+      ],
+      [
+       "43E9",
+       "43E9"
+      ]
+     ],
+     "runs_sha256": "eff95bd86660d225606a0f6e7e70c36526cc36cc650b780712327854323b41ef",
+     "unchanged_writes": 574
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T356": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 2,
+      "distinct": 1,
+      "first": [
+       "1019"
+      ]
+     },
+     "outside_al": {
+      "calls": 2,
+      "distinct": 1,
+      "first": [
+       "1019"
+      ]
+     }
+    }
+   }
+  },
+  "232A:052F": {
+   "calls": 10,
+   "unmatched_exits": 1,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "8": 10
+   },
+   "ax_top": [
+    [
+     "0520",
+     3
+    ],
+    [
+     "0720",
+     2
+    ],
+    [
+     "1320",
+     1
+    ],
+    [
+     "072D",
+     1
+    ],
+    [
+     "07D9",
+     1
+    ],
+    [
+     "03B6",
+     1
+    ],
+    [
+     "0574",
+     1
+    ]
+   ],
+   "ax_distinct": 7,
+   "ah_dirty": 10,
+   "dx_distinct": 7,
+   "writes": 4225,
+   "changed": {
+    "heap_other": {
+     "bytes": 4000,
+     "runs": 1,
+     "first_runs": [
+      [
+       "3B80",
+       "4B1F"
+      ]
+     ],
+     "runs_sha256": "af3c9f50092599bb8c630e9bceca55ead13569d00144c38bf4abff76af8d046d",
+     "unchanged_writes": 1155
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 10,
+      "distinct": 7,
+      "first": [
+       "03B6",
+       "0520",
+       "0574",
+       "0720",
+       "072D",
+       "07D9",
+       "1320"
+      ]
+     },
+     "outside_al": {
+      "calls": 10,
+      "distinct": 7,
+      "first": [
+       "03B6",
+       "0520",
+       "0574",
+       "0720",
+       "072D",
+       "07D9",
+       "1320"
+      ]
+     }
+    },
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 10,
+      "distinct": 7,
+      "first": [
+       "03B6",
+       "0520",
+       "0574",
+       "0720",
+       "072D",
+       "07D9",
+       "1320"
+      ]
+     },
+     "outside_al": {
+      "calls": 10,
+      "distinct": 7,
+      "first": [
+       "03B6",
+       "0520",
+       "0574",
+       "0720",
+       "072D",
+       "07D9",
+       "1320"
+      ]
+     }
+    }
+   }
+  },
+  "232A:0795": {
+   "calls": 1,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "4": 1
+   },
+   "ax_top": [
+    [
+     "0102",
+     1
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 1,
+   "dx_distinct": 1,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "0102"
+      ]
+     },
+     "outside_al": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "0102"
+      ]
+     }
+    }
+   }
+  },
+  "232A:07C9": {
+   "calls": 9,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "4": 9
+   },
+   "ax_top": [
+    [
+     "0001",
+     4
+    ],
+    [
+     "0002",
+     2
+    ],
+    [
+     "0007",
+     1
+    ],
+    [
+     "0004",
+     1
+    ],
+    [
+     "0008",
+     1
+    ]
+   ],
+   "ax_distinct": 5,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 9,
+      "distinct": 5,
+      "first": [
+       "0001",
+       "0002",
+       "0004",
+       "0007",
+       "0008"
+      ]
+     },
+     "outside_al": {
+      "calls": 9,
+      "distinct": 5,
+      "first": [
+       "0001",
+       "0002",
+       "0004",
+       "0007",
+       "0008"
+      ]
+     }
+    },
+    "T452": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 9,
+      "distinct": 5,
+      "first": [
+       "0001",
+       "0002",
+       "0004",
+       "0007",
+       "0008"
+      ]
+     },
+     "outside_al": {
+      "calls": 9,
+      "distinct": 5,
+      "first": [
+       "0001",
+       "0002",
+       "0004",
+       "0007",
+       "0008"
+      ]
+     }
+    }
+   }
+  },
+  "232A:099B": {
+   "calls": 3,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "0": 2
+   },
+   "ax_top": [
+    [
+     "0002",
+     1
+    ],
+    [
+     "0079",
+     1
+    ]
+   ],
+   "ax_distinct": 2,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 6,
+   "changed": {
+    "DS": {
+     "bytes": 3,
+     "runs": 3,
+     "first_runs": [
+      [
+       "DE88",
+       "DE88"
+      ],
+      [
+       "DE8A",
+       "DE8A"
+      ],
+      [
+       "DE8C",
+       "DE8C"
+      ]
+     ],
+     "runs_sha256": "3372d50726e783b9dd0c7c02ae30cb9451abcd3b210b3a9e579944a57d84b8a7",
+     "unchanged_writes": 6
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 2,
+      "distinct": 2,
+      "first": [
+       "0002",
+       "0079"
+      ]
+     },
+     "outside_al": {
+      "calls": 2,
+      "distinct": 2,
+      "first": [
+       "0002",
+       "0079"
+      ]
+     }
+    },
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 2,
+      "distinct": 2,
+      "first": [
+       "0002",
+       "0079"
+      ]
+     },
+     "outside_al": {
+      "calls": 2,
+      "distinct": 2,
+      "first": [
+       "0002",
+       "0079"
+      ]
+     }
+    },
+    "T452": {
+     "domain_truncated": true
+    }
+   }
+  },
+  "232A:1208": {
+   "calls": 7889,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "6": 7889
+   },
+   "ax_top": [
+    [
+     "0001",
+     7845
+    ],
+    [
+     "00B0",
+     8
+    ],
+    [
+     "0002",
+     6
+    ],
+    [
+     "03E9",
+     4
+    ],
+    [
+     "0F51",
+     3
+    ],
+    [
+     "2B03",
+     2
+    ],
+    [
+     "0008",
+     2
+    ],
+    [
+     "0070",
+     1
+    ],
+    [
+     "0B00",
+     1
+    ],
+    [
+     "65D9",
+     1
+    ],
+    [
+     "1EA4",
+     1
+    ],
+    [
+     "0210",
+     1
+    ]
+   ],
+   "ax_distinct": 26,
+   "ah_dirty": 24,
+   "dx_distinct": 7856,
+   "writes": 7889,
+   "changed": {
+    "DS": {
+     "bytes": 2,
+     "runs": 1,
+     "first_runs": [
+      [
+       "DF00",
+       "DF01"
+      ]
+     ],
+     "runs_sha256": "f2cb4d1e1fae8fca89c2ac19ff814a011bef495ac1ab684a428dc7ed722f9160",
+     "unchanged_writes": 15704
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T356": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 7889,
+      "distinct": 26,
+      "first": [
+       "0001",
+       "0002",
+       "0008",
+       "0060",
+       "0070",
+       "00B0",
+       "00BC",
+       "00F7",
+       "01D0",
+       "0210",
+       "03E9",
+       "06EA"
+      ]
+     },
+     "outside_al": {
+      "calls": 7888,
+      "distinct": 25,
+      "first": [
+       "0001",
+       "0002",
+       "0008",
+       "0060",
+       "0070",
+       "00B0",
+       "00BC",
+       "00F7",
+       "01D0",
+       "0210",
+       "03E9",
+       "06EA"
+      ]
+     }
+    }
+   }
+  },
+  "24BC:01C2": {
+   "calls": 12,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "10": 12
+   },
+   "ax_top": [
+    [
+     "0007",
+     2
+    ],
+    [
+     "00A0",
+     2
+    ],
+    [
+     "000C",
+     2
+    ],
+    [
+     "000E",
+     2
+    ],
+    [
+     "0030",
+     1
+    ],
+    [
+     "0029",
+     1
+    ],
+    [
+     "001C",
+     1
+    ],
+    [
+     "000B",
+     1
+    ]
+   ],
+   "ax_distinct": 8,
+   "ah_dirty": 0,
+   "dx_distinct": 2,
+   "writes": 104,
+   "changed": {
+    "DS": {
+     "bytes": 187,
+     "runs": 13,
+     "first_runs": [
+      [
+       "F57A",
+       "F57A"
+      ],
+      [
+       "F57C",
+       "F57C"
+      ],
+      [
+       "F57F",
+       "F581"
+      ],
+      [
+       "F584",
+       "F584"
+      ],
+      [
+       "F586",
+       "F588"
+      ],
+      [
+       "F58A",
+       "F58F"
+      ],
+      [
+       "F592",
+       "F592"
+      ],
+      [
+       "F594",
+       "F594"
+      ],
+      [
+       "F597",
+       "F599"
+      ],
+      [
+       "F59C",
+       "F59C"
+      ],
+      [
+       "F59E",
+       "F5A0"
+      ],
+      [
+       "F5A2",
+       "F5A4"
+      ]
+     ],
+     "runs_sha256": "9634b5642befc33ba7f174ca6b3d68a2057aad9d180a9e010763354a8032fee4",
+     "unchanged_writes": 21
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 12,
+      "distinct": 8,
+      "first": [
+       "0007",
+       "000B",
+       "000C",
+       "000E",
+       "001C",
+       "0029",
+       "0030",
+       "00A0"
+      ]
+     },
+     "outside_al": {
+      "calls": 12,
+      "distinct": 8,
+      "first": [
+       "0007",
+       "000B",
+       "000C",
+       "000E",
+       "001C",
+       "0029",
+       "0030",
+       "00A0"
+      ]
+     }
+    }
+   }
+  },
+  "24BC:0222": {
+   "calls": 43,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "8": 43
+   },
+   "ax_top": [
+    [
+     "0000",
+     27
+    ],
+    [
+     "FEFE",
+     8
+    ],
+    [
+     "2020",
+     7
+    ],
+    [
+     "0101",
+     1
+    ]
+   ],
+   "ax_distinct": 4,
+   "ah_dirty": 16,
+   "dx_distinct": 34,
+   "writes": 123402,
+   "changed": {
+    "heap_other": {
+     "bytes": 5,
+     "runs": 1,
+     "first_runs": [
+      [
+       "2D762",
+       "2D766"
+      ]
+     ],
+     "runs_sha256": "94375886d9a5d8088b184bb4703ed2a197c38ce627975e01958f36711d5d4052",
+     "unchanged_writes": 246704
+    }
+   },
+   "unchanged_only": {
+    "DS": 86
+   },
+   "domain": {
+    "T456": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 16,
+      "distinct": 3,
+      "first": [
+       "0101",
+       "2020",
+       "FEFE"
+      ]
+     },
+     "outside_al": {
+      "calls": 16,
+      "distinct": 3,
+      "first": [
+       "0101",
+       "2020",
+       "FEFE"
+      ]
+     }
+    }
+   }
+  },
+  "24BC:0259": {
+   "calls": 34868,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "4": 34868
+   },
+   "ax_top": [
+    [
+     "0000",
+     34865
+    ],
+    [
+     "0001",
+     3
+    ]
+   ],
+   "ax_distinct": 2,
+   "ah_dirty": 0,
+   "dx_distinct": 8,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T440": {
+     "domain_truncated": true
+    }
+   }
+  },
+  "24BC:0568": {
+   "calls": 1,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "0": 1
+   },
+   "ax_top": [
+    [
+     "00A0",
+     1
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "00A0"
+      ]
+     },
+     "outside_al": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "00A0"
+      ]
+     }
+    }
+   }
+  },
+  "24BC:0598": {
+   "calls": 1,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "0": 1
+   },
+   "ax_top": [
+    [
+     "00A0",
+     1
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "00A0"
+      ]
+     },
+     "outside_al": {
+      "calls": 1,
+      "distinct": 1,
+      "first": [
+       "00A0"
+      ]
+     }
+    }
+   }
+  },
+  "24BC:0C58": {
+   "calls": 11580,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 4,
+   "pops": {
+    "0": 11576
+   },
+   "ax_top": [
+    [
+     "0000",
+     11574
+    ],
+    [
+     "0001",
+     2
+    ]
+   ],
+   "ax_distinct": 2,
+   "ah_dirty": 0,
+   "dx_distinct": 1,
+   "writes": 11586,
+   "changed": {
+    "DS": {
+     "bytes": 5,
+     "runs": 5,
+     "first_runs": [
+      [
+       "DE8C",
+       "DE8C"
+      ],
+      [
+       "DEB8",
+       "DEB8"
+      ],
+      [
+       "DEBF",
+       "DEBF"
+      ],
+      [
+       "DEFE",
+       "DEFE"
+      ],
+      [
+       "F91E",
+       "F91E"
+      ]
+     ],
+     "runs_sha256": "ee207a8e6b971da0c9728a0a08b3f1e4a4e0806c374a3f23a9dc2827cf5cecc0",
+     "unchanged_writes": 11581
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T452": {
+     "distinct_scripted": 24,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    }
+   }
+  },
+  "24BC:1054": {
+   "calls": 5,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "0": 5
+   },
+   "ax_top": [
+    [
+     "7206",
+     5
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 5,
+   "dx_distinct": 4,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T356": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 5,
+      "distinct": 1,
+      "first": [
+       "7206"
+      ]
+     },
+     "outside_al": {
+      "calls": 5,
+      "distinct": 1,
+      "first": [
+       "7206"
+      ]
+     }
+    }
+   }
+  },
+  "24BC:1485": {
+   "calls": 26,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "6": 26
+   },
+   "ax_top": [
+    [
+     "0000",
+     26
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 0,
+   "dx_distinct": 26,
+   "writes": 182,
+   "changed": {
+    "DS": {
+     "bytes": 73,
+     "runs": 35,
+     "first_runs": [
+      [
+       "A4F8",
+       "A4F8"
+      ],
+      [
+       "A4FA",
+       "A4FB"
+      ],
+      [
+       "A500",
+       "A500"
+      ],
+      [
+       "A502",
+       "A503"
+      ],
+      [
+       "D094",
+       "D095"
+      ],
+      [
+       "D7A4",
+       "D7A5"
+      ],
+      [
+       "D7A8",
+       "D7AA"
+      ],
+      [
+       "D7AC",
+       "D7AD"
+      ],
+      [
+       "D7B0",
+       "D7B2"
+      ],
+      [
+       "D7B4",
+       "D7B6"
+      ],
+      [
+       "D7B8",
+       "D7BA"
+      ],
+      [
+       "D7BC",
+       "D7BD"
+      ]
+     ],
+     "runs_sha256": "55226cb40c15f36fddbbfa3af30c5f3b74d87e341514df54a9ab73eeeebcfda0",
+     "unchanged_writes": 152
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T356": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     },
+     "outside_al": {
+      "calls": 0,
+      "distinct": 0,
+      "first": []
+     }
+    }
+   }
+  },
+  "26C9:0A12": {
+   "calls": 3,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "10": 3
+   },
+   "ax_top": [
+    [
+     "0003",
+     1
+    ],
+    [
+     "1320",
+     1
+    ],
+    [
+     "0520",
+     1
+    ]
+   ],
+   "ax_distinct": 3,
+   "ah_dirty": 2,
+   "dx_distinct": 1,
+   "writes": 82,
+   "changed": {
+    "DS": {
+     "bytes": 8,
+     "runs": 2,
+     "first_runs": [
+      [
+       "DFDC",
+       "DFDF"
+      ],
+      [
+       "E021",
+       "E024"
+      ]
+     ],
+     "runs_sha256": "408d2bb7ed37501f1acf109250c2629ab1af96a71a6b6076a10b3e59ddf4adf3",
+     "unchanged_writes": 74
+    }
+   },
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 3,
+      "distinct": 3,
+      "first": [
+       "0003",
+       "0520",
+       "1320"
+      ]
+     },
+     "outside_al": {
+      "calls": 3,
+      "distinct": 3,
+      "first": [
+       "0003",
+       "0520",
+       "1320"
+      ]
+     }
+    },
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 3,
+      "distinct": 3,
+      "first": [
+       "0003",
+       "0520",
+       "1320"
+      ]
+     },
+     "outside_al": {
+      "calls": 3,
+      "distinct": 3,
+      "first": [
+       "0003",
+       "0520",
+       "1320"
+      ]
+     }
+    }
+   }
+  },
+  "26C9:0BD2": {
+   "calls": 57,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "4": 57
+   },
+   "ax_top": [
+    [
+     "0001",
+     14
+    ],
+    [
+     "0007",
+     7
+    ],
+    [
+     "2001",
+     5
+    ],
+    [
+     "200F",
+     4
+    ],
+    [
+     "2020",
+     4
+    ],
+    [
+     "000C",
+     4
+    ],
+    [
+     "201E",
+     3
+    ],
+    [
+     "0004",
+     2
+    ],
+    [
+     "2014",
+     2
+    ],
+    [
+     "0005",
+     2
+    ],
+    [
+     "0002",
+     2
+    ],
+    [
+     "0003",
+     2
+    ]
+   ],
+   "ax_distinct": 18,
+   "ah_dirty": 19,
+   "dx_distinct": 1,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 56,
+      "distinct": 17,
+      "first": [
+       "0001",
+       "0002",
+       "0003",
+       "0004",
+       "0005",
+       "0007",
+       "0009",
+       "000B",
+       "000C",
+       "001A",
+       "0027",
+       "2001"
+      ]
+     },
+     "outside_al": {
+      "calls": 56,
+      "distinct": 17,
+      "first": [
+       "0001",
+       "0002",
+       "0003",
+       "0004",
+       "0005",
+       "0007",
+       "0009",
+       "000B",
+       "000C",
+       "001A",
+       "0027",
+       "2001"
+      ]
+     }
+    },
+    "T452": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 56,
+      "distinct": 17,
+      "first": [
+       "0001",
+       "0002",
+       "0003",
+       "0004",
+       "0005",
+       "0007",
+       "0009",
+       "000B",
+       "000C",
+       "001A",
+       "0027",
+       "2001"
+      ]
+     },
+     "outside_al": {
+      "calls": 56,
+      "distinct": 17,
+      "first": [
+       "0001",
+       "0002",
+       "0003",
+       "0004",
+       "0005",
+       "0007",
+       "0009",
+       "000B",
+       "000C",
+       "001A",
+       "0027",
+       "2001"
+      ]
+     }
+    }
+   }
+  },
+  "26C9:0BFE": {
+   "calls": 17,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "8": 17
+   },
+   "ax_top": [
+    [
+     "0000",
+     9
+    ],
+    [
+     "0006",
+     4
+    ],
+    [
+     "002A",
+     2
+    ],
+    [
+     "0035",
+     1
+    ],
+    [
+     "0033",
+     1
+    ]
+   ],
+   "ax_distinct": 5,
+   "ah_dirty": 0,
+   "dx_distinct": 3,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T396": {
+     "distinct_scripted": 6,
+     "outside_word": {
+      "calls": 8,
+      "distinct": 4,
+      "first": [
+       "0006",
+       "002A",
+       "0033",
+       "0035"
+      ]
+     },
+     "outside_al": {
+      "calls": 8,
+      "distinct": 4,
+      "first": [
+       "0006",
+       "002A",
+       "0033",
+       "0035"
+      ]
+     }
+    },
+    "T456": {
+     "distinct_scripted": 58,
+     "outside_word": {
+      "calls": 8,
+      "distinct": 4,
+      "first": [
+       "0006",
+       "002A",
+       "0033",
+       "0035"
+      ]
+     },
+     "outside_al": {
+      "calls": 4,
+      "distinct": 3,
+      "first": [
+       "002A",
+       "0033",
+       "0035"
+      ]
+     }
+    }
+   }
+  },
+  "26C9:0C6F": {
+   "calls": 12,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "2": 12
+   },
+   "ax_top": [
+    [
+     "0030",
+     3
+    ],
+    [
+     "002C",
+     2
+    ],
+    [
+     "0120",
+     1
+    ],
+    [
+     "003A",
+     1
+    ],
+    [
+     "0034",
+     1
+    ],
+    [
+     "0038",
+     1
+    ],
+    [
+     "0039",
+     1
+    ],
+    [
+     "0035",
+     1
+    ],
+    [
+     "0031",
+     1
+    ]
+   ],
+   "ax_distinct": 9,
+   "ah_dirty": 1,
+   "dx_distinct": 11,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T388": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 12,
+      "distinct": 9,
+      "first": [
+       "002C",
+       "0030",
+       "0031",
+       "0034",
+       "0035",
+       "0038",
+       "0039",
+       "003A",
+       "0120"
+      ]
+     },
+     "outside_al": {
+      "calls": 12,
+      "distinct": 9,
+      "first": [
+       "002C",
+       "0030",
+       "0031",
+       "0034",
+       "0035",
+       "0038",
+       "0039",
+       "003A",
+       "0120"
+      ]
+     }
+    },
+    "T396": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 12,
+      "distinct": 9,
+      "first": [
+       "002C",
+       "0030",
+       "0031",
+       "0034",
+       "0035",
+       "0038",
+       "0039",
+       "003A",
+       "0120"
+      ]
+     },
+     "outside_al": {
+      "calls": 12,
+      "distinct": 9,
+      "first": [
+       "002C",
+       "0030",
+       "0031",
+       "0034",
+       "0035",
+       "0038",
+       "0039",
+       "003A",
+       "0120"
+      ]
+     }
+    },
+    "T440": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 12,
+      "distinct": 9,
+      "first": [
+       "002C",
+       "0030",
+       "0031",
+       "0034",
+       "0035",
+       "0038",
+       "0039",
+       "003A",
+       "0120"
+      ]
+     },
+     "outside_al": {
+      "calls": 12,
+      "distinct": 9,
+      "first": [
+       "002C",
+       "0030",
+       "0031",
+       "0034",
+       "0035",
+       "0038",
+       "0039",
+       "003A",
+       "0120"
+      ]
+     }
+    },
+    "T456": {
+     "distinct_scripted": 1,
+     "outside_word": {
+      "calls": 12,
+      "distinct": 9,
+      "first": [
+       "002C",
+       "0030",
+       "0031",
+       "0034",
+       "0035",
+       "0038",
+       "0039",
+       "003A",
+       "0120"
+      ]
+     },
+     "outside_al": {
+      "calls": 12,
+      "distinct": 9,
+      "first": [
+       "002C",
+       "0030",
+       "0031",
+       "0034",
+       "0035",
+       "0038",
+       "0039",
+       "003A",
+       "0120"
+      ]
+     }
+    }
+   }
+  },
+  "26C9:1986": {
+   "calls": 1,
+   "unmatched_exits": 0,
+   "unwound": 0,
+   "pruned": 0,
+   "pops": {
+    "2": 1
+   },
+   "ax_top": [
+    [
+     "0159",
+     1
+    ]
+   ],
+   "ax_distinct": 1,
+   "ah_dirty": 1,
+   "dx_distinct": 1,
+   "writes": 0,
+   "changed": {},
+   "unchanged_only": {},
+   "domain": {
+    "T452": {
+     "domain_truncated": true
+    }
+   }
+  }
+ }
+}
