@@ -1,0 +1,25 @@
+{
+ "schema": "chance/1",
+ "code_commit": "22f0937f8b514fd18899802bd33649139881a2a8",
+ "routines": [
+  "0AB9:D983"
+ ],
+ "fuzz": [
+  [
+   1,
+   500
+  ]
+ ],
+ "cases": 500,
+ "reached": {
+  "draws": 9124,
+  "chances": 229
+ },
+ "call_sites": {
+  "D983": [
+   "seg_0AB9_21.asm DD79",
+   "seg_0AB9_22.asm E961",
+   "seg_0AB9_22.asm EA12"
+  ]
+ }
+}
