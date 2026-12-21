@@ -1,0 +1,442 @@
+{
+ "task": "T361",
+ "what": "the calls to the stubs and the bytes written by the routine 0AB9:293A run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "293A: DS:D0A1 non-zero: only 6DC0() is called",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "6DC0"
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "293A: 20F5(the record's mark, rec) non-zero: nothing else",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "293A: the record is the player's (its byte +7 is i): the scale 19A0 + 1 times the step 1ECC, halved, is added to the local; CF54 := 0",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ],
+    [
+     "2625",
+     1792,
+     6,
+     19968,
+     16
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "1DB7",
+     8
+    ]
+   ],
+   "data_changed": [
+    [
+     52557,
+     5
+    ],
+    [
+     53408,
+     3
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "293A: another side's record: the draw random(the row's byte +6) times the step, quartered, is added (when the local's magnitude is below 0x19)",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0D01",
+     6
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ],
+    [
+     "2625",
+     2048,
+     6,
+     19968,
+     16
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "1DB7",
+     8
+    ]
+   ],
+   "data_changed": [
+    [
+     52557,
+     5
+    ],
+    [
+     53408,
+     3
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "293A: the local at or above the magnitude 0x19: no draw",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "20F5",
+     6400,
+     10340,
+     52538
+    ],
+    [
+     "2625",
+     6400,
+     6,
+     19968,
+     16
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "1DB7",
+     8
+    ]
+   ],
+   "data_changed": [
+    [
+     52557,
+     5
+    ],
+    [
+     53408,
+     3
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "293A: the commentary: the last player 0 gets DS:0A22 + the draw 0D3F",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ],
+    [
+     "2625",
+     0,
+     6,
+     19968,
+     16
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "1DB7",
+     8
+    ]
+   ],
+   "data_changed": [
+    [
+     52557,
+     5
+    ],
+    [
+     53408,
+     3
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "293A: ... the human side's player: DS:0A24 + 084B",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ],
+    [
+     "2625",
+     0,
+     6,
+     19968,
+     16
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "084B",
+     0
+    ],
+    [
+     "1DB7",
+     7
+    ]
+   ],
+   "data_changed": [
+    [
+     52557,
+     5
+    ],
+    [
+     53408,
+     3
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "293A: ... the match state 8: line 3; the kept mark: line 0xA; the state 7: line 9; else 8",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "0D01",
+     0
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ],
+    [
+     "2625",
+     0,
+     6,
+     19968,
+     16
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "1DB7",
+     3
+    ]
+   ],
+   "data_changed": [
+    [
+     52557,
+     5
+    ],
+    [
+     53408,
+     3
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "293A: the big block (the human side's record, DS:CF4F non-zero, the draw 0D1C(3) non-zero): the scale is divided by 3 and the pushes recomputed",
+   "routine": "293A",
+   "args": [
+    3
+   ],
+   "calls": [
+    [
+     "20F5",
+     0,
+     10340,
+     52538
+    ],
+    [
+     "19A0"
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ],
+    [
+     "2625",
+     256,
+     6,
+     19968,
+     16
+    ],
+    [
+     "0D1C",
+     3
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "084B",
+     4869
+    ],
+    [
+     "1BD6",
+     14,
+     19968,
+     16
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "0B3F",
+     10340,
+     53062
+    ],
+    [
+     "1DB7",
+     8
+    ]
+   ],
+   "data_changed": [
+    [
+     52557,
+     5
+    ],
+    [
+     53069,
+     1
+    ],
+    [
+     53073,
+     3
+    ],
+    [
+     53408,
+     3
+    ]
+   ],
+   "balanced": true
+  }
+ ]
+}
