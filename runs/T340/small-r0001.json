@@ -1,0 +1,294 @@
+{
+ "task": "T340",
+ "what": "the calls to the stubs, the ports written and the bytes written by the small routines 1998:0100, 0134, 093F, 1394, 1B99 and 0AB9:C3C6, D1DD run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "0100: the speaker's divisor 0x1234DD / 440 goes to the timer port 0x42, low byte then high byte (232A:0240 first); silent when DS:A2EC is set",
+   "routine": "0100",
+   "args": [
+    440
+   ],
+   "value": null,
+   "calls": [
+    [
+     "232A:0240"
+    ],
+    [
+     "out",
+     66,
+     151
+    ],
+    [
+     "out",
+     66,
+     10
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "0100: DS:A2EC set: nothing",
+   "routine": "0100",
+   "args": [
+    440
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "0134: with the byte +2 of the game record set: the pitch (0100), then 00D6, then 232A:022E",
+   "routine": "0134",
+   "args": [
+    7,
+    880
+   ],
+   "value": null,
+   "calls": [
+    [
+     "232A:0240"
+    ],
+    [
+     "out",
+     66,
+     214
+    ],
+    [
+     "out",
+     66,
+     153
+    ],
+    [
+     "1998:00D6",
+     880
+    ],
+    [
+     "232A:022E"
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "0134: with the byte +2 zero: nothing",
+   "routine": "0134",
+   "args": [
+    7,
+    880
+   ],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "093F: the word DS:0D32 is stored at the pointer; unless DS:D074 is set 087B is called and the word of the row DS:0D32 of the first buffer is copied to the second",
+   "routine": "093F",
+   "args": [
+    [
+     45056,
+     516
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1998:087B",
+     45056,
+     516
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "bufB": [
+     [
+      2926,
+      18
+     ],
+     [
+      2927,
+      52
+     ]
+    ],
+    "lists": [
+     [
+      516,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "1394: the second record's byte +8 is 0 and +0xE is the random of 0x14 minus 4E0C",
+   "routine": "1394",
+   "args": [
+    5
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1B55:4E0C",
+     5
+    ],
+    [
+     "232A:076D",
+     16
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "extra": [
+     [
+      147,
+      0
+     ],
+     [
+      153,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "1B99: a human club (the byte +0x3A) among the two",
+   "routine": "1B99",
+   "args": [
+    2,
+    3
+   ],
+   "value": 1,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "1B99: neither",
+   "routine": "1B99",
+   "args": [
+    2,
+    3
+   ],
+   "value": 0,
+   "calls": [],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "D1DD: the first human club: the manager 1 and CBF0(1)",
+   "routine": "D1DD",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0AB9:CBF0",
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "table": [
+     [
+      24,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "D1DD: the second human club: the manager 2",
+   "routine": "D1DD",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0AB9:CBF0",
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "table": [
+     [
+      24,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "D1DD: a computer club: AD43 of its record",
+   "routine": "D1DD",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "0AB9:AD43",
+     19456,
+     256,
+     0
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "C3C6: a selection (the flag set): the two entries are swapped and the manager's squad sorted (7777)",
+   "routine": "C3C6",
+   "args": [],
+   "value": null,
+   "calls": [
+    [
+     "1B55:7777",
+     19456,
+     318,
+     2
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      22,
+      0
+     ]
+    ],
+    "lists": [
+     [
+      514,
+      9
+     ],
+     [
+      576,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "C3C6: no selection yet (the flag clear): the entry is taken when its word is not 0",
+   "routine": "C3C6",
+   "args": [],
+   "value": null,
+   "calls": [],
+   "balanced": true,
+   "changed": {
+    "frame": [
+     [
+      20,
+      2
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      22,
+      1
+     ]
+    ]
+   }
+  }
+ ]
+}
