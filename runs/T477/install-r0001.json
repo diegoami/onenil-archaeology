@@ -1,0 +1,304 @@
+{
+ "task": "T477",
+ "what": "the calls to the stubs and the bytes written by 1B55:7BDE run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "7BDE(): the string `save1.1-0` is assigned to DS:D731 (length 9, ten bytes written, the bytes after them untouched); DOS function 19h (the current drive) is called with the record on the stack",
+   "routine": "7BDE",
+   "args": [],
+   "calls": [
+    [
+     "00A7",
+     65486,
+     36864,
+     25
+    ]
+   ],
+   "data_changed": [
+    [
+     55089,
+     9
+    ],
+    [
+     55090,
+     115
+    ],
+    [
+     55091,
+     97
+    ],
+    [
+     55092,
+     118
+    ],
+    [
+     55093,
+     101
+    ],
+    [
+     55094,
+     49
+    ],
+    [
+     55095,
+     46
+    ],
+    [
+     55096,
+     49
+    ],
+    [
+     55097,
+     45
+    ],
+    [
+     55098,
+     48
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "7BDE(): drive A: (0) is a floppy: the message `Type install to install to hard disk` (cs:7BB9) is shown and the program halts with code 0",
+   "routine": "7BDE",
+   "args": [],
+   "calls": [
+    [
+     "00A7",
+     65486,
+     36864,
+     25
+    ],
+    [
+     "0702",
+     31673,
+     6997
+    ],
+    [
+     "0116",
+     0
+    ]
+   ],
+   "data_changed": [
+    [
+     55089,
+     9
+    ],
+    [
+     55090,
+     115
+    ],
+    [
+     55091,
+     97
+    ],
+    [
+     55092,
+     118
+    ],
+    [
+     55093,
+     101
+    ],
+    [
+     55094,
+     49
+    ],
+    [
+     55095,
+     46
+    ],
+    [
+     55096,
+     49
+    ],
+    [
+     55097,
+     45
+    ],
+    [
+     55098,
+     48
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "7BDE(): drive B: (1) is a floppy as well",
+   "routine": "7BDE",
+   "args": [],
+   "calls": [
+    [
+     "00A7",
+     65486,
+     36864,
+     25
+    ],
+    [
+     "0702",
+     31673,
+     6997
+    ],
+    [
+     "0116",
+     0
+    ]
+   ],
+   "data_changed": [
+    [
+     55089,
+     9
+    ],
+    [
+     55090,
+     115
+    ],
+    [
+     55091,
+     97
+    ],
+    [
+     55092,
+     118
+    ],
+    [
+     55093,
+     101
+    ],
+    [
+     55094,
+     49
+    ],
+    [
+     55095,
+     46
+    ],
+    [
+     55096,
+     49
+    ],
+    [
+     55097,
+     45
+    ],
+    [
+     55098,
+     48
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "7BDE(): drive C: (2) is a hard disk: no message, no halt, the routine returns",
+   "routine": "7BDE",
+   "args": [],
+   "calls": [
+    [
+     "00A7",
+     65486,
+     36864,
+     25
+    ]
+   ],
+   "data_changed": [
+    [
+     55089,
+     9
+    ],
+    [
+     55090,
+     115
+    ],
+    [
+     55091,
+     97
+    ],
+    [
+     55092,
+     118
+    ],
+    [
+     55093,
+     101
+    ],
+    [
+     55094,
+     49
+    ],
+    [
+     55095,
+     46
+    ],
+    [
+     55096,
+     49
+    ],
+    [
+     55097,
+     45
+    ],
+    [
+     55098,
+     48
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "7BDE(): a drive byte of 0x80 or 0xFF is not a floppy (the test is unsigned: below 2)",
+   "routine": "7BDE",
+   "args": [],
+   "calls": [
+    [
+     "00A7",
+     65486,
+     36864,
+     25
+    ]
+   ],
+   "data_changed": [
+    [
+     55089,
+     9
+    ],
+    [
+     55090,
+     115
+    ],
+    [
+     55091,
+     97
+    ],
+    [
+     55092,
+     118
+    ],
+    [
+     55093,
+     101
+    ],
+    [
+     55094,
+     49
+    ],
+    [
+     55095,
+     46
+    ],
+    [
+     55096,
+     49
+    ],
+    [
+     55097,
+     45
+    ],
+    [
+     55098,
+     48
+    ]
+   ],
+   "balanced": true
+  }
+ ]
+}
