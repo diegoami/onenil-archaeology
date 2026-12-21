@@ -413,6 +413,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T405 The marking assignment's frame strings and the runtime's 0C6F and 0BFE: the end-to-end rule to placed[k] (F400)](T405.md) (#805)
 - [T412 The Gould purchase run (F407, F355 C10): the T50 session replayed in the Unicorn machine, every screen equal to the original's, the price 350,000 and the bids at 01EF:0844](T412.md)
 - [T385 The shown match's set-up (0AB9:E1F2): sides, home and away, the managed byte, run as machine code (F380)](T385.md) (#785)
+- [T394 The last uncited routines of the week graph (F389): 0AB9:ADD0, 1B55:0258 and 02A9 (the save and load lines), and the pointer line that cites 72BB and 60CA in full, run as machine code from the committed listings' bytes with 14 callees stubbed](T394.md) (#816).
 - [T415 The squad pass of the watched engine (named by T403): 1998:1897 and 154E, run as machine code (F410)](T415.md)
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T436 The callees that T380-T400 stubbed: which a finding or checker reads (F431, Gates A and B A11-A12)](T436.md)
