@@ -1,0 +1,266 @@
+{
+ "task": "T357",
+ "what": "the calls to the stubs and the bytes written by the routine 0AB9:6E28 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "6E28: nothing is moved when the old cell is the mark (DS:0D2E) or the new cell; the new cell is drawn: the kind word + 1 for the human side's kind-1 record",
+   "routine": "6E28",
+   "calls": [
+    [
+     "02D7",
+     10340,
+     52538
+    ],
+    [
+     "1F0C",
+     10340,
+     52538
+    ]
+   ],
+   "data_changed": [],
+   "map_changed": [
+    [
+     2806,
+     2
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "6E28: an old cell elsewhere: the second map's cell is copied back to the first",
+   "routine": "6E28",
+   "calls": [
+    [
+     "02D7",
+     10340,
+     52538
+    ],
+    [
+     "1F0C",
+     10340,
+     52538
+    ]
+   ],
+   "data_changed": [
+    [
+     52540,
+     3
+    ],
+    [
+     52541,
+     4
+    ]
+   ],
+   "map_changed": [
+    [
+     2482,
+     178
+    ],
+    [
+     2483,
+     179
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "6E28: 1F0C non-zero: the new cell is copied to DS:CF46; 0000(side) zero: the step byte DS:CF47 (the high byte of the word just copied: the record's byte +1) moves by the record's step mark (1, 2, 5: 1ECC; 3: -1; 4: +1)",
+   "routine": "6E28",
+   "calls": [
+    [
+     "02D7",
+     10340,
+     52538
+    ],
+    [
+     "1F0C",
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     0
+    ],
+    [
+     "1ECC",
+     10340,
+     52538
+    ],
+    [
+     "0A16",
+     10340,
+     53062,
+     3,
+     7
+    ]
+   ],
+   "data_changed": [
+    [
+     52540,
+     3
+    ],
+    [
+     52541,
+     5
+    ],
+    [
+     53062,
+     3
+    ],
+    [
+     53063,
+     7
+    ]
+   ],
+   "map_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6E28: the step mark 3 lowers the step byte, 4 raises it",
+   "routine": "6E28",
+   "calls": [
+    [
+     "02D7",
+     10340,
+     52538
+    ],
+    [
+     "1F0C",
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     0
+    ],
+    [
+     "0A16",
+     10340,
+     53062,
+     3,
+     4
+    ]
+   ],
+   "data_changed": [
+    [
+     52540,
+     3
+    ],
+    [
+     52541,
+     5
+    ],
+    [
+     53062,
+     3
+    ],
+    [
+     53063,
+     4
+    ]
+   ],
+   "map_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6E28: the step byte 0x26 becomes 0x24 and 0xDA becomes 0xDC",
+   "routine": "6E28",
+   "calls": [
+    [
+     "02D7",
+     10340,
+     52538
+    ],
+    [
+     "1F0C",
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     0
+    ],
+    [
+     "0A16",
+     10340,
+     53062,
+     3,
+     36
+    ]
+   ],
+   "data_changed": [
+    [
+     52540,
+     3
+    ],
+    [
+     52541,
+     37
+    ],
+    [
+     53062,
+     3
+    ],
+    [
+     53063,
+     36
+    ]
+   ],
+   "map_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6E28: 0000(side) non-zero and 20F5 non-zero: the step byte is left alone",
+   "routine": "6E28",
+   "calls": [
+    [
+     "02D7",
+     10340,
+     52538
+    ],
+    [
+     "1F0C",
+     10340,
+     52538
+    ],
+    [
+     "0000",
+     0
+    ],
+    [
+     "20F5",
+     9475,
+     10340,
+     52538
+    ],
+    [
+     "0A16",
+     10340,
+     53062,
+     3,
+     37
+    ]
+   ],
+   "data_changed": [
+    [
+     52540,
+     3
+    ],
+    [
+     52541,
+     37
+    ],
+    [
+     53062,
+     3
+    ],
+    [
+     53063,
+     37
+    ]
+   ],
+   "map_changed": [],
+   "balanced": true
+  }
+ ]
+}
