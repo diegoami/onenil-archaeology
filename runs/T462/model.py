@@ -17,8 +17,8 @@ SEG_ROWS = 0x4000            # the harness's table `DS:D7CA` points at
 CS_STRINGS = {0xD23E: pstring(' has insufficient players'), 0xD258: pstring(' has an ineligible player in the first team'), 0xD284: pstring(' has too many '), 0xD293: pstring('s'), 0xD295: pstring(' has no ')}
 CS_SPACE = pstring(' ')          # the string at 0AB9:09BB, in the listing's data: one space
 SEG_NAMES, SEG_PLAYERS, SEG_CLUBS = 0x3A00, 0x3C00, 0x3E00      # the harness's tables the pointers DS:D7B2 (16-byte names), D7BA (8-byte rows) and D7C2 (62-byte rows) point at
-POINTER_SEGS = {0xD7CA: 0x4000, 0xDD58: 0x4800, 0xD7C2: SEG_CLUBS, 0xD7BA: SEG_PLAYERS, 0xD7B2: SEG_NAMES}      # the segment words of the far pointers in the data segment
-FRAMES = {'00D6': ((0xFEDC, 0x10C),), '09BD': ((0xFDBE, 0x228),), 'D29E': ((0xFDD2, 0x218), (0xFBF0, 0x20))}      # name: the stack windows the machine code is compared on ((the offset in the stack segment, its size), ...)
+SEG_SCREEN, SEG_BUFFER = 0x4800, 0x4900      # the segments of the pointers DS:DD58, DD5C (screens: nothing in them is read)      # the segment words of the far pointers in the data segment
+FRAMES = {'00D6': ((0xFEDC, 0x10C),), '09BD': ((0xFDBE, 0x228),), 'D29E': ((0xFDD2, 0x218), (0xFBF0, 0x20)), 'EAB6': ((0xFFDA, 0xE),)}      # name: the stack windows the machine code is compared on ((the offset in the stack segment, its size), ...)
 
 
 def frame_pointer(count, near=True):
@@ -47,10 +47,6 @@ class Machine:
 
     def w(self, a):
         return self.b(a) | self.b(a + 1) << 8
-
-    def setw(self, a, v):
-        self.setb(a, v)
-        self.setb(a + 1, v >> 8)
 
     def at(self, a):
         """The index of the stack offset `a` in the frame bytes."""
@@ -83,14 +79,14 @@ class Machine:
         return self.tb(seg, a) | self.tb(seg, a + 1) << 8
 
     def tpstr(self, seg, a):
-        return bytes(self.tb(seg, a + i) for i in range(1 + self.tb(seg, a)))
+        return bytes([self.tb(seg, a)]) + bytes(self.tb(seg, a + 1 + i) for i in range(self.tb(seg, a)))
 
     def ds_pstr(self, a):
         """The Pascal string at the data segment's offset `a` (its length byte and bytes)."""
-        return bytes(self.b(a + i) for i in range(1 + self.b(a)))
+        return bytes([self.b(a)]) + bytes(self.b(a + 1 + i) for i in range(self.b(a)))
 
     def ss_pstr(self, a):
-        return bytes(self.gb(a + i) for i in range(1 + self.gb(a)))
+        return bytes([self.gb(a)]) + bytes(self.gb(a + 1 + i) for i in range(self.gb(a)))
 
     def copy_max(self, dst, text, most):
         """26C9:0B6D: the string `text` is stored at the stack offset `dst`, cut to `most` characters."""
@@ -105,7 +101,7 @@ class Machine:
         self.pstr(dst + 1 + old, text[1:1 + room])
 
     def fill(self, a, count, value):
-        """24BC:0222: `count` bytes of `value` from the stack offset `a`."""
+        """24BC:0222: `count` bytes of `value` from the stack offset `a` (the caller's test that the string is shorter than 0x20 is the same as a count above 0)."""
         for i in range(count):
             self.sb(a + i, value)
 
@@ -131,7 +127,7 @@ def r00d6(m, value, unused):
     the argument [bp+4] is shifted left by 8 in place and read by nothing else."""
     bp = m.bp
     m.sw(bp - 0xA, m.pointers[0xDD58])
-    m.sw(bp - 8, POINTER_SEGS[0xDD58])
+    m.sw(bp - 8, SEG_SCREEN)
     m.stub('232A:052F', DS, 0x19DE, DS, 0xDD58)
     answer = m.stub('232A:07C9', SS, bp - 0x10C, 0, value)
     text = answer['mem'][0][2]
@@ -171,8 +167,7 @@ def r09bd(m, a, b, c):
                 m.pstr(two, m.stub('1B55:44DC', SS, two, m.w(entry + offset))['mem'][0][2])
                 m.concat(one, m.ss_pstr(two))
                 m.copy_max(text, m.ss_pstr(one), 0x23)
-    if m.gb(text) < 0x20:
-        m.fill(text + m.gb(text) + 1, 0x20 - m.gb(text), 0x20)
+    m.fill(text + m.gb(text) + 1, 0x20 - m.gb(text), 0x20)
     m.sb(text, 0x20)
     colour = m.b(0xD0C8 + ((m.b(entry + 5) ^ 0x80) - 0x80))
     m.stub('232A:041B', colour, SS, text, b & 0xFF, c & 0xFF, DS, 0xDD58, peeks=[m.ss_pstr(text)])
@@ -209,13 +204,13 @@ def rd29e(m, fp):
             continue
         m.sb(fp - 4, word)
         m.fill(counters, 0xF, 0)
-        m.sb(flag + i, 1)
+        m.sb(flag + i, True)
         for j in range(1, 0xC):
             m.sw(bp - 0x12, j)
             club = m.gb(fp - 4)
             base = (m.pointers[0xD7C2] + 0x3E * club + 0xFFC2) & 0xFFFF
             m.sw(bp - 0x1C, base)
-            m.sw(bp - 0x1A, POINTER_SEGS[0xD7C2])
+            m.sw(bp - 0x1A, SEG_CLUBS)
             player = m.tw(SEG_CLUBS, base + 2 * j - 2)
             if player == 0:
                 m.sb(bp - 2, m.gb(bp - 2) + 1)
@@ -243,8 +238,80 @@ def rd29e(m, fp):
     return m.gb(bp - 1)
 
 
+def reab6(m, x):
+    """The screen of the team sheet `x` (a club): for each of the `DS:D686` places (the club numbers at DS:D4FC ...), when the record of the club holds the row `x` with the checks of E479 and 1998:1B99
+    on, DS:D084 is set to the club; each such place is drawn (E5EF, E1F2, E679), then the places (E479 only) are shown one by one with a bar of progress (the blocks 24BC:034B and 26C9:0A12 move) until a key
+    (24BC:0C58) ends it; the 0x60 clubs from DS:D826 without a row byte get two draws of 076D and one 1998:1897; and the message at DS:4EDA is shown when DS:D084 is set. The callees outside the batch
+    only see their words; E5EF writes the byte [bp-7] of the frame it is given."""
+    bp = m.bp
+    m.setb(0xD084, 0)
+    for at in (0xD144, 0xD145, 0xD146, 0xD147):
+        m.setb(at, 0)
+    m.stub('1B55:421A', x)
+    available = m.w(0xD686)
+    m.sw(bp - 0xA, available)
+
+    def place(i, ids=0xD4FB):
+        m.sw(bp - 2, i)
+        club = m.b(ids + i)
+        at = (m.pointers[0xD7CA] + 0xAE * club + 3 * x + 0xFF4F) & 0xFFFF
+        m.sw(bp - 0xE, at)
+        m.sw(bp - 0xC, SEG_ROWS)
+        return club, at
+
+    def draw(shown):
+        answer = m.stub('0AB9:E5EF', shown, bp)
+        if answer:
+            m.sb(bp - 7, answer['ssrel'][0][2][0])
+
+    for i in range(1, available + 1):
+        club, at = place(i)
+        if e479(m, club, x) != 0 and m.stub('1998:1B99', club, m.tb(SEG_ROWS, at + 1)) & 0xFF != 0:
+            m.setb(0xD084, club)
+    for i in range(1, available + 1):
+        club, at = place(i)
+        if e479(m, club, x) != 0 and m.stub('1998:1B99', club, m.tb(SEG_ROWS, at + 1)) & 0xFF != 0:
+            draw(1)
+            if m.gb(bp - 7) != 0:
+                m.stub('0AB9:E1F2', club, x)
+                m.stub('0AB9:E679', bp)
+    for i in range(1, available + 1):
+        club, at = place(i)
+        if e479(m, club, x) != 0:
+            draw(0)
+            m.stub('0AB9:9CAC', club)
+            m.stub('0AB9:9CAC', m.tb(SEG_ROWS, at + 1))
+            m.stub('0AB9:E8F3', bp)
+            m.stub('0AB9:E679', bp)
+            m.stub('232A:052F', DS, 0x30E8, DS, 0xDD5C)
+            above = (m.pointers[0xDD5C] + 0xF00) & 0xFFFF
+            m.stub('24BC:034B', SEG_BUFFER, above, 0x70, (i * 0x50 & 0xFFFF) // available)
+            m.stub('26C9:0A12', SEG_BUFFER, above, SEG_SCREEN, (m.pointers[0xDD58] + 0xF00) & 0xFFFF, 0xA0)
+            if m.stub('24BC:0C58') & 0xFF != 0:
+                m.stub('232A:099B')
+                m.setb(0xD084, 0)
+    if m.b(x + 0xA26A) == 0:
+        m.stub('0AB9:9840')
+        for i in range(0x51, 0xB1):
+            m.sw(bp - 2, i)
+            club = m.b(0xD7D5 + i)
+            if m.tb(SEG_ROWS, m.pointers[0xD7CA] + 0xAE * club + 3 * x + 0xFF4F + 1) == 0:
+                m.setb(0xD086, (m.stub('232A:076D', 4) - 1) & 0xFF)
+                m.setb(0xD087, (m.stub('232A:076D', 4) - 1) & 0xFF)
+                m.stub('0AB9:9CAC', club)
+                m.stub('1998:1897', club, m.b(0xD086), m.b(0xD087))
+    if m.b(0xD084) != 0:
+        m.stub('232A:052F', DS, 0x4EDA, DS, 0xDD58)
+        m.stub('232A:099B')
+    if m.b(x + 0xA26A) != 0:
+        m.stub('0AB9:E87A', bp)
+    return None
+
+
 def rule(name, args, regions, tables, pointers, frame, rets, entry):
     m = Machine(name, args, regions, tables, pointers, frame, rets, *entry)
+    if name == 'EAB6':
+        return m.result(reab6(m, *args), name)
     if name == 'D29E':
         return m.result(rd29e(m, *args), name)
     if name == '09BD':

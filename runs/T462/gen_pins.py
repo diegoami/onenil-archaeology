@@ -11,9 +11,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CODE = HERE.parents[1] / 'static/1-0-exe/code'
-ROUTINES = ['0AB9:E479', '0AB9:00D6', '0AB9:09BD', '0AB9:D29E',
+ROUTINES = ['0AB9:E479', '0AB9:00D6', '0AB9:09BD', '0AB9:D29E', '0AB9:EAB6',
             '26C9:0B6D', '26C9:0BD2', '26C9:0B53', '24BC:0222']      # the routines of the batch, then the string library the batch runs for real
-STUBBED = ['0AB9:0060', '232A:052F', '232A:07C9', '1B55:44DC', '232A:041B', '1B55:0E7A', '1B55:4F89', '232A:0098']
+STUBBED = ['0AB9:0060', '232A:052F', '232A:07C9', '1B55:44DC', '232A:041B', '1B55:0E7A', '1B55:4F89', '232A:0098', '1B55:421A', '1998:1B99', '0AB9:E5EF', '0AB9:E1F2', '0AB9:E679', '0AB9:E8F3', '0AB9:E87A', '0AB9:9CAC', '0AB9:9840', '24BC:034B', '26C9:0A12', '24BC:0C58', '232A:099B',
+           '232A:076D', '1998:1897']
 DATA = ['0AB9:09BB', '0AB9:D23E', '0AB9:D258', '0AB9:D284', '0AB9:D293', '0AB9:D295']          # a `db` line the routines read (the string 0AB9:09BB)                  # the routines replaced by `ret n` / `retf n`: every `ret` of theirs is cited, for the number of words it pops
 
 

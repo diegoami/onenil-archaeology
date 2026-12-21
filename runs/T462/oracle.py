@@ -97,9 +97,11 @@ class Scene:
         self.calls.append((name,) + tuple(w & 0xFF if k == 'b' else w for w, k in zip(words, kinds)) + seen)
         script = self.rets.get(name)
         answer = script.pop(0) if script else 0
-        if isinstance(answer, dict):         # {'ax', 'dx', 'mem': [(index of the segment word, index of the offset word, bytes)], 'ds': {offset: bytes}}
+        if isinstance(answer, dict):         # {'ax', 'dx', 'mem': [(index of the segment word, index of the offset word, bytes)], 'ssrel': [(index of a word, offset added to it, bytes)], 'ds': {offset: bytes}}
             for si, oi, raw in answer.get('mem', ()):
                 uc.mem_write(words[si] * 16 + words[oi], bytes(raw))
+            for idx, delta, raw in answer.get('ssrel', ()):      # bytes at the stack offset `words[idx] + delta` (a frame pointer the callee is given, and a local of that frame)
+                uc.mem_write(SS_SEG * 16 + words[idx] + delta, bytes(raw))
             for off, raw in answer.get('ds', {}).items():
                 uc.mem_write(DS_SEG * 16 + off, bytes(raw))
             uc.reg_write(X.UC_X86_REG_DX, answer.get('dx', 0))
