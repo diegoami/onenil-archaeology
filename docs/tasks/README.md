@@ -455,3 +455,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T348 The result store 0AB9:E679: both clubs' results, the played marks and the follow-up by kind (F343), run as machine code from the committed listing's bytes with the callees stubbed](T348.md) (#737).
 - [T471 The new game's main menu loop 0006:1B52, the page-keys screen 0006:0F7B and 26C9:1986 as machine code (F466)](T471.md)
 - [T357 The match engine's entity placement (0AB9:6E28) run as machine code (F352): the old cell restored, the new cell drawn on the map, the step byte of the placed record](T357.md)
+- [T488 Four squad routines as machine code: 0AB9:8D6F (the player details panel), 1998:15FA, 1B55:20B1 and 1B55:223F (F483)](T488.md) (#880)
