@@ -78,3 +78,5 @@ anchored instructions from the committed listing, requires both weeks'
 displayed positions, and prints `T110 league table display order: ready`.
 F41 stays proposed until this check has run independently of the session that
 wrote it.
+
+[Confirmed, F470, T475: `01EF:4227` read whole as machine code: a quicksort on the points byte only; the goal-difference pass is `4305`.]
