@@ -334,7 +334,7 @@ def test_a_wrong_rule_is_found(old, new):
     signal.signal(signal.SIGALRM, _timeout)
     old_limit = resource.getrlimit(resource.RLIMIT_AS)
     resource.setrlimit(resource.RLIMIT_AS, (_mutant_cap(old_limit), old_limit[1]))      # a looping mutant fails with MemoryError, not an OOM kill
-    signal.alarm(40)                        # a wrong reading may loop for ever: that too is a rule found wrong
+    signal.alarm(20)                        # a wrong reading may loop for ever (and grow the list of calls): that too is a rule found wrong, found by the alarm well before the memory cap
     try:
         found = check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
     except (MutantTimeout, MemoryError):    # a runaway mutant: the rule is found wrong (the real rule stays far below the cap)
