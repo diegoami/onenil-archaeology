@@ -450,3 +450,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T399 The club browser of a new game, run in the original (F394)](T399.md)
 - [T353 The match engine's event-window routine (0AB9:6305) run as machine code (F348): a record's state set, the screen redrawn for 22 records until the window is closed](T353.md)
 - [T340 Seven small routines (1998:0100, 0134, 093F, 1394, 1B99; 0AB9:C3C6, D1DD): the speaker's pitch, the buffer copy, a player's second record, the human-club test, the selection swap and the human club's check (F335), run as machine code from the committed listing's bytes with the callees stubbed](T340.md) (#734).
+- [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
