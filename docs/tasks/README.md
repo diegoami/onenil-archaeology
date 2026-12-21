@@ -453,3 +453,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T344 The player screen 0AB9:C4CD with the hotkey routine C4B3: the eight items, their flags, the keys (F339), run as machine code from the committed listing's bytes with the screens, the menu and the item routines stubbed](T344.md) (#736).
 - [T397 The original's drawn cup tie to the shoot-out: D904's answers, 8434's goals and the winner's high nibble 8 (F392)](T397.md) (#846)
 - [T474 The routines `1B55:4F05` and `50EB` (F469): a player flagged by his position and kind, and the four ratings of a side, run as machine code from the committed listing's bytes](T474.md) (#872).
+- [T348 The result store 0AB9:E679: both clubs' results, the played marks and the follow-up by kind (F343), run as machine code from the committed listing's bytes with the callees stubbed](T348.md) (#737).
+- [T471 The new game's main menu loop 0006:1B52, the page-keys screen 0006:0F7B and 26C9:1986 as machine code (F466)](T471.md)
+- [T357 The match engine's entity placement (0AB9:6E28) run as machine code (F352): the old cell restored, the new cell drawn on the map, the step byte of the placed record](T357.md)
