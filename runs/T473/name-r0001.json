@@ -1,0 +1,153 @@
+{
+ "task": "T473",
+ "what": "the calls to the stubs (with the strings) and the bytes written by 1B55:1FF1 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "1FF1(0, ...): player 0 prints nothing",
+   "routine": "1FF1",
+   "args": [
+    0,
+    4,
+    60
+   ],
+   "calls": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1FF1(player, row, column): 724A(player, class) first; the first letter (the byte of the table at DS:D7AA) as a one-character string with that word at (column, row); 44DC fills the name; the name at (column + 2, row); the class's second mark (DS:8716 + class) at (column + 14, row)",
+   "routine": "1FF1",
+   "args": [
+    3,
+    5,
+    60
+   ],
+   "calls": [
+    [
+     "724A",
+     9,
+     3
+    ],
+    [
+     "041B",
+     56668,
+     10340,
+     60,
+     5,
+     65248,
+     36864,
+     4660,
+     [
+      1,
+      74
+     ]
+    ],
+    [
+     "44DC",
+     3,
+     65248,
+     36864
+    ],
+    [
+     "039D",
+     56668,
+     10340,
+     62,
+     5,
+     65248,
+     36864,
+     [
+      6,
+      72,
+      101,
+      110,
+      100,
+      114,
+      121
+     ]
+    ],
+    [
+     "041B",
+     56668,
+     10340,
+     74,
+     5,
+     65248,
+     36864,
+     65,
+     [
+      1,
+      66
+     ]
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "1FF1: the high byte of the player word is carried into the first text call's column and row (the stale high byte of AH), not into the others",
+   "routine": "1FF1",
+   "args": [
+    258,
+    5,
+    60
+   ],
+   "calls": [
+    [
+     "724A",
+     0,
+     258
+    ],
+    [
+     "041B",
+     56668,
+     10340,
+     316,
+     261,
+     65248,
+     36864,
+     7,
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "44DC",
+     258,
+     65248,
+     36864
+    ],
+    [
+     "039D",
+     56668,
+     10340,
+     62,
+     5,
+     65248,
+     36864,
+     [
+      1,
+      88
+     ]
+    ],
+    [
+     "041B",
+     56668,
+     10340,
+     74,
+     5,
+     65248,
+     36864,
+     2,
+     [
+      1,
+      71
+     ]
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}

@@ -454,3 +454,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T397 The original's drawn cup tie to the shoot-out: D904's answers, 8434's goals and the winner's high nibble 8 (F392)](T397.md) (#846)
 - [T348 The result store 0AB9:E679: both clubs' results, the played marks and the follow-up by kind (F343), run as machine code from the committed listing's bytes with the callees stubbed](T348.md) (#737).
 - [T471 The new game's main menu loop 0006:1B52, the page-keys screen 0006:0F7B and 26C9:1986 as machine code (F466)](T471.md)
+- [T473 The player-name printer 1B55:1FF1 run as machine code (F468); 1B8E and 4A37 already read](T473.md) (#877)
