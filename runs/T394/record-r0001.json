@@ -1,0 +1,493 @@
+{
+ "task": "T394",
+ "what": "the effects of the routine 0AB9:8663, 9FD0 and A8A0 run as machine code from the listing bytes (the call to the stubbed routine with the word it pops, digests of the data windows after)",
+ "cases": [
+  {
+   "claim": "ADD0: 01C2 (the screen buffer to a local), the string 052F(DS:2EB8), then for each of the two players 724A(player, the byte +6 of the 8-byte row), 44DC(player) and 030C / 041B(the answer, the buffer, 0x19, 0x1D / 0x26); 01C2 again; 19A6(2); the key reader only when 0C58 answers non-zero; a last 01C2",
+   "routine": "ADD0",
+   "calls": [
+    [
+     "01C2",
+     0,
+     3840,
+     36864,
+     65352,
+     160
+    ],
+    [
+     "052F",
+     10340,
+     11960,
+     10340,
+     56668
+    ],
+    [
+     "724A",
+     3,
+     5
+    ],
+    [
+     "44DC",
+     3
+    ],
+    [
+     "030C",
+     273,
+     36864,
+     65096,
+     25,
+     29,
+     10340,
+     56668
+    ],
+    [
+     "724A",
+     4,
+     6
+    ],
+    [
+     "44DC",
+     4
+    ],
+    [
+     "041B",
+     546,
+     36864,
+     65096,
+     25,
+     38,
+     10340,
+     56668
+    ],
+    [
+     "01C2",
+     0,
+     3840,
+     0,
+     3840,
+     160
+    ],
+    [
+     "19A6",
+     2
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "099B"
+    ],
+    [
+     "01C2",
+     36864,
+     65352,
+     0,
+     3840,
+     160
+    ]
+   ],
+   "frame": "e3b0c44298fc1c14",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "ADD0: 0C58 answering 0 skips 099B",
+   "routine": "ADD0",
+   "calls": [
+    [
+     "01C2",
+     0,
+     3840,
+     36864,
+     65352,
+     160
+    ],
+    [
+     "052F",
+     10340,
+     11960,
+     10340,
+     56668
+    ],
+    [
+     "724A",
+     3,
+     0
+    ],
+    [
+     "44DC",
+     3
+    ],
+    [
+     "030C",
+     0,
+     36864,
+     65096,
+     25,
+     29,
+     10340,
+     56668
+    ],
+    [
+     "724A",
+     4,
+     0
+    ],
+    [
+     "44DC",
+     4
+    ],
+    [
+     "041B",
+     0,
+     36864,
+     65096,
+     25,
+     38,
+     10340,
+     56668
+    ],
+    [
+     "01C2",
+     0,
+     3840,
+     0,
+     3840,
+     160
+    ],
+    [
+     "19A6",
+     2
+    ],
+    [
+     "0C58"
+    ],
+    [
+     "01C2",
+     36864,
+     65352,
+     0,
+     3840,
+     160
+    ]
+   ],
+   "frame": "e3b0c44298fc1c14",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "0258: the line counter DS... the frame word at the pointer - 2 is incremented; 0BFE(CS, 0x256, the frame's field), 0B91(.., 1, the answer - 1), 0B6D(the buffer, the line 0xD x counter above the pointer, 0xC)",
+   "routine": "0258",
+   "calls": [
+    [
+     "0BFE",
+     6997,
+     598,
+     36864,
+     32732
+    ],
+    [
+     "0B91",
+     36864,
+     32732,
+     1,
+     6
+    ],
+    [
+     "0B6D",
+     36864,
+     65258,
+     36864,
+     32234,
+     12
+    ]
+   ],
+   "frame": "4dbfacbe1208d5d6",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "0258: the answer 0 gives 0xFFFF to 0B91",
+   "routine": "0258",
+   "calls": [
+    [
+     "0BFE",
+     6997,
+     598,
+     36864,
+     32732
+    ],
+    [
+     "0B91",
+     36864,
+     32732,
+     1,
+     65535
+    ],
+    [
+     "0B6D",
+     36864,
+     65258,
+     36864,
+     32182,
+     12
+    ]
+   ],
+   "frame": "107e7aa1701eed3d",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "02A9: the Pascal string (length at most 0xC) is copied to a local and given to 26B8:0000; then lines until the counter reaches 0x28",
+   "routine": "02A9",
+   "calls": [
+    [
+     "26B8:0000",
+     36864,
+     65496,
+     32,
+     36864,
+     32702,
+     "0568656c6c6f00000000000000"
+    ],
+    [
+     "0BFE",
+     6997,
+     598,
+     36864,
+     32732
+    ],
+    [
+     "0B91",
+     36864,
+     32732,
+     1,
+     1
+    ],
+    [
+     "0B6D",
+     36864,
+     65234,
+     36864,
+     32663,
+     12
+    ],
+    [
+     "26B8:003E",
+     36864,
+     32702
+    ],
+    [
+     "0BFE",
+     6997,
+     598,
+     36864,
+     32732
+    ],
+    [
+     "0B91",
+     36864,
+     32732,
+     1,
+     1
+    ],
+    [
+     "0B6D",
+     36864,
+     65234,
+     36864,
+     32676,
+     12
+    ],
+    [
+     "26B8:003E",
+     36864,
+     32702
+    ],
+    [
+     "0BFE",
+     6997,
+     598,
+     36864,
+     32732
+    ],
+    [
+     "0B91",
+     36864,
+     32732,
+     1,
+     1
+    ],
+    [
+     "0B6D",
+     36864,
+     65234,
+     36864,
+     32689,
+     12
+    ],
+    [
+     "26B8:003E",
+     36864,
+     32702
+    ]
+   ],
+   "frame": "06b11c66b611f00c",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "02A9: a string longer than 0xC is cut to 0xC",
+   "routine": "02A9",
+   "calls": [
+    [
+     "26B8:0000",
+     36864,
+     65496,
+     32,
+     36864,
+     32702,
+     "0c6162636465666768696a6b6c"
+    ]
+   ],
+   "frame": "06b11c66b611f00c",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "02A9: a counter of 0x28 or more draws no line",
+   "routine": "02A9",
+   "calls": [
+    [
+     "26B8:0000",
+     36864,
+     65496,
+     32,
+     36864,
+     32702,
+     "01780000000000000000000000"
+    ]
+   ],
+   "frame": "06b11c66b611f00c",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "af5570f5a1810b7a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "02A9: DS:F924 non-zero ends the loop at once",
+   "routine": "02A9",
+   "calls": [
+    [
+     "26B8:0000",
+     36864,
+     65496,
+     32,
+     36864,
+     32702,
+     "01780000000000000000000000"
+    ]
+   ],
+   "frame": "1751ac12e70e15b4",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "01acecb507abfe1a"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "02A9: a key (F924 set by 26B8:003E) ends the loop after that line",
+   "routine": "02A9",
+   "calls": [
+    [
+     "26B8:0000",
+     36864,
+     65496,
+     32,
+     36864,
+     32702,
+     "01780000000000000000000000"
+    ],
+    [
+     "0BFE",
+     6997,
+     598,
+     36864,
+     32732
+    ],
+    [
+     "0B91",
+     36864,
+     32732,
+     1,
+     65535
+    ],
+    [
+     "0B6D",
+     36864,
+     65234,
+     36864,
+     32390,
+     12
+    ],
+    [
+     "26B8:003E",
+     36864,
+     32702
+    ],
+    [
+     "0BFE",
+     6997,
+     598,
+     36864,
+     32732
+    ],
+    [
+     "0B91",
+     36864,
+     32732,
+     1,
+     65535
+    ],
+    [
+     "0B6D",
+     36864,
+     65234,
+     36864,
+     32403,
+     12
+    ],
+    [
+     "26B8:003E",
+     36864,
+     32702
+    ]
+   ],
+   "frame": "f8d91a41f0c48e45",
+   "regions": {
+    "DD58": "374708fff7719dd5",
+    "F920": "01acecb507abfe1a"
+   },
+   "balanced": true
+  }
+ ]
+}
