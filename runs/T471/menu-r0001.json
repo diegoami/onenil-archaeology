@@ -1,0 +1,95 @@
+{
+ "schema": "menu/1",
+ "code_commit": "3b4d8830f5d4d0f611a7c4f82df1615c3d47d19d",
+ "routines": [
+  "0006:1B52",
+  "0006:0F7B",
+  "26C9:1986"
+ ],
+ "fuzz": [
+  [
+   1,
+   600
+  ]
+ ],
+ "reached": {
+  "cases": {
+   "menu": 600,
+   "pages": 600,
+   "upper": 600
+  },
+  "menu rows reached": {
+   "ask": 12,
+   "blank": 401,
+   "club": 206,
+   "cost": 12,
+   "f_0d": 83,
+   "f_cf": 67,
+   "f_d2": 79,
+   "fines": 51,
+   "format": 600,
+   "header": 600,
+   "mark": 600,
+   "menu": 600,
+   "message": 600,
+   "players": 35,
+   "row10": 15,
+   "row11": 14,
+   "row13": 23,
+   "row14": 25,
+   "row15": 21,
+   "row17": 18,
+   "row18": 17,
+   "row5": 17,
+   "row6": 21,
+   "row7": 10,
+   "row8": 29,
+   "row9": 25,
+   "screen": 51,
+   "text": 600,
+   "unknown": 40,
+   "week": 12
+  },
+  "page keys reached": {
+   "1": 600,
+   "10": 352,
+   "11": 707,
+   "12": 722,
+   "2": 374,
+   "65": 367,
+   "80": 348,
+   "9": 357
+  }
+ },
+ "call_sites": {
+  "1B52": [
+   "seg_0000_01.asm 0048"
+  ],
+  "0F7B": [
+   "seg_0006_02.asm 166E",
+   "seg_0006_03.asm 1E51"
+  ],
+  "1986": [
+   "seg_0006_01.asm 00CC",
+   "seg_0006_01.asm 090C",
+   "seg_0006_03.asm 1CC0",
+   "seg_01EF_05.asm 3A3F",
+   "seg_01EF_05.asm 3A50",
+   "seg_01EF_07.asm 496F",
+   "seg_06E8_05.asm 309A",
+   "seg_06E8_05.asm 3870",
+   "seg_0AB9_13.asm 793A",
+   "seg_0AB9_18.asm BA09",
+   "seg_0AB9_19.asm C67C",
+   "seg_0AB9_19.asm CEBE",
+   "seg_0AB9_20.asm D846",
+   "seg_0AB9_21.asm E1C8",
+   "seg_1B55_03.asm 1E6D",
+   "seg_232A_01.asm 074D",
+   "seg_232A_02.asm 0A76",
+   "seg_232A_02.asm 0CDF",
+   "seg_232A_02.asm 0D0C",
+   "seg_24BC_01.asm 07E8"
+  ]
+ }
+}
