@@ -65,7 +65,7 @@ def rule(name, args, st, script):
             ds[at] = value
         if 'ptr' in effects:
             ss[words[1]] = effects['ptr']
-        return answer & 0xFFFF
+        return answer
 
     def region(at):
         """The bytes of the region the far pointer at `at` holds, and its offset."""

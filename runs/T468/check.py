@@ -133,7 +133,7 @@ def live(name, args):
     """The stack bytes that are compared: from the bottom of the routine's frame up, but the saved bp and the return address (the routine writes under them only through its own frame)."""
     bp = bp_of(name)
     far = ORACLE.ENTRIES[name][2]
-    bottom = bp - ORACLE.ENTRIES[name][8]
+    bottom = 0 if name == '198E' else bp - ORACLE.ENTRIES[name][8]          # `198E` has no frame of its own: it writes into the caller's, anywhere in the stack
     return [(bottom, bp), (bp + 2 + (4 if far else 2), 0x10000)]
 
 
@@ -506,15 +506,15 @@ nm('1C5B: the id word is the whole word: 0xFFFF is the record at the pointer - 8
 nm('1C5B: the stack frame holds the row (20 at the end) and the last id', '1C5B', (0, 0xFFF0), **scorers(pids=[0x0100 + k for k in range(20)]))
 
 
-def screen(b0=9, b4=0, club=0, prev=0, ec4=None, p099=None, p4694=None, p0098=0, ax=0xBEEF, off=REC_OFF, off62=C62_OFF, ds=None, **kw):
-    """The state of a call of `1D7A()`: byte 0 (the gate) and byte 4 of the state record, the club whose division the screen opens on (DS:DCB9 + byte 4) with the byte 0x37 of the club before its 62-byte
-    record `prev`, the answers of the callees."""
+def screen(b0=9, b4=0, club=0, level=0, ec4=None, p099=None, p4694=None, p0098=0, ax=0xBEEF, off=REC_OFF, off62=C62_OFF, ds=None, **kw):
+    """The state of a call of `1D7A()`: byte 0 (the gate) and byte 4 of the state record, the club whose division the screen opens on (DS:DCB9 + byte 4) with the byte +0x37 (the level) of its 62-byte
+    record `level`, the answers of the callees (`p0098` None: none scripted)."""
     rec, c62 = {}, {}
     put(rec, off, b0)
     put(rec, off + 4, b4)
-    put(c62, off62 + 0x3E * club - 7, prev)
+    put(c62, off62 + 0x3E * club - 7, level)
     return dict(ds={(DIVISION + b4) & 0xFFFF: club, **(ds or {})}, ax=ax, offsets={'rec': off, 'club62': off62}, rec=rec, club62=c62,
-                script={'0098': [p0098], '0EC4': ec4 or [(0, {'ds': {GATE: 1}})], '099B': p099 or [], '4694': p4694 or []}, **kw)
+                script={'0098': [] if p0098 is None else [p0098], '0EC4': ec4 or [(0, {'ds': {GATE: 1}})], '099B': p099 or [], '4694': p4694 or []}, **kw)
 
 
 END = (0, {'ds': {GATE: 1}})
@@ -522,13 +522,14 @@ nm('1D7A: byte 0 of the record below 9: 0098(1, CS, 0x1D50) is called with the f
 nm('1D7A: byte 0 of 9 or more: the flag is 0', '1D7A', (), **screen(b0=9, p0098=1))
 nm('1D7A: the pushed word keeps the AH the routine was entered with (AX = 0xBE00 | flag)', '1D7A', (), **screen(b0=3, p0098=1, ax=0xBE77))
 nm('1D7A: only AL of the answer counts: 0xFF00 goes on', '1D7A', (), **screen(b0=3, p0098=0xFF00))
+nm('1D7A: an answer of 0098 the script does not give is 0 (the harness\'s default): the screen goes on', '1D7A', (), **screen(b0=3, p0098=None))
 nm('1D7A: AL 0 goes on: 0085(), five 4694(SS, bp - 4), then the screen loop', '1D7A', (), **screen(b0=3, p0098=0))
-nm('1D7A: no club to open on (DS:DCB9 + byte 4 is 0): the selection is 1', '1D7A', (), **screen(b4=3, club=0, prev=9))
-nm('1D7A: a club: the selection is the byte at +0x37 of the club record before it (the 62-byte record at the pointer + 0x3E * club - 7) plus 1', '1D7A', (), **screen(b4=3, club=2, prev=4))
-nm('1D7A: the selection is a byte: 0xFF + 1 is 0', '1D7A', (), **screen(b4=3, club=2, prev=0xFF))
-nm('1D7A: selection 0: the word 0xFFFF goes to 1C5B and the letter byte is read at DS:A23C - 1 with AH 0xFF', '1D7A', (), **screen(b4=3, club=2, prev=0xFF))
-nm('1D7A: selection 0x81: the letter and the title are those of the signed byte 0x80 (DS:A23C - 128, DS:DCE6 - 2048), the AH 0xFF', '1D7A', (), **screen(b4=3, club=2, prev=0x80))
-nm('1D7A: selection 5: 041B(letter byte, DS, DS:DCE6 + 16 * 4, 1, 0x29, DS, 0xDD5C), 1C5B(4, bp), 19B7(bp)', '1D7A', (), **screen(b4=3, club=2, prev=4))
+nm('1D7A: no club to open on (DS:DCB9 + byte 4 is 0): the selection is 1', '1D7A', (), **screen(b4=3, club=0, level=9))
+nm('1D7A: a club: the selection is the byte at +0x37 of the club\'s 62-byte record (the pointer + 0x3E * club - 7) plus 1', '1D7A', (), **screen(b4=3, club=2, level=4))
+nm('1D7A: the selection is a byte: 0xFF + 1 is 0', '1D7A', (), **screen(b4=3, club=2, level=0xFF))
+nm('1D7A: selection 0: the word 0xFFFF goes to 1C5B and the letter byte is read at DS:A23C - 1 with AH 0xFF', '1D7A', (), **screen(b4=3, club=2, level=0xFF))
+nm('1D7A: selection 0x81: the letter and the title are those of the signed byte 0x80 (DS:A23C - 128, DS:DCE6 - 2048), the AH 0xFF', '1D7A', (), **screen(b4=3, club=2, level=0x80))
+nm('1D7A: selection 5: 041B(letter byte, DS, DS:DCE6 + 16 * 4, 1, 0x29, DS, 0xDD5C), 1C5B(4, bp), 19B7(bp)', '1D7A', (), **screen(b4=3, club=2, level=4))
 nm('1D7A: the command byte DE88 is 2 after the keyboard read of the first pass: it is set to 6 before 0EC4', '1D7A', (), **screen(ds={GATE: 2}))
 nm('1D7A: the command byte 0xE and 0xF become 5, 0xD and 0x10 stay', '1D7A', (), **screen(ds={GATE: 0xE}, ec4=[(0, {'ds': {GATE: 0xF}}), (0, {'ds': {GATE: 0xD}}), (0, {'ds': {GATE: 0x10}}), END]))
 nm('1D7A: the loop goes round until DE88 is 1 after 0EC4: three passes, the selection changed through the pointer each time', '1D7A', (),
@@ -583,7 +584,7 @@ def boundary_cases():
         for ax in (0xBEEF, 0, 0xFF00):
             cases.append(call('1D7A', (), **screen(b0=b0, p0098=answer, ax=ax)))
     for club, prev in itertools.product((0, 3, 0xFF), (0, 1, 4, 0x7E, 0x7F, 0x80, 0xFD, 0xFE, 0xFF)):
-        cases.append(call('1D7A', (), **screen(b4=1, club=club, prev=prev)))
+        cases.append(call('1D7A', (), **screen(b4=1, club=club, level=prev)))
     for v in list(range(0x12)) + [0x20, 0xFF]:
         cases.append(call('1D7A', (), **screen(ds={GATE: v}, ec4=[(0, {}), (0, {}), END])))
         cases.append(call('1D7A', (), **screen(ds={GATE: v}, p099=[(0, {'ds': {GATE: v}}), (0, {})], ec4=[(0, {}), END])))
@@ -592,7 +593,7 @@ def boundary_cases():
     for sel in (0, 1, 2, 4, 5, 0x7F, 0x80, 0x81, 0xFF):
         cases.append(call('1D7A', (), **screen(ec4=[(0, {'ptr': sel}), (0, {'ptr': sel ^ 0x80}), END], p4694=[(0, {'ptr': 0x33})])))
     for off, off62 in itertools.product((0, 0xFFFC, 0xFFFF, 0x8000), (0, 0x40, 0xFFC1, 0xFFFF, 0x8000)):
-        cases.append(call('1D7A', (), **screen(b4=2, club=3, prev=6, off=off, off62=off62)))
+        cases.append(call('1D7A', (), **screen(b4=2, club=3, level=6, off=off, off62=off62)))
     return cases
 
 
