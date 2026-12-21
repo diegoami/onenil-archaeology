@@ -430,3 +430,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T459 The headless match 0AB9:E8F3, D904 and D983 as machine code: F196 item by item (F454)](T459.md)
 - [T463 The matchday's random events 973E, 97E6, 9804, 9840 and the swap 9A67 as machine code (F458)](T463.md)
 - [T467 The Players screen 0AB9:CBF0 as machine code: F250's entry and exit and the key loop (F462)](T467.md)
+- [T428 The mode byte of `0AB9:0207` (DS:D0C0 to block DCC0[0x17]): writers and reads over a week, 16 saves (F423, Gate B lane M)](T428.md)
