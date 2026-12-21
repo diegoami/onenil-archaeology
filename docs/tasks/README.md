@@ -443,3 +443,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
 - [T444 What the stubbed callees really do: a census of the real callees of the stub-based models, run in place (F439, Gates A and B A12)](T444.md)
 - [T336 The manager's squad set-up 1B55:68EB (with the call of 7777 the plan calls 6B5A) (F331), run as machine code from the committed listing's bytes with six callees stubbed](T336.md) (#726).
+- [T364 The seasonal value 1B55:4E0C, the long maximum 24BC:04C0 and the squad step 1998:16B1 (F359), run as machine code from the committed listing's bytes with the fitness, decay, card and random routines stubbed](T364.md) (#775).
