@@ -447,3 +447,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T392 The yes/no prompt `06E8:3082` and the club pairing `1B55:3D6D` (F387), run as machine code from the committed listing's bytes](T392.md)
 - [T349 The match engine's per-side substitution pass (0AB9:6B2F) run as machine code (F344): the human side's notice offer and the computer side's tired-player substitutions](T349.md)
 - [T399 The club browser of a new game, run in the original (F394)](T399.md)
+- [T353 The match engine's event-window routine (0AB9:6305) run as machine code (F348): a record's state set, the screen redrawn for 22 records until the window is closed](T353.md)
