@@ -187,6 +187,8 @@ class Week:
                 # list shows the first team and Return takes the player at the top, so eleven Returns
                 # give the list's own order (declared policy: the order the original lists them in)
                 keys = ["Return"]
+            elif getattr(self, "screen_keys", None) and (keys := self.screen_keys(sc, text, hi)):
+                pass                                        # T397: a caller's declared keys for a screen this loop does not know (e.g. the shoot-out); None keeps the stop below
             else:
                 ev["action"] = "unknown screen: stop"
                 self.events.append(ev)
