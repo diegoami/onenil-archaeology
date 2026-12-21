@@ -1,0 +1,159 @@
+{
+ "task": "T474",
+ "what": "the effects of the routines 1998:00D6, 015A and 01E0 run as machine code from the listing bytes (the answer, the calls to the stubbed routines with the words they see, digests of the memory after)",
+ "cases": [
+  {
+   "claim": "4F05: a kind of 4E81 that is not 0 and a position of 3, 7 or 10 give 1",
+   "routine": "4F05",
+   "value": 1,
+   "calls": [],
+   "regions": {
+    "129E": "46cff1332421ce75",
+    "D674": "374708fff7719dd5"
+   },
+   "tables": {
+    "3C00": "af97a52a47f4704c",
+    "3E00": "9f1dcbc35c350d60"
+   },
+   "frame": "aa945b18f1decdc4",
+   "balanced": true
+  },
+  {
+   "claim": "4F05: a kind of 0 and a position of 4, 8 or 11 give 1; a kind that is not 0 and the position 4 do not",
+   "routine": "4F05",
+   "value": 1,
+   "calls": [],
+   "regions": {
+    "129E": "7955cb2de90dd9ef",
+    "D674": "374708fff7719dd5"
+   },
+   "tables": {
+    "3C00": "6bdf5708ff4ca6d8",
+    "3E00": "9f1dcbc35c350d60"
+   },
+   "frame": "aa945b18f1decdc4",
+   "balanced": true
+  },
+  {
+   "claim": "4F05: the position 0 with a byte +7 that is not 0 gives 1",
+   "routine": "4F05",
+   "value": 1,
+   "calls": [],
+   "regions": {
+    "129E": "7955cb2de90dd9ef",
+    "D674": "374708fff7719dd5"
+   },
+   "tables": {
+    "3C00": "3b081df9205122a2",
+    "3E00": "9f1dcbc35c350d60"
+   },
+   "frame": "aa945b18f1decdc4",
+   "balanced": true
+  },
+  {
+   "claim": "4F05: a position that is not 0 with a byte +7 of 0 gives 1",
+   "routine": "4F05",
+   "value": 1,
+   "calls": [],
+   "regions": {
+    "129E": "7955cb2de90dd9ef",
+    "D674": "374708fff7719dd5"
+   },
+   "tables": {
+    "3C00": "523f8ee0038c39c3",
+    "3E00": "9f1dcbc35c350d60"
+   },
+   "frame": "aa945b18f1decdc4",
+   "balanced": true
+  },
+  {
+   "claim": "4F05: the position 0 with a byte +7 of 0 gives 0",
+   "routine": "4F05",
+   "value": 0,
+   "calls": [],
+   "regions": {
+    "129E": "7955cb2de90dd9ef",
+    "D674": "374708fff7719dd5"
+   },
+   "tables": {
+    "3C00": "9f1dcbc35c350d60",
+    "3E00": "9f1dcbc35c350d60"
+   },
+   "frame": "a79b7e4af51d38b6",
+   "balanced": true
+  },
+  {
+   "claim": "4F05: a position that is not 0 with a byte +7 that is not 0 (kind 0, position 1) gives 0",
+   "routine": "4F05",
+   "value": 0,
+   "calls": [],
+   "regions": {
+    "129E": "7955cb2de90dd9ef",
+    "D674": "374708fff7719dd5"
+   },
+   "tables": {
+    "3C00": "8977c30413de7b0d",
+    "3E00": "9f1dcbc35c350d60"
+   },
+   "frame": "a79b7e4af51d38b6",
+   "balanced": true
+  },
+  {
+   "claim": "50EB: the ratings DS:D674 + 4 k + 2 side are cleared, 4A37(club) is asked, then 4B4A(player, 0) for each player of the club's record that is not 0, the value (plus the club's 4A37 when not 0) goes to the group t of the position: below 4 to the rating t, otherwise halved to the ratings t - 3 and t - 2",
+   "routine": "50EB",
+   "value": 0,
+   "calls": [
+    [
+     "1B55:4A37",
+     2
+    ],
+    [
+     "1B55:4B4A",
+     1,
+     0
+    ],
+    [
+     "1B55:4B4A",
+     2,
+     0
+    ],
+    [
+     "1B55:4B4A",
+     3,
+     0
+    ]
+   ],
+   "regions": {
+    "129E": "5cb7208a08ac5d25",
+    "D674": "4c00280e3c10f36e"
+   },
+   "tables": {
+    "3C00": "4b87cbc39a25051f",
+    "3E00": "d4d578e5f15ebe7b"
+   },
+   "frame": "beaf21b1fe348c16",
+   "balanced": true
+  },
+  {
+   "claim": "50EB: a non-zero flag adds to each rating its quotient by the byte DS:12CC (the club's byte +0x37 is 0) or DS:12CD",
+   "routine": "50EB",
+   "value": 0,
+   "calls": [
+    [
+     "1B55:4A37",
+     2
+    ]
+   ],
+   "regions": {
+    "129E": "af39a5ecb6e31c09",
+    "D674": "79b62c1f075414b8"
+   },
+   "tables": {
+    "3C00": "9f1dcbc35c350d60",
+    "3E00": "9f1dcbc35c350d60"
+   },
+   "frame": "9d4d56a45051a6f2",
+   "balanced": true
+  }
+ ]
+}
