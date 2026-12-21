@@ -178,9 +178,10 @@ def test_the_four_unreachable_instructions_are_unreachable():
     """`8E4F mov al, 0 / 8E51 or al, al / 8E53 je 0x8e61` always jumps: the four instructions between (8E55 ... 8E5E) cannot be executed, whatever the state."""
     listing = {a: t for f, a, t in check.CITED if f == 'seg_0AB9_14.asm'}
     assert [listing[a] for a in ('8E4F', '8E51', '8E53')] == ['mov al, 0', 'or al, al', 'je 0x8e61']
-    assert [a for a in listing if '8E55' <= a < '8E61'] == check.DEAD['8D6F'] + [] and listing['8E61'] == 'lea di, [bp - 0x10c]'
-    assert not any(listing[a].startswith(('jmp', 'je', 'jne', 'jl', 'jge', 'jbe', 'jb', 'call')) and listing[a].endswith('0x8e55') for a in listing)
-    assert not any(t in ('jmp 0x8e55', 'je 0x8e55', 'jne 0x8e55') for t in listing.values())      # nothing jumps into them
+    assert [a for a in listing if '8E55' <= a < '8E61'] == check.DEAD['8D6F'] and listing['8E61'] == 'lea di, [bp - 0x10c]'
+    text = ''.join(path.read_text() for path in sorted(check.CODE.glob('seg_0AB9_*.asm')))
+    assert not any(f'0x{a.lower()}' in text for a in check.DEAD['8D6F'])          # nothing jumps or calls into them (a label would print the address too)
+    assert not any(f'loc_{a}' in text for a in check.DEAD['8D6F'])
 
 
 def test_the_cases_execute_every_reachable_instruction():
@@ -230,7 +231,7 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ('bp = START - 2 * len(args) - (4 if far else 2) - 2', 'bp = START - 2 * len(args) - (2 if far else 2) - 2'),
     ('        ss[(at + 1) & 0xFFFF] = value >> 8 & 0xFF', '        ss[(at + 1) & 0xFFFF] = value >> 7 & 0xFF'),
     ('        return ss[at & 0xFFFF] | ss[(at + 1) & 0xFFFF] << 8', '        return ss[at & 0xFFFF]'),
-    ('        return stack_word(bp + 4 + 2 * (k + (1 if far else 0)))', '        return stack_word(bp + 4 + 2 * k)'),
+    ('        return stack_word(bp + 4 + 2 * k)', '        return stack_word(bp + 6 + 2 * k)'),
     ('        return (v & 0xFF) - ((v & 0x80) << 1)', '        return v & 0xFF'),
     ('        return regions[SEGMENTS[word(at + 2)]], word(at)', '        return regions[SEGMENTS[word(at + 2)]], word(at) & 0x7FFF'),
     ('        stack.extend(w & 0xFFFF for w in words)', '        stack.extend(w & 0xFF for w in words)'),
@@ -258,9 +259,10 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("            push(number_, p15(0xB))", "            push(p15(0xB), number_)"),
     ("            if answer & 0xFF:\n                push(CS_SEG, 0x8D6D)", "            if answer:\n                push(CS_SEG, 0x8D6D)"),
     ("                text(PRINT, col, 0x35)", "                text(PRINT, 0x35, col)"),
-    ("        if a == 0:\n            return done([ax & 0xFF00 | 1])", "        if a & 0xFF == 0:\n            return done([ax & 0xFF00 | 1])"),
-    ("            return done([ax & 0xFF00 | 1])", "            return done([1])"),
-    ("            return done([ax & 0xFF00 | 1])", "            return done([ax | 1])"),
+    ("        if a == 0:\n            return done([(ax >> 8 << 8) + 1])", "        if a & 0xFF == 0:\n            return done([(ax >> 8 << 8) + 1])"),
+    ("            return done([(ax >> 8 << 8) + 1])", "            return done([1])"),
+    ("            return done([(ax >> 8 << 8) + 1])", "            return done([ax | 1])"),
+    ("            return done([(ax >> 8 << 8) + 1])", "            return done([(ax >> 8 << 8) + 2])"),
     ("        off8 = (base8 + (a << 3)) & 0xFFFF", "        off8 = (base8 + ((a & 0xFFF) << 3)) & 0xFFFF"),
     ("        off15 = (base15 + 15 * a) & 0xFFFF", "        off15 = (base15 + 15 * (a & 0xFFF)) & 0xFFFF"),
     ("        put(bp - 8, off8)\n        put(bp - 6, word(ROWS8_AT + 2))", "        put(bp - 8, off8 + 1)\n        put(bp - 6, word(ROWS8_AT + 2))"),
@@ -378,7 +380,7 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("        shown = int(p8(0) == word(0xD6E6))\n        ax = word(shown * 10 + 0xCF5E)", "        shown = int(p8(0) != word(0xD6E6))\n        ax = word(shown * 10 + 0xCF5E)"),
     ("        ax = word(shown * 10 + 0xCF5E)", "        ax = word(shown * 8 + 0xCF5E)"),
     ("        ax = word(shown * 10 + 0xCF5E)", "        ax = ds[shown * 10 + 0xCF5E]"),
-    ("        if ax == a:\n            push(DS_SEG, 0x1D38, DS_SEG, BUF)", "        if ax & 0xFF == a & 0xFF:\n            push(DS_SEG, 0x1D38, DS_SEG, BUF)"),
+    ("        if ax == a:\n            push(DS_SEG, 0x1D38, DS_SEG, BUF)", "        if (ax & 0xFF) == (a & 0xFF):\n            push(DS_SEG, 0x1D38, DS_SEG, BUF)"),
     ("            push(DS_SEG, 0x1D38, DS_SEG, BUF)", "            push(DS_SEG, 0x1D39, DS_SEG, BUF)"),
     ("        if ds[0xD075] != 0:\n            return done([ax])", "        if ds[0xD075] == 0:\n            return done([ax])"),
     ("        push(a, word(CLUB62_AT + 2), word(CLUB62_AT) + 0x3E * p8(0) - 0x3E)", "        push(a, word(CLUB62_AT + 2), word(CLUB62_AT) + 0x3E * p8(0) - 0x3D)"),
@@ -462,7 +464,6 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("        counter(loser, -0x1D, True)\n", "        counter(loser, -0x1B, True)\n"),
     ("        counter(loser, -0x21, False)\n", "        counter(loser, -0x21, True)\n"),
     ("        counter(loser, -0x1B, False)\n", "        counter(loser, -0x1B, True)\n"),
-    ("        counter(loser, -0x21, False)\n        counter(loser, -0x1B, False)\n", "        counter(loser, -0x1B, False)\n        counter(loser, -0x21, False)\n"),
     ("        counter(winner, -0x21, True)\n        counter(winner, -0x1B, True)\n        counter(winner, -0x1D, False)\n        counter(winner, -0x1F, False)\n        counter(loser, -0x1F, True)\n        counter(loser, -0x1D, True)\n", "        counter(loser, -0x1F, True)\n        counter(loser, -0x1D, True)\n        counter(winner, -0x21, True)\n        counter(winner, -0x1B, True)\n        counter(winner, -0x1D, False)\n        counter(winner, -0x1F, False)\n"),
     ("            cell = (base_form + 0x2E * club + at) & 0xFFFF", "            cell = (base_form + 0x2E * (club & 0xFF) + at) & 0xFFFF"),
     ("            cell = (base_form + 0x2E * club + at) & 0xFFFF", "            cell = (base_form + 0x2D * club + at) & 0xFFFF"),

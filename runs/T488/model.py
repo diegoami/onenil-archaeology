@@ -129,7 +129,7 @@ def rule(name, args, st, script):
         push(DS_SEG, 0x6734, DS_SEG, BUF)
         ax = call(WORD)[0]
         if a == 0:
-            return done([ax & 0xFF00 | 1])
+            return done([(ax >> 8 << 8) + 1])
         rows8, base8 = region(ROWS8_AT)
         off8 = (base8 + (a << 3)) & 0xFFFF
         rows15, base15 = region(ROWS15_AT)
@@ -310,7 +310,6 @@ def rule(name, args, st, script):
         calendar, base_calendar = region(FIX_AT)
         clubs, base_clubs = region(CLUB62_AT)
         rows15, base15 = region(ROWS15_AT)
-        ax = 0
         week = 3 * rec[base_rec]
         for club in range(1, 0xB1):
             put(bp - 4, club)
