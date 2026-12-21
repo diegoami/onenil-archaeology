@@ -1,0 +1,56 @@
+{
+ "task": "T397",
+ "save": "league16",
+ "lead_weeks": 4,
+ "team_policy": "first-eligible-remaining-v1",
+ "force_level": 1,
+ "seed": 521300974,
+ "error": "GuestError('unknown screen at key wait 137')",
+ "seconds": 2455,
+ "events": [
+  {
+   "at": "e1f2",
+   "club": 130,
+   "week": 37,
+   "venues_before": {
+    "130": 18
+   }
+  },
+  {
+   "at": "e008",
+   "clubs": [
+    102,
+    130
+   ],
+   "d2a": 1
+  },
+  {
+   "at": "forced_level_first",
+   "goals": 1
+  },
+  {
+   "at": "d904_first",
+   "answer": 1,
+   "d0c4": 1,
+   "d0c5": 1,
+   "d086": 1,
+   "d087": 1
+  },
+  {
+   "at": "forced_level_second",
+   "goals": 3
+  },
+  {
+   "at": "d904_second",
+   "answer": 1,
+   "d0c4": 3,
+   "d0c5": 3,
+   "d086": 3,
+   "d087": 3
+  },
+  {
+   "at": "before_8434",
+   "randseed": 27630
+  }
+ ]
+}

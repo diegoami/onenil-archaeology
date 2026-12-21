@@ -1,0 +1,65 @@
+{
+ "task": "T397",
+ "save": "league16",
+ "save_sha256": "5983cd6197e80bacecd99ae1f22827da13e7d0fb86866b4b3bf1dfbf91217859",
+ "lead_weeks": 4,
+ "lead_image_sha256": "d7003422fef03a0a3e90860694721891555d5517c4c87f0126a94825953d147a",
+ "start_state_sha256": "cf7eb2d04211ba883219dc2418b60410ff0fdd473eeb5d40698288414905779f",
+ "team_policy": "first-eligible-remaining-v1",
+ "code_commit": "81c0f9668788b664b1776c79fcf1eb9f242f2762",
+ "force_level": 1,
+ "watch_setting": null,
+ "trials": [
+  {
+   "seed": 521300974,
+   "error": "GuestError('unknown screen at key wait 137')",
+   "seconds": 2455,
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 37,
+     "venues_before": {
+      "130": 18
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      102,
+      130
+     ],
+     "d2a": 1
+    },
+    {
+     "at": "forced_level_first",
+     "goals": 1
+    },
+    {
+     "at": "d904_first",
+     "answer": 1,
+     "d0c4": 1,
+     "d0c5": 1,
+     "d086": 1,
+     "d087": 1
+    },
+    {
+     "at": "forced_level_second",
+     "goals": 3
+    },
+    {
+     "at": "d904_second",
+     "answer": 1,
+     "d0c4": 3,
+     "d0c5": 3,
+     "d086": 3,
+     "d087": 3
+    },
+    {
+     "at": "before_8434",
+     "randseed": 27630
+    }
+   ]
+  }
+ ]
+}
