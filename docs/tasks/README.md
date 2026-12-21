@@ -423,3 +423,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T402 Two routines of 0AB9 run as machine code (F397, Gate B): 3155 and 21D7, with the correction of F366's signedness for 13B8, from the committed listings' bytes with 2 callees stubbed](T402.md) (#814).
 - [T403 The draw-site census of the watched week (F398), for Gate G](T403.md)
 - [T407 The draw-site census of weeks 1-4 of the watched shipped save (F402), for Gate G](T407.md)
+- [T423 Weeks 1-9 of the shipped save with Watch match off: onenil's Gate A oracle, the draw sites and week 8 (F418)](T423.md)
