@@ -449,3 +449,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T349 The match engine's per-side substitution pass (0AB9:6B2F) run as machine code (F344): the human side's notice offer and the computer side's tired-player substitutions](T349.md)
 - [T399 The club browser of a new game, run in the original (F394)](T399.md)
 - [T353 The match engine's event-window routine (0AB9:6305) run as machine code (F348): a record's state set, the screen redrawn for 22 records until the window is closed](T353.md)
+- [T457 Four match-area routines whole as machine code: 1B55:4759, 1998:186C, 1B55:24C3 and 1B55:500B (F452)](T457.md) (#858)
