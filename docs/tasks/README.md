@@ -433,3 +433,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T428 The mode byte of `0AB9:0207` (DS:D0C0 to block DCC0[0x17]): writers and reads over a week, 16 saves (F423, Gate B lane M)](T428.md)
 - [T350 The routine 0AB9:BAF6 (F345, A8): a line built from two strings and a final call, run as machine code from the committed listing's bytes with 5 callees stubbed](T350.md) (#729).
 - [T396 The slot choice `0AB9:9882`, the kind `1B55:4E81` and the match tick `0AB9:7A02` with `7B19` (F391), run as machine code from the committed listing's bytes](T396.md)
+- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
