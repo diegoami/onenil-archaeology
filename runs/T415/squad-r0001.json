@@ -1,0 +1,37 @@
+{
+ "schema": "squad/1",
+ "code_commit": "3aca5cbdeddb661e85f89ba3d101b9583292af0c",
+ "routines": [
+  "1998:1897",
+  "1998:154E",
+  "1B55:0E7A",
+  "232A:00F8"
+ ],
+ "fuzz": [
+  [
+   1,
+   300
+  ]
+ ],
+ "cases": {
+  "step": 300,
+  "pass": 300
+ },
+ "reached": {
+  "steps that moved p8[4]": 182,
+  "passes that picked a player (x > 0)": 109,
+  "passes with the human path": 161
+ },
+ "call_sites": {
+  "1897": [
+   "seg_0AB9_21.asm E7F9",
+   "seg_0AB9_21.asm E819",
+   "seg_0AB9_22.asm ED56"
+  ],
+  "154E": [
+   "seg_1998_03.asm 1842",
+   "seg_1998_03.asm 1979",
+   "seg_1998_03.asm 1A2F"
+  ]
+ }
+}

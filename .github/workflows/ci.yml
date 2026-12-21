@@ -279,11 +279,16 @@ jobs:
           python3 runs/T329/check.py --check
           python3 runs/T330/check.py --check
           python3 runs/T324/check.py --check
+          python3 runs/T398/check.py --check
+          python3 runs/T462/check.py --check
+          python3 runs/T402/check.py --check
+          python3 runs/T394/check.py --check
           python3 runs/T374/check.py --check
           python3 runs/T346/check.py --check
           python3 runs/T354/check.py --check
           python3 runs/T370/check.py --check
           python3 runs/T362/check.py --check
+          python3 runs/T350/check.py --check
           python3 runs/T333/check.py --check
           python3 runs/T337/check.py --check
           python3 runs/T341/check.py --check
@@ -316,4 +321,39 @@ jobs:
           python3 runs/T388/check.py --check
           python3 runs/T404/run.py --check
           python3 runs/T404/pairs.py --check
+          python3 runs/T416/run.py --check
+          python3 runs/T405/check.py --check
+          python3 runs/T412/run.py --check
+          python3 runs/T385/check.py --check
+          python3 runs/T415/check.py --check
+          python3 runs/T408/run.py --check
+          python3 runs/T436/classify.py --check
+          python3 runs/T440/check.py --check
+          python3 runs/T448/check.py --check
+          python3 runs/T452/check.py --check
+          python3 runs/T456/check.py --check
+          python3 runs/T403/check.py --check
+          python3 runs/T407/check.py --check
+          python3 runs/T423/check.py --check
+          python3 runs/T427/check.py --check
+          python3 runs/T431/check.py --check
+          python3 runs/T459/check.py --check
+          python3 runs/T463/check.py --check
+          python3 runs/T467/check.py --check
+          python3 runs/T428/run.py --check
+          python3 runs/T396/check.py --check
+          python3 runs/T420/run.py --check
+          python3 runs/T420/run.py --check
+          python3 runs/T408/run.py --check
+          python3 runs/T424/run.py --check
+          python3 runs/T420/run.py --check
+          python3 runs/T408/run.py --check
+          python3 runs/T424/run.py --check
+          python3 runs/T444/census.py --check
+          python3 runs/T336/check.py --check
+          python3 runs/T364/check.py --check
+          python3 runs/T392/check.py --check
+          python3 runs/T349/check.py --check
+          python3 runs/T399/check.py --check
+          python3 runs/T353/check.py --check
           python3 runs/T397/check.py --check

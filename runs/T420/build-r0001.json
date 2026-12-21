@@ -1,0 +1,2633 @@
+{
+ "schema": "build-writers/1",
+ "code_commit": "0f0dd47b506dae797db3cee2e20bcc4d6dbbc6b1",
+ "declared": {
+  "set": "A of runs/T323",
+  "clock": {
+   "date": [
+    1995,
+    8,
+    1,
+    2
+   ],
+   "time": [
+    10,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "main_menu": true,
+ "seeded_from_draw": 1977,
+ "blocks": {
+  "ptr_DE84": {
+   "start_linear": "3AD8C",
+   "next_block_linear": "443F0"
+  },
+  "screen_DD5C": {
+   "start_linear": "443F0",
+   "next_block_linear": "45390"
+  },
+  "screen_D096": {
+   "start_linear": "45390",
+   "next_block_linear": "46330"
+  },
+  "player_name_offsets": {
+   "start_linear": "46330",
+   "next_block_linear": "481D8"
+  },
+  "player_block_a": {
+   "start_linear": "481D8",
+   "next_block_linear": "49130"
+  },
+  "player_block_b": {
+   "start_linear": "49130",
+   "next_block_linear": "4A088"
+  },
+  "club_names": {
+   "start_linear": "4A088",
+   "next_block_linear": "4AB88"
+  },
+  "club_block_a": {
+   "start_linear": "4AB88",
+   "next_block_linear": "4AC38"
+  },
+  "p8_player_records": {
+   "start_linear": "4AC38",
+   "next_block_linear": "526C0"
+  },
+  "p15_player_records": {
+   "start_linear": "526C0",
+   "next_block_linear": "60C80"
+  },
+  "club_records": {
+   "start_linear": "60C80",
+   "next_block_linear": "63F60"
+  },
+  "calendar": {
+   "start_linear": "63F60",
+   "next_block_linear": "6DEE0"
+  },
+  "game_record": {
+   "start_linear": "6DEE0",
+   "next_block_linear": "70788"
+  },
+  "staff": {
+   "start_linear": "70788",
+   "next_block_linear": "71730"
+  },
+  "names_1001": {
+   "start_linear": "71730",
+   "next_block_linear": "74238"
+  },
+  "block_1001_b": {
+   "start_linear": "74238",
+   "next_block_linear": "74628"
+  },
+  "block_1001_a": {
+   "start_linear": "74628",
+   "next_block_linear": "74BE8"
+  },
+  "ptr_DCE2": {
+   "start_linear": "74BE8",
+   "next_block_linear": "79260"
+  },
+  "screen_D092": {
+   "start_linear": "79260",
+   "next_block_linear": "7A200"
+  },
+  "player_name_pool": {
+   "start_linear": "7A200",
+   "next_block_linear": null
+  }
+ },
+ "draws": {
+  "total": 61495,
+  "before_1977": {
+   "01EF:25FD": 97,
+   "01EF:3B5C": 1880
+  },
+  "from_1977": {
+   "01EF:2B18": 528,
+   "06E8:08A3": 224,
+   "06E8:0CD0": 225,
+   "1B55:3C82": 1,
+   "1B55:535B": 6056,
+   "1B55:54A6": 3028,
+   "1B55:5516": 35155,
+   "1B55:56E7": 12112,
+   "1B55:6557": 2189
+  }
+ },
+ "writers": [
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:21F0",
+   "array": "DS",
+   "writes": 740,
+   "distinct_bytes": 176,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D7D6",
+     "D885"
+    ]
+   ],
+   "runs_sha256": "aed70967ab84bda9d254a2bf9ea7cd4e152c272bf62655206c968b996683aed1"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:22CE",
+   "array": "club_records",
+   "writes": 176,
+   "distinct_bytes": 176,
+   "runs": 176,
+   "first_runs": [
+    [
+     "33",
+     "33"
+    ],
+    [
+     "71",
+     "71"
+    ],
+    [
+     "AF",
+     "AF"
+    ],
+    [
+     "ED",
+     "ED"
+    ],
+    [
+     "12B",
+     "12B"
+    ],
+    [
+     "169",
+     "169"
+    ],
+    [
+     "1A7",
+     "1A7"
+    ],
+    [
+     "1E5",
+     "1E5"
+    ],
+    [
+     "223",
+     "223"
+    ],
+    [
+     "261",
+     "261"
+    ],
+    [
+     "29F",
+     "29F"
+    ],
+    [
+     "2DD",
+     "2DD"
+    ]
+   ],
+   "runs_sha256": "c41c2df9f532e9aab14f492e411adcdb81ada3e03cb10a847cba8ecca2ce5122"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:25BC",
+   "array": "club_records",
+   "writes": 176,
+   "distinct_bytes": 176,
+   "runs": 176,
+   "first_runs": [
+    [
+     "34",
+     "34"
+    ],
+    [
+     "72",
+     "72"
+    ],
+    [
+     "B0",
+     "B0"
+    ],
+    [
+     "EE",
+     "EE"
+    ],
+    [
+     "12C",
+     "12C"
+    ],
+    [
+     "16A",
+     "16A"
+    ],
+    [
+     "1A8",
+     "1A8"
+    ],
+    [
+     "1E6",
+     "1E6"
+    ],
+    [
+     "224",
+     "224"
+    ],
+    [
+     "262",
+     "262"
+    ],
+    [
+     "2A0",
+     "2A0"
+    ],
+    [
+     "2DE",
+     "2DE"
+    ]
+   ],
+   "runs_sha256": "d31a075d1d8204fc3da794f466b2bdb854ea9984df0e64489671ecc93b9350ce"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:25FD",
+   "array": "club_records",
+   "writes": 176,
+   "distinct_bytes": 176,
+   "runs": 176,
+   "first_runs": [
+    [
+     "34",
+     "34"
+    ],
+    [
+     "72",
+     "72"
+    ],
+    [
+     "B0",
+     "B0"
+    ],
+    [
+     "EE",
+     "EE"
+    ],
+    [
+     "12C",
+     "12C"
+    ],
+    [
+     "16A",
+     "16A"
+    ],
+    [
+     "1A8",
+     "1A8"
+    ],
+    [
+     "1E6",
+     "1E6"
+    ],
+    [
+     "224",
+     "224"
+    ],
+    [
+     "262",
+     "262"
+    ],
+    [
+     "2A0",
+     "2A0"
+    ],
+    [
+     "2DE",
+     "2DE"
+    ]
+   ],
+   "runs_sha256": "d31a075d1d8204fc3da794f466b2bdb854ea9984df0e64489671ecc93b9350ce"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:3B5C",
+   "array": "club_records",
+   "writes": 880,
+   "distinct_bytes": 1760,
+   "runs": 176,
+   "first_runs": [
+    [
+     "28",
+     "31"
+    ],
+    [
+     "66",
+     "6F"
+    ],
+    [
+     "A4",
+     "AD"
+    ],
+    [
+     "E2",
+     "EB"
+    ],
+    [
+     "120",
+     "129"
+    ],
+    [
+     "15E",
+     "167"
+    ],
+    [
+     "19C",
+     "1A5"
+    ],
+    [
+     "1DA",
+     "1E3"
+    ],
+    [
+     "218",
+     "221"
+    ],
+    [
+     "256",
+     "25F"
+    ],
+    [
+     "294",
+     "29D"
+    ],
+    [
+     "2D2",
+     "2DB"
+    ]
+   ],
+   "runs_sha256": "c9d70a85d323cf81b27abdf129e3115d83867659d4550544a2a6c871691496f4"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:3B5C",
+   "array": "staff",
+   "writes": 3022,
+   "distinct_bytes": 2999,
+   "runs": 1001,
+   "first_runs": [
+    [
+     "4",
+     "4"
+    ],
+    [
+     "6",
+     "8"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "E",
+     "10"
+    ],
+    [
+     "12",
+     "14"
+    ],
+    [
+     "16",
+     "18"
+    ],
+    [
+     "1A",
+     "1C"
+    ],
+    [
+     "1E",
+     "20"
+    ],
+    [
+     "22",
+     "24"
+    ],
+    [
+     "26",
+     "28"
+    ],
+    [
+     "2A",
+     "2C"
+    ],
+    [
+     "2E",
+     "30"
+    ]
+   ],
+   "runs_sha256": "a3d003b7c2865ee35121bf498e51c60e8f9d1f9acb1ed33e4084b1a6ab53808f"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:3CDA",
+   "array": "DS",
+   "writes": 2,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DCBA",
+     "DCBB"
+    ]
+   ],
+   "runs_sha256": "ee715cc3779334d8ee9f655e3149046bcd2658e1bc00b1c8b0e223e659790d96"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:3CDA",
+   "array": "club_records",
+   "writes": 180,
+   "distinct_bytes": 180,
+   "runs": 176,
+   "first_runs": [
+    [
+     "39",
+     "39"
+    ],
+    [
+     "77",
+     "77"
+    ],
+    [
+     "B5",
+     "B5"
+    ],
+    [
+     "F3",
+     "F3"
+    ],
+    [
+     "131",
+     "131"
+    ],
+    [
+     "16F",
+     "16F"
+    ],
+    [
+     "1AD",
+     "1AD"
+    ],
+    [
+     "1EB",
+     "1EB"
+    ],
+    [
+     "229",
+     "229"
+    ],
+    [
+     "267",
+     "267"
+    ],
+    [
+     "2A4",
+     "2A5"
+    ],
+    [
+     "2E3",
+     "2E3"
+    ]
+   ],
+   "runs_sha256": "2cc86c3507245898ba3b07deaeab8096f0ea48091cd40a501f55735c392a3c57"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "01EF:3CDA",
+   "array": "game_record",
+   "writes": 6,
+   "distinct_bytes": 6,
+   "runs": 5,
+   "first_runs": [
+    [
+     "2",
+     "2"
+    ],
+    [
+     "4",
+     "4"
+    ],
+    [
+     "AC",
+     "AC"
+    ],
+    [
+     "BD",
+     "BD"
+    ],
+    [
+     "C0",
+     "C1"
+    ]
+   ],
+   "runs_sha256": "d91518e76f5d45616abd2a16adfa024a5f26b1af4e917b8c78771f0c37bc273e"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "1B55:0BA1",
+   "array": "game_record",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "3",
+     "3"
+    ]
+   ],
+   "runs_sha256": "ccf5e75c8a80e6bab1f3f8c0c2560ab1e83dae25ee9de4c7a9946c4ade86b5e9"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "24BC:01C2",
+   "array": "DS",
+   "writes": 88,
+   "distinct_bytes": 176,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D4FC",
+     "D5AB"
+    ]
+   ],
+   "runs_sha256": "981f6e90cd064689bf5000676a221febc8daaaf28b7544af478c0f724070b24c"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "24BC:0203",
+   "array": "DS",
+   "writes": 352,
+   "distinct_bytes": 352,
+   "runs": 2,
+   "first_runs": [
+    [
+     "D4FC",
+     "D5AB"
+    ],
+    [
+     "D7D6",
+     "D885"
+    ]
+   ],
+   "runs_sha256": "31afa6c5708ea11f2b66bfcebb0716f35642b57e0d2bd31ff05a7be0ee0b3f17"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "24BC:0222",
+   "array": "game_record",
+   "writes": 4,
+   "distinct_bytes": 8,
+   "runs": 1,
+   "first_runs": [
+    [
+     "C5",
+     "CC"
+    ]
+   ],
+   "runs_sha256": "d7aedeaa507ec878298753d77d8457b6b0ea26ac73d8f05c02e2a2ec7c01417d"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "24BC:098F",
+   "array": "DS",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "F91E",
+     "F91E"
+    ]
+   ],
+   "runs_sha256": "861285f7a9887875606cfcf634c7261d152b176f4ddc0a412d13ba51ad55ada9"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "24BC:0AD8",
+   "array": "DS",
+   "writes": 3,
+   "distinct_bytes": 5,
+   "runs": 3,
+   "first_runs": [
+    [
+     "DE8C",
+     "DE8D"
+    ],
+    [
+     "DEBF",
+     "DEBF"
+    ],
+    [
+     "DEFE",
+     "DEFF"
+    ]
+   ],
+   "runs_sha256": "9da25271c969cbb2d992024c3f722cc849d42abdec814a91fb3988889472d9c2"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "24BC:0C17",
+   "array": "DS",
+   "writes": 3,
+   "distinct_bytes": 6,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DE88",
+     "DE8D"
+    ]
+   ],
+   "runs_sha256": "d7464d40ddef601d14a854e599e7b9959a7ab1c2237b2b9cb24c02141a72468e"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "24BC:0CDC",
+   "array": "DS",
+   "writes": 1977,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "A51C",
+     "A51D"
+    ]
+   ],
+   "runs_sha256": "a477c04544cd0e99a1e558f6b594cd6939c741721d8eb4f0d0a1d73c94c73ca6"
+  },
+  {
+   "window": "build",
+   "phase": "before-1977",
+   "routine": "26C9:0A12",
+   "array": "game_record",
+   "writes": 37,
+   "distinct_bytes": 37,
+   "runs": 1,
+   "first_runs": [
+    [
+     "CD",
+     "F1"
+    ]
+   ],
+   "runs_sha256": "9bccfa0fe529f13a2a8decc1734a6a3d305c7ce757cbc1f1aca5dacd92130484"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "0006:0540",
+   "array": "DS",
+   "writes": 166,
+   "distinct_bytes": 81,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D835",
+     "D885"
+    ]
+   ],
+   "runs_sha256": "091edc6183b95ed56fbe87f92d371f20b0ebfdb47405bfbffb4087ba476fdeed"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "0006:0B57",
+   "array": "game_record",
+   "writes": 2,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "4",
+     "4"
+    ]
+   ],
+   "runs_sha256": "599c5800a31ab3109dfdc4095fd5888bd4113aca238eda7f950f43998275f03e"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "01EF:1EAA",
+   "array": "club_records",
+   "writes": 352,
+   "distinct_bytes": 352,
+   "runs": 176,
+   "first_runs": [
+    [
+     "36",
+     "37"
+    ],
+    [
+     "74",
+     "75"
+    ],
+    [
+     "B2",
+     "B3"
+    ],
+    [
+     "F0",
+     "F1"
+    ],
+    [
+     "12E",
+     "12F"
+    ],
+    [
+     "16C",
+     "16D"
+    ],
+    [
+     "1AA",
+     "1AB"
+    ],
+    [
+     "1E8",
+     "1E9"
+    ],
+    [
+     "226",
+     "227"
+    ],
+    [
+     "264",
+     "265"
+    ],
+    [
+     "2A2",
+     "2A3"
+    ],
+    [
+     "2E0",
+     "2E1"
+    ]
+   ],
+   "runs_sha256": "a1765be35167ec66f8cf43b3d4fe158ea1d38ef454ebae7e791f18a610cd7f90"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "01EF:2B18",
+   "array": "club_records",
+   "writes": 528,
+   "distinct_bytes": 528,
+   "runs": 176,
+   "first_runs": [
+    [
+     "3B",
+     "3D"
+    ],
+    [
+     "79",
+     "7B"
+    ],
+    [
+     "B7",
+     "B9"
+    ],
+    [
+     "F5",
+     "F7"
+    ],
+    [
+     "133",
+     "135"
+    ],
+    [
+     "171",
+     "173"
+    ],
+    [
+     "1AF",
+     "1B1"
+    ],
+    [
+     "1ED",
+     "1EF"
+    ],
+    [
+     "22B",
+     "22D"
+    ],
+    [
+     "269",
+     "26B"
+    ],
+    [
+     "2A7",
+     "2A9"
+    ],
+    [
+     "2E5",
+     "2E7"
+    ]
+   ],
+   "runs_sha256": "77cae7d4042dbd29e4e0659965fb6f15c342c8f1dd4f1d8c7122fefc56089352"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "01EF:2CD1",
+   "array": "club_records",
+   "writes": 176,
+   "distinct_bytes": 176,
+   "runs": 176,
+   "first_runs": [
+    [
+     "38",
+     "38"
+    ],
+    [
+     "76",
+     "76"
+    ],
+    [
+     "B4",
+     "B4"
+    ],
+    [
+     "F2",
+     "F2"
+    ],
+    [
+     "130",
+     "130"
+    ],
+    [
+     "16E",
+     "16E"
+    ],
+    [
+     "1AC",
+     "1AC"
+    ],
+    [
+     "1EA",
+     "1EA"
+    ],
+    [
+     "228",
+     "228"
+    ],
+    [
+     "266",
+     "266"
+    ],
+    [
+     "2A4",
+     "2A4"
+    ],
+    [
+     "2E2",
+     "2E2"
+    ]
+   ],
+   "runs_sha256": "a02d45f563dbb485a169fa3140053d21d42075ba38efcdc9ac59b2a497c27c82"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "01EF:2CD1",
+   "array": "game_record",
+   "writes": 2,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "0",
+     "1"
+    ]
+   ],
+   "runs_sha256": "4b206b21939b457eb85499fb9142a2b2ff32d29b25b2a70733887616d179d748"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "01EF:3B5C",
+   "array": "staff",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "FA2",
+     "FA2"
+    ]
+   ],
+   "runs_sha256": "2b757b1a383058dea1d9e78483b8e8d27ab16f6628ce2cc706bd9757266b701a"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "06E8:0926",
+   "array": "DS",
+   "writes": 128,
+   "distinct_bytes": 64,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D4FC",
+     "D53B"
+    ]
+   ],
+   "runs_sha256": "3aa9444c0a201817fe65121b2602e689a6b21961f525490540af5316b5526af7"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "06E8:0C23",
+   "array": "DS",
+   "writes": 96,
+   "distinct_bytes": 32,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D4FC",
+     "D51B"
+    ]
+   ],
+   "runs_sha256": "55af1f6e9f44e1f83de907f875df62180d85abaea6b41360d31fb5fa37572d27"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "06E8:0E75",
+   "array": "calendar",
+   "writes": 10208,
+   "distinct_bytes": 10208,
+   "runs": 10208,
+   "first_runs": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "3",
+     "3"
+    ],
+    [
+     "6",
+     "6"
+    ],
+    [
+     "9",
+     "9"
+    ],
+    [
+     "C",
+     "C"
+    ],
+    [
+     "F",
+     "F"
+    ],
+    [
+     "12",
+     "12"
+    ],
+    [
+     "15",
+     "15"
+    ],
+    [
+     "18",
+     "18"
+    ],
+    [
+     "1B",
+     "1B"
+    ],
+    [
+     "1E",
+     "1E"
+    ],
+    [
+     "21",
+     "21"
+    ]
+   ],
+   "runs_sha256": "10a39e5389b514809135aef91ac72664492d868dee8a786e63e2c0fedeb5c966"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:0EE3",
+   "array": "DS",
+   "writes": 17,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "e6ee5ffececf5f1ee19e8bae268eeb74c296578177178261ed863edfceb08dd0"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:101E",
+   "array": "DS",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "F20",
+     "F20"
+    ]
+   ],
+   "runs_sha256": "8b48d9be323fc0218b731d31685e96f9df2c69ba3157c14fcef7d603939adc89"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:311E",
+   "array": "DS",
+   "writes": 52,
+   "distinct_bytes": 8,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D1D4",
+     "D1DB"
+    ]
+   ],
+   "runs_sha256": "2c377eba3aceabcd4877c84a5ae78bbdf81594bfc90a9631115546b98b53d166"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:321F",
+   "array": "DS",
+   "writes": 4,
+   "distinct_bytes": 8,
+   "runs": 4,
+   "first_runs": [
+    [
+     "D67A",
+     "D67B"
+    ],
+    [
+     "D67E",
+     "D67F"
+    ],
+    [
+     "D682",
+     "D683"
+    ],
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "fe6aa7a89a11cf09d194c371d32aa63f72c391885463c3f28361e331c2558d90"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:3323",
+   "array": "DS",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D90",
+     "D90"
+    ]
+   ],
+   "runs_sha256": "10dafa9b9d1bd0eae217611113d141812686a3047fda932c5a5c8638aaf31e3e"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:3B99",
+   "array": "calendar",
+   "writes": 10272,
+   "distinct_bytes": 10272,
+   "runs": 1904,
+   "first_runs": [
+    [
+     "0",
+     "B"
+    ],
+    [
+     "1B",
+     "1D"
+    ],
+    [
+     "21",
+     "23"
+    ],
+    [
+     "AE",
+     "C2"
+    ],
+    [
+     "C6",
+     "D4"
+    ],
+    [
+     "D8",
+     "E0"
+    ],
+    [
+     "E4",
+     "E6"
+    ],
+    [
+     "EA",
+     "EC"
+    ],
+    [
+     "F3",
+     "F5"
+    ],
+    [
+     "F9",
+     "FB"
+    ],
+    [
+     "FF",
+     "101"
+    ],
+    [
+     "105",
+     "107"
+    ]
+   ],
+   "runs_sha256": "83f7daea96fcf7b278bdeccc269a878b107b04603bac1e54ad2f3d08e6a4753a"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:3F0F",
+   "array": "DS",
+   "writes": 176,
+   "distinct_bytes": 176,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D7D6",
+     "D885"
+    ]
+   ],
+   "runs_sha256": "aed70967ab84bda9d254a2bf9ea7cd4e152c272bf62655206c968b996683aed1"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:50EB",
+   "array": "DS",
+   "writes": 19,
+   "distinct_bytes": 8,
+   "runs": 4,
+   "first_runs": [
+    [
+     "D676",
+     "D677"
+    ],
+    [
+     "D67A",
+     "D67B"
+    ],
+    [
+     "D67E",
+     "D67F"
+    ],
+    [
+     "D682",
+     "D683"
+    ]
+   ],
+   "runs_sha256": "d0212d0d85e1cc31d80c4abd67a7e1678957460b95000f914667e21852ed44e7"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:5284",
+   "array": "p8_player_records",
+   "writes": 538,
+   "distinct_bytes": 538,
+   "runs": 538,
+   "first_runs": [
+    [
+     "57BC",
+     "57BC"
+    ],
+    [
+     "57C4",
+     "57C4"
+    ],
+    [
+     "57CC",
+     "57CC"
+    ],
+    [
+     "57D4",
+     "57D4"
+    ],
+    [
+     "57DC",
+     "57DC"
+    ],
+    [
+     "57E4",
+     "57E4"
+    ],
+    [
+     "57EC",
+     "57EC"
+    ],
+    [
+     "57F4",
+     "57F4"
+    ],
+    [
+     "582C",
+     "582C"
+    ],
+    [
+     "5834",
+     "5834"
+    ],
+    [
+     "583C",
+     "583C"
+    ],
+    [
+     "5844",
+     "5844"
+    ]
+   ],
+   "runs_sha256": "33641fe48f8117fb445dc935f488be2603fbd6f0ee95993f04d330b41c2c6c9d"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:535B",
+   "array": "p8_player_records",
+   "writes": 638,
+   "distinct_bytes": 538,
+   "runs": 538,
+   "first_runs": [
+    [
+     "57BA",
+     "57BA"
+    ],
+    [
+     "57C2",
+     "57C2"
+    ],
+    [
+     "57CA",
+     "57CA"
+    ],
+    [
+     "57D2",
+     "57D2"
+    ],
+    [
+     "57DA",
+     "57DA"
+    ],
+    [
+     "57E2",
+     "57E2"
+    ],
+    [
+     "57EA",
+     "57EA"
+    ],
+    [
+     "57F2",
+     "57F2"
+    ],
+    [
+     "582A",
+     "582A"
+    ],
+    [
+     "5832",
+     "5832"
+    ],
+    [
+     "583A",
+     "583A"
+    ],
+    [
+     "5842",
+     "5842"
+    ]
+   ],
+   "runs_sha256": "837daa4583139f57b08a5b84dd5d9d562f19b130420a12bd84c8143e1774c374"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:54A6",
+   "array": "p15_player_records",
+   "writes": 9084,
+   "distinct_bytes": 9084,
+   "runs": 6056,
+   "first_runs": [
+    [
+     "16",
+     "17"
+    ],
+    [
+     "1D",
+     "1D"
+    ],
+    [
+     "25",
+     "26"
+    ],
+    [
+     "2C",
+     "2C"
+    ],
+    [
+     "34",
+     "35"
+    ],
+    [
+     "3B",
+     "3B"
+    ],
+    [
+     "43",
+     "44"
+    ],
+    [
+     "4A",
+     "4A"
+    ],
+    [
+     "52",
+     "53"
+    ],
+    [
+     "59",
+     "59"
+    ],
+    [
+     "61",
+     "62"
+    ],
+    [
+     "68",
+     "68"
+    ]
+   ],
+   "runs_sha256": "244de4cb6817f877c0c37591a944fbc3ce11f5e869ffdca2c195653adcb7cb6f"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:5516",
+   "array": "DS",
+   "writes": 3028,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "A51C",
+     "A51D"
+    ]
+   ],
+   "runs_sha256": "a477c04544cd0e99a1e558f6b594cd6939c741721d8eb4f0d0a1d73c94c73ca6"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:5516",
+   "array": "p15_player_records",
+   "writes": 18639,
+   "distinct_bytes": 12112,
+   "runs": 3028,
+   "first_runs": [
+    [
+     "F",
+     "12"
+    ],
+    [
+     "1E",
+     "21"
+    ],
+    [
+     "2D",
+     "30"
+    ],
+    [
+     "3C",
+     "3F"
+    ],
+    [
+     "4B",
+     "4E"
+    ],
+    [
+     "5A",
+     "5D"
+    ],
+    [
+     "69",
+     "6C"
+    ],
+    [
+     "78",
+     "7B"
+    ],
+    [
+     "87",
+     "8A"
+    ],
+    [
+     "96",
+     "99"
+    ],
+    [
+     "A5",
+     "A8"
+    ],
+    [
+     "B4",
+     "B7"
+    ]
+   ],
+   "runs_sha256": "c93c855f86def0e79f554b1c06c36e3e867662daabbaee35ec92accfca2a410a"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:56E7",
+   "array": "DS",
+   "writes": 3028,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "A51C",
+     "A51D"
+    ]
+   ],
+   "runs_sha256": "a477c04544cd0e99a1e558f6b594cd6939c741721d8eb4f0d0a1d73c94c73ca6"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:56E7",
+   "array": "p15_player_records",
+   "writes": 9256,
+   "distinct_bytes": 9256,
+   "runs": 9084,
+   "first_runs": [
+    [
+     "15",
+     "15"
+    ],
+    [
+     "18",
+     "18"
+    ],
+    [
+     "1B",
+     "1B"
+    ],
+    [
+     "24",
+     "24"
+    ],
+    [
+     "27",
+     "27"
+    ],
+    [
+     "2A",
+     "2A"
+    ],
+    [
+     "33",
+     "33"
+    ],
+    [
+     "36",
+     "36"
+    ],
+    [
+     "39",
+     "39"
+    ],
+    [
+     "42",
+     "42"
+    ],
+    [
+     "45",
+     "45"
+    ],
+    [
+     "48",
+     "48"
+    ]
+   ],
+   "runs_sha256": "71721cf605e3678b75540d868c224962dd0c7d1288007b300865f3aeacc8be99"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:56E7",
+   "array": "p8_player_records",
+   "writes": 2152,
+   "distinct_bytes": 2152,
+   "runs": 574,
+   "first_runs": [
+    [
+     "57B8",
+     "57B8"
+    ],
+    [
+     "57BD",
+     "57C0"
+    ],
+    [
+     "57C5",
+     "57C8"
+    ],
+    [
+     "57CD",
+     "57D0"
+    ],
+    [
+     "57D5",
+     "57D8"
+    ],
+    [
+     "57DD",
+     "57E0"
+    ],
+    [
+     "57E5",
+     "57E8"
+    ],
+    [
+     "57ED",
+     "57F0"
+    ],
+    [
+     "57F5",
+     "57F7"
+    ],
+    [
+     "5828",
+     "5828"
+    ],
+    [
+     "582D",
+     "5830"
+    ],
+    [
+     "5835",
+     "5838"
+    ]
+   ],
+   "runs_sha256": "45e0355b953996012a1a42645cd43412fa47114b9e8c2cdaccda5ac8a2fe1950"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:6284",
+   "array": "club_records",
+   "writes": 3204,
+   "distinct_bytes": 6232,
+   "runs": 352,
+   "first_runs": [
+    [
+     "0",
+     "23"
+    ],
+    [
+     "32",
+     "32"
+    ],
+    [
+     "3E",
+     "63"
+    ],
+    [
+     "70",
+     "70"
+    ],
+    [
+     "7C",
+     "A1"
+    ],
+    [
+     "AE",
+     "AE"
+    ],
+    [
+     "BA",
+     "DF"
+    ],
+    [
+     "EC",
+     "EC"
+    ],
+    [
+     "F8",
+     "11B"
+    ],
+    [
+     "12A",
+     "12A"
+    ],
+    [
+     "136",
+     "159"
+    ],
+    [
+     "168",
+     "168"
+    ]
+   ],
+   "runs_sha256": "8f07d14c53f69b29d043414b1b60eca7be4eb623f971f184e724a70be2716692"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "1B55:6507",
+   "array": "p15_player_records",
+   "writes": 8568,
+   "distinct_bytes": 8568,
+   "runs": 5712,
+   "first_runs": [
+    [
+     "18",
+     "18"
+    ],
+    [
+     "1B",
+     "1C"
+    ],
+    [
+     "27",
+     "27"
+    ],
+    [
+     "2A",
+     "2B"
+    ],
+    [
+     "36",
+     "36"
+    ],
+    [
+     "39",
+     "3A"
+    ],
+    [
+     "45",
+     "45"
+    ],
+    [
+     "48",
+     "49"
+    ],
+    [
+     "54",
+     "54"
+    ],
+    [
+     "57",
+     "58"
+    ],
+    [
+     "63",
+     "63"
+    ],
+    [
+     "66",
+     "67"
+    ]
+   ],
+   "runs_sha256": "cba8b38ef77a547d06f41f57c0c806f8146c397ff0e1a4d17a2b2bcc1a7daa3e"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "232A:00D5",
+   "array": "p15_player_records",
+   "writes": 5947,
+   "distinct_bytes": 2786,
+   "runs": 2187,
+   "first_runs": [
+    [
+     "19",
+     "1A"
+    ],
+    [
+     "28",
+     "29"
+    ],
+    [
+     "37",
+     "38"
+    ],
+    [
+     "46",
+     "47"
+    ],
+    [
+     "55",
+     "56"
+    ],
+    [
+     "64",
+     "65"
+    ],
+    [
+     "74",
+     "74"
+    ],
+    [
+     "92",
+     "92"
+    ],
+    [
+     "B0",
+     "B0"
+    ],
+    [
+     "BF",
+     "BF"
+    ],
+    [
+     "CE",
+     "CE"
+    ],
+    [
+     "DC",
+     "DD"
+    ]
+   ],
+   "runs_sha256": "838c40c7c0d296233afcf405e6a2ff086237233422024a89dbc3ca210c091325"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "232A:00F8",
+   "array": "p15_player_records",
+   "writes": 2527,
+   "distinct_bytes": 2527,
+   "runs": 2113,
+   "first_runs": [
+    [
+     "28",
+     "28"
+    ],
+    [
+     "46",
+     "46"
+    ],
+    [
+     "A1",
+     "A1"
+    ],
+    [
+     "145",
+     "145"
+    ],
+    [
+     "163",
+     "163"
+    ],
+    [
+     "181",
+     "181"
+    ],
+    [
+     "19F",
+     "19F"
+    ],
+    [
+     "1BD",
+     "1BD"
+    ],
+    [
+     "280",
+     "280"
+    ],
+    [
+     "29E",
+     "29E"
+    ],
+    [
+     "2BC",
+     "2BC"
+    ],
+    [
+     "2DA",
+     "2DA"
+    ]
+   ],
+   "runs_sha256": "4ac99a0bebe8780f5a108a9ef43d2d042b8954fb11046864b3cf41c856e1dd09"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "232A:041B",
+   "array": "DS",
+   "writes": 65,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "e6ee5ffececf5f1ee19e8bae268eeb74c296578177178261ed863edfceb08dd0"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:01C2",
+   "array": "DS",
+   "writes": 136,
+   "distinct_bytes": 272,
+   "runs": 2,
+   "first_runs": [
+    [
+     "D54C",
+     "D5AB"
+    ],
+    [
+     "D7D6",
+     "D885"
+    ]
+   ],
+   "runs_sha256": "e6915d3eb0e46f3fa29ef9bca7a64e1a11212c39150783ff2b2fce05984533df"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:0203",
+   "array": "DS",
+   "writes": 994,
+   "distinct_bytes": 256,
+   "runs": 10,
+   "first_runs": [
+    [
+     "D4FC",
+     "D53B"
+    ],
+    [
+     "D54C",
+     "D5AB"
+    ],
+    [
+     "D7D6",
+     "D7DD"
+    ],
+    [
+     "D7E6",
+     "D7ED"
+    ],
+    [
+     "D7F6",
+     "D80D"
+    ],
+    [
+     "D816",
+     "D825"
+    ],
+    [
+     "D836",
+     "D845"
+    ],
+    [
+     "D84E",
+     "D855"
+    ],
+    [
+     "D85E",
+     "D865"
+    ],
+    [
+     "D86E",
+     "D875"
+    ]
+   ],
+   "runs_sha256": "73dbf76510b94d14ff9dd8521cc9d98c82e79ada3144990d302cff0167a274be"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:0222",
+   "array": "DS",
+   "writes": 4,
+   "distinct_bytes": 8,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DCA6",
+     "DCAD"
+    ]
+   ],
+   "runs_sha256": "b1dbc2103104228540eb8547d95de77e299bbcf341be2791ae0766297eecf30e"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:0222",
+   "array": "block_1001_a",
+   "writes": 232,
+   "distinct_bytes": 464,
+   "runs": 1,
+   "first_runs": [
+    [
+     "3F0",
+     "5BF"
+    ]
+   ],
+   "runs_sha256": "8c5f8de0cafadefe56705de0883a6659d929ec7c2fee5dae5df31298f3d5343a"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:0222",
+   "array": "calendar",
+   "writes": 20416,
+   "distinct_bytes": 40832,
+   "runs": 1,
+   "first_runs": [
+    [
+     "0",
+     "9F7F"
+    ]
+   ],
+   "runs_sha256": "172cfcdb392f317717345964446cfdbe1f1e6eb4fb466f539bbcc1afdd1e8333"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:0222",
+   "array": "club_records",
+   "writes": 1408,
+   "distinct_bytes": 2640,
+   "runs": 176,
+   "first_runs": [
+    [
+     "3B",
+     "3D"
+    ],
+    [
+     "79",
+     "7B"
+    ],
+    [
+     "B7",
+     "B9"
+    ],
+    [
+     "F5",
+     "F7"
+    ],
+    [
+     "133",
+     "135"
+    ],
+    [
+     "171",
+     "173"
+    ],
+    [
+     "1AF",
+     "1B1"
+    ],
+    [
+     "1ED",
+     "1EF"
+    ],
+    [
+     "22B",
+     "22D"
+    ],
+    [
+     "269",
+     "26B"
+    ],
+    [
+     "2A7",
+     "2A9"
+    ],
+    [
+     "2E5",
+     "2E7"
+    ]
+   ],
+   "runs_sha256": "5e2aee5c57eae9a7cecebb0d1b92b3998694d2c27edbedd06a2da3579a5a7d35"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:0222",
+   "array": "game_record",
+   "writes": 48,
+   "distinct_bytes": 96,
+   "runs": 1,
+   "first_runs": [
+    [
+     "F8",
+     "157"
+    ]
+   ],
+   "runs_sha256": "e4051830a8d8d04e4195b738b8ebdf5b49566a19a673ea44d538c8ce90441634"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:098F",
+   "array": "DS",
+   "writes": 3,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "F91E",
+     "F91E"
+    ]
+   ],
+   "runs_sha256": "861285f7a9887875606cfcf634c7261d152b176f4ddc0a412d13ba51ad55ada9"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:0AD8",
+   "array": "DS",
+   "writes": 2,
+   "distinct_bytes": 3,
+   "runs": 2,
+   "first_runs": [
+    [
+     "DEBF",
+     "DEBF"
+    ],
+    [
+     "DEFE",
+     "DEFF"
+    ]
+   ],
+   "runs_sha256": "5edd5a6058a2e46983218f154a70bb3d93cb5932c3dc1def4c81798bfad0f4b5"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "24BC:0CDC",
+   "array": "DS",
+   "writes": 59518,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "A51C",
+     "A51D"
+    ]
+   ],
+   "runs_sha256": "a477c04544cd0e99a1e558f6b594cd6939c741721d8eb4f0d0a1d73c94c73ca6"
+  },
+  {
+   "window": "build",
+   "phase": "from-1977",
+   "routine": "26C9:181A",
+   "array": "DS",
+   "writes": 2,
+   "distinct_bytes": 4,
+   "runs": 1,
+   "first_runs": [
+    [
+     "A51C",
+     "A51F"
+    ]
+   ],
+   "runs_sha256": "605926c92bfbd9e687d8e5877ff24b6aad866827fd38e4e33b2a2ab34cfd51a0"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "0006:0002",
+   "array": "block_1001_a",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "64",
+     "64"
+    ]
+   ],
+   "runs_sha256": "a457848c212cefca57dce554b38aa13bddec0f988656fdefe5fb6f86f501c1a9"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "0006:0002",
+   "array": "names_1001",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "44D",
+     "44D"
+    ]
+   ],
+   "runs_sha256": "038b4ec8a2ba412504e8505315f0f2c5078bd6be71960943fc4834463010d41b"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "0006:0149",
+   "array": "DS",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DCBA",
+     "DCBA"
+    ]
+   ],
+   "runs_sha256": "30a1897970dd2e43e49385a49aa59b8139d6374b2a6a18956705e125d773a82c"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "0006:0AA0",
+   "array": "block_1001_b",
+   "writes": 2,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "64",
+     "64"
+    ]
+   ],
+   "runs_sha256": "a457848c212cefca57dce554b38aa13bddec0f988656fdefe5fb6f86f501c1a9"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "0006:0B57",
+   "array": "club_records",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "1834",
+     "1834"
+    ]
+   ],
+   "runs_sha256": "a6621e4540d24245b8548623d77dd68d95776c60178b990cf3052ac68298b4da"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "0006:0B57",
+   "array": "game_record",
+   "writes": 2,
+   "distinct_bytes": 3,
+   "runs": 1,
+   "first_runs": [
+    [
+     "4",
+     "6"
+    ]
+   ],
+   "runs_sha256": "c16a9d5fe4c347ffc019227ee1ef51fbc762c1c3ab9962723aa61ae984fce28c"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "0006:1197",
+   "array": "club_records",
+   "writes": 1,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "139A",
+     "139A"
+    ]
+   ],
+   "runs_sha256": "25d8e33a5ec75cb16984f7083c9051631912f9963e4f0135287c1c3889c1e960"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "01EF:27E1",
+   "array": "game_record",
+   "writes": 5,
+   "distinct_bytes": 7,
+   "runs": 2,
+   "first_runs": [
+    [
+     "1B",
+     "1D"
+    ],
+    [
+     "283A",
+     "283D"
+    ]
+   ],
+   "runs_sha256": "149cc17e0b33e5df00555f09c91ec986d3e4109f5b320a26659b5282ab076c2e"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "01EF:27E1",
+   "array": "p15_player_records",
+   "writes": 18,
+   "distinct_bytes": 18,
+   "runs": 18,
+   "first_runs": [
+    [
+     "7419",
+     "7419"
+    ],
+    [
+     "7428",
+     "7428"
+    ],
+    [
+     "7437",
+     "7437"
+    ],
+    [
+     "7446",
+     "7446"
+    ],
+    [
+     "7455",
+     "7455"
+    ],
+    [
+     "7464",
+     "7464"
+    ],
+    [
+     "7473",
+     "7473"
+    ],
+    [
+     "7482",
+     "7482"
+    ],
+    [
+     "7491",
+     "7491"
+    ],
+    [
+     "74A0",
+     "74A0"
+    ],
+    [
+     "74AF",
+     "74AF"
+    ],
+    [
+     "74BE",
+     "74BE"
+    ]
+   ],
+   "runs_sha256": "da684cecafb722391893897134624e7ec3fe95a89f563778810f269aa4ab1e9e"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "1B55:0EE3",
+   "array": "DS",
+   "writes": 190,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "e6ee5ffececf5f1ee19e8bae268eeb74c296578177178261ed863edfceb08dd0"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "1B55:101E",
+   "array": "DS",
+   "writes": 12,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "F20",
+     "F20"
+    ]
+   ],
+   "runs_sha256": "8b48d9be323fc0218b731d31685e96f9df2c69ba3157c14fcef7d603939adc89"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "1B55:1BFB",
+   "array": "DS",
+   "writes": 1,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "e6ee5ffececf5f1ee19e8bae268eeb74c296578177178261ed863edfceb08dd0"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "1B55:311E",
+   "array": "DS",
+   "writes": 624,
+   "distinct_bytes": 8,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D1D4",
+     "D1DB"
+    ]
+   ],
+   "runs_sha256": "2c377eba3aceabcd4877c84a5ae78bbdf81594bfc90a9631115546b98b53d166"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "1B55:321F",
+   "array": "DS",
+   "writes": 48,
+   "distinct_bytes": 8,
+   "runs": 4,
+   "first_runs": [
+    [
+     "D67A",
+     "D67B"
+    ],
+    [
+     "D67E",
+     "D67F"
+    ],
+    [
+     "D682",
+     "D683"
+    ],
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "fe6aa7a89a11cf09d194c371d32aa63f72c391885463c3f28361e331c2558d90"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "1B55:3323",
+   "array": "DS",
+   "writes": 12,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D90",
+     "D90"
+    ]
+   ],
+   "runs_sha256": "10dafa9b9d1bd0eae217611113d141812686a3047fda932c5a5c8638aaf31e3e"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "1B55:50EB",
+   "array": "DS",
+   "writes": 227,
+   "distinct_bytes": 8,
+   "runs": 4,
+   "first_runs": [
+    [
+     "D676",
+     "D677"
+    ],
+    [
+     "D67A",
+     "D67B"
+    ],
+    [
+     "D67E",
+     "D67F"
+    ],
+    [
+     "D682",
+     "D683"
+    ]
+   ],
+   "runs_sha256": "d0212d0d85e1cc31d80c4abd67a7e1678957460b95000f914667e21852ed44e7"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "232A:030C",
+   "array": "DS",
+   "writes": 2,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "e6ee5ffececf5f1ee19e8bae268eeb74c296578177178261ed863edfceb08dd0"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "232A:041B",
+   "array": "DS",
+   "writes": 722,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "e6ee5ffececf5f1ee19e8bae268eeb74c296578177178261ed863edfceb08dd0"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "232A:0A60",
+   "array": "DS",
+   "writes": 2,
+   "distinct_bytes": 2,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DD64",
+     "DD65"
+    ]
+   ],
+   "runs_sha256": "e6ee5ffececf5f1ee19e8bae268eeb74c296578177178261ed863edfceb08dd0"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "24BC:01C2",
+   "array": "DS",
+   "writes": 88,
+   "distinct_bytes": 176,
+   "runs": 1,
+   "first_runs": [
+    [
+     "D7D6",
+     "D885"
+    ]
+   ],
+   "runs_sha256": "aed70967ab84bda9d254a2bf9ea7cd4e152c272bf62655206c968b996683aed1"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "24BC:0222",
+   "array": "game_record",
+   "writes": 47,
+   "distinct_bytes": 94,
+   "runs": 1,
+   "first_runs": [
+    [
+     "27E8",
+     "2845"
+    ]
+   ],
+   "runs_sha256": "21dd4b735bf8bcb4b5454bd7cbf4360a4ab6b54593d125bb1e3a9ed2154e3b00"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "24BC:098F",
+   "array": "DS",
+   "writes": 315357,
+   "distinct_bytes": 1,
+   "runs": 1,
+   "first_runs": [
+    [
+     "F91E",
+     "F91E"
+    ]
+   ],
+   "runs_sha256": "861285f7a9887875606cfcf634c7261d152b176f4ddc0a412d13ba51ad55ada9"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "24BC:0AD8",
+   "array": "DS",
+   "writes": 70,
+   "distinct_bytes": 6,
+   "runs": 4,
+   "first_runs": [
+    [
+     "DE8C",
+     "DE8D"
+    ],
+    [
+     "DEBF",
+     "DEBF"
+    ],
+    [
+     "DEF3",
+     "DEF3"
+    ],
+    [
+     "DEFE",
+     "DEFF"
+    ]
+   ],
+   "runs_sha256": "482206f04b12db0596b94772af3ab565c5df82fe8ecad09de62a0bb3d32e43ac"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "24BC:0C17",
+   "array": "DS",
+   "writes": 42,
+   "distinct_bytes": 6,
+   "runs": 1,
+   "first_runs": [
+    [
+     "DE88",
+     "DE8D"
+    ]
+   ],
+   "runs_sha256": "d7464d40ddef601d14a854e599e7b9959a7ab1c2237b2b9cb24c02141a72468e"
+  },
+  {
+   "window": "tail",
+   "phase": "from-1977",
+   "routine": "26C9:0B6D",
+   "array": "names_1001",
+   "writes": 6,
+   "distinct_bytes": 6,
+   "runs": 1,
+   "first_runs": [
+    [
+     "44C",
+     "451"
+    ]
+   ],
+   "runs_sha256": "a6227ad87a0c7703ecce9fb5c71ec677c4d8edb8b98d4fbf326ae960887c73dd"
+  }
+ ]
+}

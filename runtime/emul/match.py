@@ -182,6 +182,11 @@ class Week:
                 # T160: the cup results after a human club's elimination announce "Friendly arranged
                 # for <date> ... Press ESC" (league12-cup-qf -> league16, week 29); ESC is its one key
                 keys = ["Escape"]
+            elif "select the order for the PENALTY SHOOT OUT" in text:
+                # T431: a human club's cup tie decided on penalties (the shipped career, week 25): the
+                # list shows the first team and Return takes the player at the top, so eleven Returns
+                # give the list's own order (declared policy: the order the original lists them in)
+                keys = ["Return"]
             elif getattr(self, "screen_keys", None) and (keys := self.screen_keys(sc, text, hi)):
                 pass                                        # T397: a caller's declared keys for a screen this loop does not know (e.g. the shoot-out); None keeps the stop below
             else:

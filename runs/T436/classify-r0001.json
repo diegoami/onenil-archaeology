@@ -1,0 +1,1113 @@
+{
+ "schema": "stubbed-callees/1",
+ "code_commit": "577fb7302317a88834cb734d407b32e073b47b12",
+ "rule": "runs/T367/derive.py",
+ "counts": {
+  "named": 6,
+  "read": 48,
+  "covered": 1,
+  "partial": 5
+ },
+ "rows": [
+  {
+   "routine": "06E8:2FB1",
+   "class": "named",
+   "instructions": 78,
+   "covers": [],
+   "tasks": [],
+   "mentions": 2,
+   "stubbed_by": [
+    "T392"
+   ]
+  },
+  {
+   "routine": "0AB9:1CA1",
+   "class": "read",
+   "instructions": 8,
+   "covers": [
+    "F260"
+   ],
+   "tasks": [
+    "T270",
+    "T271",
+    "T274",
+    "T277",
+    "T281",
+    "T287",
+    "T289",
+    "T292",
+    "T334"
+   ],
+   "mentions": 20,
+   "stubbed_by": [
+    "T396",
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:1CBB",
+   "class": "read",
+   "instructions": 10,
+   "covers": [
+    "F260"
+   ],
+   "tasks": [
+    "T265",
+    "T267",
+    "T268",
+    "T269",
+    "T270",
+    "T271",
+    "T272",
+    "T274",
+    "T277",
+    "T283",
+    "T289",
+    "T292",
+    "T295",
+    "T298",
+    "T370"
+   ],
+   "mentions": 26,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:1CD6",
+   "class": "read",
+   "instructions": 9,
+   "covers": [
+    "F260"
+   ],
+   "tasks": [
+    "T265",
+    "T267",
+    "T268",
+    "T269",
+    "T270",
+    "T271",
+    "T272",
+    "T274",
+    "T275",
+    "T277",
+    "T278",
+    "T283",
+    "T286",
+    "T287",
+    "T289",
+    "T292",
+    "T295"
+   ],
+   "mentions": 20,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:1DB7",
+   "class": "read",
+   "instructions": 21,
+   "covers": [],
+   "tasks": [
+    "T289",
+    "T295"
+   ],
+   "mentions": 17,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:1DE2",
+   "class": "read",
+   "instructions": 24,
+   "covers": [],
+   "tasks": [
+    "T289"
+   ],
+   "mentions": 9,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:1E28",
+   "class": "read",
+   "instructions": 21,
+   "covers": [],
+   "tasks": [
+    "T289",
+    "T295",
+    "T298"
+   ],
+   "mentions": 7,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:1ECC",
+   "class": "read",
+   "instructions": 31,
+   "covers": [
+    "F260"
+   ],
+   "tasks": [
+    "T265",
+    "T267",
+    "T269",
+    "T270",
+    "T271",
+    "T274",
+    "T277",
+    "T283",
+    "T286",
+    "T292",
+    "T295",
+    "T298"
+   ],
+   "mentions": 22,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:1FB6",
+   "class": "read",
+   "instructions": 11,
+   "covers": [
+    "F260"
+   ],
+   "tasks": [
+    "T265",
+    "T295"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:207F",
+   "class": "read",
+   "instructions": 34,
+   "covers": [
+    "F260"
+   ],
+   "tasks": [
+    "T265",
+    "T269",
+    "T277"
+   ],
+   "mentions": 5,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:20F5",
+   "class": "read",
+   "instructions": 24,
+   "covers": [
+    "F260"
+   ],
+   "tasks": [
+    "T265",
+    "T271",
+    "T274",
+    "T277",
+    "T295",
+    "T298"
+   ],
+   "mentions": 10,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:21D7",
+   "class": "covered",
+   "instructions": 125,
+   "covers": [
+    "F260"
+   ],
+   "tasks": [],
+   "mentions": 9,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:46D4",
+   "class": "read",
+   "instructions": 52,
+   "covers": [
+    "F270"
+   ],
+   "tasks": [
+    "T275"
+   ],
+   "mentions": 3,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:4DFF",
+   "class": "read",
+   "instructions": 37,
+   "covers": [
+    "F273"
+   ],
+   "tasks": [
+    "T278"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:5A56",
+   "class": "read",
+   "instructions": 17,
+   "covers": [
+    "F263"
+   ],
+   "tasks": [
+    "T268"
+   ],
+   "mentions": 2,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:5B21",
+   "class": "read",
+   "instructions": 23,
+   "covers": [
+    "F263"
+   ],
+   "tasks": [
+    "T268"
+   ],
+   "mentions": 5,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:6305",
+   "class": "read",
+   "instructions": 77,
+   "covers": [],
+   "tasks": [
+    "T359"
+   ],
+   "mentions": 6,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:6489",
+   "class": "read",
+   "instructions": 73,
+   "covers": [
+    "F340"
+   ],
+   "tasks": [
+    "T345",
+    "T359"
+   ],
+   "mentions": 7,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:67D0",
+   "class": "read",
+   "instructions": 51,
+   "covers": [
+    "F340"
+   ],
+   "tasks": [
+    "T345"
+   ],
+   "mentions": 11,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:6935",
+   "class": "read",
+   "instructions": 48,
+   "covers": [],
+   "tasks": [
+    "T286"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:69B8",
+   "class": "read",
+   "instructions": 80,
+   "covers": [
+    "F279"
+   ],
+   "tasks": [
+    "T284"
+   ],
+   "mentions": 7,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "0AB9:72BB",
+   "class": "read",
+   "instructions": 159,
+   "covers": [
+    "F282"
+   ],
+   "tasks": [
+    "T287"
+   ],
+   "mentions": 6,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:7423",
+   "class": "read",
+   "instructions": 147,
+   "covers": [
+    "F317",
+    "F342"
+   ],
+   "tasks": [
+    "T347"
+   ],
+   "mentions": 7,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:78B7",
+   "class": "named",
+   "instructions": 119,
+   "covers": [],
+   "tasks": [],
+   "mentions": 13,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:79ED",
+   "class": "read",
+   "instructions": 9,
+   "covers": [
+    "F273"
+   ],
+   "tasks": [
+    "T278",
+    "T287"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "0AB9:99C4",
+   "class": "partial",
+   "instructions": 56,
+   "covers": [
+    "F200"
+   ],
+   "tasks": [
+    "T203"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T380"
+   ]
+  },
+  {
+   "routine": "0AB9:9B42",
+   "class": "partial",
+   "instructions": 126,
+   "covers": [
+    "F200"
+   ],
+   "tasks": [
+    "T203"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T380"
+   ]
+  },
+  {
+   "routine": "0AB9:A94B",
+   "class": "read",
+   "instructions": 236,
+   "covers": [
+    "F346"
+   ],
+   "tasks": [
+    "T351"
+   ],
+   "mentions": 11,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "1998:0273",
+   "class": "read",
+   "instructions": 44,
+   "covers": [
+    "F268",
+    "F347"
+   ],
+   "tasks": [
+    "T273"
+   ],
+   "mentions": 2,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "1998:02DF",
+   "class": "read",
+   "instructions": 38,
+   "covers": [],
+   "tasks": [
+    "T329"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "1998:0338",
+   "class": "read",
+   "instructions": 43,
+   "covers": [],
+   "tasks": [
+    "T307"
+   ],
+   "mentions": 5,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "1998:039A",
+   "class": "read",
+   "instructions": 28,
+   "covers": [],
+   "tasks": [
+    "T307"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "1998:03DB",
+   "class": "read",
+   "instructions": 44,
+   "covers": [],
+   "tasks": [
+    "T307"
+   ],
+   "mentions": 4,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "1998:0A16",
+   "class": "read",
+   "instructions": 110,
+   "covers": [],
+   "tasks": [
+    "T310"
+   ],
+   "mentions": 9,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "1998:1394",
+   "class": "named",
+   "instructions": 33,
+   "covers": [],
+   "tasks": [],
+   "mentions": 5,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "1B55:0E7A",
+   "class": "read",
+   "instructions": 16,
+   "covers": [
+    "F170",
+    "F211",
+    "F227",
+    "F232",
+    "F244",
+    "F255"
+   ],
+   "tasks": [
+    "T214",
+    "T230",
+    "T235",
+    "T248",
+    "T260",
+    "T331",
+    "T343",
+    "T359",
+    "T363"
+   ],
+   "mentions": 31,
+   "stubbed_by": [
+    "T384",
+    "T392",
+    "T400"
+   ]
+  },
+  {
+   "routine": "1B55:3B99",
+   "class": "partial",
+   "instructions": 85,
+   "covers": [
+    "F197"
+   ],
+   "tasks": [
+    "T200"
+   ],
+   "mentions": 7,
+   "stubbed_by": [
+    "T392"
+   ]
+  },
+  {
+   "routine": "1B55:3C82",
+   "class": "read",
+   "instructions": 39,
+   "covers": [],
+   "tasks": [
+    "T319"
+   ],
+   "mentions": 3,
+   "stubbed_by": [
+    "T392"
+   ]
+  },
+  {
+   "routine": "1B55:3CE5",
+   "class": "named",
+   "instructions": 50,
+   "covers": [],
+   "tasks": [],
+   "mentions": 2,
+   "stubbed_by": [
+    "T392"
+   ]
+  },
+  {
+   "routine": "1B55:44DC",
+   "class": "read",
+   "instructions": 39,
+   "covers": [
+    "F212",
+    "F220"
+   ],
+   "tasks": [
+    "T215",
+    "T223"
+   ],
+   "mentions": 13,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "1B55:4B4A",
+   "class": "partial",
+   "instructions": 83,
+   "covers": [
+    "F186",
+    "F200"
+   ],
+   "tasks": [
+    "T203"
+   ],
+   "mentions": 8,
+   "stubbed_by": [
+    "T380"
+   ]
+  },
+  {
+   "routine": "1B55:4F89",
+   "class": "read",
+   "instructions": 48,
+   "covers": [
+    "F213"
+   ],
+   "tasks": [
+    "T203",
+    "T216"
+   ],
+   "mentions": 52,
+   "stubbed_by": [
+    "T380"
+   ]
+  },
+  {
+   "routine": "1B55:53C6",
+   "class": "read",
+   "instructions": 19,
+   "covers": [],
+   "tasks": [
+    "T294"
+   ],
+   "mentions": 10,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "1B55:53FB",
+   "class": "named",
+   "instructions": 64,
+   "covers": [],
+   "tasks": [],
+   "mentions": 14,
+   "stubbed_by": [
+    "T380",
+    "T384"
+   ]
+  },
+  {
+   "routine": "1B55:5C6E",
+   "class": "read",
+   "instructions": 21,
+   "covers": [
+    "F189",
+    "F209"
+   ],
+   "tasks": [
+    "T192",
+    "T212"
+   ],
+   "mentions": 11,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "1B55:724A",
+   "class": "named",
+   "instructions": 49,
+   "covers": [],
+   "tasks": [],
+   "mentions": 5,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "1B55:7777",
+   "class": "read",
+   "instructions": 62,
+   "covers": [
+    "F170",
+    "F250"
+   ],
+   "tasks": [
+    "T255"
+   ],
+   "mentions": 11,
+   "stubbed_by": [
+    "T384"
+   ]
+  },
+  {
+   "routine": "232A:0283",
+   "class": "read",
+   "instructions": 58,
+   "covers": [
+    "F212",
+    "F217"
+   ],
+   "tasks": [
+    "T215",
+    "T220"
+   ],
+   "mentions": 13,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "232A:030C",
+   "class": "read",
+   "instructions": 61,
+   "covers": [
+    "F216",
+    "F246"
+   ],
+   "tasks": [
+    "T219",
+    "T250"
+   ],
+   "mentions": 12,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "232A:039D",
+   "class": "read",
+   "instructions": 53,
+   "covers": [
+    "F212",
+    "F217",
+    "F220",
+    "F221",
+    "F233",
+    "F237",
+    "F246"
+   ],
+   "tasks": [
+    "T215",
+    "T220",
+    "T223",
+    "T224",
+    "T236",
+    "T240",
+    "T250"
+   ],
+   "mentions": 15,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "232A:041B",
+   "class": "read",
+   "instructions": 56,
+   "covers": [
+    "F212",
+    "F217",
+    "F220",
+    "F221",
+    "F234",
+    "F235",
+    "F236",
+    "F238",
+    "F239",
+    "F240",
+    "F246"
+   ],
+   "tasks": [
+    "T215",
+    "T220",
+    "T223",
+    "T224",
+    "T237",
+    "T238",
+    "T239",
+    "T241",
+    "T242",
+    "T243",
+    "T250"
+   ],
+   "mentions": 27,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "232A:052F",
+   "class": "read",
+   "instructions": 12,
+   "covers": [
+    "F213",
+    "F234",
+    "F235",
+    "F236",
+    "F237",
+    "F238"
+   ],
+   "tasks": [
+    "T216",
+    "T237",
+    "T238",
+    "T239",
+    "T240",
+    "T241"
+   ],
+   "mentions": 45,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "232A:076D",
+   "class": "read",
+   "instructions": 7,
+   "covers": [],
+   "tasks": [
+    "T266",
+    "T267",
+    "T269",
+    "T271",
+    "T272",
+    "T274",
+    "T275",
+    "T276",
+    "T277",
+    "T278",
+    "T283",
+    "T284",
+    "T286",
+    "T292",
+    "T295",
+    "T298",
+    "T301",
+    "T313",
+    "T319",
+    "T321",
+    "T326",
+    "T334"
+   ],
+   "mentions": 38,
+   "stubbed_by": [
+    "T392"
+   ]
+  },
+  {
+   "routine": "232A:07C9",
+   "class": "read",
+   "instructions": 19,
+   "covers": [
+    "F212",
+    "F213",
+    "F217",
+    "F227",
+    "F228",
+    "F234",
+    "F240",
+    "F246"
+   ],
+   "tasks": [
+    "T215",
+    "T216",
+    "T220",
+    "T230",
+    "T231",
+    "T237",
+    "T243",
+    "T250"
+   ],
+   "mentions": 22,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "232A:099B",
+   "class": "read",
+   "instructions": 15,
+   "covers": [
+    "F229",
+    "F230",
+    "F233",
+    "F235",
+    "F236",
+    "F237",
+    "F238",
+    "F239",
+    "F240",
+    "F241"
+   ],
+   "tasks": [
+    "T232",
+    "T233",
+    "T236",
+    "T238",
+    "T239",
+    "T240",
+    "T241",
+    "T242",
+    "T243",
+    "T244"
+   ],
+   "mentions": 35,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "24BC:0D3F",
+   "class": "partial",
+   "instructions": 15,
+   "covers": [
+    "F187"
+   ],
+   "tasks": [
+    "T189"
+   ],
+   "mentions": 23,
+   "stubbed_by": [
+    "T400"
+   ]
+  },
+  {
+   "routine": "26C9:0A12",
+   "class": "read",
+   "instructions": 9,
+   "covers": [
+    "F232",
+    "F235",
+    "F236",
+    "F237",
+    "F238",
+    "F240",
+    "F241",
+    "F242"
+   ],
+   "tasks": [
+    "T235",
+    "T238",
+    "T239",
+    "T240",
+    "T241",
+    "T243",
+    "T244",
+    "T246",
+    "T284",
+    "T290",
+    "T320",
+    "T334"
+   ],
+   "mentions": 35,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "26C9:0BD2",
+   "class": "read",
+   "instructions": 19,
+   "covers": [
+    "F213",
+    "F224",
+    "F233",
+    "F234",
+    "F236",
+    "F238",
+    "F239",
+    "F240",
+    "F241",
+    "F246"
+   ],
+   "tasks": [
+    "T216",
+    "T227",
+    "T236",
+    "T237",
+    "T239",
+    "T241",
+    "T242",
+    "T243",
+    "T244",
+    "T250",
+    "T256",
+    "T260",
+    "T337",
+    "T341",
+    "T395"
+   ],
+   "mentions": 17,
+   "stubbed_by": [
+    "T388"
+   ]
+  },
+  {
+   "routine": "26C9:0BFE",
+   "class": "read",
+   "instructions": 38,
+   "covers": [
+    "F234",
+    "F236",
+    "F238",
+    "F239",
+    "F240",
+    "F241"
+   ],
+   "tasks": [
+    "T237",
+    "T239",
+    "T241",
+    "T242",
+    "T243",
+    "T244",
+    "T256"
+   ],
+   "mentions": 12,
+   "stubbed_by": [
+    "T396"
+   ]
+  },
+  {
+   "routine": "26C9:0C6F",
+   "class": "read",
+   "instructions": 8,
+   "covers": [
+    "F212",
+    "F218",
+    "F220",
+    "F226",
+    "F229",
+    "F233"
+   ],
+   "tasks": [
+    "T215",
+    "T221",
+    "T223",
+    "T229",
+    "T232",
+    "T236",
+    "T256",
+    "T346"
+   ],
+   "mentions": 13,
+   "stubbed_by": [
+    "T388",
+    "T396"
+   ]
+  }
+ ]
+}
