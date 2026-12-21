@@ -1,0 +1,51 @@
+{
+ "schema": "screen/1",
+ "code_commit": "005bb476a341679d17aee7d88fdc9122535fa19a",
+ "routines": [
+  "0AB9:CBF0"
+ ],
+ "fuzz": [
+  [
+   1,
+   400
+  ]
+ ],
+ "reached": {
+  "cases": 400,
+  "with the entry reorder": 267,
+  "events": 16713,
+  "cases reaching each call": {
+   "ask": 97,
+   "blit": 400,
+   "class": 400,
+   "cursor": 261,
+   "details": 212,
+   "fixture": 15,
+   "getkey": 400,
+   "help": 36,
+   "history": 64,
+   "last": 114,
+   "list": 400,
+   "mark": 201,
+   "market": 29,
+   "message": 210,
+   "name": 96,
+   "page": 46,
+   "player": 27,
+   "reorder": 400,
+   "rights": 127,
+   "sell": 110,
+   "sorting": 116,
+   "text": 379,
+   "trade": 39,
+   "view": 96
+  }
+ },
+ "call_sites": {
+  "CBF0": [
+   "seg_0006_03.asm 1D66",
+   "seg_0AB9_20.asm D1F9",
+   "seg_0AB9_20.asm D217"
+  ]
+ }
+}
