@@ -23,14 +23,16 @@ SAVE = ROOT / '.cache/One-Nil96/SAVE1.1-0'
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--weeks', type=int, default=1)
+    ap.add_argument('--resume-from', help='an image of the oracle chain (T160) the week before the first week to capture: the capture then starts at the week after it; its digest must equal that of the captured week')
+    ap.add_argument('--first-week', type=int, default=1)
     a = ap.parse_args()
     import oracle
     OUT.mkdir(parents=True, exist_ok=True)
     lock = open(ROOT / '.cache/capture.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
-    raw = SAVE.read_bytes()
+    raw = Path(a.resume_from).read_bytes() if a.resume_from else SAVE.read_bytes()
     o = oracle.Oracle(raw)
-    for week in range(1, a.weeks + 1):
+    for week in range(a.first_week, a.first_week + a.weeks):
         t = time.time()
         start = len(o.w.events)
         img, info = o.week()
@@ -44,11 +46,19 @@ def main():
             else:
                 marks.append([len(draws), e['kind'], {kk: str(v)[:60] for kk, v in e.items() if kk not in ('kind', 'callers')}])
         doc = {'week': info['week'], 'draws': len(draws), 'info_draws': info['draws'], 'chains': [list(c) for c in chains], 'draw_chain_n': draws, 'marks': marks,
-               'image_sha256': info['image_sha256'], 'seconds': round(time.time() - t), 'save_sha256': hashlib.sha256(raw).hexdigest()}
-        with gzip.open(OUT / f'week-{week:02d}.json.gz', 'wt') as f:
+               'image_sha256': info['image_sha256'], 'seconds': round(time.time() - t), 'save_sha256': hashlib.sha256(raw).hexdigest() if not a.resume_from else None, 'resumed_from_sha256': hashlib.sha256(raw).hexdigest() if a.resume_from else None}
+        path = OUT / f'week-{week:02d}.json.gz'
+        again = ''
+        if path.exists():
+            old = json.load(gzip.open(path, 'rt'))
+            same = {k: v for k, v in old.items() if k != 'seconds'} == {k: v for k, v in json.loads(json.dumps(doc)).items() if k != 'seconds'}
+            again = ' (the earlier capture of this week is %s)' % ('identical but for its seconds' if same else 'DIFFERENT')
+            if not same:
+                path = OUT / f'week-{week:02d}-again.json.gz'
+        with gzip.open(path, 'wt') as f:
             json.dump(doc, f)
         with open(OUT / 'progress.log', 'a') as f:
-            f.write(f"week {week}: {len(draws)} draws (oracle {info['draws']}), {doc['seconds']} s\n")
+            f.write(f"week {week}: {len(draws)} draws (oracle {info['draws']}), {doc['seconds']} s{again}\n")
         print('week', week, len(draws), doc['seconds'], flush=True)
 
 
