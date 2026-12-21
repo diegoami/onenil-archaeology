@@ -1,0 +1,389 @@
+{
+ "task": "T349",
+ "what": "the calls to the stubs and the bytes written by the routine 0AB9:6B2F run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "6B2F: DS:D6E2 zero and both sides human: nothing but the 4F89 asks",
+   "routine": "6B2F",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6B2F: a human side, offers open (DS:D6E2), 4F89 non-zero: the window: 4759, 022E, 6A7A(1, side), then D5D6(1)",
+   "routine": "6B2F",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4759",
+     0
+    ],
+    [
+     "022E"
+    ],
+    [
+     "6A7A",
+     1,
+     0,
+     1
+    ],
+    [
+     "D5D6",
+     1
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4759",
+     1
+    ],
+    [
+     "022E"
+    ],
+    [
+     "6A7A",
+     1,
+     1,
+     1
+    ],
+    [
+     "D5D6",
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6B2F: a human side with 4F89 zero and the sum DS:D0AE + DS:D0B4 zero: skipped",
+   "routine": "6B2F",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6B2F: a human side with 4F89 zero, the sum non-zero and 4759 non-zero: the window; DE8A = 1 after it and 4F89 zero: no D5D6",
+   "routine": "6B2F",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4759",
+     0
+    ],
+    [
+     "4759",
+     0
+    ],
+    [
+     "022E"
+    ],
+    [
+     "6A7A",
+     0,
+     0,
+     1
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4F89",
+     0
+    ],
+    [
+     "4759",
+     1
+    ],
+    [
+     "4759",
+     1
+    ],
+    [
+     "022E"
+    ],
+    [
+     "6A7A",
+     0,
+     1,
+     1
+    ]
+   ],
+   "data_changed": [
+    [
+     56970,
+     1
+    ]
+   ],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6B2F: a side that is not human with 4759 zero: skipped",
+   "routine": "6B2F",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4759",
+     0
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4759",
+     1
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "6B2F: a side that is not human, 4759 non-zero, the second rule: A94B(team, the record's byte +7, side, 0) for a tired player at place 11 ... 2",
+   "routine": "6B2F",
+   "calls": [
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4759",
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     0,
+     0
+    ],
+    [
+     "0E7A",
+     0
+    ],
+    [
+     "4759",
+     1
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ],
+    [
+     "A94B",
+     18688,
+     65474,
+     0,
+     1,
+     0
+    ]
+   ],
+   "data_changed": [],
+   "rows_changed": [],
+   "balanced": true
+  }
+ ]
+}
