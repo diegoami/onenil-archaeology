@@ -182,6 +182,8 @@ class Week:
                 # T160: the cup results after a human club's elimination announce "Friendly arranged
                 # for <date> ... Press ESC" (league12-cup-qf -> league16, week 29); ESC is its one key
                 keys = ["Escape"]
+            elif getattr(self, "screen_keys", None) and self.screen_keys(sc, text, hi):
+                keys = self.screen_keys(sc, text, hi)       # T397: a caller's declared keys for a screen this loop does not know (e.g. the shoot-out); None keeps the stop below
             else:
                 ev["action"] = "unknown screen: stop"
                 self.events.append(ev)

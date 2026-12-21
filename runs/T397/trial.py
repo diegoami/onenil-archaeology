@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""T397: the shoot-out trials. The original plays one cup week (a final shown between two computer clubs, so nobody picks penalty takers) from the same start image many times; each trial sets the game's RandSeed (`DS:A51C`, F02) to a declared value,
-which is what a different session start (Randomize from the timer) would give. Hooks record the shown match (E1F2 -> E008), `D904`'s two answers, the goals `8434` leaves in `DS:D0C4`/`D0C5` and the venue bytes of both clubs before and after.
+"""T397: the shoot-out trials. The original plays one cup week (a final shown between the human club and a computer club) from the same start image many times; the game seeds itself from the state at each match (`19E9`, `553F`, `5746`; a write to `DS:A51C` before the week changes nothing), so a trial that needs another random stream intervenes inside the match (`--force`). Hooks record the shown match (E1F2 -> E008), `D904`'s two answers, the goals `8434` leaves in `DS:D0C4`/`D0C5` and the venue bytes of both clubs before and after.
 
     .cache/venv/bin/python runs/T397/trial.py --run --save league16 --lead 4 --trials 30      (takes .cache/capture.lock; writes trials-<save>-r<nnnn>.json: append-only)
     python3 runs/T397/trial.py --check
@@ -31,7 +30,7 @@ def seeds(n):
     return [(0x1F123BB5 * (k + 1) + 12345) & 0x7FFFFFFF for k in range(n)]
 
 
-def make_hooks(g, state):
+def make_hooks(g, state, force=None, shoot_seed=None):
     def entry_bytes(guest, clubs, week):
         base = guest.far(0xD7CA)
         return {str(c): guest.mem(base + 0xAE * c + 3 * week - 0xAF, 1)[0] for c in clubs}
@@ -60,21 +59,44 @@ def make_hooks(g, state):
         return fn
     for site in SITES:
         g.code_hook(site, hook(site))
+    if force is not None:                       # a declared intervention: the match is level when the first check reads it (E069), and level again after extra time (E0B9)
+        def level_first(guest):
+            guest.put(guest.DS * 16 + 0xD0C4, bytes([force, force]))
+            state['events'].append({'at': 'forced_level_first', 'goals': force})
+
+        def level_second(guest):
+            goals = max(guest.rd(0xD0C4, 1), guest.rd(0xD0C5, 1))
+            guest.put(guest.DS * 16 + 0xD0C4, bytes([goals, goals]))
+            state['events'].append({'at': 'forced_level_second', 'goals': goals})
+
+        def reseed(guest):
+            if shoot_seed is not None:
+                guest.put(guest.DS * 16 + SEED_AT, (shoot_seed & 0xFFFF).to_bytes(2, 'little'))
+            state['events'].append({'at': 'before_8434', 'randseed': guest.rd(SEED_AT, 2)})
+        g.code_hook('0AB9:E069', level_first)
+        g.code_hook('0AB9:E0B9', level_second)
+        g.code_hook('0AB9:E0FE', reseed)
 
 
-def run(save, lead, trials, policy, watch=None, skip=0, until=0):
+def run(save, lead, trials, policy, watch=None, skip=0, until=0, force=None):
     sys.path.insert(0, str(ROOT / 'runtime' / 'emul'))
     sys.path.insert(0, str(ROOT / 'tools' / 'data'))
     import oracle
     raw = (CACHE / 'saves' / save / 'SAVE1.1-0').read_bytes()
     o = oracle.Oracle(raw, team_policy=policy)
     image = raw
-    for _ in range(lead):
+    stored = CACHE / 'T397' / f'{save}-lead{lead}.sav'
+    if stored.exists():                          # the lead was played by an earlier run of this script: the same image (the lead is deterministic)
+        image, lead_played = stored.read_bytes(), 0
+    else:
+        lead_played = lead
+    for _ in range(lead_played):
         image, info = o.week()
         print('lead week', image[oracle.WEEK], flush=True)
     private = CACHE / 'T397'
     private.mkdir(exist_ok=True)
-    (private / f'{save}-lead{lead}.sav').write_bytes(image)
+    if lead_played:
+        (private / f'{save}-lead{lead}.sav').write_bytes(image)
     out = []
     for seed in seeds(trials + skip)[skip:]:
         o = oracle.Oracle(image, team_policy=policy)
@@ -82,25 +104,36 @@ def run(save, lead, trials, policy, watch=None, skip=0, until=0):
         if watch is not None:
             import configuration as cfg
             cfg.set_watch(o, watch)
-        make_hooks(o.g, state)
-        o.g.put(o.g.DS * 16 + SEED_AT, seed.to_bytes(4, 'little'))
+        make_hooks(o.g, state, force, seed & 0xFFFF)
         started = time.monotonic()
+        import signal
+
+        def progress(sig, frm, g=o.g, state=state, started=started):          # a line a minute to the log: where the guest is, what the hooks have seen
+            print('  ..', round(time.monotonic() - started), 's at', g.where(), 'events', [e['at'] for e in state['events']][-4:], flush=True)
+        signal.signal(signal.SIGALRM, progress)
+        signal.setitimer(signal.ITIMER_REAL, 120, 120)
         try:
             after, info = o.week()
         except Exception as error:
-            out.append({'seed': seed, 'error': repr(error), 'events': list(state['events'])})
+            row = {'seed': seed, 'error': repr(error)[:300], 'seconds': round(time.monotonic() - started), 'events': list(state['events'])}
+            out.append(row)
+            (HERE / 'trials').mkdir(exist_ok=True)
+            (HERE / 'trials' / f'trial-{save}-lead{lead}-force{force}-seed{seed}.json').write_text(json.dumps({'task': 'T397', 'save': save, 'lead_weeks': lead, 'team_policy': policy, 'force_level': force, **row}, indent=1) + '\n')
+            print('seed', seed, 'ERROR', row['error'], [e['at'] for e in row['events']], flush=True)
             continue
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
         row = {'seed': seed, 'week': after[oracle.WEEK], 'seconds': round(time.monotonic() - started), 'draws': info['draws'], 'image_sha256': sha(after), 'events': list(state['events'])}
         out.append(row)
         (HERE / 'trials').mkdir(exist_ok=True)
-        (HERE / 'trials' / f'trial-{save}-lead{lead}-seed{seed}.json').write_text(json.dumps({'task': 'T397', 'save': save, 'lead_weeks': lead, 'team_policy': policy, 'randseed_at': 'DS:A51C', **row}, indent=1) + '\n')
+        (HERE / 'trials' / f'trial-{save}-lead{lead}-force{force}-seed{seed}.json').write_text(json.dumps({'task': 'T397', 'save': save, 'lead_weeks': lead, 'team_policy': policy, 'force_level': force, 'seed_use': 'DS:A51C := seed & 0xFFFF before 8434 (E0FE) when force is set', **row}, indent=1) + '\n')
         shoot = [e for e in row['events'] if e['at'] == 'after_8434']
         d9 = [e['answer'] for e in row['events'] if e['at'].startswith('d904')]
         print('seed', seed, row['seconds'], 's d904', d9, 'shoot-out', [(e['d0c4'], e['d0c5']) for e in shoot], flush=True)
         if until and sum(1 for r in out if any(e['at'] == 'after_8434' for e in r.get('events', []))) >= until:
             break
     return {'task': 'T397', 'save': save, 'save_sha256': sha(raw), 'lead_weeks': lead, 'lead_image_sha256': sha(image), 'start_state_sha256': oracle.START, 'team_policy': policy,
-            'code_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), 'randseed_at': 'DS:A51C', 'watch_setting': watch, 'trials': out}
+            'code_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), 'force_level': force, 'watch_setting': watch, 'trials': out}
 
 
 def check():
@@ -127,6 +160,7 @@ def main():
     ap.add_argument('--policy', default='first-eligible-remaining-v1')
     ap.add_argument('--watch', type=int, default=None, help="set Watch match (0 or 1) through the original's own menu before each trial (T167)")
     ap.add_argument('--skip', type=int, default=0, help='the first seeds already used')
+    ap.add_argument('--force', type=int, default=None, help='declared intervention: the score the match is made level at (hooks at E069 and E0B9), the trial seed becomes DS:A51C before 8434')
     ap.add_argument('--until', type=int, default=0, help='stop after this many trials with a shoot-out')
     ap.add_argument('--lead-image', default=None, help='start the trials from this private image (a lead already played)')
     a = ap.parse_args()
@@ -137,7 +171,7 @@ def main():
         path = HERE / f'trials-{a.save}-r{n:04d}.json'
         with open(CACHE / 'capture.lock', 'w') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            rec = run(a.save, a.lead, a.trials, a.policy, a.watch, a.skip, a.until)
+            rec = run(a.save, a.lead, a.trials, a.policy, a.watch, a.skip, a.until, a.force)
         path.write_text(json.dumps(rec, indent=1) + '\n')
         print('wrote', path.name)
         return 0
