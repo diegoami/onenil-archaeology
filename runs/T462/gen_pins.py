@@ -11,10 +11,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CODE = HERE.parents[1] / 'static/1-0-exe/code'
-ROUTINES = ['0AB9:E479', '0AB9:00D6', '0AB9:09BD',
+ROUTINES = ['0AB9:E479', '0AB9:00D6', '0AB9:09BD', '0AB9:D29E',
             '26C9:0B6D', '26C9:0BD2', '26C9:0B53', '24BC:0222']      # the routines of the batch, then the string library the batch runs for real
-STUBBED = ['0AB9:0060', '232A:052F', '232A:07C9', '1B55:44DC', '232A:041B']
-DATA = ['0AB9:09BB']          # a `db` line the routines read (the string 0AB9:09BB)                  # the routines replaced by `ret n` / `retf n`: every `ret` of theirs is cited, for the number of words it pops
+STUBBED = ['0AB9:0060', '232A:052F', '232A:07C9', '1B55:44DC', '232A:041B', '1B55:0E7A', '1B55:4F89', '232A:0098']
+DATA = ['0AB9:09BB', '0AB9:D23E', '0AB9:D258', '0AB9:D284', '0AB9:D293', '0AB9:D295']          # a `db` line the routines read (the string 0AB9:09BB)                  # the routines replaced by `ret n` / `retf n`: every `ret` of theirs is cited, for the number of words it pops
 
 
 def routine(seg, addr):
@@ -48,7 +48,7 @@ def build():
         seg, addr = entry.split(':')
         for path in sorted(glob.glob(str(CODE / f'seg_{seg}_*.asm'))):
             for line in Path(path).read_text().splitlines():
-                if line.startswith(addr + ' ') and ' db ' in line:
+                if line.startswith(addr + ' ') and (' db ' in line or ' pstr ' in line):
                     cited.append((Path(path).name, addr, line.strip()))
     for entry in STUBBED:
         seg, addr = entry.split(':')

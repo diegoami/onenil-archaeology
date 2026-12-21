@@ -5,12 +5,20 @@ the calls to the routines that are not part of the batch, `(stub name, the words
 `pointers` the offset words of the far pointers `DS:xxxx` (their segments are the harness's), `rets` holds each stub's answers (taken in turn; 0 when the list is out).
 """
 DS = 0x2864
+
+
+def pstring(text):
+    return bytes([len(text)]) + text.encode('latin-1')
+
+
 SS = 0x9000
 TOP = 0xFFF0                 # the harness's stack pointer before the arguments are pushed
 SEG_ROWS = 0x4000            # the harness's table `DS:D7CA` points at
-CS_SPACE = b'\x01 '          # the string at 0AB9:09BB, in the listing's data: one space
-POINTER_SEGS = {0xD7CA: 0x4000, 0xDD58: 0x3A00}      # the segment words of the far pointers in the data segment
-FRAMES = {'00D6': (0xFEDC, 0x10C), '09BD': (0xFDBE, 0x228)}      # name: the stack window the machine code is compared on (the offset in the stack segment, its size)
+CS_STRINGS = {0xD23E: pstring(' has insufficient players'), 0xD258: pstring(' has an ineligible player in the first team'), 0xD284: pstring(' has too many '), 0xD293: pstring('s'), 0xD295: pstring(' has no ')}
+CS_SPACE = pstring(' ')          # the string at 0AB9:09BB, in the listing's data: one space
+SEG_NAMES, SEG_PLAYERS, SEG_CLUBS = 0x3A00, 0x3C00, 0x3E00      # the harness's tables the pointers DS:D7B2 (16-byte names), D7BA (8-byte rows) and D7C2 (62-byte rows) point at
+POINTER_SEGS = {0xD7CA: 0x4000, 0xDD58: 0x4800, 0xD7C2: SEG_CLUBS, 0xD7BA: SEG_PLAYERS, 0xD7B2: SEG_NAMES}      # the segment words of the far pointers in the data segment
+FRAMES = {'00D6': ((0xFEDC, 0x10C),), '09BD': ((0xFDBE, 0x228),), 'D29E': ((0xFDD2, 0x218), (0xFBF0, 0x20))}      # name: the stack windows the machine code is compared on ((the offset in the stack segment, its size), ...)
 
 
 def frame_pointer(count, near=True):
@@ -24,8 +32,8 @@ class Machine:
         self.sizes = {lo: len(raw) for lo, raw in regions.items()}
         self.tables = {seg: bytearray(raw) for seg, raw in tables.items()}
         self.pointers = dict(pointers)
-        self.lo, size = FRAMES.get(name, (0, 0))
-        self.frame = bytearray(bytes(frame).ljust(size, b'\0'))
+        self.windows = FRAMES.get(name, ())
+        self.frame = bytearray(bytes(frame).ljust(sum(size for _, size in self.windows), b'\0'))
         self.rets = {k: list(v) for k, v in rets.items()}
         self.calls = []
         self.bp = frame_pointer(count, near)
@@ -44,11 +52,20 @@ class Machine:
         self.setb(a, v)
         self.setb(a + 1, v >> 8)
 
+    def at(self, a):
+        """The index of the stack offset `a` in the frame bytes."""
+        cursor = 0
+        for lo, size in self.windows:
+            if lo <= a < lo + size:
+                return cursor + a - lo
+            cursor += size
+        raise IndexError(a)                             # the address is outside the windows
+
     def sb(self, a, v):
-        self.frame[a - self.lo] = v & 0xFF            # an IndexError: the address is outside the window
+        self.frame[self.at(a)] = v & 0xFF
 
     def gb(self, a):
-        return self.frame[a - self.lo]
+        return self.frame[self.at(a)]
 
     def sw(self, a, v):
         self.sb(a, v)
@@ -58,6 +75,15 @@ class Machine:
         """A Pascal string (its length byte and bytes) written at the stack offset `a`."""
         for i, v in enumerate(raw):
             self.sb(a + i, v)
+
+    def tb(self, seg, a):
+        return self.tables[seg][a & 0xFFFF]      # an IndexError: the address is outside the harness's table
+
+    def tw(self, seg, a):
+        return self.tb(seg, a) | self.tb(seg, a + 1) << 8
+
+    def tpstr(self, seg, a):
+        return bytes(self.tb(seg, a + i) for i in range(1 + self.tb(seg, a)))
 
     def ds_pstr(self, a):
         """The Pascal string at the data segment's offset `a` (its length byte and bytes)."""
@@ -155,8 +181,72 @@ def r09bd(m, a, b, c):
     return None
 
 
+def rd29e(m, fp):
+    """The squad check of the two clubs the screen holds (the words DS:D6E4, D6E6; a club the 1B55:0E7A refuses is passed over): the 11 players of the club's row (the words of the table DS:D7C2, 62 bytes
+    a club) are counted by their position (byte +6 of the 8-byte row DS:D7BA points at) when 1B55:4F89 does not refuse them, a free place (word 0) is counted in the last counter; the club is kept
+    (flag) unless a player 4F89 refuses is found while DS:0D18 is 0, then, by what 232A:0098 answers on the messages it shows (too few players when a place is free, too many of the first position when it
+    has more than one, none, then too many of the others, from a count of 4): a message answered with a non-zero value takes the club out. The answer is 1 when both clubs are kept; the byte of
+    the caller's frame at `fp - 4` (a club) is written with each club and given back."""
+    bp = m.bp
+    flag = bp - 0x18
+    counters = bp - 0x10
+    saved = m.gb(fp - 4)
+    m.sw(bp - 0x16, saved)
+
+    def club_name(dst, club, then, wait):
+        m.pstr(dst, m.tpstr(SEG_NAMES, m.pointers[0xD7B2] + 16 * club - 0x10))
+        for text in then:
+            m.concat(dst, text)
+        return m.stub('232A:0098', wait, SS, dst, peeks=[m.ss_pstr(dst)]) & 0xFF
+
+    for i in (0, 1):
+        m.sb(bp - 0x13, i)
+        m.sb(flag + i, int(m.stub('1B55:0E7A', m.w(0xD6E4 + 2 * i)) & 0xFF == 0))
+    for i in (0, 1):
+        m.sb(bp - 0x13, i)
+        word = m.w(0xD6E4 + 2 * i)
+        if m.stub('1B55:0E7A', word) & 0xFF == 0:
+            continue
+        m.sb(fp - 4, word)
+        m.fill(counters, 0xF, 0)
+        m.sb(flag + i, 1)
+        for j in range(1, 0xC):
+            m.sw(bp - 0x12, j)
+            club = m.gb(fp - 4)
+            base = (m.pointers[0xD7C2] + 0x3E * club + 0xFFC2) & 0xFFFF
+            m.sw(bp - 0x1C, base)
+            m.sw(bp - 0x1A, POINTER_SEGS[0xD7C2])
+            player = m.tw(SEG_CLUBS, base + 2 * j - 2)
+            if player == 0:
+                m.sb(bp - 2, m.gb(bp - 2) + 1)
+            elif m.stub('1B55:4F89', player) & 0xFF == 0:
+                at = counters + m.tb(SEG_PLAYERS, m.pointers[0xD7BA] + (player << 3 & 0xFFFF) + 6)
+                m.sb(at, m.gb(at) + 1)
+            if m.b(0xD18) == 0 and m.stub('1B55:4F89', player) & 0xFF != 0:
+                m.sb(flag + i, 0)
+        if m.gb(flag + i) == 0:
+            if club_name(bp - 0x118, m.gb(fp - 4), [CS_STRINGS[0xD23E]], int(m.gb(bp - 2) != 0)) == 0:
+                club_name(bp - 0x218, m.gb(fp - 4), [CS_STRINGS[0xD258]], 1)
+        else:
+            if club_name(bp - 0x118, m.gb(fp - 4), [CS_STRINGS[0xD284], m.ds_pstr(0x8724), CS_STRINGS[0xD293]], int(m.gb(counters) > 1)) != 0:
+                m.sb(flag + i, 0)
+            else:
+                m.sb(flag + i, int(club_name(bp - 0x218, m.gb(fp - 4), [CS_STRINGS[0xD295], m.ds_pstr(0x8724)], int(m.gb(counters) == 0)) == 0))
+        j = 1
+        m.sw(bp - 0x12, j)
+        while m.gb(flag + i) != 0 and j <= 0xD:
+            m.sb(flag + i, int(club_name(bp - 0x118, m.gb(fp - 4), [CS_STRINGS[0xD284], m.ds_pstr(0x8724 + 0x13 * j), CS_STRINGS[0xD293]], int(m.gb(counters + j) > 3)) == 0))
+            j += 1
+            m.sw(bp - 0x12, j)
+    m.sb(bp - 1, int(m.gb(flag) != 0 and m.gb(flag + 1) != 0))
+    m.sb(fp - 4, m.gb(bp - 0x16))
+    return m.gb(bp - 1)
+
+
 def rule(name, args, regions, tables, pointers, frame, rets, entry):
     m = Machine(name, args, regions, tables, pointers, frame, rets, *entry)
+    if name == 'D29E':
+        return m.result(rd29e(m, *args), name)
     if name == '09BD':
         return m.result(r09bd(m, *args), name)
     if name == '00D6':

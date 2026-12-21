@@ -34,7 +34,7 @@ POINTERS = {}                     # DS offset: table segment (the far pointer's 
 STUBS = {}                        # name: (segment, offset, far return, kinds of the words the stub sees, in the order pushed: 'w' a word, 'b' a byte pushed from AL (its low byte is logged), the number of them it pops
                                   # (the others stay on the stack for the routine that follows: Pascal's string results), the peeks: pairs (index of a segment word, of its offset word) whose Pascal string is logged)
 ENTRIES = {}                      # name: (offset, the number of words pushed, far return)
-FRAMES = {}                       # name: the stack window (the offset in the stack segment, its size) that is given at the start and compared at the end: the routine's own locals and a parent's frame
+FRAMES = {}                       # name: the stack windows ((the offset in the stack segment, its size), ...) that are given at the start and compared at the end: the routine's own locals and a parent's frame, in this order
 _IMAGE = {}
 
 
@@ -123,9 +123,11 @@ class Scene:
         stack_lo = SS_SEG * 16
         uc.mem_write(stack_lo, bytes(0x10000))
         offset, count, far = ENTRIES[name]
-        window = FRAMES.get(name, (0, 0))
-        if window[1]:
-            uc.mem_write(stack_lo + window[0], bytes(frame).ljust(window[1], b'\0'))
+        windows = FRAMES.get(name, ())
+        cursor = 0
+        for lo, size in windows:
+            uc.mem_write(stack_lo + lo, bytes(frame[cursor:cursor + size]).ljust(size, b'\0'))
+            cursor += size
         sp = 0xFFF0
         words = (list(args) + [0] * count)[:count]
         for word in words:
@@ -152,4 +154,4 @@ class Scene:
         return {'ax': uc.reg_read(X.UC_X86_REG_AX), 'dx': uc.reg_read(X.UC_X86_REG_DX), 'balanced': uc.reg_read(X.UC_X86_REG_SP) == start + len(words) * 2, 'calls': self.calls,
                 'regions': {lo: bytes(uc.mem_read(ds + lo, size)) for lo, size in REGIONS.items()},
                 'tables': {seg: bytes(uc.mem_read(seg * 16, size)) for seg, size in TABLES.items()},
-                'frame': bytes(uc.mem_read(stack_lo + window[0], window[1])) if window[1] else b''}
+                'frame': b''.join(bytes(uc.mem_read(stack_lo + lo, size)) for lo, size in windows)}

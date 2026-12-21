@@ -39,17 +39,18 @@ DS = ORACLE.DS_SEG
 stub = ORACLE.stub
 
 ORACLE.configure(
-    regions={0xA52A: 0x20, 0x0340: 0x180, 0x1850: 0x40, 0xD0B0: 0x30, 0xD1C0: 0x10},      # the data segment's bytes the routines read or write
-    tables={0x4000: 0x2000},
-    pointers={0xD7CA: 0x4000, 0xDD58: 0x3A00},
+    regions={0xA52A: 0x20, 0x0340: 0x180, 0x1850: 0x40, 0xD0B0: 0x30, 0xD1C0: 0x10, 0xD6E4: 4, 0x0D18: 1, 0x8724: 0x10A},      # the data segment's bytes the routines read or write
+    tables={0x4000: 0x2000, 0x3A00: 0x2000, 0x3C00: 0x2000, 0x3E00: 0x2000},
+    pointers={0xD7CA: 0x4000, 0xDD58: 0x4800, 0xD7C2: 0x3E00, 0xD7BA: 0x3C00, 0xD7B2: 0x3A00},
     stubs={
         '232A:052F': stub(0x232A, 0x052F, True, 'wwww'), '232A:07C9': stub(0x232A, 0x07C9, True, 'wwww', pop=2), '0AB9:0060': stub(0x0AB9, 0x0060, False, 'bww'),
         '1B55:44DC': stub(0x1B55, 0x44DC, True, 'www', pop=1), '232A:041B': stub(0x232A, 0x041B, True, 'bwwbbww', peeks=[(1, 2)]),
+        '1B55:0E7A': stub(0x1B55, 0x0E7A, True, 'w'), '1B55:4F89': stub(0x1B55, 0x4F89, True, 'w'), '232A:0098': stub(0x232A, 0x0098, True, 'bww', peeks=[(1, 2)]),
     },
-    entries={'E479': (0xE479, 2, False), '00D6': (0x00D6, 2, False), '09BD': (0x09BD, 3, False)},
-    frames={'00D6': (0xFEDC, 0x10C), '09BD': (0xFDBE, 0x228)},
+    entries={'E479': (0xE479, 2, False), '00D6': (0x00D6, 2, False), '09BD': (0x09BD, 3, False), 'D29E': (0xD29E, 1, False)},
+    frames={'00D6': ((0xFEDC, 0x10C),), '09BD': ((0xFDBE, 0x228),), 'D29E': ((0xFDD2, 0x218), (0xFBF0, 0x20))},
 )
-WIDTHS = {'E479': 8, '00D6': 0, '09BD': 0}      # the bits of the answer the callers read (AL: the high byte of AX is whatever the routine left)
+WIDTHS = {'E479': 8, '00D6': 0, '09BD': 0, 'D29E': 8}      # the bits of the answer the callers read (AL: the high byte of AX is whatever the routine left)
 FUZZ = [(1, 150), (2, 150), (3, 150)]
 POINTER_BASE = 0xB1       # `DS:D7CA`'s offset word the harness gives: the routines add 0xFF4F (-0xB1) to it
 
@@ -154,13 +155,41 @@ def random_09bd(rng):
             bytes(0x228), {'1B55:44DC': scripts}, (3, True))
 
 
-def pascal_at(rng):
-    """A string of a name: a length of 0 to 0x14 and characters that are often 1 or 2 (the markers)."""
-    n = rng.choice([0, 1, 2, 5, 0x14, rng.randrange(0x15)])
-    return bytes([n]) + bytes(rng.choice([1, 2, 0x41, 0x20, rng.randrange(256)]) for _ in range(n)) + bytes(0x14 - n)
+def random_d29e(rng):
+    ds = {lo: bytearray(size) for lo, size in ORACLE.REGIONS.items()}
+    clubs = [rng.randrange(0, 100) for _ in range(2)]
+    for i in range(2):
+        ds[0xD6E4][2 * i] = clubs[i]
+        ds[0xD6E4][2 * i + 1] = rng.choice([0, 0, rng.randrange(256)])
+    ds[0x0D18][0] = rng.choice([0, 0, 1])
+    for at in range(0, 0x10A - 0x13, 0x13):
+        ds[0x8724][at:at + 0x13] = pascal_at(rng, 0x12)
+    names = bytearray(0x2000)
+    for club in range(0, 100):
+        names[16 * club:16 * club + 16] = pascal_at(rng, 0xF)
+    spread = rng.choice([[0], [1, 2], [0, 1, 2, 3], [0xE, 0xF, 7, 0], list(range(16))])
+    players = bytearray(rng.choice(spread) for _ in range(0x2000))
+    rows = bytearray(0x2000)
+    for club in clubs:
+        for slot in range(11):
+            at = 0x3E * club + 2 * slot
+            rows[at:at + 2] = rng.choice([0, rng.randrange(1, 0x3FF), rng.randrange(1, 0x3FF), rng.randrange(1, 0x3FF)] if rng.random() < 0.85 else [0]).to_bytes(2, 'little')
+    answers = lambda options: [rng.choice(options) for _ in range(60)]
+    rets = {'1B55:0E7A': answers([1, 1, 5, 0x100, 0x203]), '1B55:4F89': answers(rng.choice([[0], [0, 0, 0, 1], [0, 0x100, 0x5, 0]])),
+            '232A:0098': answers(rng.choice([[0], [0, 0, 0, 1], [0, 0x100, 1, 2], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7]]))}
+    frame = bytearray(0x238)
+    frame[0x218 + 0xC] = rng.randrange(256)
+    return ('D29E', (0xFC00,), {lo: bytes(raw) for lo, raw in ds.items()}, {0x3A00: bytes(names), 0x3C00: bytes(players), 0x3E00: bytes(rows)},
+            {0xD7CA: POINTER_BASE, 0xDD58: 0, 0xD7C2: 0x3E, 0xD7BA: 0, 0xD7B2: 0x10}, bytes(frame), rets, (1, True))
 
 
-RANDOM = {'E479': random_e479, '00D6': random_00d6, '09BD': random_09bd}
+def pascal_at(rng, longest=0x14):
+    """A string of a name: a length of 0 to `longest` and characters that are often 1 or 2 (the markers), in `longest + 1` bytes."""
+    n = rng.choice([0, 1, 2, 5, longest, rng.randrange(longest + 1)])
+    return bytes([n]) + bytes(rng.choice([1, 2, 0x41, 0x20, rng.randrange(256)]) for _ in range(n)) + bytes(longest - n)
+
+
+RANDOM = {'E479': random_e479, '00D6': random_00d6, '09BD': random_09bd, 'D29E': random_d29e}
 
 
 SCENE = []
@@ -169,7 +198,10 @@ SCENE = []
 def machine(name, args, regions, tables, pointers, frame, rets, entry):
     if not SCENE:
         SCENE.append(ORACLE.Scene())
-    return SCENE[0].run(name, args, regions, tables, pointers, frame, rets)
+    out = SCENE[0].run(name, args, regions, tables, pointers, frame, rets)
+    if 'tables' in out:
+        out['tables'] = {seg: raw for seg, raw in out['tables'].items() if seg in tables}      # the tables the case gives
+    return out
 
 
 def differs(want, got, name):
