@@ -1,0 +1,23 @@
+{
+ "task": "T397",
+ "save": "new-season",
+ "save_sha256": "9a027f4b5d3a8e9c119bec42fe01a547dd972cfb48ff2aa02868bf7338a27549",
+ "start_state_sha256": "cf7eb2d04211ba883219dc2418b60410ff0fdd473eeb5d40698288414905779f",
+ "team_policy": "first-eligible-remaining-v1",
+ "code_commit": "495b7c00d88cbbda60de4c54d66753dc3a9e804d",
+ "weeks": [
+  {
+   "error": "ChoiceError('the repaired first eleven is not occupied and eligible')",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 1,
+     "venues_before": {
+      "130": 1
+     }
+    }
+   ]
+  }
+ ]
+}

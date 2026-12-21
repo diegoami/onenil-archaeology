@@ -1,0 +1,144 @@
+{
+ "task": "T397",
+ "save": "league12-cup-qf",
+ "save_sha256": "92fd2aa2f3e8b3c5eac76e63585b9fbfc2fd6df68d2c4679c56f3f2bdff6f4e6",
+ "start_state_sha256": "cf7eb2d04211ba883219dc2418b60410ff0fdd473eeb5d40698288414905779f",
+ "code_commit": "495b7c00d88cbbda60de4c54d66753dc3a9e804d",
+ "weeks": [
+  {
+   "week": 26,
+   "seconds": 64,
+   "draws": 21551,
+   "image_sha256": "b1f5c1ffce2d1178346498a97e28509c1f17c26044a36399288d49f251546696",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 26,
+     "venues_before": {
+      "130": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      122,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      122,
+      130
+     ],
+     "venues_after": {
+      "122": 0,
+      "130": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 27,
+   "seconds": 17,
+   "draws": 2819,
+   "image_sha256": "d7f9b6386224cb55705f3c29f0e6acbc07ec36b4e4bb2e2bc5b79573f588d3e2",
+   "events": []
+  },
+  {
+   "week": 28,
+   "seconds": 46,
+   "draws": 21956,
+   "image_sha256": "a38068c5d00bbf84cf1eb1af76d0d8cf465325f4b43d8523530ebf4668a34c69",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 28,
+     "venues_before": {
+      "130": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      103,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      103,
+      130
+     ],
+     "venues_after": {
+      "103": 0,
+      "130": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 29,
+   "seconds": 2758,
+   "draws": 17038,
+   "image_sha256": "2c91740c4c4468f179f44ccbf9b68e3b109bde8219f94cf66e3d35c0ed089d98",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 99,
+     "week": 29,
+     "venues_before": {
+      "99": 17
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      99
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 1
+    },
+    {
+     "at": "d904_first",
+     "answer": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      99
+     ],
+     "venues_after": {
+      "130": 16,
+      "99": 17
+     }
+    }
+   ]
+  },
+  {
+   "error": "NeedsInput('Blackburn R has an ineligible player in the first team : hit any key')",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 102,
+     "week": 30,
+     "venues_before": {
+      "102": 1
+     }
+    }
+   ]
+  }
+ ]
+}

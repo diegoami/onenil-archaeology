@@ -1,0 +1,207 @@
+{
+ "task": "T397",
+ "checkpoint_sha256": "1cfd712d39a44df550b56cce6c270a04acff8eb53b2ecf09214c036c4fb207c2",
+ "seed": 1,
+ "keys": [
+  "Escape",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return",
+  "Return"
+ ],
+ "finished": true,
+ "seconds": 1682,
+ "events": [
+  {
+   "at": "forced_level_second",
+   "goals": 3
+  },
+  {
+   "at": "d904_second",
+   "answer": 1,
+   "d0c4": 3,
+   "d0c5": 3,
+   "d086": 3,
+   "d087": 3
+  },
+  {
+   "at": "before_8434",
+   "randseed": 1
+  },
+  {
+   "at": "venues_before_8434",
+   "venues": {
+    "102": 18,
+    "130": 18
+   }
+  },
+  {
+   "at": "after_8434",
+   "d0c4": 4,
+   "d0c5": 3
+  },
+  {
+   "at": "e1f2_end",
+   "clubs": [
+    102,
+    130
+   ],
+   "venues_after": {
+    "102": 130,
+    "130": 18
+   }
+  }
+ ],
+ "screens": [
+  {
+   "i": 136,
+   "digest": "a9f5efbc41269baede1365a44736b4b5cd186e1111a3902c66b6fd988f3aa684",
+   "action": "Escape"
+  },
+  {
+   "i": 137,
+   "digest": "8f15c7c95e54f5e1b9e85f0eb5c77cf3fc95fc65d05dafb89c286a92d6d55eef",
+   "action": "Return"
+  },
+  {
+   "i": 138,
+   "digest": "9306d160c24782bdc4290c06b99e37d71d362c04d61f948152ac6316f0289d31",
+   "action": "space"
+  },
+  {
+   "i": 139,
+   "digest": "98ff1ed6004cf5056751ebe4a5852d54df30b9f09ad2b71ddeec7052c480ede7",
+   "action": "Return"
+  },
+  {
+   "i": 140,
+   "digest": "f5500be681bd5e4451835120a838cce8e0b997f068ec5c4f5f0074c672b32c99",
+   "action": "Return"
+  },
+  {
+   "i": 141,
+   "digest": "3b90ecd598559d38bef3ee96418ca8083c7cd9ab8385542c492f72c2b2a5df68",
+   "action": "Return"
+  },
+  {
+   "i": 142,
+   "digest": "de358cc5e021d8f49bea7ea1d0779df72ce00af173b3a7cbb8ab5a14f9ed5f69",
+   "action": "Return"
+  },
+  {
+   "i": 143,
+   "digest": "36b7e4d1b4d02aa6bc5a48a46d7e7767892f99892a33dffa30ba284066f776e5",
+   "action": "Return"
+  },
+  {
+   "i": 144,
+   "digest": "788ee965aa5a8552800efde141c8e1eb3115f4a6c857c40873e44b8f1a2d2b39",
+   "action": "Return"
+  },
+  {
+   "i": 145,
+   "digest": "ca64cce6c528144acecc9b1dafcab03617d63706c82f7fd435b3b4ecfc7fc660",
+   "action": "Return"
+  },
+  {
+   "i": 146,
+   "digest": "de46732525c9a7fd606316c155611fcc4e63529b824bd41de9e2617b799ac464",
+   "action": "Return"
+  },
+  {
+   "i": 147,
+   "digest": "fc5ee4ee246913b1f1115b597cb155d56955bb4149821045c2b54f2b51fde0cb",
+   "action": "Return"
+  },
+  {
+   "i": 148,
+   "digest": "9320bbd93c4d0e22b3f78ae369d9ef8121c8c26cf318aa8756250943a187a591",
+   "action": "Return"
+  },
+  {
+   "i": 149,
+   "digest": "9dd94b4b96df3ced5c0c65506930d25187099258201bdf0905448543548f10b8",
+   "action": "space"
+  },
+  {
+   "i": 150,
+   "digest": "c521020abb933cc430a5d306709c93918e5d65f60c471e22b2b3a5824357ab49",
+   "action": "space"
+  },
+  {
+   "i": 151,
+   "digest": "e5e040a35862c49855ac6f07d89a1db3ea6ca3334cbf946e202740ab923ac468",
+   "action": "space"
+  },
+  {
+   "i": 152,
+   "digest": "72c3f7cb016ce9fd74ca1c23e9599a8258faa128e0dd91b1d0cd9807efcc0d8d",
+   "action": "space"
+  },
+  {
+   "i": 153,
+   "digest": "beb2fc31baf0e9ead4190ffd0c5b00cd168ccbca49d9e94c70ed0dfa09714f34",
+   "action": "space"
+  },
+  {
+   "i": 154,
+   "digest": "faa67c82958688c10d6ccf6baeb312f6e201aa4d9870b2862a3af4a030904bb6",
+   "action": "main menu after the week: stop"
+  }
+ ],
+ "unknown_screens": [
+  {
+   "digest": "a9f5efbc41269baede1365a44736b4b5cd186e1111a3902c66b6fd988f3aa684",
+   "key": "Escape"
+  },
+  {
+   "digest": "98ff1ed6004cf5056751ebe4a5852d54df30b9f09ad2b71ddeec7052c480ede7",
+   "key": "Return"
+  },
+  {
+   "digest": "f5500be681bd5e4451835120a838cce8e0b997f068ec5c4f5f0074c672b32c99",
+   "key": "Return"
+  },
+  {
+   "digest": "3b90ecd598559d38bef3ee96418ca8083c7cd9ab8385542c492f72c2b2a5df68",
+   "key": "Return"
+  },
+  {
+   "digest": "de358cc5e021d8f49bea7ea1d0779df72ce00af173b3a7cbb8ab5a14f9ed5f69",
+   "key": "Return"
+  },
+  {
+   "digest": "36b7e4d1b4d02aa6bc5a48a46d7e7767892f99892a33dffa30ba284066f776e5",
+   "key": "Return"
+  },
+  {
+   "digest": "788ee965aa5a8552800efde141c8e1eb3115f4a6c857c40873e44b8f1a2d2b39",
+   "key": "Return"
+  },
+  {
+   "digest": "ca64cce6c528144acecc9b1dafcab03617d63706c82f7fd435b3b4ecfc7fc660",
+   "key": "Return"
+  },
+  {
+   "digest": "de46732525c9a7fd606316c155611fcc4e63529b824bd41de9e2617b799ac464",
+   "key": "Return"
+  },
+  {
+   "digest": "fc5ee4ee246913b1f1115b597cb155d56955bb4149821045c2b54f2b51fde0cb",
+   "key": "Return"
+  },
+  {
+   "digest": "9320bbd93c4d0e22b3f78ae369d9ef8121c8c26cf318aa8756250943a187a591",
+   "key": "Return"
+  }
+ ]
+}

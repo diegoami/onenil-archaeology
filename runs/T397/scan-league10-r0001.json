@@ -1,0 +1,772 @@
+{
+ "task": "T397",
+ "save": "league10",
+ "save_sha256": "c43fd8ffc31a17e5fc460541cbb6ef5448689830a4b0cc8b1933c5f423edddb0",
+ "start_state_sha256": "cf7eb2d04211ba883219dc2418b60410ff0fdd473eeb5d40698288414905779f",
+ "team_policy": "first-eligible-remaining-v1",
+ "code_commit": "495b7c00d88cbbda60de4c54d66753dc3a9e804d",
+ "weeks": [
+  {
+   "week": 20,
+   "seconds": 54,
+   "draws": 18912,
+   "image_sha256": "fb9f90544bdb95573a14f4bb2af9b8b84ed59f3d11df8e5e9d8c221dcf01bc92",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 17,
+     "week": 20,
+     "venues_before": {
+      "17": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      17
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      17
+     ],
+     "venues_after": {
+      "130": 0,
+      "17": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 21,
+   "seconds": 48,
+   "draws": 21698,
+   "image_sha256": "e22200f247a5b46d3998c64c5f799ba23068cf930691f0c2aec2041aa589ca7e",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 21,
+     "venues_before": {
+      "130": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      100,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      100,
+      130
+     ],
+     "venues_after": {
+      "100": 0,
+      "130": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 22,
+   "seconds": 50,
+   "draws": 11845,
+   "image_sha256": "52f2cfdad71f977816c576fd6179be858653d507e36f8a1416acae7a372bede2",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 22,
+     "venues_before": {
+      "130": 17
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      17,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 1
+    },
+    {
+     "at": "d904_first",
+     "answer": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      17,
+      130
+     ],
+     "venues_after": {
+      "17": 16,
+      "130": 17
+     }
+    }
+   ]
+  },
+  {
+   "week": 23,
+   "seconds": 53,
+   "draws": 13863,
+   "image_sha256": "430398f02010875dc53f179f773e48921767522fc79dd8c8973e2f32ba0357b8",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 23,
+     "venues_before": {
+      "130": 17
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      127,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 1
+    },
+    {
+     "at": "d904_first",
+     "answer": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      127,
+      130
+     ],
+     "venues_after": {
+      "127": 16,
+      "130": 17
+     }
+    }
+   ]
+  },
+  {
+   "week": 24,
+   "seconds": 1297,
+   "draws": 21618,
+   "image_sha256": "cf717ee1ad4126afc9d795ae63d40a7acc5f88fe7681f63ae5733f2a599295ae",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 99,
+     "week": 24,
+     "venues_before": {
+      "99": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      99
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      99
+     ],
+     "venues_after": {
+      "130": 0,
+      "99": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 25,
+   "seconds": 47,
+   "draws": 17397,
+   "image_sha256": "7f26d60139c4f51ba0a41697da1a9004f7778d2bc39f6fa5561bce8d6b7cbf37",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 103,
+     "week": 25,
+     "venues_before": {
+      "103": 17
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      103
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 1
+    },
+    {
+     "at": "d904_first",
+     "answer": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      103
+     ],
+     "venues_after": {
+      "130": 16,
+      "103": 17
+     }
+    }
+   ]
+  },
+  {
+   "week": 26,
+   "seconds": 52,
+   "draws": 21413,
+   "image_sha256": "ea08c2beb6533cecb745bab2b9cad8b0ad2c0fd1fb1c8b945be18f7d1ee71379",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 26,
+     "venues_before": {
+      "130": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      122,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      122,
+      130
+     ],
+     "venues_after": {
+      "122": 0,
+      "130": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 27,
+   "seconds": 15,
+   "draws": 2891,
+   "image_sha256": "fae2a691f2f9b74984e578c5d4d0fa6ecebea5906255a279e2572b647982a871",
+   "events": []
+  },
+  {
+   "week": 28,
+   "seconds": 61,
+   "draws": 21222,
+   "image_sha256": "bf74b360276099d94e29774adc32f5cf8715f3b057502f0afbf154c006aac832",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 28,
+     "venues_before": {
+      "130": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      103,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      103,
+      130
+     ],
+     "venues_after": {
+      "103": 0,
+      "130": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 29,
+   "seconds": 1915,
+   "draws": 17061,
+   "image_sha256": "1605be044838ea7ba318f1cfe4774008febd02c8bae4145c6616415cfe9eb596",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 99,
+     "week": 29,
+     "venues_before": {
+      "99": 17
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      99
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 1
+    },
+    {
+     "at": "d904_first",
+     "answer": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      99
+     ],
+     "venues_after": {
+      "130": 16,
+      "99": 17
+     }
+    }
+   ]
+  },
+  {
+   "week": 30,
+   "seconds": 75,
+   "draws": 20951,
+   "image_sha256": "2636e026a6addb2054284e917f6c45952033c75fe8643593a737c4aede3c28e2",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 102,
+     "week": 30,
+     "venues_before": {
+      "102": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      102
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      102
+     ],
+     "venues_after": {
+      "130": 0,
+      "102": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 31,
+   "seconds": 6,
+   "draws": 589,
+   "image_sha256": "db6c2fbbcccdb7d0fb94d1884cff866b8f8af3586ff1758e601efcff040f6cf5",
+   "events": []
+  },
+  {
+   "week": 32,
+   "seconds": 2088,
+   "draws": 20997,
+   "image_sha256": "7d48365a4dbd2acd937e3c1b1c1d06a28dfad0854090c42bcde66c772496841c",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 104,
+     "week": 32,
+     "venues_before": {
+      "104": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      104
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      104
+     ],
+     "venues_after": {
+      "130": 0,
+      "104": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 33,
+   "seconds": 10,
+   "draws": 2921,
+   "image_sha256": "64ae3fcb3bb14ed7b372e19e0e5b942f93af40ead894b53acf706557aee7f495",
+   "events": []
+  },
+  {
+   "week": 34,
+   "seconds": 57,
+   "draws": 21369,
+   "image_sha256": "453183555222d6cb154e250b81811ee6eedffb0be6526a7695388a0fcc3c2717",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 34,
+     "venues_before": {
+      "130": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      134,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      134,
+      130
+     ],
+     "venues_after": {
+      "134": 0,
+      "130": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 35,
+   "seconds": 51,
+   "draws": 17711,
+   "image_sha256": "2aedb7c36979fe0e1b129f704845af555cc2c75237187d13956e8758cd7a7dcf",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 35,
+     "venues_before": {
+      "130": 17
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      11,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 1
+    },
+    {
+     "at": "d904_first",
+     "answer": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      11,
+      130
+     ],
+     "venues_after": {
+      "11": 16,
+      "130": 17
+     }
+    }
+   ]
+  },
+  {
+   "week": 36,
+   "seconds": 38,
+   "draws": 21023,
+   "image_sha256": "29fa4ae0986f0ad0d33bda8ee816eacecb0500e60943f6c2dcd66f8890f96ca5",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 108,
+     "week": 36,
+     "venues_before": {
+      "108": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      108
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      108
+     ],
+     "venues_after": {
+      "130": 0,
+      "108": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 37,
+   "seconds": 47,
+   "draws": 6249,
+   "image_sha256": "fca03026a10bc488b289221938eaad5a4708f35bceee2fc69ebb2942ec5cd127",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 107,
+     "week": 37,
+     "venues_before": {
+      "107": 18
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      105,
+      107
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 1
+    },
+    {
+     "at": "d904_first",
+     "answer": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      105,
+      107
+     ],
+     "venues_after": {
+      "105": 18,
+      "107": 18
+     }
+    }
+   ]
+  },
+  {
+   "week": 38,
+   "seconds": 90,
+   "draws": 21261,
+   "image_sha256": "6d945fe5bf54a5c35a3df2738aa7ca9d1b10eb361df1cb815c95fcd63ae1fce1",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 38,
+     "venues_before": {
+      "130": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      106,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      106,
+      130
+     ],
+     "venues_after": {
+      "106": 0,
+      "130": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 39,
+   "seconds": 7,
+   "draws": 1856,
+   "image_sha256": "8da045269f37f03d08411955c76d6c69b0c7165a1d20a226be2e387db0ca988e",
+   "events": []
+  },
+  {
+   "week": 40,
+   "seconds": 55,
+   "draws": 21787,
+   "image_sha256": "b4202bdb626e5bb9f65aaa81158a484ce3488ef7a17a26bb8d7cb4df10db1587",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 107,
+     "week": 40,
+     "venues_before": {
+      "107": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      107
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      107
+     ],
+     "venues_after": {
+      "130": 0,
+      "107": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 41,
+   "seconds": 45,
+   "draws": 16010,
+   "image_sha256": "185a87f4546da75152cabdc15d9fa3707be8536471f7aad71b4cf57559388367",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 21,
+     "week": 41,
+     "venues_before": {
+      "21": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      130,
+      21
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      130,
+      21
+     ],
+     "venues_after": {
+      "130": 0,
+      "21": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 42,
+   "seconds": 48,
+   "draws": 21140,
+   "image_sha256": "09906a128b73d500f51a222dcf1631367dacb716769559746ef23e5a472828cb",
+   "events": [
+    {
+     "at": "e1f2",
+     "club": 130,
+     "week": 42,
+     "venues_before": {
+      "130": 1
+     }
+    },
+    {
+     "at": "e008",
+     "clubs": [
+      112,
+      130
+     ],
+     "d0c4": 0,
+     "d0c5": 0,
+     "d2a": 0
+    },
+    {
+     "at": "e1f2_end",
+     "clubs": [
+      112,
+      130
+     ],
+     "venues_after": {
+      "112": 0,
+      "130": 1
+     }
+    }
+   ]
+  },
+  {
+   "week": 43,
+   "seconds": 10,
+   "draws": 2054,
+   "image_sha256": "59eb82f84a0c5050e3ebe7e7a858148d66651e2c30a4a4b22b395074ac0f3b79",
+   "events": []
+  }
+ ]
+}
