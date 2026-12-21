@@ -6,7 +6,7 @@ a stub with scripted answers and effects).
 
     python3 runs/T484/check.py --check       the listing (digests of the routines, every instruction of them, the returns of the stubbed callees), the rule against the machine code on the named
                                              calls, on seeded random states and on the boundary calls (the value, the calls, the data segment, the regions, the stack) and the record
-    python3 runs/T484/check.py --record      write finance-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T484/check.py --record      write finance-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -37,7 +37,7 @@ ORACLE = _load('oracle')
 MODEL = _load('model')
 PINS_MODULE = _load('pins')
 PINS, CITED, CALLEES = PINS_MODULE.PINS, PINS_MODULE.CITED, PINS_MODULE.CALLEES
-RECORD = HERE / 'finance-r0001.json'
+RECORD = HERE / 'finance-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 FUZZ = [(1, 120), (2, 120)]       # (seed, calls of each routine)
 NAMES = list(ORACLE.ENTRIES)
@@ -330,7 +330,7 @@ def squad_state(rng, club, slots, rows, off=C62_OFF, offr=ROWS8_OFF, size=None, 
     """The club record of `club` (slot words from +0, the size byte +0x32, the level +0x37) and the rows `rows` {player: byte +7} of the player table."""
     club62, rows8 = {}, {}
     at = record_at(off, club)
-    junk(rng, club62, at, 0, 0x3C)
+    junk(rng, club62, at, -2, 0x3C)          # (the word before the record too: a loop that starts one slot early reads it)
     for k, w in enumerate(list(slots) + [0] * (25 - len(slots))):          # the slot words (none beyond `slots`: zero up to the byte +0x31)
         putw(club62, at + 2 * k, w)
     if size is not None:
@@ -466,11 +466,17 @@ def case_3b6b(rng):
         pre['49D7'] = (pre['49D7'], {'regions': {'rows8': {(at8 + 4) & 0xFFFF: rng.randrange(256)}}})
     if rng.random() < .25:
         plan[0]['ans']['052F'] = (plan[0]['ans']['052F'], {'regions': {'rows8': {(at8 + 6) & 0xFFFF: rng.randrange(256)}}})
+    alt = None
+    if rng.random() < .2:          # a callee moves the pointer `DS:D7BA` to another table: the next pass reads byte +6 of the row there (the pointer is read again at each pass)
+        alt = random_offset(rng)
+        plan[0]['ans']['95B3'] = (plan[0]['ans']['95B3'], {'ds': {ROWS8P: alt & 0xFF, ROWS8P + 1: alt >> 8}})
     post = {'052F1': rng.choice(ANSWERS), '052F2': rng.choice(ANSWERS), '099B': rng.choice(ANSWERS)}
     ds = {}
     ds[FLAG] = rng.choice([0, 1, 7])
     ds[KEY] = rng.randrange(256)
     state = young_state(rng, player, row4, off8, off15, young_script(plan, pre, post), ds=ds, row6=rng.randrange(256))
+    if alt is not None:
+        junk(rng, state['rows8'], alt + (player << 3), 0, 8)
     return call('3B6B', (player,), ax=rng.choice([0xBEEF, 0, 0x1234]), junk=rng.randrange(1000), **state)
 
 
@@ -611,12 +617,12 @@ def y(claim, player, row4, plan, pre=None, post=None, ds=None, ax=0xBEEF, seed=5
 
 ESC = {'key': 1}
 ACCEPT = {'key': 2, 'ask': 0}
-y('3B6B: Esc (the key 1) at the first pass: the routine writes byte +0xD := 1 and byte +9 := 0x14 of the contract row, shows the screen (the 12 stubbed calls of the pass in order: `95B3`, `052F`, `724A`, `44DC`, '
+y('3B6B: Esc (the key 1) at the first pass: the routine writes byte +0xD := 1 and byte +9 := 0x14 of the contract row, shows the screen (`49D7` and `052F` before the loop, then the 10 stubbed calls of the pass in order: `95B3`, `052F`, `724A`, `44DC`, '
   '`041B`, `483C`, `07C9`, `041B`, `0A12`, `099B`) and returns 0 ([bp-1] = 0); the answer of `49D7` (5) is the minimum [bp-3], the byte +4 of the player\'s row (0x20) the value [bp-2]', 7, 0x20, [ESC], pre={'49D7': 5})
 y('3B6B: Enter (the key 2) with the value 0x20 at or above the minimum 5: `0EC4` is called (the keys step the value through its pointer), the flag is 0, `0098(0, cs, 0x3B60)` answers 0: the strings are set '
   '(`052F` twice), `099B` is called again, byte +9 := [bp-2] = 0x20 and the routine returns 1', 7, 0x20, [ACCEPT], pre={'49D7': 5})
-y('3B6B: the value below the minimum (3 < 5): the flag word pushed to `0098` is 1; the answer 1 (not 0) sends the loop round again; then Esc', 7, 3, [{'key': 2, 'ask': 1}, ESC], pre={'49D7': 5})
-y('3B6B: the value below the minimum and `0098` answers 0: it is accepted all the same (the answer decides, the flag is only handed to it): byte +9 := 3, returns 1', 7, 3, [ACCEPT], pre={'49D7': 5})
+y('3B6B: the value below the minimum (3 < 5): the flag word pushed to `0098` is 1; the answer 1 (not 0) sends the loop round again; then Esc (the original\'s `0098(flag, cs:3B60)` shows the message "Not enough" (the Pascal string at `06E8:3B60`) when the flag is nonzero and returns the flag byte: here the stub\'s answer)', 7, 3, [{'key': 2, 'ask': 1}, ESC], pre={'49D7': 5})
+y('3B6B: the value below the minimum and `0098` answers 0: it is accepted all the same (the answer decides, the flag is only handed to it; the original\'s `0098` returns the flag byte, so this answer cannot occur there): byte +9 := 3, returns 1', 7, 3, [ACCEPT], pre={'49D7': 5})
 y('3B6B: a value equal to the minimum is not below it (`jae`): the flag is 0', 7, 5, [ACCEPT], pre={'49D7': 5})
 y('3B6B: the compare is unsigned: the value 0x7F against the minimum 0x80 is below it (flag 1; as signed bytes it would not be)', 7, 0x7F, [{'key': 2, 'ask': 1}, ESC], pre={'49D7': 0x80})
 y('3B6B: the minimum is the low byte of the answer of `49D7` (0x1205 -> 5; the high byte is dropped): flag 0 for 5', 7, 5, [ACCEPT], pre={'49D7': 0x1205})

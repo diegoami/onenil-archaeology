@@ -54,6 +54,7 @@ ENTRIES = {         # name: (segment, offset, far, the number of words pushed, t
     '2D45': (CS_SEG, 0x2D45, False, 1, [], [], ['club62', 'rows8'], True, 0xA),
     '3B6B': (CS_SEG, 0x3B6B, True, 1, YOUNG_STUBS, [], ['rows8', 'rows15'], True, 0x10C),
 }
+ROW15_PEEKS = {'1B55:49D7': (9, 0xD)}      # the bytes of the contract row of the player (`DS:D7BE` + 15 * the first word) a stub records after its words and peeks
 PEEKS = {'232A:0EC4': (0xDE88, 0x9A2A)}      # the bytes of the data segment a stub records when it is called, after the words: the key and the toggled byte `0EC4` is called with
 DX0 = 0xDEAD     # DX at the entry of every run
 CALLS_MAX = 3000000      # the instructions a run may take
@@ -145,6 +146,9 @@ class Helpers:
             sp = uc.reg_read(X.UC_X86_REG_SP)
             words = [int.from_bytes(uc.mem_read(SS_SEG * 16 + sp + skip + 2 * i, 2), 'little') for i in range(count)]      # the lowest address first: the last pushed
             call = (name, *reversed(words), *(uc.mem_read(DS_SEG * 16 + a, 1)[0] for a in PEEKS.get(name, ())))
+            if name in ROW15_PEEKS:
+                row = (int.from_bytes(uc.mem_read(DS_SEG * 16 + 0xD7BE, 2), 'little') + 15 * call[1]) & 0xFFFF
+                call += tuple(uc.mem_read(REGIONS['rows15'][0] * 16 + ((row + k) & 0xFFFF), 1)[0] for k in ROW15_PEEKS[name])
             self.calls.append(call)
             if not stub:
                 return

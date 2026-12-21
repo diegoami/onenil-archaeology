@@ -62,7 +62,7 @@ def rule(name, args, st, script):
         """A callee: the words it reads are recorded, the effects its script names are done; its answer (AX) comes from the script (0 when it has none)."""
         nonlocal ax, dx
         calls.append((callee, *words))
-        answer = queue[callee].pop(0) if queue.get(callee) else 0
+        answer = queue[callee].pop(0)
         effects = {}
         if isinstance(answer, tuple):
             answer, effects = answer
@@ -109,7 +109,6 @@ def rule(name, args, st, script):
         put(bp - 0xA, at)
         put(bp - 8, word(REC_AT + 2))
         total = 0
-        put(bp - 4, 0)
         for kind in range(1, 5):
             putb(bp - 5, kind)
             club = ds[(MANAGERS + rec[(at + 4) & 0xFFFF]) & 0xFFFF]
@@ -165,7 +164,7 @@ def rule(name, args, st, script):
         putb(bp - 1, 0)
         rows15[(base15 + 0xD) & 0xFFFF] = 1
         rows15[(base15 + 9) & 0xFFFF] = rows[(at8 + 4) & 0xFFFF]
-        stub('1B55:49D7', player)
+        stub('1B55:49D7', player, rows15[(base15 + 9) & 0xFFFF], rows15[(base15 + 0xD) & 0xFFFF])
         putb(bp - 3, ax)
         rows15[(base15 + 9) & 0xFFFF] = 0x14
         putb(bp - 2, rows[(at8 + 4) & 0xFFFF])
@@ -184,7 +183,7 @@ def rule(name, args, st, script):
             stub('26C9:0A12', word(0xDD5C + 2), word(0xDD5C), word(0xDD58 + 2), word(0xDD58), 0xFA0)
             stub('232A:099B')
             if ds[KEY] == 1:
-                ax = ax & 0xFF00 | ss[(bp - 1) & 0xFFFF]
+                ax = ax & 0xFF00
                 break
             if ds[KEY] == 5:
                 ds[KEY] = 6
@@ -192,7 +191,6 @@ def rule(name, args, st, script):
                 ds[KEY] = 5
             elif ds[KEY] == 0xD:
                 ds[FLAG] = int(ds[FLAG] == 0)
-                ax = ax & 0xFF00 | ds[FLAG]
             stub('232A:0EC4', SS_SEG, bp - 2, 0xFF, ds[KEY], ds[FLAG])
             if ds[KEY] == 2:
                 ax = ax & 0xFF00 | int(ss[(bp - 2) & 0xFFFF] < ss[(bp - 3) & 0xFFFF])
