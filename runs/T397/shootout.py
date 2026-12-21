@@ -31,18 +31,24 @@ trial = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(trial)
 SAVE, LEAD, FORCE = 'league16', 4, 1
 CKPT = CACHE / 'T397' / f'ckpt-{SAVE}-lead{LEAD}-force{FORCE}.pkl.gz'
-KEYS = {}      # filled from what the shoot-out screens show: (a substring of the screen text) -> keys; see `screen_keys`
 
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
+SCRIPT = []           # the keys to press, in order, at the screens the loop does not know (set by --keys)
+SEEN = []             # the screens met there: (digest, key pressed)
+
+
 def screen_keys(sc, text, highlighted):
-    for needle, keys in KEYS.items():
-        if needle in text:
-            return list(keys)
-    return None
+    if not SCRIPT:
+        return None
+    key = SCRIPT.pop(0)
+    SEEN.append({'digest': sc.digest(), 'key': key})
+    print('--- screen (private), pressing', key, flush=True)
+    print(text, flush=True)
+    return [key]
 
 
 def make():
@@ -52,6 +58,9 @@ def make():
     trial.make_hooks(o.g, state, FORCE, 1)
 
     def boundary(week):
+        for line in week.g.screen().text().splitlines():              # as Oracle.week's stop_on_input: the original waits for a team change here
+            if any(m in line for m in oracle.NEEDS_INPUT):
+                raise oracle.NeedsInput(line.strip())
         names = [e['at'] for e in state['events']]
         if 'd904_first' in names and 'before_8434' not in names:
             state['last'] = checkpoint.capture(week)
@@ -75,15 +84,17 @@ def make():
     print('the week ended without reaching 8434', flush=True)
 
 
-def resume(seed, stop_at_unknown):
+def resume(seed, keys):
     state_ck = checkpoint.read_private(CKPT)
     events = []
     week = checkpoint.restore(state_ck, match.Week, events)
     week.screen_keys = screen_keys
+    SCRIPT[:] = keys
+    week.g.put(week.g.DS * 16 + trial.SEED_AT, (seed & 0xFFFF).to_bytes(2, 'little'))      # the declared RandSeed for the shoot-out (the match is over: nothing else draws before 8434's takers)
     state = {'events': []}
     trial.make_hooks(week.g, state, FORCE, seed)
     started = time.monotonic()
-    result = {'task': 'T397', 'checkpoint_sha256': sha(CKPT.read_bytes()), 'seed': seed, 'keys': KEYS_NAMES()}
+    result = {'task': 'T397', 'checkpoint_sha256': sha(CKPT.read_bytes()), 'seed': seed, 'keys': list(keys)}
     try:
         week.play(max_screens=oracle.MAX_KEY_WAITS)
         result['finished'] = True
@@ -95,11 +106,8 @@ def resume(seed, stop_at_unknown):
     result['seconds'] = round(time.monotonic() - started)
     result['events'] = state['events']
     result['screens'] = [{'i': e.get('i'), 'digest': e.get('digest'), 'action': e.get('action')} for e in events if e.get('kind') == 'screen']
+    result['unknown_screens'] = SEEN
     return result
-
-
-def KEYS_NAMES():
-    return {k[:0] + str(i): v for i, (k, v) in enumerate(KEYS.items())}      # the needles are screen text: only their keys are recorded
 
 
 def main():
@@ -107,7 +115,7 @@ def main():
     ap.add_argument('--make', action='store_true')
     ap.add_argument('--resume', action='store_true')
     ap.add_argument('--seed', type=int, default=1)
-    ap.add_argument('--stop-at-unknown', action='store_true')
+    ap.add_argument('--keys', default='', help='comma-separated keys for the unknown screens, in order')
     a = ap.parse_args()
     with open(CACHE / 'capture.lock', 'w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -115,8 +123,8 @@ def main():
             make()
             return 0
         if a.resume:
-            res = resume(a.seed, a.stop_at_unknown)
-            out = HERE / 'trials' / f'shootout-{SAVE}-lead{LEAD}-force{FORCE}-seed{a.seed}.json'
+            res = resume(a.seed, [k for k in a.keys.split(',') if k])
+            out = HERE / 'trials' / f'shootout-{SAVE}-lead{LEAD}-force{FORCE}-seed{a.seed}-{hashlib.sha256(a.keys.encode()).hexdigest()[:8]}.json'
             if not out.exists():
                 out.write_text(json.dumps(res, indent=1) + '\n')
                 print('wrote', out.name)
