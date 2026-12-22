@@ -27,6 +27,9 @@ sys.path[:0] = [str(ROOT / 'runtime/emul'), str(ROOT / 'runtime/driver'), str(RO
 OUT = ROOT / '.cache/oracle/T478'
 SITES = {'0AB9:54E2': 'shot', '0AB9:55EF': 'kick55EF', '0AB9:537C': 'not-goal', '0AB9:53D7': 'goal-path', '0AB9:54BB': 'goal-not-counted', '0AB9:5083': 'goal'}
 
+# every write of DS:D09F in the listings: `mov byte ptr [0xd09f], al`, all in seg_0AB9
+ACTOR_WRITES = ('189A', '18C8', '2640', '4759', '4788', '4E7D', '4E98', '4FE3', '57EA', '6E1D', '6F78', '7D99', '7E65', '7EB6', '7EE8', 'DCF8', 'DEEA')
+
 
 def install(week, ranges=None):
     """Hook `week` (a match.Week); returns the list the hooks append to. `draw` is the week's draw counter from the Week's start. `ranges` (a dict) collects the 215D counts."""
@@ -38,8 +41,29 @@ def install(week, ranges=None):
         p8 = g.mem(g.far(0xD7BA) + 8 * ident, 8)
         return {'slot': slot, 'side': side, 'club': g.rd(0xD6E4 + 2 * side), 'id': ident, 'p8_5': p8[5], 'p8_6': p8[6], 'p8_7': p8[7]}
 
+    follow = []     # the mark row (mark_al 1) whose changes of the actor DS:D09F are being logged, until 54E2, 537C, 53D7, the next 2CCD or 20 changes
+
+    def stop_following(reason):
+        if follow:
+            follow.pop()['actor_log_end'] = reason
+
+    def actor_written(writer):
+        def fn(g):      # before `mov [0xd09f], al`: AL is the new actor, DS:D09F still the old one
+            if not follow:
+                return
+            row, slot = follow[0], g.reg('ax') & 0xFF
+            if slot == g.rd(0xD09F, 1):
+                return
+            who = player(g, slot) if 1 <= slot <= 22 else {'id': None, 'p8_6': None}
+            row['actor_log'].append([week.draws - row['draw'], slot, who['id'], who['p8_6'], writer, g.rd(0xD0BB, 1)])   # draws since the mark
+            if len(row['actor_log']) >= 20:
+                stop_following('20 changes')
+        return fn
+
     def hook(kind):
         def fn(g):
+            if kind in ('shot', 'not-goal', 'goal-path'):
+                stop_following(kind)
             row = {'kind': kind, 'draw': week.draws, 'd09f': player(g, g.rd(0xD09F, 1)), 'clock': {'D0AC': g.rd(0xD0AC, 1), 'D0AE': g.rd(0xD0AE), 'D0B0': g.rd(0xD0B0)},
                    'flags': {k: g.rd(a, 1) for k, a in (('D0BB', 0xD0BB), ('D1CA', 0xD1CA), ('D1C9', 0xD1C9), ('D0B9', 0xD0B9), ('D6DD', 0xD6DD))}}
             if kind == 'goal':
@@ -108,6 +132,7 @@ def install(week, ranges=None):
         # 2CCD (entry, a far routine: its arguments from SP+4) and 2D4B (inside it: from BP+6): the record's far pointer and the shot type (T541)
         def fn(g):
             if kind == 'setup-entry':
+                stop_following('next setup')
                 off, seg, shot_type = g.stack_word(4), g.stack_word(6), g.stack_word(8)
             else:
                 base = g.reg('ss') * 16 + g.reg('bp')
@@ -117,6 +142,9 @@ def install(week, ranges=None):
                    'flags': {k: g.rd(a, 1) for k, a in (('D0A1', 0xD0A1), ('D0B7', 0xD0B7), ('D0B9', 0xD0B9))}}
             if kind == 'mark':
                 row['mark_al'] = g.reg('ax') & 0xFF
+                if row['mark_al'] == 1 and ranges is not None:
+                    row['actor_log'] = []
+                    follow[:] = [row]
             rows.append(row)
         return fn
 
@@ -139,6 +167,8 @@ def install(week, ranges=None):
         hooked('0AB9:21D4', in_range)
         hooked('0AB9:3EFE', after_3EF9)
         hooked('0AB9:7A02', tick)
+        for offset in ACTOR_WRITES:
+            hooked(f'0AB9:{offset}', actor_written(f'0AB9:{offset}'))
     return rows
 
 
