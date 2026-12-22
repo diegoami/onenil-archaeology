@@ -490,3 +490,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T532 Nine thin routines of segment 06E8 (`0C23`, `0E75`, `2207`, `246E`, `24E9`, `25E7`, `26C3`, `2B01`, `32E3`: the cup entrants, the history record, the list reorder, the season's ageing) run whole as machine code (F527)](T532.md) (#930).
 - [T536 Five finance and transfer routines (`06E8:2DC6`, `3378`, `3576`, `01EF:01B2`, `1B55:7B63`: a player leaves, the marked teammate, the computer club's arrival, the week's list and contracts, too good for the club) run whole as machine code (F531)](T536.md) (#931).
 - [T468 The club statistics screens 01EF:198E, 19B7, 1C5B and 1D7A as machine code: the entry's gate, the eight categories and the form rows, the top scorers' rows (F463)](T468.md) (#862).
+- [T457 Four match-area routines whole as machine code: 1B55:4759, 1998:186C, 1B55:24C3 and 1B55:500B (F452)](T457.md) (#858)
+- [T547 The stored-screen call, key read, text printers, number string and selection bar (F542), run as machine code from the committed listing's bytes](T547.md)
+- [T551 Nine screen, key and file-write routines of `232A` (F546), run as machine code from the committed listing's bytes](T551.md)
+- [T555 The panel call, tactics screen, staff order, bid gates and two league screens (F550), run as machine code from the committed listing's bytes](T555.md)
+- [T563 Eleven list, message-line, string and file-search routines (F558), run as machine code from the committed listing's bytes](T563.md)
