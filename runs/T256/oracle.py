@@ -9,6 +9,7 @@ The addresses are image paragraphs before relocation (the listings' own conventi
 is `SEG * 16 + OFF`, and the far calls inside the listing (`call far 26C9:0B6D`) hold the same paragraphs, so the code
 runs where the listing puts it.
 """
+import ast
 import re
 from pathlib import Path
 
@@ -31,7 +32,7 @@ EXT_AT = 0xA3F2        # the default extension: a string, length 0 in the image
 
 _INSTR = re.compile(r'^([0-9A-F]{4})  ((?:[0-9A-F]{2} )+)')
 _DB = re.compile(r'^([0-9A-F]{4}) +db ((?:[0-9A-F]{2} ?)+)')
-_PSTR = re.compile(r"^([0-9A-F]{4}) +pstr '(.*)'")
+_PSTR = re.compile(r"^([0-9A-F]{4}) +pstr (.*)$")      # the generator writes the string with `%r` (tools/static/listing.py): single quotes, or double quotes when it holds an apostrophe (T516)
 
 
 def listing_bytes(seg, parts):
@@ -52,7 +53,7 @@ def listing_bytes(seg, parts):
                     m = _PSTR.match(line)
                     if not m:
                         continue
-                    text = m.group(2).encode('latin-1')
+                    text = ast.literal_eval(m.group(2)).encode('latin-1')
                     data = bytes([len(text)]) + text
             base = seg * 16 + int(m.group(1), 16)
             for i, b in enumerate(data):
