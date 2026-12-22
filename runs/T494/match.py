@@ -53,7 +53,7 @@ def main():
     # at DS:D0E3+0x21*side; cleared at the next match start (0AB9:87D4). Observe-only.
     goal_lists = []
 
-    def goal_list(g, at):
+    def read_goal_list(g, at):
         ds = g.DS * 16
         sides = []
         for side in (0, 1):
@@ -62,7 +62,16 @@ def main():
             sides.append({'club': g.word_at(ds + 0xD6E4 + 2 * side), 'count': n,
                           'entries': [{'id': raw_list[3 * k] + 256 * raw_list[3 * k + 1], 'x': raw_list[3 * k + 2] & 0x7F, 'flag': raw_list[3 * k + 2] >> 7}
                                       for k in range(min(n, 11))]})
-        goal_lists.append({'at': at, 'draw': g_draws(), 'sides': sides})
+        return {'at': at, 'draw': g_draws(), 'sides': sides}
+
+    def goal_list(g, at):
+        goal_lists.append(read_goal_list(g, at))
+
+    last_tick = []      # the list at the human match's latest tick: by the week's end D6E4 and the list may belong to a later fixture
+
+    def at_tick(g):
+        if club in (g.word_at(g.DS * 16 + 0xD6E4), g.word_at(g.DS * 16 + 0xD6E6)):
+            last_tick[:] = [read_goal_list(g, 'last-tick')]
 
     def g_draws():
         return o.w.draws
@@ -72,8 +81,10 @@ def main():
             goal_list(g, '87D4')
 
     o.w.g.code_hook('0AB9:87D4', before_clear)
+    o.w.g.code_hook('0AB9:7A02', at_tick)
     start, draws_at_start, t = len(o.w.events), o.w.draws, time.time()
     img, info = o.week()
+    goal_lists.extend(last_tick)
     goal_list(o.w.g, 'week-end')
     for snapshot in goal_lists:
         snapshot['draw'] -= draws_at_start
