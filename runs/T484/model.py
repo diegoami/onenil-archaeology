@@ -201,7 +201,7 @@ def rule(name, args, st, script):
                     stub('232A:099B')
                     rows15[(base15 + 9) & 0xFFFF] = ss[(bp - 2) & 0xFFFF]
                     putb(bp - 1, 1)
-                    ax = ax & 0xFF00 | 1
+                    ax = (ax >> 8) * 256 + 1
                     break
     else:
         raise KeyError(name)

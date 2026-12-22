@@ -338,9 +338,9 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
     ("                    stub('232A:099B')\n                    rows15", "                    rows15"),
     ('                    rows15[(base15 + 9) & 0xFFFF] = ss[(bp - 2) & 0xFFFF]', '                    rows15[(base15 + 9) & 0xFFFF] = ss[(bp - 3) & 0xFFFF]'),
     ('                    rows15[(base15 + 9) & 0xFFFF] = ss[(bp - 2) & 0xFFFF]', '                    rows15[(base15 + 8) & 0xFFFF] = ss[(bp - 2) & 0xFFFF]'),
-    ('                    putb(bp - 1, 1)\n                    ax = ax & 0xFF00 | 1', '                    putb(bp - 1, 2)\n                    ax = ax & 0xFF00 | 1'),
-    ('                    ax = ax & 0xFF00 | 1', '                    ax = ax & 0xFF00 | 0'),
-    ('                    ax = ax & 0xFF00 | 1', '                    ax = 1'),
+    ('                    putb(bp - 1, 1)\n                    ax = (ax >> 8) * 256 + 1', '                    putb(bp - 1, 2)\n                    ax = (ax >> 8) * 256 + 1'),
+    ('                    ax = (ax >> 8) * 256 + 1', '                    ax = (ax >> 8) * 256 + 0'),
+    ('                    ax = (ax >> 8) * 256 + 1', '                    ax = 1'),
     ('        raise KeyError(name)\n    return (ax, dx),', '        raise KeyError(name)\n    return (dx, ax),'),
     ('        raise KeyError(name)\n    return (ax, dx), calls,', '        raise KeyError(name)\n    return (ax, 0), calls,'),
 ]
