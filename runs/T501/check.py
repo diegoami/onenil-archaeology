@@ -61,6 +61,16 @@ CITED = [   # (file, address, the listing's text): every instruction of 5C6E
     ('seg_1B55_09.asm', '5CA2', 'mov ax, word ptr [bp - 2]'),
     ('seg_1B55_09.asm', '5CA5', 'leave'),
     ('seg_1B55_09.asm', '5CA6', 'retf 6'),
+    # the sort a swap ends in while DS:0D91 is 1 (a shown match): 0AB9:164F (F496, "What this means")
+    ('seg_0AB9_21.asm', 'E2DC', 'mov byte ptr [0xd91], 1'),
+    ('seg_0AB9_21.asm', 'E46B', 'mov byte ptr [0xd91], 0'),
+    ('seg_0AB9_19.asm', 'C426', 'cmp byte ptr [0xd91], 0'),
+    ('seg_0AB9_19.asm', 'C42B', 'je 0xc432'),
+    ('seg_0AB9_19.asm', 'C42D', 'call 0x1164f'),
+    ('seg_0AB9_03.asm', '1753', 'mov di, word ptr [bp - 4]'),
+    ('seg_0AB9_03.asm', '1756', 'mov byte ptr [bp + di - 0x15], 0xe'),
+    ('seg_0AB9_03.asm', '1796', 'cmp al, byte ptr [bp + di - 0x15]'),
+    ('seg_0AB9_03.asm', '1799', 'jb 0x179e'),
 ]
 
 
