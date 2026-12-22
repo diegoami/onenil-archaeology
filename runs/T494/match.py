@@ -10,6 +10,7 @@ import fcntl
 import gzip
 import hashlib
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -30,6 +31,10 @@ def main():
     import configuration as cfg
     import shots
     import scorers
+    # which key rule this match ran under: taken here, when the modules are loaded
+    harness = {name: {'commit': subprocess.run(['git', 'log', '-1', '--format=%H', '--', name], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip(),
+                      'sha256': hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+               for name in ('runtime/emul/match.py', 'runtime/emul/guest.py', 'runtime/emul/oracle.py')}
     if not a.lock_held:
         lock = open(ROOT / '.cache/capture.lock', 'w')
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -86,7 +91,7 @@ def main():
     eleven = [dict(place=p, id=i, **scorers.player(img, i)) for p, i in scorers.places(img, club)[:11]]
     doc = {'save': a.save, 'save_sha256': hashlib.sha256(raw).hexdigest(), 'club': club, 'week_before': week, 'week_after': info['week'], 'calendar_entry': calendar,
            'eleven': eleven, 'draws': len(draws), 'chains': [list(c) for c in chains], 'draw_chain_n': draws, 'result_byte': score, 'goals_for': score & 0xF, 'goals_against': score >> 4,
-           'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'screens': screens, 'goal_lists': goal_lists, 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
+           'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'screens': screens, 'goal_lists': goal_lists, 'harness': harness, 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
            'policy': POLICY, 'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows], 'range_215D': ranges, 'seconds': round(time.time() - t)}
     (out / 'image.1-0').write_bytes(img)
     with gzip.open(out / 'match.json.gz', 'wt') as f:
