@@ -31,7 +31,7 @@ EXT_AT = 0xA3F2        # the default extension: a string, length 0 in the image
 
 _INSTR = re.compile(r'^([0-9A-F]{4})  ((?:[0-9A-F]{2} )+)')
 _DB = re.compile(r'^([0-9A-F]{4}) +db ((?:[0-9A-F]{2} ?)+)')
-_PSTR = re.compile(r"^([0-9A-F]{4}) +pstr '(.*)'")
+_PSTR = re.compile(r"""^([0-9A-F]{4}) +pstr ['"](.*)['"]""")      # a string with an apostrophe is written in double quotes
 
 
 def listing_bytes(seg, parts):
