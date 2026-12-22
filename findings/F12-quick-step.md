@@ -83,3 +83,5 @@ Only six consecutive weeks of one save and the recorded harness model are measur
 retries, duplicate roster mappings, score-cap/log-cap boundaries and other configurations need
 additional coverage when implemented. Full-DD02 Rust parity, whole-match/week replay, whole-
 machine or timer equality, watched-engine behavior and O-M3a completion remain pending.
+
+[T501 (F496): `1B55:5C6E` is run whole as machine code: the first matching place of the twenty roster words, 0 when none; duplicates give the first; an id of 0 finds the first empty place.]

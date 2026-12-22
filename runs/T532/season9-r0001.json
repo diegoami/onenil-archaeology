@@ -1,0 +1,131 @@
+{
+ "task": "T532",
+ "cases": {
+  "0C23: a club enters a cup": {
+   "routine": "0C23",
+   "args": [
+    3,
+    7,
+    49152
+   ],
+   "calls": 0,
+   "changed": 1,
+   "balanced": true,
+   "sha256": "e76deedaa537e39872a5de300e9673f7c3ba7599e2853f04d762c6731f9f2ee9"
+  },
+  "0E75: the first season keeps the qualification": {
+   "routine": "0E75",
+   "args": [],
+   "calls": 11,
+   "changed": 43435,
+   "balanced": true,
+   "sha256": "ae1794a4bfc7df77e38b7861fcb9ffccf8dc8804876d80cf8ac56419411c82f2"
+  },
+  "0E75: a later season runs 74AF, then seeds the three cups": {
+   "routine": "0E75",
+   "args": [],
+   "calls": 12,
+   "changed": 43435,
+   "balanced": true,
+   "sha256": "74928876f0257e30fd65b991c2a9247a69986339bdd737cccc2ddaf3aa3f1f04"
+  },
+  "0E75: a club already entered is not a seed": {
+   "routine": "0E75",
+   "args": [],
+   "calls": 12,
+   "changed": 43434,
+   "balanced": true,
+   "sha256": "1907f04dc913459f82c0cccd59aaf7a7be44acb4f3757ef4fb0091df3921938e"
+  },
+  "2207: the winner of each pair lands second": {
+   "routine": "2207",
+   "args": [
+    0
+   ],
+   "calls": 10,
+   "changed": 30,
+   "balanced": true,
+   "sha256": "9f8acf09470481a65ff512f9ea3b5d45e88b9cbf21353d9309f2188cf130c745"
+  },
+  "246E: the first three clubs of the five divisions": {
+   "routine": "246E",
+   "args": [
+    0
+   ],
+   "calls": 5,
+   "changed": 20,
+   "balanced": true,
+   "sha256": "1faab4b225172ba160f520ade0858610ce09ef9f8e0d2f800129970bd17e68de"
+  },
+  "24E9: the best points and goals of each club": {
+   "routine": "24E9",
+   "args": [
+    0
+   ],
+   "calls": 0,
+   "changed": 3,
+   "balanced": true,
+   "sha256": "3e24634b8fed09c0b6e249c2b9792f21f9f8d051225259a0fa97b99246335fa8"
+  },
+  "25E7: one human manager, club 130": {
+   "routine": "25E7",
+   "args": [
+    17185
+   ],
+   "calls": 5,
+   "changed": 8,
+   "balanced": true,
+   "sha256": "5221570d294325c6029eeccc42ac082c2457b4aa31040f52be62235bd3238fc7"
+  },
+  "25E7: no manager": {
+   "routine": "25E7",
+   "args": [
+    17185
+   ],
+   "calls": 0,
+   "changed": 0,
+   "balanced": true,
+   "sha256": "af410c73932d30d12ccea51198cfa99dea9e5b947d1b2220a7b840fa8b5ae141"
+  },
+  "26C3: the record moves on, the year is written, the four steps run": {
+   "routine": "26C3",
+   "args": [],
+   "calls": 182,
+   "changed": 1762,
+   "balanced": true,
+   "sha256": "9dbf235055593e398e88f01c3543a99cdcfb81c74737213c292b79ada636f3dd"
+  },
+  "26C3: the second squad is that of the active manager": {
+   "routine": "26C3",
+   "args": [],
+   "calls": 184,
+   "changed": 1762,
+   "balanced": true,
+   "sha256": "057ca7b2f3a6850b38f55b0dc09392d73101cfb80f6c5689b838abd39f93eb22"
+  },
+  "2B01: the reorder in four steps": {
+   "routine": "2B01",
+   "args": [],
+   "calls": 4,
+   "changed": 176,
+   "balanced": true,
+   "sha256": "82896dba9200f6c0ac3438eafdd4e37bcb178d2355afe4725c88433219205283"
+  },
+  "32E3: a human club ages its second squad too": {
+   "routine": "32E3",
+   "args": [],
+   "calls": 354,
+   "changed": 1,
+   "balanced": true,
+   "sha256": "8dccd1080860b42c17012eb3deb82934f50f80aad4350c6689823e44978ec7a4"
+  },
+  "32E3: computer clubs only": {
+   "routine": "32E3",
+   "args": [],
+   "calls": 352,
+   "changed": 0,
+   "balanced": true,
+   "sha256": "3b9ca4cb388bd97275c9877c59fb8bb2c77916af48e1ed074721bf6293ab99cb"
+  }
+ }
+}
