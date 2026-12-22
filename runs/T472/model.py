@@ -30,7 +30,7 @@ def rule(name, args, st, script):
         ss[(at + 1) & 0xFFFF] = value >> 8 & 0xFF
 
     def signed(v):
-        return (v & 0xFF) - 0x100 * (v & 0x80 > 0)
+        return (v & 0xFF) - (0x100 if v & 0x80 else 0)
 
     def region(at):
         """The bytes of the region the far pointer at `at` holds, and its offset."""
@@ -63,7 +63,12 @@ def rule(name, args, st, script):
             return clubs[(at + SCORE) & 0xFFFF]
 
         def sort(low, high, frame, at):
-            """One call: the locals at `at` (`bp`): i at -2, j at -4, the swap's word at -6, the pivot at -8."""
+            """One call: the locals at `at` (`bp`): i at -2, j at -4, the swap's word at -6, the pivot at -8. The deeper frames of the recursion (`at` None) are dead stack: not compared, so not written."""
+
+            def local(offset, value):
+                if at is not None:
+                    put(at + offset, value)
+
             calls.append(('21F0', low, high, frame))
             i, j = low, high
             pivot = key((low + high & 0xFFFF) >> 1)
@@ -74,21 +79,21 @@ def rule(name, args, st, script):
                     j = j - 1 & 0xFFFF
                 if i <= j:
                     swap = ds[(TABLE + i) & 0xFFFF]
-                    put(at - 6, swap)
+                    local(-6, swap)
                     ds[(TABLE + i) & 0xFFFF] = ds[(TABLE + j) & 0xFFFF]
                     ds[(TABLE + j) & 0xFFFF] = swap
                     i = i + 1 & 0xFFFF
                     j = j - 1 & 0xFFFF
                 if i > j:
                     break
-            put(at - 2, i)
-            put(at - 4, j)
-            put(at - 8, pivot)
+            local(-2, i)
+            local(-4, j)
+            local(-8, pivot)
             if low < j:
-                sort(low, j, frame, at - 18)
+                sort(low, j, frame, None)
             answer = i
             if i < high:
-                answer = sort(i, high, frame, at - 18)
+                answer = sort(i, high, frame, None)
             return answer
 
         ax = sort(args[0], args[1], args[2], bp)
@@ -111,13 +116,13 @@ def rule(name, args, st, script):
                 clubs[(at + PLACE) & 0xFFFF] = 0 if signed(new) >= 5 else count & 0xFF
                 count = count + 1 & 0xFFFF
                 states, base = region(REC_AT)
-                if states[(base + 1) & 0xFFFF] != 1 and old != new:
+                if states[(base + 1) & 0xFFFF] != 1:
                     if signed(old) > signed(new):
                         counter = frame + signed(new) - 0x5C
                         ss[counter & 0xFFFF] = ss[counter & 0xFFFF] + 1 & 0xFF
                         dx = ss[counter & 0xFFFF]
                         ss[(frame + 6 * signed(new) + dx - 0x2B) & 0xFFFF] = club
-                    else:
+                    elif signed(old) < signed(new):
                         counter = frame + signed(old) - 0x64
                         ss[counter & 0xFFFF] = ss[counter & 0xFFFF] + 1 & 0xFF
                         dx = ss[counter & 0xFFFF]
