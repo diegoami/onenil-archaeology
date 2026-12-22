@@ -9,7 +9,8 @@ The start state is a savestate the T04 or T05 records name by sha256, found in .
 main menu the run does what runtime/driver/weeks.py does in DOSBox-X, closed-loop on the guest's own text
 page: select PLAY NEXT GAME, PLAY GAME on the pre-match screen, Space at a key wait on a match board or a
 "press any key" / "hit any key" / "any other key to continue" screen, Return through a PLAYER CONTRACT
-screen, Escape at the under-18 wage screen (T611), N at a (Y/N) question, until the main menu is back. With Watch match on (T10), as
+screen, Escape at the under-18 wage screen (T611), N at a (Y/N) question, until the main menu is back. A stop inside the timed
+delay 24BC:19A6 gets no key, whatever the screen says: the delay runs out (T619, O13). With Watch match on (T10), as
 runtime/driver/watched.py: no key while the watched pitch runs (a stop of the guest at polls from outside
 readkey's loop on a screen with "spacebar-commentary" and no key prompt is a "run-on" event, and the run
 goes on), n at the watched full-time screen ("any other key to exit"). Keys go in through the game's own keyboard
@@ -49,6 +50,7 @@ LCG_LEAVE = "24BC:0CFD"  # its `leave`: AX holds the value, the seed is written
 MATCH = "0AB9:E1F2"      # F02 item 5: plays a match; its one caller is 0AB9:EAB6
 MATCH_RETURN = "0AB9:EBE2"   # EAB6: `EBDF call 0xe1f2` returns here (seg_0AB9_22.asm)
 DEPTH = 4                # return addresses kept per draw
+DELAY_POLL = "24BC:19CE"  # the timed delay 24BC:19A6 polls keypressed from here (19CB: push cs; call 0C58)
 GAME_DIR = ROOT / ".cache" / "One-Nil96"
 
 
@@ -124,7 +126,7 @@ class Week:
         self.draws += 1
         self._pending = None
 
-    def play(self, max_screens=60, step_budget=400_000_000, max_run_on=2000, on_boundary=None):
+    def play(self, max_screens=60, step_budget=400_000_000, max_run_on=2000, on_boundary=None, max_delays=2000):
         g = self.g
         if self.finished:
             return g.screen()
@@ -137,6 +139,17 @@ class Week:
                 raise guest.GuestError(f"no key wait within {step_budget} instructions (at {g.where()})")
             sc = g.screen()
             text, low = sc.text(), sc.text().lower()
+            if g.wait_caller == DELAY_POLL:
+                # T619 [designed: owner, 2026-12-22] (O13): 24BC:19A6 is a timed delay a key can cut short. Nobody is choosing,
+                # so no key: the guest goes on until the delay runs out, whatever the screen under it says (a key there is read
+                # as an answer at "SUBSTITUTION OPPORTUNITY", 0AB9:6A7A).
+                self.delays = getattr(self, "delays", 0) + 1
+                self.events.append({"kind": "delay", "n": self.delays - 1, "digest": sc.digest(), "draws": self.draws,
+                                    "caller": g.wait_caller})
+                compact_services(g)
+                if self.delays > max_delays:
+                    raise guest.GuestError(f"the timed delays still running after {max_delays} stops")
+                continue
             if watched_pitch_running(g, text):
                 # T10: the watched pitch polls keypressed on every tick (1998:00F1) and runs on; the
                 # guest stops it after OTHER_STALL_POLLS such polls. runtime/driver/watched.py presses
