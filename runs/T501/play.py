@@ -2,6 +2,7 @@
 """T501: the human centre forward's goals by lineup slot, measured in runs of the original (F496): the oracle plays the corpus save `league8` week after week with Watch match off, with the human club's lineup
 arranged in one of four ways, and every scorer the goal scheduler `0AB9:DD02` accepts is counted by slot.
 
+    A block that runs too long (a match where an injured player of the human club stays on offers substitutions every few minutes, T160) is cut by the caller (`timeout`) and marked `stopped`.
     .cache/venv/bin/python runs/T501/play.py --run NAME --save S [--weeks N]    play N weeks (default 4) from the corpus save S with the arrangement NAME (A, B, C or D)
                                                                       appends one line a week to play-NAME-S-r0001.jsonl (append-only; a run that stops resumes from the last week's image under .cache/T501)
     python3 runs/T501/play.py --check                                  validates the records' shape and sums (no originals needed)
@@ -27,7 +28,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CACHE = ROOT / '.cache'
 SAVES = ('league8', 'league10', 'league12-cup-qf', 'league16', 'league24')       # corpus saves of the same career (Watch match off)
-SLOW = 480              # seconds: a week that takes longer is cut (the injured-player substitution loop, T160): the block ends there
 CLUB, CF = 130, 2593
 ROW = 90186 + 62 * (CLUB - 1)               # the club's 62-byte row in the save (F156 R28)
 FORMATION10 = 204                           # DS:93F7 + 10
@@ -55,14 +55,6 @@ def run(name, save_name, weeks, record):
     sys.path.insert(0, str(ROOT / 'runtime' / 'emul'))
     sys.path.insert(0, str(ROOT / 'tools' / 'data'))
     import oracle
-    import signal
-
-    class Slow(Exception):
-        pass
-
-    def alarm(*_):
-        raise Slow(f'a week longer than {SLOW} s')
-    signal.signal(signal.SIGALRM, alarm)
     raw = (CACHE / 'saves' / save_name / 'SAVE1.1-0').read_bytes()
     images = CACHE / 'T501'
     images.mkdir(exist_ok=True)
@@ -95,10 +87,8 @@ def run(name, save_name, weeks, record):
     for _ in range(weeks - len(played)):
         goals.clear()
         started = time.monotonic()
-        signal.alarm(SLOW)
         try:
             image, info = o.week()
-            signal.alarm(0)
         except Exception as error:                      # an input the oracle does not give: the run ends here
             with open(record, 'a') as out:
                 out.write(json.dumps({'stopped': str(error)[:200]}) + '\n')
