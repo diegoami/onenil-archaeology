@@ -136,9 +136,10 @@ def set_up_flag(side, clubs, humans, levels):
 _FORMATION = []
 
 
-def formation_offsets(sides):
+def formation_offsets(sides, table=None):
     """`0AB9:3155` run whole: `sides` are two lists of eleven current positions (record slots 1 ... 11 of a side);
-    the answer is, for each, the eleven (across, along) words it writes at `+0xA`."""
+    the answer is, for each, the eleven (across, along) words it writes at `+0xA`. `table` replaces the 28 bytes at
+    `DS:0A3A`."""
     if not _FORMATION:
         code = t256.listing_bytes(CS, ['seg_0AB9_05.asm'])
         uc = unicorn.Uc(unicorn.UC_ARCH_X86, unicorn.UC_MODE_16)
@@ -150,6 +151,7 @@ def formation_offsets(sides):
         _FORMATION.append(uc)
     uc = _FORMATION[0]
     ds = DS * 16
+    uc.mem_write(ds + 0x0A3A, bytes(table if table is not None else t256.data_bytes(0x0A3A, 0x0A3A + 28)))
     base = uc.mem_read(ds + 0x0D56, 2)
     uc.mem_write(ds + 0xD7BA, struct.pack('<HH', 0, P8))
     for side, positions in enumerate(sides):

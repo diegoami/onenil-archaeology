@@ -162,6 +162,13 @@ def comparison_problems(model=MODEL, seed=541, states=300):
         want = [model.formation_offsets(table, positions) for positions in sides]
         if got != want:
             out.append(f'3155, state {i}: {got} != {want}')
+    for i in range(states // 3):                     # tables of its own: the offsets of 4 and 127/128 the game's lacks
+        other = bytes(rng.choice([0, 3, 4, 5, 127, 128, 251, 252, 253]) for _ in range(28))
+        sides = [[rng.choice([1, 2, 3]) for _ in range(11)] for _ in range(2)]
+        got = ORACLE.formation_offsets(sides, other)
+        want = [model.formation_offsets(other, positions) for positions in sides]
+        if got != want:
+            out.append(f'3155, table {i}: {got} != {want}')
     club = [0, 2, 2, 3, 4, 5, 6, 10, 11, 12, 13]     # the shipped save's club 130
     if model.formation_offsets(table, club)[9:] != [(0, -21), (0, -18)]:
         out.append('3155: the two forwards of club 130')

@@ -58,4 +58,4 @@ def formation_offsets(table, positions):
                 across += 3
                 out[-1][0] -= 3
         out.append([across, along])
-    return [tuple(pair) for pair in out]
+    return [tuple((v + 128) % 256 - 128 for v in pair) for pair in out]
