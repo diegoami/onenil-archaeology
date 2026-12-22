@@ -1,0 +1,485 @@
+{
+ "task": "T372",
+ "what": "the interrupts (with their registers), the calls through a file record's pointer and the bytes written by 26C9:0232, 021F, 0218, 0602 and 26B8:00A7, 00B2 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "PUTC: DOS direct console output: int 21h with AH 6 and DL the character (AL at the entry)",
+   "routine": "PUTC",
+   "args": [],
+   "value": 1601,
+   "calls": [
+    [
+     "int",
+     33,
+     1601,
+     45232,
+     49344,
+     56897,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "HEX2: a byte as two hex digits (high nibble first), each by DOS direct console output; CL is 4 from the shift",
+   "routine": "HEX2",
+   "args": [],
+   "value": 1591,
+   "calls": [
+    [
+     "int",
+     33,
+     1602,
+     45232,
+     49156,
+     56898,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ],
+    [
+     "int",
+     33,
+     1591,
+     45232,
+     49156,
+     56887,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "HEX2: the digits above 9 are the capital letters (+7 after 0x30)",
+   "routine": "HEX2",
+   "args": [],
+   "value": 1601,
+   "calls": [
+    [
+     "int",
+     33,
+     1606,
+     45232,
+     49156,
+     56902,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ],
+    [
+     "int",
+     33,
+     1601,
+     45232,
+     49156,
+     56897,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "HEX4: a word as four hex digits, AH first",
+   "routine": "HEX4",
+   "args": [],
+   "value": 1605,
+   "calls": [
+    [
+     "int",
+     33,
+     1603,
+     45232,
+     49156,
+     56899,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ],
+    [
+     "int",
+     33,
+     1584,
+     45232,
+     49156,
+     56880,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ],
+    [
+     "int",
+     33,
+     1604,
+     45232,
+     49156,
+     56900,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ],
+    [
+     "int",
+     33,
+     1605,
+     45232,
+     49156,
+     56901,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "HEX4: the digits 0 ... 9",
+   "routine": "HEX4",
+   "args": [],
+   "value": 1588,
+   "calls": [
+    [
+     "int",
+     33,
+     1585,
+     45232,
+     49156,
+     56881,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ],
+    [
+     "int",
+     33,
+     1586,
+     45232,
+     49156,
+     56882,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ],
+    [
+     "int",
+     33,
+     1587,
+     45232,
+     49156,
+     56883,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ],
+    [
+     "int",
+     33,
+     1588,
+     45232,
+     49156,
+     56884,
+     0,
+     20817,
+     53713,
+     10340,
+     10340
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "CALLFN: calls the far pointer at ES:[BX + DI] with ES:DI pushed (twice: the callee pops one pair); an answer of 0 leaves DS:A51A, another is stored there",
+   "routine": "CALLFN",
+   "args": [],
+   "value": 103,
+   "calls": [
+    [
+     "FNA",
+     53248,
+     64
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      42266,
+      103
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "CALLFN: an answer of 0 leaves DS:A51A",
+   "routine": "CALLFN",
+   "args": [],
+   "value": 0,
+   "calls": [
+    [
+     "FNB",
+     53248,
+     64
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "INTR: the register record (ax bx cx dx bp si di ds es) is loaded, the interrupt number is the argument, and the registers after it (and the flags) are written back",
+   "routine": "INTR",
+   "args": [
+    16,
+    [
+     53504,
+     0
+    ]
+   ],
+   "value": 67,
+   "calls": [
+    [
+     "int",
+     16,
+     3649,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     4660,
+     17185
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rb": [
+     [
+      0,
+      17
+     ],
+     [
+      1,
+      17
+     ],
+     [
+      2,
+      34
+     ],
+     [
+      3,
+      34
+     ],
+     [
+      4,
+      51
+     ],
+     [
+      5,
+      51
+     ],
+     [
+      6,
+      68
+     ],
+     [
+      7,
+      68
+     ],
+     [
+      8,
+      85
+     ],
+     [
+      9,
+      85
+     ],
+     [
+      10,
+      102
+     ],
+     [
+      11,
+      102
+     ],
+     [
+      12,
+      119
+     ],
+     [
+      13,
+      119
+     ],
+     [
+      14,
+      136
+     ],
+     [
+      15,
+      136
+     ],
+     [
+      16,
+      153
+     ],
+     [
+      17,
+      153
+     ],
+     [
+      18,
+      67
+     ],
+     [
+      19,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "MSDOS: the same with the interrupt 0x21",
+   "routine": "MSDOS",
+   "args": [
+    [
+     53504,
+     32
+    ]
+   ],
+   "value": 3,
+   "calls": [
+    [
+     "int",
+     33,
+     12288,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     4660,
+     17185
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "rb": [
+     [
+      32,
+      2
+     ],
+     [
+      33,
+      1
+     ],
+     [
+      34,
+      4
+     ],
+     [
+      35,
+      3
+     ],
+     [
+      36,
+      6
+     ],
+     [
+      37,
+      5
+     ],
+     [
+      38,
+      8
+     ],
+     [
+      39,
+      7
+     ],
+     [
+      40,
+      10
+     ],
+     [
+      41,
+      9
+     ],
+     [
+      42,
+      12
+     ],
+     [
+      43,
+      11
+     ],
+     [
+      44,
+      14
+     ],
+     [
+      45,
+      13
+     ],
+     [
+      46,
+      16
+     ],
+     [
+      47,
+      15
+     ],
+     [
+      48,
+      18
+     ],
+     [
+      49,
+      17
+     ],
+     [
+      50,
+      3
+     ],
+     [
+      51,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -43,3 +43,5 @@
   and club fields; what `0AB9:7C3F`'s loop counts (92 steps); the uses of the table `19CA` fills,
   of the coin flips at `8750` and `5190`, of `A34D`'s set and of `1B55:2735`'s draw.
 - The watched match (Watch match on): another path, not traced yet.
+
+[T497 (F492): the slot table `DS:0CE0..0CFD` is run as machine code: slots 2 to 11 with the weights 1, 1, 1, 2, 2, 2, 3, 6, 6, 6 of 30; the goals by slot and position in the corpus, human club against computer clubs, are in F492.]

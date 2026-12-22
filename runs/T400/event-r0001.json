@@ -1,0 +1,351 @@
+{
+ "task": "T400",
+ "what": "the interrupts (with their registers), the calls through a file record's pointer and the bytes written by 26C9:0232, 021F, 0218, 0602 and 26B8:00A7, 00B2 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "6849: 1CA1(record) answering not 0 ends the step at once",
+   "routine": "6849",
+   "args": [
+    [
+     22528,
+     16
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1CA1",
+     22528,
+     16
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "6849: 1CA1 0, 6489(1CBB(record)) 0: ends",
+   "routine": "6849",
+   "args": [
+    [
+     22528,
+     16
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1CA1",
+     22528,
+     16
+    ],
+    [
+     "1CBB",
+     22528,
+     16
+    ],
+    [
+     "6489",
+     3
+    ]
+   ],
+   "balanced": true,
+   "changed": {}
+  },
+  {
+   "claim": "6849: the event: 1E28(0x34, record), 1394(player), 6305(side byte), 67D0(-2, 1, record); DS:D0B4 counted to 5; DS:D0DB + 10 side incremented; a computer club gets A94B(club record, side byte, 1CBB, 1)",
+   "routine": "6849",
+   "args": [
+    [
+     22528,
+     16
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1CA1",
+     22528,
+     16
+    ],
+    [
+     "1CBB",
+     22528,
+     16
+    ],
+    [
+     "6489",
+     1
+    ],
+    [
+     "1E28",
+     52,
+     22528,
+     16
+    ],
+    [
+     "1394",
+     257
+    ],
+    [
+     "6305",
+     255
+    ],
+    [
+     "67D0",
+     65534,
+     1,
+     22528,
+     16
+    ],
+    [
+     "1CBB",
+     22528,
+     16
+    ],
+    [
+     "0E7A",
+     5
+    ],
+    [
+     "1CBB",
+     22528,
+     16
+    ],
+    [
+     "A94B",
+     21504,
+     312,
+     255,
+     1,
+     1
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53428,
+      3
+     ],
+     [
+      53477,
+      170
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6849: a human club whose player's kind byte is 0 sets DS:D6E2 := 1",
+   "routine": "6849",
+   "args": [
+    [
+     22528,
+     16
+    ]
+   ],
+   "value": null,
+   "calls": [
+    [
+     "1CA1",
+     22528,
+     16
+    ],
+    [
+     "1CBB",
+     22528,
+     16
+    ],
+    [
+     "6489",
+     1
+    ],
+    [
+     "1E28",
+     52,
+     22528,
+     16
+    ],
+    [
+     "1394",
+     1
+    ],
+    [
+     "6305",
+     2
+    ],
+    [
+     "67D0",
+     65534,
+     1,
+     22528,
+     16
+    ],
+    [
+     "1CBB",
+     22528,
+     16
+    ],
+    [
+     "0E7A",
+     5
+    ],
+    [
+     "1CBB",
+     22528,
+     16
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53477,
+      32
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6CCE: DS:D0A0 := n; 20F5(event word, record) not 0 and 0D3F not 0: nothing else",
+   "routine": "6CCE",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "20F5",
+     17611,
+     10340,
+     52513
+    ],
+    [
+     "0D3F"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53408,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6CCE: the step: 1DB7(0x37), 1DE2(0x35), 6935(1), the tally DS:D0D8 + 10 (n below 12), 20F5 again, 69B8; a done event: a computer club's player gets 53C6, then 5A56",
+   "routine": "6CCE",
+   "args": [
+    2
+   ],
+   "value": null,
+   "calls": [
+    [
+     "20F5",
+     7412,
+     10340,
+     52513
+    ],
+    [
+     "1DB7",
+     55
+    ],
+    [
+     "1DE2",
+     53
+    ],
+    [
+     "6935",
+     1
+    ],
+    [
+     "20F5",
+     11124,
+     10340,
+     52513
+    ],
+    [
+     "69B8"
+    ],
+    [
+     "0E7A",
+     3
+    ],
+    [
+     "53C6",
+     1
+    ],
+    [
+     "5A56"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53408,
+      2
+     ],
+     [
+      53474,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "claim": "6CCE: an event not done: 5B21",
+   "routine": "6CCE",
+   "args": [
+    7
+   ],
+   "value": null,
+   "calls": [
+    [
+     "20F5",
+     31190,
+     10340,
+     52638
+    ],
+    [
+     "1DB7",
+     55
+    ],
+    [
+     "1DE2",
+     53
+    ],
+    [
+     "6935",
+     1
+    ],
+    [
+     "20F5",
+     48490,
+     10340,
+     52638
+    ],
+    [
+     "69B8"
+    ],
+    [
+     "5B21"
+    ]
+   ],
+   "balanced": true,
+   "changed": {
+    "ds": [
+     [
+      53408,
+      7
+     ],
+     [
+      53474,
+      129
+     ]
+    ]
+   }
+  }
+ ]
+}

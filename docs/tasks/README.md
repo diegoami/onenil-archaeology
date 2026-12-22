@@ -404,9 +404,11 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T332 The match end 0AB9:E008: the result, the penalty decision of a drawn knockout tie, the tie-break flag's writer and the result screen (F327), run as machine code from the committed listing's bytes with the callees stubbed](T332.md) (#721).
 - [T346 The screen-header routine 0AB9:BBE2 (F341, A8): a nested routine that reads its parent's frame, run as machine code from the committed listing's bytes with 10 callees stubbed](T346.md) (#722).
 - [T395 The match-message routine of the watched engine (the (c) list of F362): 0AB9:0577, run as machine code (F390)](T395.md)
+- [T378 The routine 0AB9:AEB8 (F373, A8): a cell of the table at DS:CCEF set up after a change of player, run as machine code from the committed listing's bytes with 11 callees stubbed](T378.md) (#773).
 - [T352 The timer install 1998:00BA and the word fill 232A:026C: the saved interrupt vector, the new handler, the timer reload and the fill (F347), run as machine code from the committed listing's bytes with nothing stubbed](T352.md) (#768).
 - [T356 The league file loader 1B55:0730: the header and table reads and the 3920 player pairs that become p8[1] (age) and p8[3] (base rating) (F351), run as machine code from the committed listing's bytes with the screen, the allocation and the file reads stubbed](T356.md) (#771).
 - [T360 The corrections onenil's lanes found, read against the listing: nine confirmed, one open (F355; pointer lines in F182, F186-F188, F191, F195, F196, F198, F208)](T360.md) (#772).
+- [T382 The release pay-off 0AB9:A0A4 run in full as machine code (F377, A8): the 42 instructions T210/F207 do not cite and the rest, from the committed listing's bytes with 11 callees stubbed](T382.md) (#789).
 - [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
 - [T384 The timer restore `1998:00CD` and the computer clubs' match preparation `1998:0C7A` with `0C23` (F379), run as machine code from the committed listing's bytes](T384.md)
 - [T388 The match set-up's screen routine `1998:045C` (F383): the line-up screen's call sequence, the data it reads and the two bytes it writes, run as machine code from the committed listing's bytes](T388.md)
@@ -469,3 +471,11 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T365 Two routines of the match engine's side change (0AB9:4EAA, 53D7) run as machine code (F360): the computer side's pick and the pitch's side swap with the clamps, the counter and the notice](T365.md)
 - [T368 The runtime's VGA routines (`24BC:1B83`, `1B97`, `1BE8`) and speaker routines (`232A:022E`, `0240`, `0256`): the mode register, the planar column drawing, the glyph line and the speaker gate (F363), run as machine code from the committed listing's bytes](T368.md)
 - [T501 The human centre forward's goals by lineup slot in runs of the original, and 1B55:5C6E as machine code (F496)](T501.md) (#917)
+- [T372 The runtime's DOS boundaries (`26C9:0232`, `021F`, `0218`, `0602`; `26B8:00A7`, `00B2`): the console and hex output, the call through a file record's pointer and the interrupt call with a register record (F367), run as machine code from the committed listing's bytes](T372.md)
+- [T520 Weeks 3 and 4 of season 2 for `post-league30`: onenil's Gate E cross-check (F515)](T520.md)
+- [T376 The runtime's exit routine `26C9:0116` and its entry `011A` (F371): the error address, the exit procedures, the closing of the text files, the restore of the vectors, the message and the terminate, run as machine code from the committed listing's bytes](T376.md)
+- [T497 The centre forward bug (F492): the scorer's pick from DD02 as machine code, the goals by slot and position, human club against computer clubs](T497.md) (#895)
+- [T400 The match event steps `0AB9:6849` and `0AB9:6CCE` (F395), run as machine code from the committed listing's bytes](T400.md)
+- [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
+- [T479 The domestic cups' round draw 06E8:0AD1, 102E, 106A and 1081 as machine code (F474)](T479.md)
+- [T401 The new-game oracle record for ENGL-94, ITAL-94 and SCOT-94: declared clock and answers, the build's draws, weeks 0-4 (F396)](T401.md) (#852)
