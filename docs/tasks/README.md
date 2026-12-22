@@ -483,3 +483,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T483 The cups' draw helpers 06E8:0C68, 0CD0, 0DCC and the European cups' draws 120B and 1384 as machine code (F478)](T483.md)
 - [T492 The player generator 1B55:5516 and the season routines 1B55:6F7F, 1B55:7432 and 1B55:7478 as machine code (F487)](T492.md) (#884)
 - [T527 The fifteen draw sites F426 does not reach, their routines and the findings, seven of them run as machine code (F522)](T527.md)
+- [T484 Four finance routines as machine code: 06E8:021A (with 01DF), 2B23, 2D45 and 3B6B (F479)](T484.md) (#878)
