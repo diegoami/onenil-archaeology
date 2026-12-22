@@ -492,3 +492,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T457 Four match-area routines whole as machine code: 1B55:4759, 1998:186C, 1B55:24C3 and 1B55:500B (F452)](T457.md) (#858)
 - [T547 The stored-screen call, key read, text printers, number string and selection bar (F542), run as machine code from the committed listing's bytes](T547.md)
 - [T551 Nine screen, key and file-write routines of `232A` (F546), run as machine code from the committed listing's bytes](T551.md)
+- [T555 The panel call, tactics screen, staff order, bid gates and two league screens (F550), run as machine code from the committed listing's bytes](T555.md)
