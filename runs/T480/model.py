@@ -35,9 +35,6 @@ def rule(name, args, st, script):
         ss[at & 0xFFFF] = value & 0xFF
         ss[(at + 1) & 0xFFFF] = value >> 8 & 0xFF
 
-    def signed(v):
-        return (v & 0xFF) - ((v & 0x80) << 1)
-
     def region(at):
         """The bytes of the region the far pointer at `at` holds, and its offset."""
         return regions[SEGMENTS[word(at + 2)]], word(at)
@@ -108,7 +105,8 @@ def rule(name, args, st, script):
         if first > hi:
             return first, dx, {-6: hi}
         prev = None
-        for i in range(first, hi + 1):
+        i = first
+        while i <= hi:
             for j in range(hi, i - 1, -1):
                 rows, here = row_at(club_of(j))
                 rows, prev = row_at(club_of(j - 1))
@@ -117,10 +115,11 @@ def rule(name, args, st, script):
                     here_gd = here_gf - cell(rows, here + GOALS_AGAINST) & 0xFF
                     dx = cell(rows, here + GOALS_AGAINST) & 0xFF00 | here_gd
                     prev_gd = prev_gf - cell(rows, prev + GOALS_AGAINST) & 0xFF
-                    if signed(prev_gd) < signed(here_gd) or prev_gd == here_gd and here_gf > prev_gf:
+                    if prev_gd ^ 0x80 < here_gd ^ 0x80 or prev_gd == here_gd and here_gf > prev_gf:
                         calls.append(('24BC:0203', DS_SEG, j + INDEX & 0xFFFF, DS_SEG, j - 1 + INDEX & 0xFFFF, 1))
                         a, b = j + INDEX & 0xFFFF, j - 1 + INDEX & 0xFFFF
                         ds[a], ds[b] = ds[b], ds[a]
+            i += 1
         return hi, dx, {-2: hi, -4: hi, -6: hi, -8: hi, -0xC: prev, -0xA: word(ROWS_AT + 2)}
 
     ax, dx = st['ax'], st['dx']
