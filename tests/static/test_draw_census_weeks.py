@@ -51,9 +51,16 @@ def test_a_wrong_new_site_list_is_found():
 
 
 def test_a_stronger_recorded_class_than_the_repository_gives_is_found():
+    # The record says 'read' and the cross-reference handed to the check says 'named': planted on both sides, so the
+    # test does not depend on how far the repository's findings have come (a fixed unread routine stops being one when
+    # a finding reads it: 0AB9:6CCE, read by T400).
     r = copy.deepcopy(REC)
-    r['cross']['0AB9:6CCE']['class'] = 'read'
-    assert any('weaker' in p for p in check.record_problems(r))
+    table = check.DERIVE.cross(sorted(r['cross']))
+    routine = sorted(r['cross'])[0]
+    r['cross'][routine]['class'] = 'read'
+    table = dict(table)
+    table[routine] = (table[routine][0], 'named') + tuple(table[routine][2:])
+    assert any(p.startswith(routine) and 'weaker' in p for p in check.record_problems(r, table))
 
 
 def test_a_missing_week_is_found():
