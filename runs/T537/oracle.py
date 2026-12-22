@@ -1,7 +1,8 @@
-"""T537: the staff lines `1B55:1D7E`, `1E90`, `1F46` and the eleven's averages `311E`, run as machine code.
+"""T537: ten routines of segment `1B55` (the staff lines, the averages, the club and team panels, the chairman's money) run as machine code.
 
 The code is rebuilt from the bytes of the committed listings (T256's reader, plus its double-quoted strings). Every callee runs as listed except the
-screen writers (`232A:041B`, `039D`, `052F`, `0283`), which record their arguments and pop them as their `retf n` does.
+screen writers (`232A:041B`, `030C`, `039D`, `052F`, `0283`, `0203`), the money printer `1B55:101E`, the team ratings `1B55:50EB` and the player's
+value `1B55:485D`, which record their arguments and pop them as their `retf n` does; `485D` answers `value_of(id)`.
 """
 import ast
 import importlib.util
@@ -22,11 +23,17 @@ SP0 = 0xFF00
 CODE_SEG = 0x1B55
 # the pointer variables of the data segment and the segment each one names (offset 0); all lie above the 64 KiB of the data segment
 REGIONS = {'p8': (0xD7BA, 0x3900), 'p15': (0xD7BE, 0x4100), 'clubs': (0xD7C2, 0x4900), 'names': (0xD7B2, 0x5100), 'screen': (0xDD5C, 0x5900),
-           'staff': (0xDCC8, 0x6100), 'people': (0xDCCC, 0x6900), 'initials': (0xDCD4, 0x7100), 'home': (0xDCD0, 0x7900)}
+           'staff': (0xDCC8, 0x6100), 'people': (0xDCCC, 0x6900), 'initials': (0xDCD4, 0x7100), 'home': (0xDCD0, 0x7900),
+           'nation': (0xD7B6, 0x8100), 'game': (0xD7D2, 0xA000), 'managers': (0xDCC4, 0xA800)}
 SIZE = 0x8000
 FRAME = 0x8000
-# (segment, offset): the stack arguments in push order (s a pointer to a string, p a pointer, w a word)
-STUBS = {(0x232A, 0x041B): 'wswwp', (0x232A, 0x039D): 'swwp', (0x232A, 0x052F): 'pp', (0x232A, 0x0283): 'swwp'}
+# (segment, offset): the stack arguments in push order (s a pointer to a string, p a pointer, w a word of which the low byte counts, W a whole word)
+STUBS = {(0x232A, 0x041B): 'wswwp', (0x232A, 0x039D): 'swwp', (0x232A, 0x052F): 'pp', (0x232A, 0x0283): 'swwp', (0x232A, 0x030C): 'wswwp', (0x232A, 0x0203): 'www',
+         (0x1B55, 0x101E): 'WWww', (0x1B55, 0x50EB): 'Www', (0x1B55, 0x485D): 'W'}
+
+
+def value_of(pid):
+    return pid * 100003 & 0xFFFFFFFF
 
 
 _PSTR = re.compile(r'^([0-9A-F]{4}) +pstr ("(?:[^"\\]|\\.)*")\s*$')
@@ -77,9 +84,9 @@ class Machine:
             word = lambda off: int.from_bytes(self.mem.read(SS_SEG, off, 2), 'little')
             back_ip, back_cs, at, args = word(sp), word(sp + 2), sp + 4, []
             for kind in reversed(STUBS[key]):
-                if kind == 'w':
+                if kind in 'wW':
                     # the screen writers take bytes: their high byte is stale where the code pushes AX after `mov al`
-                    args.append(word(at) & 0xFF)
+                    args.append(word(at) & (0xFF if kind == 'w' else 0xFFFF))
                     at += 2
                     continue
                 off, seg = word(at), word(at + 2)
@@ -89,6 +96,10 @@ class Machine:
                 else:
                     args.append(self.mem.read(seg, off + 1, self.mem.read(seg, off, 1)[0]).hex())
             self.calls.append([f'{key[0]:04X}:{key[1]:04X}'] + args[::-1])
+            if key == (0x1B55, 0x485D):
+                value = value_of(args[0])
+                uc.reg_write(X.UC_X86_REG_AX, value & 0xFFFF)
+                uc.reg_write(X.UC_X86_REG_DX, value >> 16)
             uc.reg_write(X.UC_X86_REG_SP, at & 0xFFFF)
             uc.reg_write(X.UC_X86_REG_CS, back_cs)
             uc.reg_write(X.UC_X86_REG_IP, back_ip)
@@ -120,5 +131,6 @@ class Machine:
             raise self.fault
         at = uc.reg_read(X.UC_X86_REG_CS) * 16 + uc.reg_read(X.UC_X86_REG_IP)
         return {'returned': at == until, 'popped': (uc.reg_read(X.UC_X86_REG_SP) - sp) & 0xFFFF, 'ds_reg': uc.reg_read(X.UC_X86_REG_DS),
-                'bp': uc.reg_read(X.UC_X86_REG_BP), 'calls': self.calls, 'ds': bytes(uc.mem_read(DS_SEG * 16, 0x10000)),
+                'bp': uc.reg_read(X.UC_X86_REG_BP), 'calls': self.calls,
+                'ret': uc.reg_read(X.UC_X86_REG_DX) << 16 | uc.reg_read(X.UC_X86_REG_AX), 'ds': bytes(uc.mem_read(DS_SEG * 16, 0x10000)),
                 'ss': bytes(uc.mem_read(SS_SEG * 16 + FRAME - 0x20, 0x40)), **{name: bytes(uc.mem_read(seg * 16, SIZE)) for name, (_, seg) in REGIONS.items()}}

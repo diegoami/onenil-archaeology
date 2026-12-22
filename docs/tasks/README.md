@@ -499,3 +499,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T571 The text field, its cursor, the scroll marks and the byte stepper (F566), run as machine code from the committed listing's bytes](T571.md)
 - [T575 The keyboard interrupt, the messages and the number and string routines (F570), run as machine code from the committed listing's bytes](T575.md)
 - [T579 The weekly finance and its steps (F574), run as machine code from the committed listing's bytes](T579.md)
+- [T537 Ten routines of segment 1B55: staff, club and team panels and the chairman's money (F532), run as machine code from the committed listing's bytes](T537.md)
