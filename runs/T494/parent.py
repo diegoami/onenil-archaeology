@@ -24,10 +24,25 @@ def available_gb():
             return int(line.split()[1]) / 1e6
 
 
+class Adopted:
+    """A child of an earlier parent: its end is seen by its PID leaving; its status cannot be read."""
+
+    def __init__(self, pid):
+        self.pid, self.returncode = pid, 'unknown (adopted)'
+
+    def poll(self):
+        try:
+            state = Path(f'/proc/{self.pid}/stat').read_text().rsplit(')', 1)[1].split()[0]
+        except FileNotFoundError:
+            return 0
+        return 0 if state == 'Z' else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--first-week', type=int, required=True)
     ap.add_argument('--resume-from', required=True)
+    ap.add_argument('--adopt', action='append', default=[], metavar='NAME:PID', help='a match an earlier parent started and left running: it keeps its slot and is not started again')
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     lock = open(ROOT / '.cache/capture.lock', 'w')
@@ -48,7 +63,8 @@ def main():
     jobs += [(s, [str(ROOT / 'runs/T494/match.py'), '--save', s]) for s in SAVES]
     jobs += [('repeat-' + SAVES[0], [str(ROOT / 'runs/T494/match.py'), '--save', SAVES[0], '--out', 'repeat-' + SAVES[0]])]
     jobs = [(n, x) for n, x in jobs if n == 'prefix' or not (OUT / n / 'match.json.gz').exists()]
-    running = {}
+    running = {name: Adopted(int(pid)) for name, pid in (x.rsplit(':', 1) for x in a.adopt)}
+    jobs = [(n, x) for n, x in jobs if n not in running and n != 'prefix'] if a.adopt else jobs
     t478_logged = False
     while jobs or running or t478.poll() is None:
         for name, p in list(running.items()):
