@@ -131,3 +131,44 @@ def set_up_flag(side, clubs, humans, levels):
     if uc.reg_read(X.UC_X86_REG_IP) != 0x887B:
         raise ValueError('the block did not finish')
     return uc.mem_read(ds + 0xD1CE + side, 1)[0]
+
+
+_FORMATION = []
+
+
+def formation_offsets(sides):
+    """`0AB9:3155` run whole: `sides` are two lists of eleven current positions (record slots 1 ... 11 of a side);
+    the answer is, for each, the eleven (across, along) words it writes at `+0xA`."""
+    if not _FORMATION:
+        code = t256.listing_bytes(CS, ['seg_0AB9_05.asm'])
+        uc = unicorn.Uc(unicorn.UC_ARCH_X86, unicorn.UC_MODE_16)
+        uc.mem_map(0, 0x100000)
+        for address, byte in code.items():
+            uc.mem_write(address, bytes([byte]))
+        for at, n in ((0x0D56, 2), (0x0A3A, 28), (0xA338, 2)):
+            uc.mem_write(DS * 16 + at, bytes(t256.data_bytes(at, at + n)))
+        _FORMATION.append(uc)
+    uc = _FORMATION[0]
+    ds = DS * 16
+    base = uc.mem_read(ds + 0x0D56, 2)
+    uc.mem_write(ds + 0xD7BA, struct.pack('<HH', 0, P8))
+    for side, positions in enumerate(sides):
+        for slot, position in enumerate(positions, 1):
+            index = base[side] + slot
+            uc.mem_write(P8 * 16 + 8 * index + 6, bytes([position]))
+            record = bytearray(25)
+            struct.pack_into('<H', record, 0xE, index)
+            uc.mem_write(ds + 0xCCEF + 25 * index, bytes(record))
+    uc.mem_write(SS * 16 + 0xF000, struct.pack('<H', 0xFFF0))
+    for reg, value in ((X.UC_X86_REG_CS, CS), (X.UC_X86_REG_DS, DS), (X.UC_X86_REG_SS, SS),
+                       (X.UC_X86_REG_BP, 0xF800), (X.UC_X86_REG_SP, 0xF000), (X.UC_X86_REG_ES, 0)):
+        uc.reg_write(reg, value)
+    uc.emu_start(CS * 16 + 0x3155, CS * 16 + 0xFFF0, count=5000)
+    out = []
+    for side in range(2):
+        words = []
+        for slot in range(1, 12):
+            raw = uc.mem_read(ds + 0xCCEF + 25 * (base[side] + slot) + 0xA, 2)
+            words.append(struct.unpack('<bb', bytes(raw)))
+        out.append(words)
+    return out

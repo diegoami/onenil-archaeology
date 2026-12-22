@@ -37,6 +37,10 @@ MUTANTS = [
     ('if index < 12 and d29:', 'if d29:'),
     ('return max(total, 1)', 'return total'),
     ('value > draw', 'value >= draw'),
+    ('if abs(across) > 4:', 'if abs(across) >= 0:'),
+    ('across += 3', 'across += 2'),
+    ('out[-1][0] -= 3', 'out[-1][0] -= 0'),
+    ('if slot and [across, along] == out[-1]:', 'if False:'),
 ]
 
 

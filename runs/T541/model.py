@@ -43,3 +43,19 @@ def goal_mark(value, bound):
     """The chance of `D1C9` at `2D4B` (`D0B7` clear, `1CEC` false): the rating test, else a 1-in-4 draw."""
     chance = min(value, bound) / bound
     return chance + (1 - chance) / 4
+
+
+def formation_offsets(table, positions):
+    """`3155` for one side: `table` are the 28 bytes at `DS:0A3A`; `positions` the eleven in slot order."""
+    out = []
+    for slot, position in enumerate(positions):
+        across, along = (b - 256 if b > 127 else b for b in table[2 * position:2 * position + 2])
+        if slot and [across, along] == out[-1]:
+            if abs(across) > 4:
+                across -= 3 if across > 0 else -3
+                out[-1][1] -= 3
+            else:
+                across += 3
+                out[-1][0] -= 3
+        out.append([across, along])
+    return [tuple(pair) for pair in out]

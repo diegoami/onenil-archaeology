@@ -34,12 +34,17 @@ ORACLE = _load('t541_oracle', HERE / 'oracle.py')
 MODEL = _load('t541_model', HERE / 'model.py')
 
 PINS = {  # routine: (listing file, sha256 of the routine's listing lines, number of lines)
+    '0AB9:3155': ('seg_0AB9_05.asm', '76584d88d58bd49c93e5ba6c0fe3000fff2ab723346e656332ff6b1248f40c7d', 112),
     '0AB9:86E9': ('seg_0AB9_14.asm', 'cc9b98bcb0f586427630aa9256fb0a607f53b421015536b354443389363587c4', 188),
     '0AB9:1AE2': ('seg_0AB9_03.asm', 'd7ade746011b1025a06ddda16bcbefb79163b87e60fee3e6762ad64eabc4ce1c', 96),
     '0AB9:1BD6': ('seg_0AB9_03.asm', 'eda2f5416073426d9130b6c8a665ff2f77fcbe963b3f5ac3dfe551017e370581', 41),
     '1B55:0E7A': ('seg_1B55_02.asm', '905bb0a79d118ff1fa1306a20b71facdd5e1d72abc67ee09ba3f9ddf5548af18', 21),
 }
 CITED = [
+    ('seg_0AB9_05.asm', '31C8', 'mov ax, word ptr [di + 0xa3a]'),
+    ('seg_0AB9_05.asm', '31CF', 'mov word ptr es:[di + 0xa], ax'),
+    ('seg_0AB9_05.asm', '3203', 'cmp ax, 4'),
+    ('seg_0AB9_05.asm', '3235', 'add byte ptr es:[di + 0xa], 3'),
     ('seg_0AB9_14.asm', '8816', 'call far 1B55:0E7A'),
     ('seg_0AB9_14.asm', '881D', 'jne 0x886d'),
     ('seg_0AB9_14.asm', '8832', 'cmp byte ptr es:[di - 7], 0'),
@@ -149,6 +154,17 @@ def comparison_problems(model=MODEL, seed=541, states=300):
                     got = ORACLE.set_up_flag(side, clubs, humans, {mine: level, theirs: 3})
                     if got != model.d1ce(this, level, other):
                         out.append(f'D1CE, human {this} other {other} level {level} side {side}: {got}')
+    table = ORACLE.t256.data_bytes(0xA3A, 0xA3A + 28)
+    for i in range(states // 3):
+        sides = [sorted(rng.choice(range(14)) for _ in range(11)) if i % 2 else [rng.choice([3, 10, 12, 13])
+                 for _ in range(11)] for _ in range(2)]
+        got = ORACLE.formation_offsets(sides)
+        want = [model.formation_offsets(table, positions) for positions in sides]
+        if got != want:
+            out.append(f'3155, state {i}: {got} != {want}')
+    club = [0, 2, 2, 3, 4, 5, 6, 10, 11, 12, 13]     # the shipped save's club 130
+    if model.formation_offsets(table, club)[9:] != [(0, -21), (0, -18)]:
+        out.append('3155: the two forwards of club 130')
     zero = [(p, s, k) for p in range(14) for s in range(1, 17) for k in range(22) if model.weight(tables, p, s, k) == 0]
     if zero:
         out.append(f'zero weights: {zero[:5]}')
