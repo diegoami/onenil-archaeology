@@ -25,7 +25,33 @@ def extract(source):
                        'mark': row.get('mark_al'), 'draw': row['draw']})
     eleven = [{'place': e['place'], 'id': e['id'], 'p8_6': e['position_p8_6'], 'p8_7': e['first_position_p8_7']}
               for e in source.get('eleven', [])]
-    return {'club': source['club'], 'players': players, 'events': events, 'eleven': eleven}
+    return {'club': source['club'], 'players': players, 'events': events, 'eleven': eleven,
+            'marked_shots': marked_shots(source['rows'])}
+
+
+def marked_shots(rows):
+    """For each marked shot (`2D4B` with AL not 0): the side, and whether the ball reached the goal line (`54E2`)
+    before the next kick of any player."""
+    out = []
+    for i, row in enumerate(rows):
+        if row['kind'] != MARK or not row.get('mark_al'):
+            continue
+        after = next((x['kind'] for x in rows[i + 1:] if x['kind'] in ('shot', 'kick55EF', SHOT)), None)
+        goal = after in ('shot', 'kick55EF') and next(
+            (x['kind'] for x in rows[i + 1:] if x['kind'] in (GOAL, 'not-goal')), None) == GOAL
+        out.append({'side': row['shooter']['side'], 'id': row['shooter']['id'], 'p8_6': row['shooter']['p8_6'],
+                    'type': row['type'], 'reached': after in ('shot', 'kick55EF'), 'goal': goal})
+    return out
+
+
+def arrivals(matches, human_side=1):
+    """Marked shots, those that reached the line, and the goals among them, for the human side and the other."""
+    total = collections.defaultdict(collections.Counter)
+    for match in matches:
+        for shot in match.get('marked_shots', []):
+            total['human' if shot['side'] == human_side else 'computer'].update(
+                {'marked': 1, 'reached': int(shot['reached']), 'goals': int(shot['goal'])})
+    return {k: dict(sorted(v.items())) for k, v in sorted(total.items())}
 
 
 def reorderings(match):

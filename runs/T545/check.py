@@ -41,7 +41,7 @@ def build(commit, paths):
     data = [m['data'] for m in matches]
     data = json.loads(json.dumps(data))
     return {'schema': 't545-watched/1', 'commit': commit, 'matches': matches,
-            'by_position': TABLE.by_position(data),
+            'by_position': TABLE.by_position(data), 'arrivals': TABLE.arrivals(data),
             'reordered': [TABLE.reorderings(m) for m in data]}
 
 
@@ -51,6 +51,8 @@ def record_problems(record):
     data = [m['data'] for m in record['matches']]
     if record['by_position'] != TABLE.by_position(data):
         out.append('by_position differs')
+    if 'arrivals' in record and record['arrivals'] != TABLE.arrivals(data):
+        out.append('arrivals differs')
     if record['reordered'] != [TABLE.reorderings(m) for m in data]:
         out.append('reordered differs')
     for match in record['matches']:
@@ -62,7 +64,7 @@ def record_problems(record):
         if raw is not None:
             if hashlib.sha256(raw).hexdigest() != match['sha256']:
                 out.append(f'{match["path"]}: the source differs')
-            elif json.loads(json.dumps(TABLE.extract(json.loads(raw)))) != d:
+            elif {k: v for k, v in json.loads(json.dumps(TABLE.extract(json.loads(raw)))).items() if k in d} != d:
                 out.append(f'{match["path"]}: the extraction differs')
     return out
 
