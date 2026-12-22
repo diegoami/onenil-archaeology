@@ -144,6 +144,27 @@ def summary():
     return out
 
 
+def analysis():
+    """The goals of the distinct week states of all blocks (arrangements that the original's re-sort made equal give the same week: counted once): all goals by slot, the human club's, the centre forward's."""
+    weeks = {}
+    for path in sorted(HERE.glob('play-*-r0001.jsonl')):
+        rec = load(path)
+        for w in rec['weeks']:
+            if 'week' in w:
+                weeks[(rec['save'].replace('saves/', '').split('/')[0], w['week'], json.dumps(w['goals'], sort_keys=True))] = w['goals']
+    goals = [x for v in weeks.values() for x in v if x['counted']]
+    human = [x for x in goals if x['human']]
+    by_slot = lambda xs: {s: sum(1 for x in xs if x['slot'] == s) for s in range(2, 12)}
+    forward = [x for x in human if x['player'] == CF]
+    return {'weeks': len(weeks), 'all': by_slot(goals), 'human': by_slot(human), 'forward': by_slot(forward)}
+
+
+def chi_square(counts):
+    """Pearson's statistic of the counts by slot against the table's weights (9 degrees of freedom; 16.9 at 5%)."""
+    n = sum(counts.values())
+    return sum((counts[s] - n * w / 30) ** 2 / (n * w / 30) for s, w in WEIGHTS.items())
+
+
 def check():
     problems = []
     for path in sorted(HERE.glob('play-*-r0001.jsonl')):
@@ -157,7 +178,14 @@ def check():
                     problems.append(f'{path.name} week {w.get("week")}: a goal in the slot {x["slot"]}')
     for p in problems:
         print('FAIL', p)
+    a = analysis()
+    for who in ('all', 'human'):
+        if a[who] and sum(a[who].values()) and chi_square(a[who]) > 16.9:
+            problems.append(f'{who}: the goals by slot do not fit the table (chi square {chi_square(a[who]):.1f})')
+    for p in problems:
+        print('FAIL', p)
     if not problems:
+        print(f"weeks {a['weeks']}, goals {sum(a['all'].values())} (human {sum(a['human'].values())}, the centre forward {sum(a['forward'].values())}), chi square all {chi_square(a['all']):.1f}, human {chi_square(a['human']):.1f}")
         print('T501 play ok:', ', '.join(f'{p.name}: {len(load(p)["weeks"])} weeks' for p in sorted(HERE.glob('play-*-r0001.jsonl'))) or 'no records')
     return 1 if problems else 0
 
