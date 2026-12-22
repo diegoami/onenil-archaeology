@@ -502,3 +502,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T575 The keyboard interrupt, the messages and the number and string routines (F570), run as machine code from the committed listing's bytes](T575.md)
 - [T579 The weekly finance and its steps (F574), run as machine code from the committed listing's bytes](T579.md)
 - [T583 The save, load and start routines (F578), run as machine code from the committed listing's bytes](T583.md)
+- [T493 Nine routines of the library unit 24BC (F488)](T493.md) (#952)
