@@ -1,0 +1,61 @@
+"""T545 (F540): the watched matches' tables and the pinned reading, and that the checker sees wrong ones."""
+import copy
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.dont_write_bytecode = True
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+CHECK = load('t545_check_under_test', 'runs/T545/check.py')
+LATEST = json.loads(CHECK.records()[-1].read_text())
+
+
+def test_records_and_reading():
+    for path in CHECK.records():
+        assert CHECK.record_problems(json.loads(path.read_text())) == [], path.name
+    assert CHECK.READING.problems() == []
+
+
+def test_finding_counts():
+    assert LATEST['arrivals'] == {'computer': {'goals': 6, 'marked': 7, 'reached': 6},
+                                  'human': {'goals': 1, 'marked': 10, 'reached': 1}}
+    assert LATEST['by_position']['human:12'] == {'calls': 251, 'goals': 0, 'marks': 2, 'players': 3, 'shots': 2, 'yes': 3}
+    assert LATEST['by_position']['computer:12'] == {'calls': 308, 'goals': 3, 'marks': 3, 'players': 3, 'shots': 3, 'yes': 0}
+
+
+def test_wrong_tables_are_found():
+    for change in (lambda r: r['arrivals']['human'].update(reached=2),
+                   lambda r: r['by_position']['human:12'].update(goals=1),
+                   lambda r: r['matches'][0]['data']['marked_shots'][0].update(reached=False),
+                   lambda r: r['matches'][0]['data']['events'].pop(),
+                   lambda r: r.update(reordered=[[1], [], []])):
+        record = copy.deepcopy(LATEST)
+        change(record)
+        assert CHECK.record_problems(record)
+
+
+def test_marked_shot_rules():
+    shooter = {'side': 1, 'id': 7, 'p8_6': 12}
+    mark = {'kind': 'mark', 'mark_al': 1, 'shooter': shooter, 'type': 1}
+    table = CHECK.TABLE
+    assert table.marked_shots([mark, {'kind': 'setup-entry'}, {'kind': 'shot'}])[0]['reached'] is False
+    got = table.marked_shots([mark, {'kind': 'shot'}, {'kind': 'goal'}])[0]
+    assert (got['reached'], got['goal']) == (True, True)
+    assert table.marked_shots([mark, {'kind': 'kick55EF'}, {'kind': 'not-goal'}])[0]['goal'] is False
+    assert table.marked_shots([dict(mark, mark_al=0)]) == []
+
+
+def test_wrong_reading_is_found():
+    name, address, text = CHECK.READING.CITED[0]
+    assert CHECK.READING.problems(cited=[(name, address, text.replace('0', '1'))])
+    assert CHECK.READING.problems(data={0x0A9A: [1, 4]})

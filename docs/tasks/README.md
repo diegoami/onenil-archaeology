@@ -486,6 +486,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T492 The player generator 1B55:5516 and the season routines 1B55:6F7F, 1B55:7432 and 1B55:7478 as machine code (F487)](T492.md) (#884)
 - [T527 The fifteen draw sites F426 does not reach, their routines and the findings, seven of them run as machine code (F522)](T527.md)
 - [T484 Four finance routines as machine code: 06E8:021A (with 01DF), 2B23, 2D45 and 3B6B (F479)](T484.md) (#878)
+- [T549 The uninitialised word of 0AB9:1AE2 (F544)](T549.md) (#978)
 - [T567 `1B55:5284`, `6557`, `6507`, `67BD` and `678A` run on their own account (F562), as machine code from the committed listing's bytes](T567.md)
 - [T528 Eight thin routines of segment 01EF (`2142`, `22CE`, `232F`, `3524`, `3B5C`, `3CB1`, `4A8F`, `4D08`: the season's steps, the staff browser loop, the new game's staff, the European rounds, the week advance) run whole as machine code (F523)](T528.md)
 - [T532 Nine thin routines of segment 06E8 (`0C23`, `0E75`, `2207`, `246E`, `24E9`, `25E7`, `26C3`, `2B01`, `32E3`: the cup entrants, the history record, the list reorder, the season's ageing) run whole as machine code (F527)](T532.md) (#930).
@@ -498,6 +499,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T563 Eleven list, message-line, string and file-search routines (F558), run as machine code from the committed listing's bytes](T563.md)
 - [T521 The player panel's routines (F516), run as machine code from the committed listing's bytes](T521.md)
 - [T525 The league file name, save and quit, club lines and two club values (F520), run as machine code from the committed listing's bytes](T525.md)
+- [T545 The watched matches by side and position, and what can stop a marked shot (F540)](T545.md)
 - [T571 The text field, its cursor, the scroll marks and the byte stepper (F566), run as machine code from the committed listing's bytes](T571.md)
 - [T575 The keyboard interrupt, the messages and the number and string routines (F570), run as machine code from the committed listing's bytes](T575.md)
 - [T579 The weekly finance and its steps (F574), run as machine code from the committed listing's bytes](T579.md)
@@ -510,3 +512,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T595 A result's rating moves, the gate, a cup round's winner and the staff raise (F590), run as machine code](T595.md)
 - [T624 The bid screen and the signed division, run whole (F619)](T624.md)
 - [T556](T556.md): The offer for a human's player (06E8:36EA), the season end's contract question, the history screen, the debt test and the fixtures screen as machine code (F551) (#951)
+- [T599 The season list and the opening question (F594), run as machine code from the committed listing's bytes](T599.md)
+- [T603 The file routines of segment 232A (F598), run as machine code from the committed listing's bytes](T603.md)
+- [T607 Five list and drawing routines of segment 06E8 (F602), run as machine code from the committed listing's bytes](T607.md)
