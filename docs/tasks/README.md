@@ -477,3 +477,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T400 The match event steps `0AB9:6849` and `0AB9:6CCE` (F395), run as machine code from the committed listing's bytes](T400.md)
 - [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
 - [T479 The domestic cups' round draw 06E8:0AD1, 102E, 106A and 1081 as machine code (F474)](T479.md)
+- [T536 Five finance and transfer routines (`06E8:2DC6`, `3378`, `3576`, `01EF:01B2`, `1B55:7B63`: a player leaves, the marked teammate, the computer club's arrival, the week's list and contracts, too good for the club) run whole as machine code (F531)](T536.md) (#931).
