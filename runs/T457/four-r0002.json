@@ -1,0 +1,145 @@
+{
+ "task": "T457",
+ "what": "the answers, the calls to the stubs and the bytes written by 1B55:4759, 1998:186C, 1B55:24C3 and 1B55:500B run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "4759(side) is DS:D6E0[side] + DS:D6DD - DS:D6DE[side] as a word: three counts of the side and the match (the allowance read)",
+   "routine": "4759",
+   "args": [
+    1
+   ],
+   "answer": 6,
+   "calls": [],
+   "data_changed": [],
+   "regions_changed": {},
+   "balanced": true
+  },
+  {
+   "claim": "4759: the difference is a word: below zero it wraps to 0xFFFF",
+   "routine": "4759",
+   "args": [
+    0
+   ],
+   "answer": 65535,
+   "calls": [],
+   "data_changed": [],
+   "regions_changed": {},
+   "balanced": true
+  },
+  {
+   "claim": "186C(player): when DS:D6DD is not 0, the player record's byte +4 and word +0 are each raised by one; when it is 0 nothing changes",
+   "routine": "186C",
+   "args": [
+    3
+   ],
+   "answer": 45,
+   "calls": [],
+   "data_changed": [],
+   "regions_changed": {
+    "players": [
+     [
+      45,
+      46
+     ],
+     [
+      49,
+      50
+     ]
+    ]
+   },
+   "balanced": true
+  },
+  {
+   "claim": "186C: DS:D6DD = 0 leaves the record alone",
+   "routine": "186C",
+   "args": [
+    3
+   ],
+   "answer": 45,
+   "calls": [],
+   "data_changed": [],
+   "regions_changed": {},
+   "balanced": true
+  },
+  {
+   "claim": "24C3(week, club): a home win: played +0 of both rows, points +1 += 2 for the home row, home wins +2, away losses +7, the goals for/against words at +8/+10 of both",
+   "routine": "24C3",
+   "args": [
+    2,
+    5
+   ],
+   "answer": 96,
+   "calls": [],
+   "data_changed": [],
+   "regions_changed": {
+    "table": [
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      84,
+      1
+     ],
+     [
+      85,
+      1
+     ],
+     [
+      89,
+      1
+     ]
+    ]
+   },
+   "balanced": true
+  },
+  {
+   "claim": "500B(role, last, row): the best available player of the role by the rating of his class, halved when the role character's position and the player's kind (4E81) disagree",
+   "routine": "500B",
+   "args": [
+    23040,
+    0,
+    14,
+    1
+   ],
+   "answer": 14,
+   "calls": [
+    [
+     "4F89",
+     5
+    ],
+    [
+     "4E81",
+     5
+    ],
+    [
+     "4F89",
+     6
+    ],
+    [
+     "4E81",
+     6
+    ],
+    [
+     "4F89",
+     7
+    ],
+    [
+     "4E81",
+     7
+    ]
+   ],
+   "data_changed": [],
+   "regions_changed": {},
+   "balanced": true
+  }
+ ]
+}

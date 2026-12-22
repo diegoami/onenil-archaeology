@@ -172,3 +172,11 @@ def test_a_changed_record_is_found():
 def test_the_check_script_passes_and_refuses_to_overwrite():
     out = subprocess.run([sys.executable, '-B', str(check.HERE / 'check.py'), '--record'], capture_output=True, text=True)
     assert out.returncode == 1 and 'never overwritten' in out.stdout
+
+
+def test_the_record_lists_only_the_bytes_a_routine_changed():
+    """`4759` and `500B` write no region; `186C` counts in the player records, `24C3` in the group table (r0001 listed the padding too)."""
+    regions = {}
+    for case in RECORD['cases']:
+        regions.setdefault(case['routine'], set()).update(case['regions_changed'])
+    assert regions == {'4759': set(), '186C': {'players'}, '24C3': {'table'}, '500B': set()}
