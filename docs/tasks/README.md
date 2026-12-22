@@ -509,3 +509,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T591 The file open and the start's screen set-up (F586), run as machine code from the committed listing's bytes](T591.md)
 - [T595 A result's rating moves, the gate, a cup round's winner and the staff raise (F590), run as machine code](T595.md)
 - [T624 The bid screen and the signed division, run whole (F619)](T624.md)
+- [T556](T556.md): The offer for a human's player (06E8:36EA), the season end's contract question, the history screen, the debt test and the fixtures screen as machine code (F551) (#951)
