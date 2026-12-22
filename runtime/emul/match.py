@@ -130,6 +130,7 @@ class Week:
         g = self.g
         if self.finished:
             return g.screen()
+        delays = 0      # per call: oracle.py plays many weeks on one Week, and each gets the whole limit
         while self.screen_i < max_screens and not self.finished:
             # All actions from the previous stop are already queued. The machine is
             # outside Unicorn and may be saved/restored without repeating a screen.
@@ -143,11 +144,11 @@ class Week:
                 # T619 [designed: owner, 2026-12-22] (O13): 24BC:19A6 is a timed delay a key can cut short. Nobody is choosing,
                 # so no key: the guest goes on until the delay runs out, whatever the screen under it says (a key there is read
                 # as an answer at "SUBSTITUTION OPPORTUNITY", 0AB9:6A7A).
-                self.delays = getattr(self, "delays", 0) + 1
-                self.events.append({"kind": "delay", "n": self.delays - 1, "digest": sc.digest(), "draws": self.draws,
+                delays += 1
+                self.events.append({"kind": "delay", "n": delays - 1, "digest": sc.digest(), "draws": self.draws,
                                     "caller": g.wait_caller})
                 compact_services(g)
-                if self.delays > max_delays:
+                if delays > max_delays:
                     raise guest.GuestError(f"the timed delays still running after {max_delays} stops")
                 continue
             if watched_pitch_running(g, text):

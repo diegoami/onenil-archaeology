@@ -73,6 +73,16 @@ class TimedDelayTests(unittest.TestCase):
         _, _, error = play([(match.DELAY_POLL, "x")] * 5, max_delays=3)
         self.assertIn("timed delays still running after 3", error)
 
+    def test_the_limit_is_per_call_of_play(self):
+        week = object.__new__(match.Week)
+        week.g, week.events, week.draws, week.screen_i, week.run_on = FakeGuest([(match.DELAY_POLL, "x")] * 3 + [(READKEY, "GAME NAME PLAY NEXT GAME")] + [(match.DELAY_POLL, "x")] * 3
+                                                                           + [(READKEY, "GAME NAME PLAY NEXT GAME")]), [], 0, 0, 0
+        week.board = None
+        for _ in range(2):                      # two weeks of one Week, as runtime/emul/oracle.py plays them
+            week.started, week.finished = True, False
+            week.play(max_delays=3)
+        self.assertEqual([e["kind"] for e in week.events].count("delay"), 6)
+
     def test_the_delay_is_the_listing_s_poll(self):
         self.assertEqual(match.DELAY_POLL, "24BC:19CE")
 
