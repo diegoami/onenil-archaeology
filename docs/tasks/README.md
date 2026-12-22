@@ -468,3 +468,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T512 The differential oracle on the saves of the cache: four weeks from each of 15 saves, Watch match off (F507)](T512.md)
 - [T365 Two routines of the match engine's side change (0AB9:4EAA, 53D7) run as machine code (F360): the computer side's pick and the pitch's side swap with the clamps, the counter and the notice](T365.md)
 - [T368 The runtime's VGA routines (`24BC:1B83`, `1B97`, `1BE8`) and speaker routines (`232A:022E`, `0240`, `0256`): the mode register, the planar column drawing, the glyph line and the speaker gate (F363), run as machine code from the committed listing's bytes](T368.md)
+- [T535 The random generator and the runtime set helpers run as machine code (F530)](T535.md)
