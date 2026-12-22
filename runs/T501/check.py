@@ -216,7 +216,7 @@ def record_problems(record=None):
     problems = []
     for old, new in zip(record.get('cases', []), want['cases']):
         if old != new:
-            problems.append(f'the record holds {old["claim"]}: {old["calls"][:2]}, the routine gives {new["calls"][:2]}')
+            problems.append(f'the record holds {old["claim"]}: answer {old["answer"]}, the routine gives {new["answer"]}')
     if len(record.get('cases', [])) != len(want['cases']):
         problems.append('the record and the cases differ in number')
     return problems
