@@ -39,7 +39,7 @@ CAPTURES = ROOT / '.cache/oracle/T524'
 SCHEMA = 'draw-census-resumed-watch0/2'
 SAVES = CAP.SAVES
 WEEKS = CAP.WEEKS
-REPLAY = 'league8'
+REPLAY = 'league-four-reloaded'          # week 1 takes about 90 s (league8's week 1 takes 53 minutes)
 
 
 def record_path(save):
