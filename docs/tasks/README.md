@@ -506,3 +506,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T587 The contract dialog (F582), run as machine code from the committed listing's bytes](T587.md)
 - [T552 Six transfer routines of segment 01EF (the club's answer, the scout's screens, the sack, hire and pool draw) as machine code (F547)](T552.md) (#948)
 - [T517 Six helpers of segment 1B55 (F512), run as machine code from the committed listing's bytes](T517.md)
+- [T591 The file open and the start's screen set-up (F586), run as machine code from the committed listing's bytes](T591.md)
