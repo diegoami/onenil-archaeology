@@ -367,6 +367,8 @@ jobs:
           python3 runs/T471/check.py --check
           python3 runs/T357/check.py --check
           python3 runs/T411/check.py --check
+          python3 runs/T501/check.py --check
+          python3 runs/T501/play.py --check
           python3 runs/T497/check.py --check
           python3 runs/T361/check.py --check
           python3 runs/T499/netwrites.py --check
