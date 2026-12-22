@@ -467,3 +467,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T519 The season end and season 2's weeks 1-4 of the shipped career, Watch match off: draws, digests, screens and keys, and the season-end findings checked (F514)](T519.md)
 - [T512 The differential oracle on the saves of the cache: four weeks from each of 15 saves, Watch match off (F507)](T512.md)
 - [T365 Two routines of the match engine's side change (0AB9:4EAA, 53D7) run as machine code (F360): the computer side's pick and the pitch's side swap with the clamps, the counter and the notice](T365.md)
+- [T527 The fifteen draw sites F426 does not reach, their routines and the findings, seven of them run as machine code (F522)](T527.md)
