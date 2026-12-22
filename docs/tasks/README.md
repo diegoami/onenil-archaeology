@@ -477,3 +477,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T400 The match event steps `0AB9:6849` and `0AB9:6CCE` (F395), run as machine code from the committed listing's bytes](T400.md)
 - [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
 - [T479 The domestic cups' round draw 06E8:0AD1, 102E, 106A and 1081 as machine code (F474)](T479.md)
+- [T540 The library helpers 24BC:034B, 0568, 0598, 0702, 0C58 and 1054 (the attribute painter, the save and restore of the 25th row, the message with a key wait, the keypress test and the file close) as machine code (F535)](T540.md) (#934)
