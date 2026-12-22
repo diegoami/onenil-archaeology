@@ -5,7 +5,7 @@ the text printers, the keys and the other screens stubbed with scripted answers;
 
     python3 runs/T548/check.py --check       the listing (digests of the routines and of the helpers run, every instruction of the six, the returns of the stubbed callees), the rules against the machine code on the
                                              named calls, on seeded random states and on the boundary calls (the calls, the data segment, the regions), the instructions the cases execute and the record
-    python3 runs/T548/check.py --record      write season0006-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T548/check.py --record      write season0006-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -36,7 +36,7 @@ ORACLE = _load('oracle')
 MODEL = _load('model')
 PINS_MODULE = _load('pins')
 PINS, CITED, CALLEES = PINS_MODULE.PINS, PINS_MODULE.CITED, PINS_MODULE.CALLEES
-RECORD = HERE / 'season0006-r0001.json'          # the newest record (a changed record is a new -r000N file: rule 13)
+RECORD = HERE / 'season0006-r0002.json'          # the newest record (a changed record is a new -r000N file: rule 13)
 CODE = ROOT / 'static/1-0-exe/code'
 NAMES = list(ORACLE.ENTRIES)
 FUZZ = {'02CA': [(1, 120)], '0AA0': [(1, 120)], '0C1E': [(1, 200)], '10BF': [(1, 150)], '1197': [(1, 220)], '1A67': [(1, 150)]}       # {routine: [(seed, calls)]}
@@ -477,6 +477,8 @@ def boundary_cases():
         cases.append(case_1a67(rng, [1], keys=[2], viewer=[0], year=year))
     for key, viewer in itertools.product((0, 1, 2, 3, 5), (0, 1, 2)):
         cases.append(case_1a67(rng, [1, 2], keys=[key], viewer=[viewer]))
+    for name, args, spec in (case_02ca(rng, 1, 5, played=0x20, attendance=()), case_0aa0(rng, 1, 7), case_1197(rng, club=5, answer=0), case_1a67(rng, [1], keys=[2], viewer=[1])):
+        cases.append((name, args, {**spec, 'script': {k: v for k, v in spec['script'].items() if k in ('232A:099B',)}}))          # no answers: each stub's default
     return cases
 
 

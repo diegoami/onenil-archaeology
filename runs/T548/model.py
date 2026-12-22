@@ -5,7 +5,6 @@
 `script` {stub: [answers]}."""
 
 DS = 0x2864
-SS = 0x9000
 
 
 class Machine:
@@ -14,7 +13,7 @@ class Machine:
         self.regions = {key: bytearray(v) for key, v in state['regions'].items()}
         self.mem = {state['segments'][key]: v for key, v in self.regions.items()}
         self.mem[DS] = self.ds
-        self.mem[SS] = bytearray(state['ss'])
+        self.mem['ss'] = bytearray(state['ss'])          # the stack segment: only the caller's frame is read
         self.script = {key: list(v) for key, v in script.items()}
         self.calls = []
 
@@ -173,12 +172,12 @@ def nationality(m, word):                                          # 0AA0
 
 
 def transfer_log(m, frame):                                        # 0C1E
-    start, total = m.word(SS, frame - 4), m.word(SS, frame - 2)
+    start, total = m.word('ss', frame - 4), m.word('ss', frame - 2)
     m.screen(0x4B7A)
     row = 3
     m.put_word(DS, 0x7C7E, (row - 1) * 80 + 2)
     for index in range(start, ((start + 6) & 0xFFFF) + 1):
-        if index > (total if total < 0x8000 else -1):
+        if total >= 0x8000 or index > total:
             continue
         game_seg, game_off = m.far(0xD7D2)
         seg, off = m.far(0xDCE2)
@@ -302,7 +301,6 @@ def history(m):                                                    # 1A67
             file = pascal_bytes(bytes(name) + b'.' + two_digits((m.word(seg, off + 0x3B * cursor - 0x14) - 2) & 0xFFFF).encode())
             m.call('0006:14E2', file)
             m.put(DS, 0xDE88, m.answer('0006:14E2', 0))
-            m.put(DS, 0xDE89, 0)
         else:
             m.call('232A:0E60', count, cursor)
             cursor = m.answer('232A:0E60', cursor)

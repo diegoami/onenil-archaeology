@@ -207,7 +207,7 @@ class Helpers:
             words = [words[0], words[1], words[2], self._pstr(uc, words[3], words[4]), words[5]]
         elif extra == 'viewer':          # the viewer leaves the key code (0 after a normal return)
             words = [self._pstr(uc, words[0], words[1])]
-            self._put(uc, ds + 0xDE88, [answer or 0, 0])
+            self._put(uc, ds + 0xDE88, [answer or 0])
         elif extra == 'page':            # the drawing of a record: the caller's frame; the cursor is the byte at bp-1
             words = [uc.mem_read(SS_SEG * 16 + (words[0] - 1 & 0xFFFF), 1)[0]]
         self.calls.append((name, *words))
