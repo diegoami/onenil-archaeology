@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from mutant_cap import mutant_cap
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
@@ -83,23 +84,10 @@ MUTANTS = [
 ]
 
 
-def _mutant_cap(old_limit):
-    size = 0
-    with open('/proc/self/status') as status:
-        for line in status:
-            if line.startswith('VmSize:'):
-                size = int(line.split()[1]) * 1024
-    cap = size + (6 << 30)
-    for limit in old_limit:
-        if limit != resource.RLIM_INFINITY:
-            cap = min(cap, limit)
-    return cap
-
-
 @pytest.mark.parametrize('old,new', MUTANTS, ids=[str(i) for i in range(len(MUTANTS))])
 def test_a_wrong_rule_is_found(old, new):
     old_limit = resource.getrlimit(resource.RLIMIT_AS)
-    resource.setrlimit(resource.RLIMIT_AS, (_mutant_cap(old_limit), old_limit[1]))
+    resource.setrlimit(resource.RLIMIT_AS, (mutant_cap(old_limit), old_limit[1]))
     try:
         found = check.comparison_problems(model=mutated_model(old, new)) != []
     except (MemoryError, IndexError, ValueError):
