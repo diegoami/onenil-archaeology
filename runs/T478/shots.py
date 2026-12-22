@@ -120,14 +120,25 @@ def install(week, ranges=None):
             rows.append(row)
         return fn
 
-    week.g.code_hook('0AB9:2CCD', setup('setup-entry'))
-    week.g.code_hook('0AB9:2D4B', setup('mark'))
+    def hooked(address, fn):
+        # a fault in an observation must lose a row, not the match: it is kept as a 'hook-error' row and printed
+        def guarded(g):
+            try:
+                fn(g)
+            except Exception as error:
+                print('hook error', address, repr(error), flush=True)
+                if sum(r['kind'] == 'hook-error' for r in rows) < 20:
+                    rows.append({'kind': 'hook-error', 'draw': week.draws, 'hook': address, 'error': repr(error)[:200]})
+        week.g.code_hook(address, guarded)
+
+    hooked('0AB9:2CCD', setup('setup-entry'))
+    hooked('0AB9:2D4B', setup('mark'))
     for address, kind in SITES.items():
-        week.g.code_hook(address, hook(kind))
+        hooked(address, hook(kind))
     if ranges is not None:
-        week.g.code_hook('0AB9:21D4', in_range)
-        week.g.code_hook('0AB9:3EFE', after_3EF9)
-        week.g.code_hook('0AB9:7A02', tick)
+        hooked('0AB9:21D4', in_range)
+        hooked('0AB9:3EFE', after_3EF9)
+        hooked('0AB9:7A02', tick)
     return rows
 
 
