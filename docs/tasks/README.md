@@ -497,3 +497,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T521 The player panel's routines (F516), run as machine code from the committed listing's bytes](T521.md)
 - [T525 The league file name, save and quit, club lines and two club values (F520), run as machine code from the committed listing's bytes](T525.md)
 - [T571 The text field, its cursor, the scroll marks and the byte stepper (F566), run as machine code from the committed listing's bytes](T571.md)
+- [T575 The keyboard interrupt, the messages and the number and string routines (F570), run as machine code from the committed listing's bytes](T575.md)
