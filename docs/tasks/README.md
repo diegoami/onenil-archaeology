@@ -466,3 +466,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T481 The player-club gate (1B55:7B19) and the message routine (232A:0098) run as machine code (F476)](T481.md)
 - [T519 The season end and season 2's weeks 1-4 of the shipped career, Watch match off: draws, digests, screens and keys, and the season-end findings checked (F514)](T519.md)
 - [T512 The differential oracle on the saves of the cache: four weeks from each of 15 saves, Watch match off (F507)](T512.md)
+- [T516 Double-quoted strings in the listings read as empty: fix the reader and audit every oracle that uses it (F511)](T516.md)
