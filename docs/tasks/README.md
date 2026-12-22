@@ -463,3 +463,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T369 The match engine's match driver (0AB9:7C3F) run as machine code (F364): the set-up, the main loop until the match is over and the clean-up](T369.md)
 - [T377 The match engine's human selection screen (0AB9:7EF0) run as machine code (F372)](T377.md) (#769)
 - [T373 The match engine's match-phase set-up and turn loop (0AB9:8434) run as machine code (F368)](T373.md) (#761)
+- [T481 The player-club gate (1B55:7B19) and the message routine (232A:0098) run as machine code (F476)](T481.md)
