@@ -34,13 +34,15 @@ def main():
     ap.add_argument('--first-week', type=int, default=1)
     ap.add_argument('--resume-from', help='the image of this capture the week before --first-week: the run goes on from it')
     ap.add_argument('--shots', action='store_true', help='also log every shot (runs/T478/shots.py, observe-only hooks) into week-NN-shots.json.gz')
+    ap.add_argument('--lock-held', action='store_true', help='the parent (runs/T494/parent.py) holds .cache/capture.lock for this child')
     a = ap.parse_args()
     import oracle
     import configuration as cfg
     OUT.mkdir(parents=True, exist_ok=True)
     IMAGES.mkdir(parents=True, exist_ok=True)
-    lock = open(ROOT / '.cache/capture.lock', 'w')
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    if not a.lock_held:
+        lock = open(ROOT / '.cache/capture.lock', 'w')
+        fcntl.flock(lock, fcntl.LOCK_EX)
     raw = Path(a.resume_from).read_bytes() if a.resume_from else SAVE.read_bytes()
     o = oracle.Oracle(raw, team_policy=POLICY)
     setting = cfg.set_watch(o, 1)

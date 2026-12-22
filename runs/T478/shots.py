@@ -6,7 +6,7 @@
     python3 runs/T478/shots.py --check                          derive every watched-shots record again (needs the capture)
 
 The hooked addresses (static/1-0-exe/code/seg_0AB9_09.asm): `54E2` the resolution of a ball at the goal line (the actor is `DS:D09F`), `55EF` the caller that may reach it, `537C` not a goal, `53D7` the goal path,
-`54BB` the goal path not counted, `5083` a goal counted (its stack words: x, actor, side). A slot's player is the word +0xE of its scene record `DS:CCEF + 0x19 slot` (F325), a row of `DS:D7BA`; the side is 1 when the
+`54BB` the branch inside 53D7 that takes a goal back, `2CCD` (entry: it can return early with no shot) and `2D4B` (the player is committed to a shot; AL is the goal mark `D1C9`; both T541), `5083` a goal counted (its stack words: x, actor, side). A slot's player is the word +0xE of its scene record `DS:CCEF + 0x19 slot` (F325), a row of `DS:D7BA`; the side is 1 when the
 slot is below 12 (`1CD6`), its club the word `DS:D6E4 + 2 side`. `D0AE`/`D0AC`/`D0B0` are the match clock's bytes and words, kept raw.
 
 `215D(rec)` (F260, the shooting range test) is read at its `retf` (21D4, the far pointer argument and AL): it is called often, so it is kept as counts per (side, player): calls, answers of 1, the scene indices and positions p8[6] seen, and the minimum, maximum
@@ -67,6 +67,24 @@ def install(week, ranges=None):
                 m = row[group].setdefault(name, [v, v, 0, 0])   # min, max, sum, count
                 m[0], m[1], m[2], m[3] = min(m[0], v), max(m[1], v), m[2] + v, m[3] + 1
 
+    def setup(kind):
+        # 2CCD (entry, a far routine: its arguments from SP+4) and 2D4B (inside it: from BP+6): the record's far pointer and the shot type (T541)
+        def fn(g):
+            if kind == 'setup-entry':
+                off, seg, shot_type = g.stack_word(4), g.stack_word(6), g.stack_word(8)
+            else:
+                base = g.reg('ss') * 16 + g.reg('bp')
+                off, seg, shot_type = g.word_at(base + 6), g.word_at(base + 8), g.word_at(base + 0xA)
+            slot = g.mem(seg * 16 + off + 7, 1)[0]
+            row = {'kind': kind, 'draw': week.draws, 'shooter': player(g, slot), 'type': shot_type, 'clock': {'D0AC': g.rd(0xD0AC, 1), 'D0AE': g.rd(0xD0AE), 'D0B0': g.rd(0xD0B0)},
+                   'flags': {k: g.rd(a, 1) for k, a in (('D0A1', 0xD0A1), ('D0B7', 0xD0B7), ('D0B9', 0xD0B9))}}
+            if kind == 'mark':
+                row['mark_al'] = g.reg('ax') & 0xFF
+            rows.append(row)
+        return fn
+
+    week.g.code_hook('0AB9:2CCD', setup('setup-entry'))
+    week.g.code_hook('0AB9:2D4B', setup('mark'))
     for address, kind in SITES.items():
         week.g.code_hook(address, hook(kind))
     if ranges is not None:
@@ -82,11 +100,12 @@ class Enough(Exception):
     pass
 
 
-def prefix_check(limit):
+def prefix_check(limit, lock_held=False):
     import oracle
     import configuration as cfg
-    lock = open(ROOT / '.cache/capture.lock', 'w')
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    if not lock_held:
+        lock = open(ROOT / '.cache/capture.lock', 'w')
+        fcntl.flock(lock, fcntl.LOCK_EX)
     reference = json.load(gzip.open(OUT / 'week-01.json.gz', 'rt'))
     want = [(tuple(reference['chains'][i]), n) for i, n in reference['draw_chain_n']][:limit]
     o = oracle.Oracle((ROOT / '.cache/One-Nil96/SAVE1.1-0').read_bytes(), team_policy='first-eligible-remaining-v2')
@@ -137,9 +156,10 @@ def main():
     ap.add_argument('--draws', type=int, default=25000)
     ap.add_argument('--record', type=int)
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--lock-held', action='store_true', help='the parent (runs/T494/parent.py) holds the capture lock')
     a = ap.parse_args()
     if a.prefix_check:
-        return prefix_check(a.draws)
+        return prefix_check(a.draws, a.lock_held)
     if a.record:
         if record_path(a.record).exists():
             print(f'{record_path(a.record).name} exists: records are never overwritten (rule 13)')
