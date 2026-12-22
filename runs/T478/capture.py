@@ -15,6 +15,7 @@ import fcntl
 import gzip
 import hashlib
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -44,7 +45,13 @@ def main():
         lock = open(ROOT / '.cache/capture.lock', 'w')
         fcntl.flock(lock, fcntl.LOCK_EX)
     raw = Path(a.resume_from).read_bytes() if a.resume_from else SAVE.read_bytes()
+    # which key rule these weeks run under, and what they started from: taken when the modules are loaded
+    harness = {name: {'commit': subprocess.run(['git', 'log', '-1', '--format=%H', '--', name], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip(),
+                      'sha256': hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+               for name in ('runtime/emul/match.py', 'runtime/emul/guest.py', 'runtime/emul/oracle.py')}
     o = oracle.Oracle(raw, team_policy=POLICY)
+    with open(OUT / 'progress.log', 'a') as f:
+        f.write(f"start at week {a.first_week} from image {hashlib.sha256(raw).hexdigest()}, match.py {harness['runtime/emul/match.py']['sha256'][:8]}\n")
     setting = cfg.set_watch(o, 1)
     rows = None
     if a.shots:
@@ -74,7 +81,7 @@ def main():
                 marks.append([len(draws), e['kind'], {kk: str(v)[:60] for kk, v in e.items() if kk not in ('kind', 'callers')}])
         doc = {'week': info['week'], 'draws': len(draws), 'info_draws': info['draws'], 'chains': [list(c) for c in chains], 'draw_chain_n': draws, 'marks': marks,
                'image_sha256': info['image_sha256'], 'image_size': len(img), 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'],
-               'save_sha256': hashlib.sha256(raw).hexdigest(), 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')}, 'policy': POLICY, 'seconds': round(time.time() - t)}
+               'save_sha256': hashlib.sha256(raw).hexdigest(), 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')}, 'policy': POLICY, 'harness': harness, 'seconds': round(time.time() - t)}
         (IMAGES / f'week-{week:02d}-{img[144042]:02d}.1-0').write_bytes(img)
         with gzip.open(OUT / f'week-{week:02d}.json.gz', 'wt') as f:
             json.dump(doc, f)
