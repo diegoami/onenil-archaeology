@@ -485,3 +485,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T527 The fifteen draw sites F426 does not reach, their routines and the findings, seven of them run as machine code (F522)](T527.md)
 - [T484 Four finance routines as machine code: 06E8:021A (with 01DF), 2B23, 2D45 and 3B6B (F479)](T484.md) (#878)
 - [T567 `1B55:5284`, `6557`, `6507`, `67BD` and `678A` run on their own account (F562), as machine code from the committed listing's bytes](T567.md)
+- [T528 Eight thin routines of segment 01EF (`2142`, `22CE`, `232F`, `3524`, `3B5C`, `3CB1`, `4A8F`, `4D08`: the season's steps, the staff browser loop, the new game's staff, the European rounds, the week advance) run whole as machine code (F523)](T528.md)
