@@ -9,6 +9,7 @@ module object is handed out again. A test's own load of its checker (the caller 
 **A test module's `SMALL` cases live only while its tests run.** Modules that say `SMALL = small_cases()` build their cases at import; kept for the whole run they add up to gigabytes. The
 list is emptied once the module is collected, filled again (the generator is seeded, so with the same cases) before the module's first test and emptied after its last.
 """
+import hashlib
 import importlib.abc
 import importlib.util
 import re
@@ -17,22 +18,23 @@ import sys
 import pytest
 
 _CHECKER = re.compile(r'[/\\]runs[/\\]T\d+[/\\]check\.py$')
-_MODULES = {}                                  # path -> the module already executed
+_MODULES = {}                                  # (path, sha256 of the source) -> the module already executed: a rewritten file is executed again
 _spec_from_file_location = importlib.util.spec_from_file_location
 
 
 class _Once(importlib.abc.Loader):
     def __init__(self, loader, path):
-        self.loader, self.path = loader, path
+        with open(path, 'rb') as source:
+            self.loader, self.key = loader, (path, hashlib.sha256(source.read()).digest())
 
     def create_module(self, spec):
-        return _MODULES.get(self.path)
+        return _MODULES.get(self.key)
 
     def exec_module(self, module):
-        if _MODULES.get(self.path) is module:
+        if _MODULES.get(self.key) is module:
             return
         self.loader.exec_module(module)
-        _MODULES[self.path] = module
+        _MODULES[self.key] = module
 
 
 def _spec(name, location=None, *args, **kwargs):
