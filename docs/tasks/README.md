@@ -514,3 +514,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T556](T556.md): The offer for a human's player (06E8:36EA), the season end's contract question, the history screen, the debt test and the fixtures screen as machine code (F551) (#951)
 - [T599 The season list and the opening question (F594), run as machine code from the committed listing's bytes](T599.md)
 - [T603 The file routines of segment 232A (F598), run as machine code from the committed listing's bytes](T603.md)
+- [T607 Five list and drawing routines of segment 06E8 (F602), run as machine code from the committed listing's bytes](T607.md)
