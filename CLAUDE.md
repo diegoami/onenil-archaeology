@@ -25,6 +25,10 @@ rclone remote `onenildrive` ([docs/artifacts.md](docs/artifacts.md)). They never
    never force-push, never rewrite `main`.
 3. One task, one PR, merged with a merge commit (research history is kept) once its Done-when
    lines pass and CI is green: `gh pr merge <pr> --merge --match-head-commit <sha>`.
+   [designed: owner, 2026-12-22] Finished routine readings may go in groups of up to five per PR,
+   to shorten the merge queue: each task keeps its own merge commit, finding and checker; every
+   task's checker and tests are re-run on the group's last head; a task that fails is taken out of
+   the group. Everything else (`tools/`, `runtime/` and CI changes, milestones) stays one per PR.
 4. [designed: owner, 2026-10-29, as in malpaco] Only milestones mandate a review. No session starts
    a review: the main session writes the prompt and the owner runs it on a model of their choice.
    Relay review findings in full.
