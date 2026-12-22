@@ -465,3 +465,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T373 The match engine's match-phase set-up and turn loop (0AB9:8434) run as machine code (F368)](T373.md) (#761)
 - [T481 The player-club gate (1B55:7B19) and the message routine (232A:0098) run as machine code (F476)](T481.md)
 - [T519 The season end and season 2's weeks 1-4 of the shipped career, Watch match off: draws, digests, screens and keys, and the season-end findings checked (F514)](T519.md)
+- [T489 The Turbo Pascal screen unit 245A (14 routines) run as machine code (F484)](T489.md) (#911)
