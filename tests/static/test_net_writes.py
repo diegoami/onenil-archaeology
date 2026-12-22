@@ -8,7 +8,7 @@ RUNS = ROOT / "runs" / "T499"
 SPEC = importlib.util.spec_from_file_location("netwrites", RUNS / "netwrites.py")
 NW = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(NW)
-RECORDS = [json.loads(p.read_text()) for p in sorted(RUNS.glob("net-week-*-r0001.json"))]
+RECORDS = [json.loads(p.read_text()) for p in sorted(RUNS.glob("net-week-*-r0002.json"))]
 
 
 def test_twelve_scenarios_each_validated():
@@ -43,3 +43,26 @@ def test_every_ds_byte_has_writers_and_the_innermost_is_one_of_them():
         for c in r["d5d6_calls"]:
             for off, before, after, inner, writers in c["net"]["DS"]["items"]:
                 assert before != after and writers and inner in writers and "0AB9:D5D6" in writers
+
+
+def test_screens_after_each_call_and_the_keys():
+    for r in RECORDS:
+        for i, c in enumerate(r["d5d6_calls"]):
+            seq = c["screen_after"]
+            if not c["returned"]:
+                assert seq == []
+                continue
+            assert seq and seq[0]["keys"] == "space"
+            if r["scenario"] in ("week-post-league30", "week-post-league30-t115", "week-post-league30-t116"):
+                continue
+            if i == 0:
+                # the first call is followed by a press-any-key screen, then the PLAY GAME menu with PLAY GAME already highlighted: Return, no Down
+                assert [(x["highlighted"], x["keys"]) for x in seq] == [([], "space"), (["PLAY GAME"], "Return")]
+
+
+def test_r0001_records_are_the_same_nets():
+    for p in sorted(RUNS.glob("net-week-*-r0001.json")):
+        a = json.loads(p.read_text())
+        b = json.loads(p.with_name(p.name.replace("r0001", "r0002")).read_text())
+        for x, y in zip(a["d5d6_calls"], b["d5d6_calls"]):
+            assert x == {k: v for k, v in y.items() if k != "screen_after"}

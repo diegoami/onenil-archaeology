@@ -29,7 +29,7 @@ ROOT = HERE.parents[1]
 CACHE = ROOT / ".cache"
 sys.path[:0] = [str(ROOT / "runtime" / "emul"), str(ROOT / "runtime" / "driver"), str(ROOT / "tools" / "static"), str(ROOT / "tools" / "data")]
 LOCK = CACHE / "capture.lock"
-SCHEMA = "net-writes/1"
+SCHEMA = "net-writes/2"      # /2: each call also names the screen it shows and the keys pressed there (r0002 records)
 CODE = ROOT / "static" / "1-0-exe" / "code"
 ROOTR = "0AB9:D5D6"
 SAVES = ["cup-winner", "interrupted-week-file", "league-four-reloaded", "league-one-verified", "league10", "league12-cup-qf", "league8", "new-season", "post-league30", "pre-league28",
@@ -117,6 +117,7 @@ class Net:
         routines = listings()
         self.track = [r for r in closure(routines) if r in routines]
         _, sites = calls_of(routines)
+        self.w = None                       # the week driver (match.py's), set by the scenario
         self.frames = []
         self.root = None                    # the open call of D5D6
         self.calls = []                     # the finished calls' records
@@ -249,7 +250,7 @@ class Net:
         for r, areas in sorted(root["frame_changed"].items()):
             frames[r] = {"writes": root["frame_writes"][r], "changed": {a: len(s) for a, s in sorted(areas.items())},
                          "net": {a: sum(1 for o, _, _, addr in by_area.get(a, []) if r in root["writers"].get(addr, ())) for a in sorted(by_area) if a not in SCREENS}}
-        self.calls.append({"returned": returned, "writes": root["writes"], "callees_called": dict(sorted(root["frame_calls"].items())), "net": net, "frames": frames})
+        self.calls.append({"events_at_end": len(self.w.events), "returned": returned, "writes": root["writes"], "callees_called": dict(sorted(root["frame_calls"].items())), "net": net, "frames": frames})
 
     def finalize(self):
         if self.root is not None:
@@ -264,14 +265,39 @@ def path_of(name):
 
 
 def scenario_week(name):
+    import match
     import oracle
     o = oracle.Oracle(path_of(name).read_bytes())
     n = Net(o.g, name)
+    n.w = o.w
+    hl = {}                                 # index of the screen event about to be appended -> its highlighted texts
+    orig = match.screens.highlighted
+
+    def spy(sc):
+        r = orig(sc)
+        hl[len(o.w.events)] = [t for _, t in r]
+        return r
+    match.screens.highlighted = spy
     ended = "main menu"
     try:
         o.week()
     except oracle.NeedsInput as e:
         ended = "needs input: " + str(e)
+    finally:
+        match.screens.highlighted = orig
+    calls = n.finalize()
+    events = o.w.events
+    for c in calls:
+        at = c.pop("events_at_end")
+        seq = []
+        for i in range(at, len(events)):
+            e = events[i]
+            if e.get("kind") != "screen":
+                continue
+            seq.append({"screen_i": e["i"], "digest": e["digest"], "highlighted": hl.get(i, []), "keys": e.get("action")})
+            if e.get("action") == "Return" or len(seq) == 8:
+                break
+        c["screen_after"] = seq               # the key waits after the call: the first is the screen it shows; keys as the harness pressed them, to the first Return
     return n, {"ended": ended, "draws": o.w.draws}
 
 
@@ -280,7 +306,7 @@ def scenarios():
 
 
 def record_path(name):
-    return HERE / f"net-{name}-r0001.json"
+    return HERE / f"net-{name}-r0002.json"
 
 
 def run(only):
@@ -294,7 +320,7 @@ def run(only):
                 continue
             n, info = fn()
             rec = {"schema": SCHEMA, "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "scenario": name, **info, "tracked_routines": len(n.track),
-                   "d5d6_calls": n.finalize()}
+                   "d5d6_calls": n.calls}
             try:
                 verify_one(rec)
             except SystemExit:
@@ -306,9 +332,13 @@ def run(only):
 
 def verify_one(rec):
     where = f"T499 FAILED ({rec.get('scenario')}): "
-    if rec.get("schema") != SCHEMA:
+    if rec.get("schema") not in ("net-writes/1", SCHEMA):
         raise SystemExit(where + "schema")
     for c in rec["d5d6_calls"]:
+        if rec["schema"] == SCHEMA:
+            seq = c.get("screen_after")
+            if not isinstance(seq, list) or (c["returned"] and not seq) or any(not x["digest"] or "highlighted" not in x for x in seq):
+                raise SystemExit(where + "the screen after a call")
         for area, row in c["net"].items():
             if row["bytes"] <= 0 or row["runs"] <= 0:
                 raise SystemExit(where + f"{area}: an empty row")
@@ -342,7 +372,7 @@ def replay(recs):
                 if not os.environ.get("T499_LOCK_HELD"):
                     fcntl.flock(lock, fcntl.LOCK_EX)
                 n, info = scenarios()[name]()
-            fresh = {"scenario": name, **info, "tracked_routines": len(n.track), "d5d6_calls": n.finalize()}
+            fresh = {"scenario": name, **info, "tracked_routines": len(n.track), "d5d6_calls": n.calls}
             keep = {k: rec[k] for k in fresh}
             if json.dumps(fresh, sort_keys=True) != json.dumps(keep, sort_keys=True):
                 raise SystemExit(f"T499 FAILED: {name} replayed differently")
