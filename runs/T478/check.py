@@ -73,7 +73,7 @@ def watched_before():
     """The draws and the image digests of weeks 1 ... 4 that T403 and T407 recorded (F398, F402)."""
     t403 = json.loads((ROOT / 'runs/T403/census-r0001.json').read_text())
     t407 = json.loads((ROOT / 'runs/T407/census-r0001.json').read_text())
-    return {1: (t403['weeks']['1']['draws'], t403['weeks']['1'].get('image_sha256')), **{int(w): (c['draws'], c['image_sha256']) for w, c in t407['weeks'].items()}}
+    return {1: (t403['draws'], None, t403['sequence_sha256']), **{int(w): (c['draws'], c['image_sha256'], c['sequence_sha256']) for w, c in t407['weeks'].items()}}
 
 
 def build(first, last):
@@ -111,8 +111,8 @@ def record_problems(rec, path_name='record'):
         w = int(w)
         if c['draws'] != c['oracle_draws']:
             problems.append(f'week {w}: {c["draws"]} draws, the oracle says {c["oracle_draws"]}')
-        if w in before and (c['draws'], c['image_sha256']) != before[w] and before[w][1] is not None:
-            problems.append(f'week {w}: {c["draws"]} draws and the image {c["image_sha256"][:8]}, T403/T407 recorded {before[w]}')
+        if w in before and (c['draws'], c['sequence_sha256']) != (before[w][0], before[w][2]) or w in before and before[w][1] not in (None, c['image_sha256']):
+            problems.append(f'week {w}: {c["draws"]} draws, the draw sequence and the image {c["image_sha256"][:8]} are not the ones T403/T407 recorded')
         if c['setting']['want'] != 1 or c['policy'] != 'first-eligible-remaining-v2':
             problems.append(f'week {w}: the setting or the policy')
         if c['before_window'] + c['in_window'] + c['after_window'] != c['draws']:
