@@ -1,0 +1,89 @@
+{
+ "task": "T536",
+ "cases": {
+  "2DC6: a squad of 13 is refilled in the leaver's slot": {
+   "routine": "2DC6",
+   "calls": 2,
+   "changed_bytes": 1,
+   "sha256": "0d43d6de2522c4f46a0eb760ab9e89077870b81a9da02aff148166f8fcb91882"
+  },
+  "2DC6: a starter leaves a squad of 16 and the picker names slot 14": {
+   "routine": "2DC6",
+   "calls": 5,
+   "changed_bytes": 11,
+   "sha256": "6236172d1027031e0aa7ddd857ee16d40d96c7b7d00bf31a281d18a2f5fbcdf5"
+  },
+  "2DC6: a reserve leaves and the gap closes": {
+   "routine": "2DC6",
+   "calls": 2,
+   "changed_bytes": 5,
+   "sha256": "98869816eabd0e456e840746b1907a078c0420b4ae954a77a954962b73016708"
+  },
+  "2DC6: a goalkeeper above the quota is not replaced": {
+   "routine": "2DC6",
+   "calls": 6,
+   "changed_bytes": 13,
+   "sha256": "0c75cdf824d5ee56f08b1984f9adc3c5fc51673c44bc0f29736c13e6cdb53a1a"
+  },
+  "2DC6: a goalkeeper under the quota is replaced": {
+   "routine": "2DC6",
+   "calls": 3,
+   "changed_bytes": 1,
+   "sha256": "9496a2f545ba937afbc3c22550b76e469f8ef6f582a1e428c63cfef97ec6f9f5"
+  },
+  "3378: the last same-position teammate is marked": {
+   "routine": "3378",
+   "calls": 0,
+   "changed_bytes": 1,
+   "sha256": "3e44b90e93d84fc08045c81fccd9f089e689aeed7bdfc9cbdc35d1b44e90f8e2"
+  },
+  "3576: a goalkeeper joins and a teammate is marked without a coin": {
+   "routine": "3576",
+   "calls": 4,
+   "changed_bytes": 8,
+   "sha256": "b2a091b2a340bed5e63fe28cf9b0d602f81e222e14730a39b52dcf0215610843"
+  },
+  "3576: an outfield player joins and the coin says no": {
+   "routine": "3576",
+   "calls": 4,
+   "changed_bytes": 7,
+   "sha256": "8a7761d42e97a577dd9930d5438cdfdb060f75f6de81f72a9df8c398b55abc84"
+  },
+  "3576: an outfield player joins and the coin says yes": {
+   "routine": "3576",
+   "calls": 5,
+   "changed_bytes": 8,
+   "sha256": "6a022d5d9f3c3419a148a2f9ced84f1bf9b039a168e8c1fda55c5d34259d5765"
+  },
+  "7B63: exactly at the club's level": {
+   "routine": "7B63",
+   "calls": 0,
+   "changed_bytes": 0,
+   "sha256": "a7ed62cd198e888cbf3000972418361093f24e729733274370281544320cfc8d"
+  },
+  "7B63: one above": {
+   "routine": "7B63",
+   "calls": 0,
+   "changed_bytes": 0,
+   "sha256": "d8fc406961bf200d036edfc9ff790e99e88cb337719dac99642b2463b90158cf"
+  },
+  "01B2: a listed player, a renewal, a mark, a countdown": {
+   "routine": "01B2",
+   "calls": 7,
+   "changed_bytes": 7,
+   "sha256": "8a4a23b3a5b73a0ef1cc8052e166f07edae0c031f8c8e84bebe33792e7743006"
+  },
+  "01B2: the draw marks without asking 7B63": {
+   "routine": "01B2",
+   "calls": 2,
+   "changed_bytes": 2,
+   "sha256": "8c885ee101d1f76ab309939e6fba700c4de6f6d4379c1812211f8fced361c659"
+  },
+  "01B2: a human manager's offered player, his squad and no computer contracts": {
+   "routine": "01B2",
+   "calls": 4,
+   "changed_bytes": 3,
+   "sha256": "ea8cc50af6aeb9d29518f669d9a9633c4fed31f4c0cb4d4f2b519874ca5a27ec"
+  }
+ }
+}

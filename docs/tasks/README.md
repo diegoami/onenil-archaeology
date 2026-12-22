@@ -479,3 +479,14 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
 - [T479 The domestic cups' round draw 06E8:0AD1, 102E, 106A and 1081 as machine code (F474)](T479.md)
 - [T401 The new-game oracle record for ENGL-94, ITAL-94 and SCOT-94: declared clock and answers, the build's draws, weeks 0-4 (F396)](T401.md) (#852)
+- [T559 The CI test chunks fit the runner's memory (F554): shared checker imports, case lists freed per module, one bounded mutant cap](T559.md)
+- [T513 The new game's squad builder `1B55:6284` and `56E7` (F508), run whole as machine code from the committed listing's bytes](T513.md)
+- [T483 The cups' draw helpers 06E8:0C68, 0CD0, 0DCC and the European cups' draws 120B and 1384 as machine code (F478)](T483.md)
+- [T492 The player generator 1B55:5516 and the season routines 1B55:6F7F, 1B55:7432 and 1B55:7478 as machine code (F487)](T492.md) (#884)
+- [T527 The fifteen draw sites F426 does not reach, their routines and the findings, seven of them run as machine code (F522)](T527.md)
+- [T484 Four finance routines as machine code: 06E8:021A (with 01DF), 2B23, 2D45 and 3B6B (F479)](T484.md) (#878)
+- [T567 `1B55:5284`, `6557`, `6507`, `67BD` and `678A` run on their own account (F562), as machine code from the committed listing's bytes](T567.md)
+- [T528 Eight thin routines of segment 01EF (`2142`, `22CE`, `232F`, `3524`, `3B5C`, `3CB1`, `4A8F`, `4D08`: the season's steps, the staff browser loop, the new game's staff, the European rounds, the week advance) run whole as machine code (F523)](T528.md)
+- [T532 Nine thin routines of segment 06E8 (`0C23`, `0E75`, `2207`, `246E`, `24E9`, `25E7`, `26C3`, `2B01`, `32E3`: the cup entrants, the history record, the list reorder, the season's ageing) run whole as machine code (F527)](T532.md) (#930).
+- [T536 Five finance and transfer routines (`06E8:2DC6`, `3378`, `3576`, `01EF:01B2`, `1B55:7B63`: a player leaves, the marked teammate, the computer club's arrival, the week's list and contracts, too good for the club) run whole as machine code (F531)](T536.md) (#931).
+- [T468 The club statistics screens 01EF:198E, 19B7, 1C5B and 1D7A as machine code: the entry's gate, the eight categories and the form rows, the top scorers' rows (F463)](T468.md) (#862).
