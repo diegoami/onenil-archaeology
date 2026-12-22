@@ -5,7 +5,7 @@
     python3 runs/T500/check.py --check       the listing (digests of the routines, every instruction of them, the returns of the stubbed callees), the rule against the machine code on the named
                                              calls, on seeded random states and on the boundary calls (the registers, the calls, the data segment, the regions, the stack), the instructions the cases
                                              execute and the record
-    python3 runs/T500/check.py --record      write lib-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T500/check.py --record      write lib-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -36,7 +36,7 @@ ORACLE = _load('oracle')
 MODEL = _load('model')
 PINS_MODULE = _load('pins')
 PINS, CITED, CALLEES, PREFIX = PINS_MODULE.PINS, PINS_MODULE.CITED, PINS_MODULE.CALLEES, PINS_MODULE.PREFIX
-RECORD = HERE / 'lib-r0001.json'
+RECORD = HERE / 'lib-r0002.json'          # the newest record (lib-r0001.json is the earlier run, kept as written)
 CODE = ROOT / 'static/1-0-exe/code'
 FUZZ = {'092B': [(1, 70), (2, 70)], '098F': [(1, 200), (2, 200), (3, 200)], '0D5F': [(1, 40)], '126D': [(1, 60)], '12CD': [(1, 80), (2, 80)], '1304': [(1, 80), (2, 80)], '1389': [(1, 100), (2, 100)],
         '13FA': [(1, 40)], '1485': [(1, 120), (2, 120)]}       # {routine: [(seed, calls)]}
@@ -465,7 +465,7 @@ def rec_bytes(rec, off, installed=1, prev=0, prev6=0, stamp=0):
     rec.update({off + 5: prev, off + 6: prev6, off + 7: installed})
 
 
-def nmouse(claim, answer, bits=(0, 0, 0), installed=1, prev=0, prev6=5, delay=2, stamp=100, now=100, off=0x80, tick_off=0x40, ax=0xBEEF, seed=5, move=0x7777):
+def nmouse(claim, answer, bits=(0, 0, 0), installed=1, prev=0, prev6=9, delay=2, stamp=100, now=100, off=0x80, tick_off=0x40, ax=0xBEEF, seed=5, move=0x7777):
     """`098F(rec)`: INT 33h answers `answer` (AX, BX, CX, DX, flags); `bits` the answers of `0259`; the record at `off` (stamp, prev, prev6, installed); the clock `now`."""
     rec, tick = {}, {}
     rec_bytes(rec, off, installed, prev, prev6, stamp)
@@ -505,8 +505,8 @@ nmouse('098F: ... x = 0x83 is right of 0x82: key code 8', (0x1111, 0, 0x83, 0x60
 nmouse('098F: ... x = 0x82 is inside, y = 0x79 is below 0x78: key code 6', (0x1111, 0, 0x82, 0x79, 0x2222), prev=0, delay=2)
 nmouse('098F: ... y = 0x78 and x = 0x46 are inside: nothing is called after the tests', (0x1111, 0, 0x46, 0x78, 0x2222), prev=0, delay=2)
 nmouse('098F: the delay product 0x80 * 0x80 = 0x4000 (positive): diff 0x4001 is a repeat, 0x4000 is not', (0, 1, 0x80, 0x60, 0), bits=(1, 0, 0), prev=1, prev6=0x80, delay=0x80, stamp=0, now=0x4001)
-nmouse('098F: ... the product 0x80 * 0x100 would not fit: 0xFF * 0xFF = 0xFE01 is negative as a signed word: every diff above -0x1FF is a repeat (diff 0)', (0, 1, 0x80, 0x60, 0), bits=(1, 0, 0), prev=1, prev6=0xFF, delay=0xFF, stamp=500, now=500)
-nmouse('098F: ... the same with the clock before the stamp by more than 0x1FF (diff -0x200): not a repeat', (0, 1, 0x80, 0x60, 0), bits=(1, 0, 0), prev=1, prev6=0xFF, delay=0xFF, stamp=0x1000, now=0x1000 - 0x200)
+nmouse('098F: ... the product 0xFF * 0xFF = 0xFE01 is negative as a signed word (the listing\'s `cdq` is `cwd` here: DX = 0xFFFF): every diff above -0x1FF is a repeat (diff 0)', (0, 1, 0x80, 0x60, 0), bits=(1, 0, 0), prev=1, prev6=0xFF, delay=0xFF, stamp=500, now=500)
+nmouse('098F: ... the same with the clock before the stamp by 0x200 (diff -0x200 is not above -0x1FF): not a repeat', (0, 1, 0x80, 0x60, 0), bits=(1, 0, 0), prev=1, prev6=0xFF, delay=0xFF, stamp=0x1000, now=0x1000 - 0x200)
 nmouse('098F: ... the borrow of the 32-bit difference: the clock 0x00010000 and the stamp 0x0000FFFF (diff 1)', (0, 1, 0x80, 0x60, 0), bits=(1, 0, 0), prev=1, prev6=0, delay=0, stamp=0xFFFF, now=0x10000)
 nmouse('098F: ... a high word of the difference of 1 is a repeat whatever the low words', (0, 1, 0x80, 0x60, 0), bits=(1, 0, 0), prev=1, prev6=5, delay=2, stamp=0x10, now=0x10 + 0x10000 - 100)
 nmouse('098F: ... BX = 0x101 is not byte 5 = 1: a fresh press (byte 5 := 1, byte 6 := 5)', (0, 0x101, 0x80, 0x60, 0), bits=(1, 0, 0), prev=1)
@@ -515,7 +515,7 @@ nmouse('098F: the record at the end of the segment (offset 0xFFF8) and the clock
 
 # ---- 0D5F, 126D, 13FA
 
-nm('0D5F: INT 10h with AH = 2, BH = 0, DH = the first word\'s low byte, DL = the last\'s (1, 0x1A: DH = 1? the first pushed)', '0D5F', (0x1A, 1), script={'26B8:00B2': [(0x0203, 0x0004, 0x0005, 0x0006, 0xF202)]}, junk=3)
+nm('0D5F: INT 10h with AH = 2, BH = 0, DH = the low byte of the first word pushed (0x1A), DL = that of the last (1)', '0D5F', (0x1A, 1), script={'26B8:00B2': [(0x0203, 0x0004, 0x0005, 0x0006, 0xF202)]}, junk=3)
 nm('0D5F: ... the high bytes of the words are dropped', '0D5F', (0x1234, 0xABCD), script={'26B8:00B2': [(1, 2, 3, 4, 5)]}, junk=4)
 for status, claim in ((0x90, '126D: status 0x90 (not busy, selected): the answer 1, no message'), (0x10, '126D: ... bit 7 clear (busy): "printer not ready"'), (0xD0, '126D: ... bit 6 set: "printer not ready"'),
                       (0xB0, '126D: ... bit 5 set: "printer not ready"'), (0x98, '126D: ... bit 3 set (I/O error) with bits 7 and 6, 5 clear: "printer off line"'), (0xC8, '126D: ... bit 6 wins over bit 3: "printer not ready"'),
