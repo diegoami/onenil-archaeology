@@ -440,11 +440,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T396 The slot choice `0AB9:9882`, the kind `1B55:4E81` and the match tick `0AB9:7A02` with `7B19` (F391), run as machine code from the committed listing's bytes](T396.md)
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
 - [T462 The routines `0AB9:E479`, `00D6`, `09BD`, `D29E` and `EAB6` (F457), run as machine code from the committed listings' bytes with the Pascal string library run for real](T462.md) (#844).
-- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
-- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
-- [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
-- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
-- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
 - [T444 What the stubbed callees really do: a census of the real callees of the stub-based models, run in place (F439, Gates A and B A12)](T444.md)
 - [T336 The manager's squad set-up 1B55:68EB (with the call of 7777 the plan calls 6B5A) (F331), run as machine code from the committed listing's bytes with six callees stubbed](T336.md) (#726).
@@ -495,3 +490,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T551 Nine screen, key and file-write routines of `232A` (F546), run as machine code from the committed listing's bytes](T551.md)
 - [T555 The panel call, tactics screen, staff order, bid gates and two league screens (F550), run as machine code from the committed listing's bytes](T555.md)
 - [T563 Eleven list, message-line, string and file-search routines (F558), run as machine code from the committed listing's bytes](T563.md)
+- [T576 The reading census again, from what the checkers execute: 913 of 940 routines run, the rest bucketed for the owner (F571)](T576.md) (#973)
