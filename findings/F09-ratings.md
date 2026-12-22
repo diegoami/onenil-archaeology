@@ -39,3 +39,5 @@ decompile only; their results were recorded, not recomputed.
 
 - Which club is side 0 (home, or the managed club), and what the flag `DS:0D29` is.
 - What the staff records and the player fields r8 +4, r15 +6, r15 +8 are, in the game's terms.
+
+> **Pointer (F500, T505, 2026-12-22):** `1B55:4A37` was run as machine code: 16 plus the two staff bytes shifted right by 5 and by 4. See [F500](F500.md).
