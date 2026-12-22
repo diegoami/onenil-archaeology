@@ -1,4 +1,4 @@
-"""T537 (F532): the rules of ten routines of segment `1B55`, checked against their machine code.
+"""T537 (F532): the rules of seven routines of segment `1B55`, checked against their machine code.
 
 `memory` maps a region name to a `bytearray` (`ds` and what its far pointers name). A rule returns the calls to the
 routines it does not run; `script` gives their answers.
@@ -209,17 +209,3 @@ def team_page(memory, club, script):
         index = ds[(table + word(ds, at)) & 0xFFFF]
         calls.append(say(pascal(memory, NAMES_A + 16 * index), line, 0x35))
     return calls + finances(memory, club, script)
-
-
-def sundries(memory, club, script):
-    """`35F5`: (the value, the call): half of the staff's byte and `265B`, times ten thousand."""
-    staff = word(memory['club'], (62 * club - 14) & 0xFFFF)
-    total = (memory['staff'][(4 * staff + 2) & 0xFFFF] + script['265B']) & 0xFFFF
-    half = toward_zero(signed(total, 16), 2)
-    return (half * 10000) & 0xFFFFFFFF, [('265B', club)]
-
-
-def handout(memory, club, script):
-    """`38CA`: a quarter of `35F5`'s value, toward zero."""
-    value, calls = sundries(memory, club, script)
-    return toward_zero(signed(value, 32), 4) & 0xFFFFFFFF, calls

@@ -22,13 +22,12 @@ def _load():
 
 check = _load()
 SOURCE = (ROOT / 'runs/T537/model.py').read_text()
-RECORD = json.loads((ROOT / 'runs/T537/ten-r0001.json').read_text())
+RECORD = json.loads((ROOT / 'runs/T537/seven-r0001.json').read_text())
 MUTANTS = [
     ('min(record[(4 * staff + 2) & 0xFFFF], 0xB0)', 'min(record[(4 * staff + 2) & 0xFFFF], 0x90)'),
     ("memory['ds'][CHIN_FLAG] == 9", "memory['ds'][CHIN_FLAG] == 8"),
     ('toward_zero(value - 1, 8)', 'toward_zero(value - 1, 7)'),
     ('row += 4\n', 'row += 3\n'),
-    ('return memory[\'ds\'][(MARKS + club) & 0xFFFF] * 1000', "return memory['ds'][(MARKS + club) & 0xFFFF] * 100"),
     ('or game[0x19] == club or', 'or'),
     ("step = min(toward_zero(ds[(D935 + club) & 0xFFFF], 0x12), 0x0B)", "step = min(toward_zero(ds[(D935 + club) & 0xFFFF], 0x11), 0x0B)"),
     ('which = 1 if ds[0xDCBA] == club else 2', 'which = 2 if ds[0xDCBA] == club else 1'),
@@ -36,9 +35,6 @@ MUTANTS = [
     ('put_word(ds, 0xD1D4, max(word(ds, 0xD1D4), 1))', 'pass'),
     ('word(ds, FUNDS + 4 * k) >> 2', 'word(ds, FUNDS + 4 * k) >> 3'),
     ('if tactics & (1 << (number - 1)) else 0', 'if tactics & (1 << number) else 0'),
-    ('half = toward_zero(signed(total, 16), 2)', 'half = signed(total, 16) // 2'),
-    ('toward_zero(signed(value, 32), 4)', 'toward_zero(value, 4)'),
-    ('(half * 10000)', '(half * 1000)'),
 ]
 
 

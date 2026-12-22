@@ -1,9 +1,9 @@
-"""T537: ten routines of segment `1B55` run as machine code (Unicorn), rebuilt from the committed listings.
+"""T537: seven routines of segment `1B55` run as machine code (Unicorn), rebuilt from the committed listings.
 
-Real: each other where one calls another (`1E90`, `1D7E`, `2700`, `311E`, `321F`, `35F5`), the runtime's string,
+Real: each other where one calls another (`1E90`, `1D7E`, `311E`, `321F`), the helper `2700` (run by T579), the runtime's string,
 character and 32-bit routines (`26C9`), and the library's signed minimum, maximum and bit test (`24BC`). Stubbed,
 their arguments (and the strings they are given) recorded: the screen routines of `232A`, and `1B55:0EE3`, `0F3B`,
-`101E`, `357B`, `364E`, `50EB`, `10AF`, `265B`, `485D`, `4F89`, `4E0C`, whose answers the script gives.
+`101E`, `357B`, `364E`, `50EB`, `10AF`, `485D`, `4F89`, `4E0C`, whose answers the script gives.
 """
 import importlib.util
 import struct
@@ -22,13 +22,13 @@ REGIONS = {'ds': (DS, 0x10000), 'club': (0x4000, 0x3000), 'p8': (0x5000, 0x1000)
            'd4': (0x6580, 0x400), 'managers': (0x6600, 0x400), 'd7b6': (0x6680, 0x200), 'screen': (0x7800, 0x100)}
 POINTERS = {0xD7C2: 'club', 0xD7BA: 'p8', 0xD7BE: 'p15', 0xD7D2: 'game', 0xDCC8: 'staff', 0xDCCC: 'names',
             0xDCD0: 'd0', 0xDCD4: 'd4', 0xDCC4: 'managers', 0xD7B6: 'd7b6', 0xDD5C: 'screen'}
-ENTRIES = {'1D7E': 0x1D7E, '1E90': 0x1E90, '1F46': 0x1F46, '2700': 0x2700, '2EFA': 0x2EFA, '311E': 0x311E,
-           '321F': 0x321F, '3323': 0x3323, '35F5': 0x35F5, '38CA': 0x38CA}
+ENTRIES = {'1D7E': 0x1D7E, '1E90': 0x1E90, '1F46': 0x1F46, '2EFA': 0x2EFA, '311E': 0x311E, '321F': 0x321F,
+           '3323': 0x3323}
 # (segment, offset): (name, the bytes the stub pops)
 STUBS = {(0x232A, 0x052F): ('052F', 8), (0x232A, 0x0283): ('0283', 0xC), (0x232A, 0x041B): ('041B', 0xE),
          (0x232A, 0x0203): ('0203', 6), (0x232A, 0x07C9): ('07C9', 4), (CS, 0x0EE3): ('0EE3', 6),
          (CS, 0x0F3B): ('0F3B', 6), (CS, 0x101E): ('101E', 8), (CS, 0x357B): ('357B', 2), (CS, 0x364E): ('364E', 2),
-         (CS, 0x50EB): ('50EB', 6), (CS, 0x10AF): ('10AF', 2), (CS, 0x265B): ('265B', 2), (CS, 0x485D): ('485D', 2),
+         (CS, 0x50EB): ('50EB', 6), (CS, 0x10AF): ('10AF', 2), (CS, 0x485D): ('485D', 2),
          (CS, 0x4F89): ('4F89', 2), (CS, 0x4E0C): ('4E0C', 2)}
 _CODE, _SHARED = {}, []
 
@@ -103,10 +103,6 @@ class Machine:
             club = self._words(uc, 1)[0]
             self.calls.append((name, club))
             self._long(uc, self.script[name])
-        elif name == '265B':
-            club = self._words(uc, 1)[0]
-            self.calls.append((name, club))
-            uc.reg_write(X.UC_X86_REG_AX, self.script[name] & 0xFFFF)
         elif name == '50EB':
             flag, one, club = self._words(uc, 3)
             self.calls.append((name, club, one, flag))

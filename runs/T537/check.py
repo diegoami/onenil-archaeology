@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""T537 (F532): ten routines of segment `1B55` (`1D7E 1E90 1F46 2700 2EFA 311E 321F 3323 35F5 38CA`).
+"""T537 (F532): seven routines of segment `1B55` (`1D7E 1E90 1F46 2EFA 311E 321F 3323`); the task's `2700`, `35F5` and `38CA` are run whole by T579 (F574).
 
     python3 runs/T529/check.py --check       the listing (digest of each routine, every instruction), the rules (model.py)
                                              against the machine code on seeded random states, the call sites
-    python3 runs/T529/check.py --record      write ten-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T529/check.py --record      write seven-r0001.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (rule 14).
 """
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 CODE = ROOT / 'static/1-0-exe/code'
-RECORD = HERE / 'ten-r0001.json'
+RECORD = HERE / 'seven-r0001.json'
 
 
 def _load(name):
@@ -36,23 +36,20 @@ ORACLE = _load('oracle')
 MODEL = _load('model')
 NAMES = list(ORACLE.ENTRIES)
 SEGMENTS = {name: '1B55' for name in NAMES}
-FILES = {'1D7E': 'seg_1B55_03.asm', '1E90': 'seg_1B55_03.asm', '1F46': 'seg_1B55_04.asm', '2700': 'seg_1B55_04.asm',
+FILES = {'1D7E': 'seg_1B55_03.asm', '1E90': 'seg_1B55_03.asm', '1F46': 'seg_1B55_04.asm', 
          '2EFA': 'seg_1B55_05.asm', '311E': 'seg_1B55_05.asm', '321F': 'seg_1B55_05.asm', '3323': 'seg_1B55_05.asm',
-         '35F5': 'seg_1B55_06.asm', '38CA': 'seg_1B55_06.asm'}
+}
 
 PINS = {    # routine: (sha256 of the routine's listing lines, number of lines)
     '1D7E': ('f4fc85d1f5aa43cf1138ccc46c008bd2288a376868b77bddffbbc8c519a2a7ad', 111),
     '1E90': ('19b816bf18bda31915ce73b5d1f770c0e1f21f5545991b48c48b1994adfc8626', 44),
     '1F46': ('204b2751c055518447b00ddc62864e852abef531834a342993fa9176f7ca6091', 74),
-    '2700': ('5175fb986b85a49a85e9ca6bef9c9f378ea66c9fd01a0baee7488b398b374741', 21),
     '2EFA': ('0d0a85ee301b09a91a9fa558b7a8b695a0472fcb023159c9e6e80c79983ce33a', 231),
     '311E': ('8d305533ecc224555bbb6a18ccde736fe2bd71a55b64b0c423c584246157f0e6', 101),
     '321F': ('040a1d21d2ba5436c3b9830ba2854c08be273d35f13b1b35e1c47973afe04ba1', 99),
     '3323': ('2ace13c7d9dc28fa92240f88c72148c00f89d4ee29fbdd6fd6eab0225bfbeed2', 128),
-    '35F5': ('f1a71a502e4ac8909e8023113a64215b9e7d319ddac94df36784637cdedf7d62', 35),
-    '38CA': ('868958169c997fe7adccafd7e91e296805a5b87b4d0d1f926c14f6692f9d34a8', 16),
 }
-CITED = [   # (routine, address, the listing's text): every instruction of the ten
+CITED = [   # (routine, address, the listing's text): every instruction of the seven
     ('1D7E', '1D7E', 'enter 0x18, 0'),
     ('1D7E', '1D82', 'mov ax, word ptr [bp + 0xa]'),
     ('1D7E', '1D85', 'shl ax, 2'),
@@ -266,24 +263,6 @@ CITED = [   # (routine, address, the listing's text): every instruction of the t
     ('1F46', '1FEB', 'jne 0x1f83'),
     ('1F46', '1FED', 'leave'),
     ('1F46', '1FEE', 'retf 2'),
-    ('2700', '2700', 'enter 8, 0'),
-    ('2700', '2704', 'mov di, word ptr [bp + 6]'),
-    ('2700', '2707', 'mov al, byte ptr [di - 0x261b]'),
-    ('2700', '270B', 'xor ah, ah'),
-    ('2700', '270D', 'xor dx, dx'),
-    ('2700', '270F', 'mov word ptr [bp - 8], ax'),
-    ('2700', '2712', 'mov word ptr [bp - 6], dx'),
-    ('2700', '2715', 'mov ax, word ptr [bp - 8]'),
-    ('2700', '2718', 'mov dx, word ptr [bp - 6]'),
-    ('2700', '271B', 'mov cx, 0x3e8'),
-    ('2700', '271E', 'xor bx, bx'),
-    ('2700', '2720', 'call far 26C9:0A2A'),
-    ('2700', '2725', 'mov word ptr [bp - 4], ax'),
-    ('2700', '2728', 'mov word ptr [bp - 2], dx'),
-    ('2700', '272B', 'mov ax, word ptr [bp - 4]'),
-    ('2700', '272E', 'mov dx, word ptr [bp - 2]'),
-    ('2700', '2731', 'leave'),
-    ('2700', '2732', 'retf 2'),
     ('2EFA', '2EFA', 'enter 0x106, 0'),
     ('2EFA', '2EFE', 'imul ax, word ptr [bp + 8], 0x3e'),
     ('2EFA', '2F02', 'les di, ptr [0xd7c2]'),
@@ -807,63 +786,15 @@ CITED = [   # (routine, address, the listing's text): every instruction of the t
     ('3323', '3453', 'call 0x321f'),
     ('3323', '3456', 'leave'),
     ('3323', '3457', 'retf 2'),
-    ('35F5', '35F5', 'enter 8, 0'),
-    ('35F5', '35F9', 'push word ptr [bp + 6]'),
-    ('35F5', '35FC', 'push cs'),
-    ('35F5', '35FD', 'call 0x265b'),
-    ('35F5', '3600', 'mov dx, ax'),
-    ('35F5', '3602', 'imul ax, word ptr [bp + 6], 0x3e'),
-    ('35F5', '3606', 'les di, ptr [0xd7c2]'),
-    ('35F5', '360A', 'add di, ax'),
-    ('35F5', '360C', 'mov ax, word ptr es:[di - 0xe]'),
-    ('35F5', '3610', 'shl ax, 2'),
-    ('35F5', '3613', 'les di, ptr [0xdcc8]'),
-    ('35F5', '3617', 'add di, ax'),
-    ('35F5', '3619', 'mov al, byte ptr es:[di + 2]'),
-    ('35F5', '361D', 'xor ah, ah'),
-    ('35F5', '361F', 'add ax, dx'),
-    ('35F5', '3621', 'cdq'),
-    ('35F5', '3622', 'mov cx, 2'),
-    ('35F5', '3625', 'idiv cx'),
-    ('35F5', '3627', 'cdq'),
-    ('35F5', '3628', 'mov word ptr [bp - 8], ax'),
-    ('35F5', '362B', 'mov word ptr [bp - 6], dx'),
-    ('35F5', '362E', 'mov ax, word ptr [bp - 8]'),
-    ('35F5', '3631', 'mov dx, word ptr [bp - 6]'),
-    ('35F5', '3634', 'mov cx, 0x2710'),
-    ('35F5', '3637', 'xor bx, bx'),
-    ('35F5', '3639', 'call far 26C9:0A2A'),
-    ('35F5', '363E', 'mov word ptr [bp - 4], ax'),
-    ('35F5', '3641', 'mov word ptr [bp - 2], dx'),
-    ('35F5', '3644', 'mov ax, word ptr [bp - 4]'),
-    ('35F5', '3647', 'mov dx, word ptr [bp - 2]'),
-    ('35F5', '364A', 'leave'),
-    ('35F5', '364B', 'retf 2'),
-    ('38CA', '38CA', 'enter 4, 0'),
-    ('38CA', '38CE', 'push word ptr [bp + 6]'),
-    ('38CA', '38D1', 'push cs'),
-    ('38CA', '38D2', 'call 0x35f5'),
-    ('38CA', '38D5', 'mov cx, 4'),
-    ('38CA', '38D8', 'xor bx, bx'),
-    ('38CA', '38DA', 'call far 26C9:0A67'),
-    ('38CA', '38DF', 'mov word ptr [bp - 4], ax'),
-    ('38CA', '38E2', 'mov word ptr [bp - 2], dx'),
-    ('38CA', '38E5', 'mov ax, word ptr [bp - 4]'),
-    ('38CA', '38E8', 'mov dx, word ptr [bp - 2]'),
-    ('38CA', '38EB', 'leave'),
-    ('38CA', '38EC', 'retf 2'),
 ]
 SITES = {
     '1D7E': [('seg_01EF_05.asm', '304C'), ('seg_1B55_04.asm', '1FE0')],
     '1E90': [('seg_01EF_05.asm', '3019'), ('seg_1B55_04.asm', '1FA7')],
     '1F46': [('seg_1B55_05.asm', '349A')],
-    '2700': [('seg_06E8_01.asm', '04FD'), ('seg_1B55_04.asm', '28AA'), ('seg_1B55_04.asm', '28CA'), ('seg_1B55_05.asm', '2FE1')],
     '2EFA': [('seg_1B55_05.asm', '348A')],
     '311E': [('seg_1B55_05.asm', '33C0')],
     '321F': [('seg_1B55_05.asm', '3453')],
     '3323': [('seg_0AB9_15.asm', '96A8'), ('seg_1B55_05.asm', '34AA')],
-    '35F5': [('seg_1B55_06.asm', '3656'), ('seg_1B55_06.asm', '38D2')],
-    '38CA': [('seg_06E8_01.asm', '0496')],
 }
 
 
@@ -970,7 +901,6 @@ def script_for(rng):
             '4E0C': {p: rng.choice([0, 1, 7, 255]) for p in range(1, 250)},
             '485D': {p: rng.choice([0, 5, 100000, 2 ** 31]) for p in range(1, 250)},
             '357B': rng.getrandbits(32), '364E': rng.getrandbits(32),
-            '265B': rng.choice([0, 1, 100, 32767, 0x8000, 0xFFFF, rng.getrandbits(16)]),
             '10AF': bytes(rng.randrange(48, 58) for _ in range(rng.randrange(8)))}
 
 
@@ -988,9 +918,6 @@ def one(machine, model, name, state):
     elif name == '1F46':
         words = [state['club']]
         calls = model.club_staff(want, state['club'])
-    elif name == '2700':
-        words = [state['club']]
-        answer = model.mark_value(want, state['club'])
     elif name == '2EFA':
         words = [state['club'], state['flag']]
         calls = model.club_report(want, state['club'], state['flag'], script)
@@ -1000,15 +927,9 @@ def one(machine, model, name, state):
     elif name == '321F':
         words = [state['club']]
         calls = model.finances(want, state['club'], script)
-    elif name == '3323':
-        words = [state['club']]
-        calls = model.team_page(want, state['club'], script)
-    elif name == '35F5':
-        words = [state['club']]
-        answer, calls = model.sundries(want, state['club'], script)
     else:
         words = [state['club']]
-        answer, calls = model.handout(want, state['club'], script)
+        calls = model.team_page(want, state['club'], script)
     got = machine.run(name, words, memory, script)
     out = []
     if got['calls'] != calls:
@@ -1061,7 +982,7 @@ def states(name, seed, count):
     return out
 
 
-COUNTS = {'1D7E': 120, '1E90': 40, '1F46': 30, '2700': 40, '2EFA': 80, '311E': 40, '321F': 40, '3323': 40, '35F5': 80, '38CA': 80}
+COUNTS = {'1D7E': 120, '1E90': 40, '1F46': 30, '2EFA': 80, '311E': 40, '321F': 40, '3323': 40}
 
 
 def comparison_problems(model=MODEL, seed=537):
@@ -1077,7 +998,7 @@ def comparison_problems(model=MODEL, seed=537):
 
 
 def build(seed=537):
-    return {'schema': 't537-ten/1', 'edition': '96', 'seed': seed, 'calls': COUNTS,
+    return {'schema': 't537-seven/1', 'edition': '96', 'seed': seed, 'calls': COUNTS,
             'call_sites': {name: SITES[name] for name in NAMES}}
 
 
