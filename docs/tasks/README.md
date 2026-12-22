@@ -478,3 +478,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
 - [T479 The domestic cups' round draw 06E8:0AD1, 102E, 106A and 1081 as machine code (F474)](T479.md)
 - [T559 The CI test chunks fit the runner's memory (F554): shared checker imports, case lists freed per module, one bounded mutant cap](T559.md)
+- [T525 The league file name, save and quit, club lines and two club values (F520), run as machine code from the committed listing's bytes](T525.md)
