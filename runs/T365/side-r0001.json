@@ -1,0 +1,336 @@
+{
+ "task": "T365",
+ "what": "the calls to the stubs and the bytes written by the routines 0AB9:4EAA and 53D7 run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "4EAA: DS:D1CA set: only 4E5C()",
+   "routine": "4EAA",
+   "calls": [
+    [
+     "4E5C"
+    ]
+   ],
+   "data_changed": [],
+   "rec_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4EAA: another side than the human one: 1CD6 twice; the second counter below the first: 32DA(rec); otherwise the record's word +8 := the human side's first record word",
+   "routine": "4EAA",
+   "calls": [
+    [
+     "1CD6"
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "data_changed": [],
+   "rec_changed": [
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "4EAA: ... the counters the other way round: the record's word +8 is set",
+   "routine": "4EAA",
+   "calls": [
+    [
+     "1CD6"
+    ],
+    [
+     "1CD6"
+    ]
+   ],
+   "data_changed": [],
+   "rec_changed": [
+    [
+     8,
+     52
+    ],
+    [
+     9,
+     18
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "4EAA: the human side: 1F99 zero and the draw 0D1C(0x10) zero: nothing",
+   "routine": "4EAA",
+   "calls": [
+    [
+     "1F99",
+     19968,
+     16
+    ],
+    [
+     "0D1C",
+     16
+    ]
+   ],
+   "data_changed": [],
+   "rec_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4EAA: ... 1F99 non-zero: the byte +9 is not 5 x the step of 1ECC: it is set to 5 x the second answer",
+   "routine": "4EAA",
+   "calls": [
+    [
+     "1F99",
+     19968,
+     16
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ]
+   ],
+   "data_changed": [],
+   "rec_changed": [
+    [
+     9,
+     15
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "4EAA: ... equal: the byte +8 of magnitude 6 calls 4E5C(); else it is set to 6 x the signed byte at DS:A338 + 0 or 1",
+   "routine": "4EAA",
+   "calls": [
+    [
+     "1F99",
+     19968,
+     16
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ],
+    [
+     "4E5C"
+    ]
+   ],
+   "data_changed": [],
+   "rec_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "4EAA: ... equal, the byte +8 not 6 in magnitude: set from the table",
+   "routine": "4EAA",
+   "calls": [
+    [
+     "1F99",
+     19968,
+     16
+    ],
+    [
+     "1ECC",
+     19968,
+     16
+    ]
+   ],
+   "data_changed": [],
+   "rec_changed": [
+    [
+     8,
+     6
+    ]
+   ],
+   "balanced": true
+  },
+  {
+   "claim": "53D7: the clamps of DS:CF47 to -0x26 ... 0x26 and DS:CF46 to -1 ... 1; the side counter, the screen call, the kind 0x24 or 0x25, the notice or 5083, then 52B6",
+   "routine": "53D7",
+   "calls": [
+    [
+     "1CD6"
+    ],
+    [
+     "02DF",
+     10340,
+     56664
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1E28",
+     37,
+     10340,
+     52763
+    ],
+    [
+     "1CBB",
+     10340,
+     52463
+    ],
+    [
+     "5083",
+     0,
+     0,
+     0
+    ],
+    [
+     "52B6"
+    ]
+   ],
+   "data_changed": [
+    [
+     53062,
+     1
+    ],
+    [
+     53063,
+     38
+    ],
+    [
+     53445,
+     1
+    ]
+   ],
+   "rec_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "53D7: DS:D1CA set: the side is 1 - (1CD6 non-zero)",
+   "routine": "53D7",
+   "calls": [
+    [
+     "1CD6"
+    ],
+    [
+     "02DF",
+     10340,
+     56664
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1E28",
+     37,
+     10340,
+     52763
+    ],
+    [
+     "1CBB",
+     10340,
+     52463
+    ],
+    [
+     "5083",
+     0,
+     0,
+     0
+    ],
+    [
+     "52B6"
+    ]
+   ],
+   "data_changed": [
+    [
+     53445,
+     1
+    ]
+   ],
+   "rec_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "53D7: DS:D0B9 set: the notice 1DB7(0x26) (0x27 when D1CA is set), then 52B6",
+   "routine": "53D7",
+   "calls": [
+    [
+     "1CD6"
+    ],
+    [
+     "02DF",
+     10340,
+     56664
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1E28",
+     37,
+     10340,
+     52763
+    ],
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "52B6"
+    ]
+   ],
+   "data_changed": [
+    [
+     53445,
+     1
+    ]
+   ],
+   "rec_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "53D7: DS:D0A1 set and 6D83 zero: the notice, the counter lowered, 6DC0 and the screen call; no 52B6",
+   "routine": "53D7",
+   "calls": [
+    [
+     "1CD6"
+    ],
+    [
+     "02DF",
+     10340,
+     56664
+    ],
+    [
+     "0D3F"
+    ],
+    [
+     "1E28",
+     37,
+     10340,
+     52763
+    ],
+    [
+     "6D83"
+    ],
+    [
+     "1DB7",
+     38
+    ],
+    [
+     "6DC0"
+    ],
+    [
+     "02DF",
+     10340,
+     56664
+    ]
+   ],
+   "data_changed": [],
+   "rec_changed": [],
+   "balanced": true
+  }
+ ]
+}
