@@ -481,3 +481,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T559 The CI test chunks fit the runner's memory (F554): shared checker imports, case lists freed per module, one bounded mutant cap](T559.md)
 - [T513 The new game's squad builder `1B55:6284` and `56E7` (F508), run whole as machine code from the committed listing's bytes](T513.md)
 - [T483 The cups' draw helpers 06E8:0C68, 0CD0, 0DCC and the European cups' draws 120B and 1384 as machine code (F478)](T483.md)
+- [T492 The player generator 1B55:5516 and the season routines 1B55:6F7F, 1B55:7432 and 1B55:7478 as machine code (F487)](T492.md) (#884)
