@@ -112,6 +112,15 @@ def call(name, args=(), ds=None, ss=None, ax=0xBEEF, script=None, offsets=None, 
     return name, tuple(args), spec
 
 
+def place_args(ss, args):
+    """Push the words `args` (in the order pushed) into the stack image from START down (the probe memoizes the oracle's own function, which would then not write into a copy)."""
+    sp = START
+    for word in args:
+        sp -= 2
+        ss[sp:sp + 2] = (word & 0xFFFF).to_bytes(2, 'little')
+    return sp
+
+
 def build_state(name, args, spec):
     ds = base_ds()
     for at, v in spec['ds'].items():
@@ -122,10 +131,10 @@ def build_state(name, args, spec):
         for i, v in spec.get(key, {}).items():
             b[i & 0xFFFF] = v
         regions[key] = bytes(b)
-    ss = ORACLE.junk_stack(spec['junk'])
+    ss = bytearray(ORACLE.junk_stack(spec['junk']))          # (a copy: the probe memoizes the oracle's functions and the case writes into it)
     for at, v in spec['ss'].items():
         ss[at] = v
-    ORACLE.place_args(ss, args)
+    place_args(ss, args)
     return {'ds': bytes(ORACLE.with_pointers(ds, spec['offsets'])), 'regions': regions, 'ss': bytes(ss), 'ax': spec['ax']}      # the harness writes the far pointers last
 
 
@@ -261,7 +270,7 @@ def word_(rng):
 def stores_198e(args):
     """The addresses of the two word stores of `198E(idx, kind, value, frame)` on a stack that holds only its arguments (so that a case never stores over its own return address or at the end of the segment)."""
     ss = bytearray(0x10000)
-    ORACLE.place_args(ss, args)
+    place_args(ss, args)
     bp = START - 8 - 4
     w = lambda a: ss[a & 0xFFFF] | ss[(a + 1) & 0xFFFF] << 8
     out = []

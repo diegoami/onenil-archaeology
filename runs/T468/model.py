@@ -57,6 +57,8 @@ def rule(name, args, st, script):
     def stub(callee, *words):
         """A callee: the words it reads are recorded; its answer (and what it changes) comes from the script."""
         calls.append((callee, *words))      # (`0EC4`'s last word is the command byte DS:DE88 as it finds it)
+        if len(calls) // len(ds):
+            raise OverflowError('the screen loop never leaves: a mutant of the model')       # (no call sequence of a case is as long as the segment; the guard keeps a runaway mutant out of memory)
         answer = queue[callee].pop(0) if queue.get(callee) else 0
         effects = {}
         if isinstance(answer, tuple):
@@ -96,7 +98,7 @@ def rule(name, args, st, script):
         put(bp - 0x20, 0xFF)
         high = (low + 0xF) & 0xFFFF
         put(bp - 0x28, high)
-        if low <= high:
+        if high - low == 0xF:          # (`low <= high`: false when the 16-bit sum wraps)
             row = low
             while True:
                 put(bp - 2, row)
@@ -157,8 +159,7 @@ def rule(name, args, st, script):
             return value, calls, {'ds': ds, 'regions': {k: bytes(v) for k, v in regions.items()}, 'ss': ss}
         stub('0085')
         put(bp - 4, 1)
-        for k in range(1, 6):
-            ss[(bp - 1) & 0xFFFF] = k
+        for _ in range(5):          # (the counter k = 1 ... 5 lives at bp - 1 and the callee's read of it is not modelled: the byte is rewritten below)
             stub('4694', SS_SEG, bp - 4)
         ss[(bp - 1) & 0xFFFF] = 1
         club = ds[(recs[(base + 4) & 0xFFFF] + DIVISION) & 0xFFFF]
@@ -170,8 +171,8 @@ def rule(name, args, st, script):
             stub('052F', DS_SEG, 0x6322, DS_SEG, SCREEN)
             division = (sbyte(bp - 1) - 1) & 0xFFFF
             sign = division & 0x80
-            di = (division & 0xFF) - 0x100 * (sign > 0)             # `cbw` and the index in 16 bits
-            stub('041B', 0xFF00 * (sign > 0) | ds[(di + LETTER) & 0xFFFF], DS_SEG, ((di << 4) + TITLE) & 0xFFFF, 1, 0x29, DS_SEG, SCREEN)
+            di = (division & 0xFF) - 0x100 * (sign != 0)             # `cbw` and the index in 16 bits
+            stub('041B', 0xFF00 * (sign != 0) | ds[(di + LETTER) & 0xFFFF], DS_SEG, ((di << 4) + TITLE) & 0xFFFF, 1, 0x29, DS_SEG, SCREEN)
             stub('1C5B', division, bp)
             stub('19B7', bp)
             stub('0A12', word(SCREEN + 2), word(SCREEN), word(SCREEN - 2), word(SCREEN - 4), 0xFA0)
