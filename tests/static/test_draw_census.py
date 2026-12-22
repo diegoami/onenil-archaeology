@@ -54,9 +54,16 @@ def test_a_routine_that_should_not_draw_is_found():
 
 
 def test_a_stronger_recorded_class_than_the_repository_gives_is_found():
+    # The record says 'read' and the cross-reference handed to the check says 'named': planted on both sides, so the
+    # test does not depend on how far the repository's findings have come (a fixed unread routine stops being one when
+    # a finding reads it: 0AB9:293A, read by F356/T361).
     r = copy.deepcopy(REC)
-    r['cross']['0AB9:293A']['class'] = 'read'
-    assert any('weaker' in p for p in check.record_problems(r))
+    table = check.DERIVE.cross(list(r['routines']))
+    routine = sorted(r['cross'])[0]
+    r['cross'][routine]['class'] = 'read'
+    table = dict(table)
+    table[routine] = (table[routine][0], 'named') + tuple(table[routine][2:])
+    assert any(p.startswith(routine) and 'weaker' in p for p in check.record_problems(r, table))
 
 
 def test_the_predictions_are_the_findings():
