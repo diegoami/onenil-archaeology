@@ -486,3 +486,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T484 Four finance routines as machine code: 06E8:021A (with 01DF), 2B23, 2D45 and 3B6B (F479)](T484.md) (#878)
 - [T567 `1B55:5284`, `6557`, `6507`, `67BD` and `678A` run on their own account (F562), as machine code from the committed listing's bytes](T567.md)
 - [T528 Eight thin routines of segment 01EF (`2142`, `22CE`, `232F`, `3524`, `3B5C`, `3CB1`, `4A8F`, `4D08`: the season's steps, the staff browser loop, the new game's staff, the European rounds, the week advance) run whole as machine code (F523)](T528.md)
+- [T532 Nine thin routines of segment 06E8 (`0C23`, `0E75`, `2207`, `246E`, `24E9`, `25E7`, `26C3`, `2B01`, `32E3`: the cup entrants, the history record, the list reorder, the season's ageing) run whole as machine code (F527)](T532.md) (#930).
