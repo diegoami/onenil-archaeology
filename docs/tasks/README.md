@@ -518,3 +518,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T603 The file routines of segment 232A (F598), run as machine code from the committed listing's bytes](T603.md)
 - [T607 Five list and drawing routines of segment 06E8 (F602), run as machine code from the committed listing's bytes](T607.md)
 - [T533 Five routines of segment 1B55 (F528), run as machine code from the committed listing's bytes](T533.md)
+- [T509 Five routines of segment 1B55 (F504)](T509.md) (#968)
