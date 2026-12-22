@@ -1,0 +1,46 @@
+{
+ "schema": "sorts/1",
+ "code_commit": "3b4d8830f5d4d0f611a7c4f82df1615c3d47d19d",
+ "routines": [
+  "01EF:3FC3",
+  "01EF:40A1",
+  "01EF:41EC",
+  "01EF:4227",
+  "24BC:0203"
+ ],
+ "fuzz": [
+  [
+   1,
+   400
+  ]
+ ],
+ "reached": {
+  "cases": {
+   "quick_groups": 400,
+   "tie": 400,
+   "groups_sort": 400,
+   "quick_table": 400
+  },
+  "swaps by the tie pass": 800,
+  "cases where the tie pass swapped": 401,
+  "array changed": 940
+ },
+ "call_sites": {
+  "3FC3": [
+   "seg_01EF_06.asm 4085",
+   "seg_01EF_06.asm 409A",
+   "seg_01EF_06.asm 420A"
+  ],
+  "40A1": [
+   "seg_01EF_06.asm 4218"
+  ],
+  "41EC": [
+   "seg_01EF_07.asm 4B7E"
+  ],
+  "4227": [
+   "seg_01EF_06.asm 42E9",
+   "seg_01EF_06.asm 42FE",
+   "seg_01EF_06.asm 446E"
+  ]
+ }
+}

@@ -744,14 +744,20 @@ def compare(name, args, rec_, ds, rows, map_a, map_b, script, model=MODEL):
     return None
 
 
+def default_cases():
+    """The random, named and boundary calls, one at a time: each holds copies of the data segment and the maps, and all of them at once are about 3 GB (F554)."""
+    for seed, count in FUZZ:
+        rng = random.Random(seed)
+        for _ in range(count):
+            yield random_case(rng)
+    yield from (named[1:] for named in NAMED)
+    yield from iter_boundary_cases()
+
+
 def comparison_problems(model=MODEL, cases=None):
     """The rule (`model`) against the machine code on random calls and on the named and boundary calls."""
     if cases is None:
-        cases = []
-        for seed, count in FUZZ:
-            rng = random.Random(seed)
-            cases += [random_case(rng) for _ in range(count)]
-        cases += [named[1:] for named in NAMED] + boundary_cases()
+        cases = default_cases()
     problems = []
     for case in cases:
         p = compare(*case, model=model)
@@ -796,12 +802,12 @@ def scenario_case(rng, name):
     return random_case(rng, name)
 
 
-def boundary_cases():
+def iter_boundary_cases():
     """The thresholds: the grid bounds, the tile bits, the direction codes and the line each side."""
-    cases = []
     rng = random.Random(99)
     for name in NAMES:
-        cases += [scenario_case(rng, name) for _ in range(1500)]
+        for _ in range(1500):
+            yield scenario_case(rng, name)
     for start in (0, 1):                                                                         # 760C: a line whose byte +1 ends 0 (no slot ahead) or has either sign, against the sign of CF47
         for spot_y in (0, 1, 0xFF):
             for slot_b1 in (0, 1, 0xFF, 5):
@@ -809,7 +815,7 @@ def boundary_cases():
                     ds = world(3, y=spot_y, turn_word=turn_word, D0BC=start, D074=0)
                     for j in range(0, 25):
                         actor(ds, j, b7=j, b1=slot_b1)
-                    cases.append(('760C', [], rec(), ds, role_rows(), cells(), cells(), {}))
+                    yield '760C', [], rec(), ds, role_rows(), cells(), cells(), {}
     bits = [0x00, 0x01, 0x02, 0x06, 0x03, 0x10, 0xFF, 0x07, 0x08]
     for code in (0, 1, 2, 3, 4, 5):                                                              # 6F98: the step, the bounds (|row| 8, |col| 37) and the tile bits
         for b2, b3 in ((8, 0), (7, 0), (9, 0), (0xF8, 0), (0xF7, 0), (0, 0x25), (0, 0x24), (0, 0x26), (0, 0xDB), (0, 0xDA), (1, 1)):
@@ -823,8 +829,11 @@ def boundary_cases():
                             srow = new_row - 256 if new_row > 127 else new_row
                             scol = new_col - 256 if new_col > 127 else new_col
                             ds = world(3, D0B8=wide)
-                            cases.append(('6F98', [], record, ds, role_rows(r0=role), cells(**{f"r{str(srow).replace('-', 'm')}c{str(scol).replace('-', 'm')}": (tile, kind)}), bytes(MAP_SIZE), {}))
-    return cases
+                            yield ('6F98', [], record, ds, role_rows(r0=role), cells(**{f"r{str(srow).replace('-', 'm')}c{str(scol).replace('-', 'm')}": (tile, kind)}), bytes(MAP_SIZE), {})
+
+
+def boundary_cases():
+    return list(iter_boundary_cases())
 
 
 def named_problems(named_=None, model=MODEL):
