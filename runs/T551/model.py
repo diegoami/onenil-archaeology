@@ -61,7 +61,7 @@ def step_0ec4(w, at, top):
 def right_text(w, screen_at, col, row, string_at):
     """`0283`: a string ending at (row, col), attributes first from its first cell in the colour DS:DD64; written from the last
     character leftwards, which leaves the direction flag set
-    (an empty string leaves it as it was)."""
+    (clear for an empty string)."""
     string = pascal(w.data, string_at)
     col &= 0xFF
     row &= 0xFF
@@ -70,8 +70,7 @@ def right_text(w, screen_at, col, row, string_at):
     for byte in reversed(string):
         w.screen[at] = byte
         at = (at - 2) & 0xFFFF
-    if string:
-        w.df = 1
+    w.df = int(bool(string))                # the routine's own CLD comes first; only the backward write sets the flag
 
 
 def right_text_030c(w, screen_at, col, row, string_at, colour):

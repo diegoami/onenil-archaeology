@@ -42,7 +42,7 @@ def mutated_model(old, new):
 
 MUTANTS = [     # each is a wrong reading of the routines
     ('value + delta - high + low - 1', 'value + delta - high + low'),
-    ('if string:\n        w.df = 1', 'w.df = 1'),
+    ('w.df = int(bool(string))', 'w.df = 1'),
     ('if key in (9, 0x0B):', 'if key in (9,):'),
     ('col - len(string) + 1', 'col - len(string)'),
     ('if members[key >> 3] >> (key & 7) & 1:', 'if members[key >> 3] >> (key & 7) & 1 or key == 1:'),
