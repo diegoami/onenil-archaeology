@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """T619: F426's capture again (the shipped save, Watch match off, `first-eligible-remaining-v2`), with the harness pressing nothing in the timed delays.
 
-    python3 runs/T619/capture.py [--weeks 56] [--first-week N --resume-from IMAGE]
+    python3 runs/T619/capture.py [--weeks 56] [--first-week N --resume-from IMAGE] [--shortcut] [--series weeks]
+
+`--shortcut` takes each timed delay the short way (`runtime/emul/shortcut.py`): the ticks are delivered, the polls are not emulated; the record then says
+`"delays": "short"`, with each delay's ticks. `--series NAME` writes the records under `runs/T619/NAME/` and the private output under
+`.cache/oracle/T619/NAME` (the two-way check of the shortcut: `compare.py`).
 
 As `runs/T431/capture.py`; in addition each finished week writes a tracked record `runs/T619/weeks/week-NN-r0001.json` (T431's week entry, the number of
 timed-delay stops and every entry of `0AB9:D5D6` with its caller and argument) and commits and pushes it, so a stopped run resumes from the last image.
@@ -53,9 +57,15 @@ def main():
     ap.add_argument('--weeks', type=int, default=56)
     ap.add_argument('--first-week', type=int, default=1)
     ap.add_argument('--resume-from')
+    ap.add_argument('--shortcut', action='store_true')
+    ap.add_argument('--series', default='weeks')
     a = ap.parse_args()
     import oracle
     import configuration as cfg
+    global OUT, IMAGES, TRACKED
+    if a.series != 'weeks':
+        OUT, TRACKED = OUT / a.series, HERE / a.series
+        IMAGES = OUT / 'images'
     OUT.mkdir(parents=True, exist_ok=True)
     IMAGES.mkdir(parents=True, exist_ok=True)
     TRACKED.mkdir(parents=True, exist_ok=True)
@@ -67,10 +77,14 @@ def main():
     o = oracle.Oracle(raw, team_policy=POLICY)
     openings = []
     o.w.g.code_hook(TEAM_SCREEN, lambda g: openings.append([g.image_address(g.stack_word(2), g.stack_word(0)), g.stack_word(4), o.w.draws]))
+    skips = []
+    if a.shortcut:
+        import shortcut
+        skips = shortcut.install(o.w.g)
     setting = cfg.set_watch(o, 0)
     for week in range(a.first_week, a.weeks + 1):
         t = time.time()
-        start, opened = len(o.w.events), len(openings)
+        start, opened, skipped = len(o.w.events), len(openings), len(skips)
         try:
             img, info = o.week()
         except Exception as error:
@@ -95,9 +109,9 @@ def main():
         entry = census.week_record(doc, hashlib.sha256(text.encode()).hexdigest())
         old = before[str(week)]
         record = {'week': week, 'code_commit': subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', 'runtime/emul'], cwd=ROOT, text=True).strip(),
-                  'delay_stops': delays, 'team_screen_openings': openings[opened:], 'equals_f426': (entry['draws'], entry['image_sha256']) == (old['draws'], old['image_sha256']),
+                  'delays': 'short' if a.shortcut else 'emulated', 'shortcut_ticks': skips[skipped:], 'delay_stops': delays, 'team_screen_openings': openings[opened:], 'equals_f426': (entry['draws'], entry['image_sha256']) == (old['draws'], old['image_sha256']),
                   'f426': [old['draws'], old['image_sha256']], 'seconds': round(time.time() - t), 'entry': entry}
-        line = f"week {week}: {len(draws)} draws, image {info['image_sha256'][:8]}, delays {delays}, team screens {len(openings) - opened}, F426 {'equal' if record['equals_f426'] else 'DIFFERS'}, {record['seconds']} s"
+        line = f"week {week}: {len(draws)} draws, image {info['image_sha256'][:8]}, delays {len(skips) - skipped if a.shortcut else delays}, team screens {len(openings) - opened}, F426 {'equal' if record['equals_f426'] else 'DIFFERS'}, {record['seconds']} s"
         with open(OUT / 'progress.log', 'a') as f:
             f.write(line + '\n')
         print(line, flush=True)
