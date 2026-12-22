@@ -464,3 +464,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T377 The match engine's human selection screen (0AB9:7EF0) run as machine code (F372)](T377.md) (#769)
 - [T373 The match engine's match-phase set-up and turn loop (0AB9:8434) run as machine code (F368)](T373.md) (#761)
 - [T481 The player-club gate (1B55:7B19) and the message routine (232A:0098) run as machine code (F476)](T481.md)
+- [T508 The library routines 24BC:1C96, 1CEC, 1D87, 1DDA, 1E4F, 1E8A and 1EEE (the string draws, the video refresh switch, the processor and video test, the shut-down screen, the exit procedure and the initialisation with the seed rule) as machine code (F503)](T508.md) (#906)

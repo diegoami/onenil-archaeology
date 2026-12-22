@@ -146,3 +146,4 @@
   contests (the next reading of 0AB9, O-M3a).
 - The fields of the record at `[DS:D7D2]` beyond byte 0, and what `1B55:5516` / `1B55:56E7` seed.
 - Item 6 and item 13 need a run.
+- Pointer (F503, T508): item 4's seed initialisation is read in full from `24BC:1EEE` run as machine code: `DS:DE84:DE86` := `DS:A51C` (`1F1F-1F27`, the only absolute stores to either word), then `26C9:181A` (DOS 2Ch) stores CX at `DS:A51C` (hour * 256 + minute) and DX at `DS:A51E`; the generator and the other writers are as above (`findings/F503.md`, rule 7).
