@@ -43,8 +43,39 @@ def main():
     setting = cfg.set_watch(o, 1)
     ranges = {}
     rows = shots.install(o.w, ranges)
+
+    # F325 item 5: the game's own goal list, counts at DS:D128+side and 3-byte entries (word id, byte x, +0x80 flag)
+    # at DS:D0E3+0x21*side; cleared at the next match start (0AB9:87D4). Observe-only.
+    goal_lists = []
+
+    def goal_list(g, at):
+        ds = g.DS * 16
+        sides = []
+        for side in (0, 1):
+            n = g.mem(ds + 0xD128 + side, 1)[0]
+            raw_list = g.mem(ds + 0xD0E3 + 0x21 * side, 0x21)
+            sides.append({'club': g.word_at(ds + 0xD6E4 + 2 * side), 'count': n,
+                          'entries': [{'id': raw_list[3 * k] + 256 * raw_list[3 * k + 1], 'x': raw_list[3 * k + 2] & 0x7F, 'flag': raw_list[3 * k + 2] >> 7}
+                                      for k in range(min(n, 11))]})
+        goal_lists.append({'at': at, 'draw': g_draws(), 'sides': sides})
+
+    def g_draws():
+        return o.w.draws
+
+    def before_clear(g):
+        if g.reg('di') == 0:
+            goal_list(g, '87D4')
+
+    o.w.g.code_hook('0AB9:87D4', before_clear)
     start, draws_at_start, t = len(o.w.events), o.w.draws, time.time()
     img, info = o.week()
+    goal_list(o.w.g, 'week-end')
+    for snapshot in goal_lists:
+        snapshot['draw'] -= draws_at_start
+        for side in snapshot['sides']:
+            for entry in side['entries']:
+                if 0 < entry['id'] * 8 + 8 <= len(scorers.block(img, '[DS:D7BA]')):
+                    entry.update(scorers.player(img, entry['id']))
     chains, draws, screens = {}, [], []
     for e in o.w.events[start:]:
         if e['kind'] == 'draw':
@@ -55,7 +86,7 @@ def main():
     eleven = [dict(place=p, id=i, **scorers.player(img, i)) for p, i in scorers.places(img, club)[:11]]
     doc = {'save': a.save, 'save_sha256': hashlib.sha256(raw).hexdigest(), 'club': club, 'week_before': week, 'week_after': info['week'], 'calendar_entry': calendar,
            'eleven': eleven, 'draws': len(draws), 'chains': [list(c) for c in chains], 'draw_chain_n': draws, 'result_byte': score, 'goals_for': score & 0xF, 'goals_against': score >> 4,
-           'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'screens': screens, 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
+           'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'screens': screens, 'goal_lists': goal_lists, 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
            'policy': POLICY, 'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows], 'range_215D': ranges, 'seconds': round(time.time() - t)}
     (out / 'image.1-0').write_bytes(img)
     with gzip.open(out / 'match.json.gz', 'wt') as f:
