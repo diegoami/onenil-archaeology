@@ -408,6 +408,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T352 The timer install 1998:00BA and the word fill 232A:026C: the saved interrupt vector, the new handler, the timer reload and the fill (F347), run as machine code from the committed listing's bytes with nothing stubbed](T352.md) (#768).
 - [T356 The league file loader 1B55:0730: the header and table reads and the 3920 player pairs that become p8[1] (age) and p8[3] (base rating) (F351), run as machine code from the committed listing's bytes with the screen, the allocation and the file reads stubbed](T356.md) (#771).
 - [T360 The corrections onenil's lanes found, read against the listing: nine confirmed, one open (F355; pointer lines in F182, F186-F188, F191, F195, F196, F198, F208)](T360.md) (#772).
+- [T382 The release pay-off 0AB9:A0A4 run in full as machine code (F377, A8): the 42 instructions T210/F207 do not cite and the rest, from the committed listing's bytes with 11 callees stubbed](T382.md) (#789).
 - [T380 The club selection `0AB9:9CAC` read whole and the club reset `0AB9:9EF3` (F375), run as machine code from the committed listing's bytes](T380.md)
 - [T384 The timer restore `1998:00CD` and the computer clubs' match preparation `1998:0C7A` with `0C23` (F379), run as machine code from the committed listing's bytes](T384.md)
 - [T388 The match set-up's screen routine `1998:045C` (F383): the line-up screen's call sequence, the data it reads and the two bytes it writes, run as machine code from the committed listing's bytes](T388.md)
@@ -472,3 +473,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T372 The runtime's DOS boundaries (`26C9:0232`, `021F`, `0218`, `0602`; `26B8:00A7`, `00B2`): the console and hex output, the call through a file record's pointer and the interrupt call with a register record (F367), run as machine code from the committed listing's bytes](T372.md)
 - [T520 Weeks 3 and 4 of season 2 for `post-league30`: onenil's Gate E cross-check (F515)](T520.md)
 - [T376 The runtime's exit routine `26C9:0116` and its entry `011A` (F371): the error address, the exit procedures, the closing of the text files, the restore of the vectors, the message and the terminate, run as machine code from the committed listing's bytes](T376.md)
+- [T497 The centre forward bug (F492): the scorer's pick from DD02 as machine code, the goals by slot and position, human club against computer clubs](T497.md) (#895)
+- [T400 The match event steps `0AB9:6849` and `0AB9:6CCE` (F395), run as machine code from the committed listing's bytes](T400.md)
+- [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
+- [T479 The domestic cups' round draw 06E8:0AD1, 102E, 106A and 1081 as machine code (F474)](T479.md)
