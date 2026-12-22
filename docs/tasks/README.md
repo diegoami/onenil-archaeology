@@ -472,3 +472,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T372 The runtime's DOS boundaries (`26C9:0232`, `021F`, `0218`, `0602`; `26B8:00A7`, `00B2`): the console and hex output, the call through a file record's pointer and the interrupt call with a register record (F367), run as machine code from the committed listing's bytes](T372.md)
 - [T520 Weeks 3 and 4 of season 2 for `post-league30`: onenil's Gate E cross-check (F515)](T520.md)
 - [T376 The runtime's exit routine `26C9:0116` and its entry `011A` (F371): the error address, the exit procedures, the closing of the text files, the restore of the vectors, the message and the terminate, run as machine code from the committed listing's bytes](T376.md)
+- [T532 Nine thin routines of segment 06E8 (`0C23`, `0E75`, `2207`, `246E`, `24E9`, `25E7`, `26C3`, `2B01`, `32E3`: the cup entrants, the history record, the list reorder, the season's ageing) run whole as machine code (F527)](T532.md) (#930).
