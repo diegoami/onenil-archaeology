@@ -494,3 +494,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T551 Nine screen, key and file-write routines of `232A` (F546), run as machine code from the committed listing's bytes](T551.md)
 - [T555 The panel call, tactics screen, staff order, bid gates and two league screens (F550), run as machine code from the committed listing's bytes](T555.md)
 - [T563 Eleven list, message-line, string and file-search routines (F558), run as machine code from the committed listing's bytes](T563.md)
+- [T603 The file routines of segment 232A (F598), run as machine code from the committed listing's bytes](T603.md)
