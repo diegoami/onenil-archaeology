@@ -48,7 +48,11 @@ def install(week, ranges=None):
             rows.append(row)
         return fn
 
+    pending = []    # the yes row whose caller 3EC0 has not yet reached its 3EF9 draw (T545)
+
     def in_range(g):
+        pending.clear()
+        caller = f'{g.stack_word(0):04X}'      # the far return address's offset: 3EC0, 42D4, 4CE3, 58E8 or 6042
         at = g.stack_word(6) * 16 + g.stack_word(4)
         rec = g.mem(at, 0x10)
         slot, ident = rec[7], rec[14] | rec[15] << 8
@@ -61,11 +65,44 @@ def install(week, ranges=None):
             row['p8_6'].append(position)
         row['calls'] += 1
         row['yes'] += 1 if answer else 0
+        asked = row.setdefault('by_caller', {}).setdefault(caller, {'calls': 0, 'yes': 0})
+        asked['calls'] += 1
+        asked['yes'] += 1 if answer else 0
+        if answer and 10 <= position <= 13:
+            rows.append({'kind': '215D-yes', 'draw': week.draws, 'side': row['side'], 'id': ident, 'slot': slot, 'p8_6': position, 'caller': caller,
+                         'rec0': rec[0], 'rec1': rec[1], 'CF54': g.rd(0xCF54, 1)})
+            if caller == '3EC0':
+                pending.append(rows[-1])
         values = {'abs_b0': abs(rec[0] - 256 if rec[0] > 127 else rec[0]), 'abs_b1': abs(rec[1] - 256 if rec[1] > 127 else rec[1]), 'b0B': rec[11], 'b0D': rec[13]}
         for group in ('all', 'when_yes') if answer else ('all',):
             for name, v in values.items():
                 m = row[group].setdefault(name, [v, v, 0, 0])   # min, max, sum, count
                 m[0], m[1], m[2], m[3] = min(m[0], v), max(m[1], v), m[2] + v, m[3] + 1
+
+    def after_3EF9(g):
+        # 3EF9: call 24BC:0D1C with DS:0A81[p8[6]]; AL is its answer. `draws_since` 1: it was the next draw after the yes
+        if pending:
+            row = pending.pop()
+            row['draw_3EF9'] = {'draws_since': week.draws - row['draw'], 'al': g.reg('ax') & 0xFF, 'p_0A81': g.rd(0x0A81 + row['p8_6'], 1)}
+
+    def tick(g):
+        # 7A02 is the match tick (F282): one call, one tick, from the match loop (7C3F) and from the pause and shoot-out loops, told apart by the caller.
+        # DS:D09F is the actor's scene slot 1..22 (T545). No value of it is known to mean nobody: the state bytes CF53 (the play goes on), CF54 and D0BB are kept in the key.
+        slot = g.rd(0xD09F, 1)
+        if 1 <= slot <= 22:
+            ident = g.word_at(g.DS * 16 + 0xCCEF + 0x19 * slot + 0xE)
+            side, position = 1 if slot < 12 else 0, g.mem(g.far(0xD7BA) + 8 * ident, 8)[6]
+        else:
+            ident, side, position = slot, -1, None
+        row = ranges.setdefault(f'{side}:{ident}', {'side': side, 'id': ident, 'slots': [], 'p8_6': [], 'calls': 0, 'yes': 0, 'all': {}, 'when_yes': {}})
+        if slot not in row['slots']:
+            row['slots'].append(slot)
+        if position is not None and position not in row['p8_6']:
+            row['p8_6'].append(position)
+        row['tick_hook'] = '0AB9:7A02'
+        key = f'{g.stack_word(0):04X}:{int(g.rd(0xCF53, 1) != 0)}:{int(g.rd(0xCF54, 1) != 0)}:{g.rd(0xD0BB, 1)}'     # caller:CF53!=0:CF54!=0:D0BB
+        counts = row.setdefault('ticks', {})
+        counts[key] = counts.get(key, 0) + 1
 
     def setup(kind):
         # 2CCD (entry, a far routine: its arguments from SP+4) and 2D4B (inside it: from BP+6): the record's far pointer and the shot type (T541)
@@ -89,6 +126,8 @@ def install(week, ranges=None):
         week.g.code_hook(address, hook(kind))
     if ranges is not None:
         week.g.code_hook('0AB9:21D4', in_range)
+        week.g.code_hook('0AB9:3EFE', after_3EF9)
+        week.g.code_hook('0AB9:7A02', tick)
     return rows
 
 
