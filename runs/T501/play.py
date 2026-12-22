@@ -2,8 +2,8 @@
 """T501: the human centre forward's goals by lineup slot, measured in runs of the original (F496): the oracle plays the corpus save `league8` week after week with Watch match off, with the human club's lineup
 arranged in one of four ways, and every scorer the goal scheduler `0AB9:DD02` accepts is counted by slot.
 
-    .cache/venv/bin/python runs/T501/play.py --run NAME [--weeks N]    play N weeks (default 40) from the save of week 16 with the arrangement NAME (A, B, C or D)
-                                                                      appends one line a week to play-NAME-r0001.jsonl (append-only; a run that stops resumes from the last week's image under .cache/T501)
+    .cache/venv/bin/python runs/T501/play.py --run NAME --save S [--weeks N]    play N weeks (default 4) from the corpus save S with the arrangement NAME (A, B, C or D)
+                                                                      appends one line a week to play-NAME-S-r0001.jsonl (append-only; a run that stops resumes from the last week's image under .cache/T501)
     python3 runs/T501/play.py --check                                  validates the records' shape and sums (no originals needed)
 
 Arrangements (the human club 130's words in its squad list, the places 1 ... 11 the first eleven; the centre forward is the player of first position 12, id 2593, who stands in place 10 in the save):
@@ -26,7 +26,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CACHE = ROOT / '.cache'
-SAVE = 'saves/league8/SAVE1.1-0'
+SAVES = ('league8', 'league10', 'league12-cup-qf', 'league16', 'league24')       # corpus saves of the same career (Watch match off)
+SLOW = 480              # seconds: a week that takes longer is cut (the injured-player substitution loop, T160): the block ends there
 CLUB, CF = 130, 2593
 ROW = 90186 + 62 * (CLUB - 1)               # the club's 62-byte row in the save (F156 R28)
 FORMATION10 = 204                           # DS:93F7 + 10
@@ -50,23 +51,31 @@ def arranged(raw, name):
     return bytes(data)
 
 
-def run(name, weeks, record):
+def run(name, save_name, weeks, record):
     sys.path.insert(0, str(ROOT / 'runtime' / 'emul'))
     sys.path.insert(0, str(ROOT / 'tools' / 'data'))
     import oracle
-    raw = (CACHE / SAVE).read_bytes()
+    import signal
+
+    class Slow(Exception):
+        pass
+
+    def alarm(*_):
+        raise Slow(f'a week longer than {SLOW} s')
+    signal.signal(signal.SIGALRM, alarm)
+    raw = (CACHE / 'saves' / save_name / 'SAVE1.1-0').read_bytes()
     images = CACHE / 'T501'
     images.mkdir(exist_ok=True)
     done = [json.loads(line) for line in record.read_text().splitlines()] if record.exists() else []
     played = [w for w in done if 'week' in w]
     if played:                                          # a resumed run: from the last week's image
-        data = (images / f'{name}-week{played[-1]["week"]:02d}.sav').read_bytes()
+        data = (images / f'{name}-{save_name}-week{played[-1]["week"]:02d}.sav').read_bytes()
         if sha(data) != played[-1]['image_sha256']:
             raise SystemExit('the stored image is not the last week\'s')
     else:
         data = arranged(raw, name)
         with open(record, 'a') as out:
-            out.write(json.dumps({'task': 'T501', 'arrangement': name, 'spec': ARRANGEMENTS[name], 'save': SAVE, 'save_sha256': sha(raw), 'arranged_sha256': sha(data), 'start_state_sha256': oracle.START,
+            out.write(json.dumps({'task': 'T501', 'arrangement': name, 'spec': ARRANGEMENTS[name], 'save': save_name, 'save_sha256': sha(raw), 'arranged_sha256': sha(data), 'start_state_sha256': oracle.START,
                                   'team_policy': 'first-eligible-remaining-v2', 'code_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()}, separators=(',', ':')) + '\n')
     o = oracle.Oracle(data, team_policy='first-eligible-remaining-v2')
     g = o.g
@@ -86,14 +95,16 @@ def run(name, weeks, record):
     for _ in range(weeks - len(played)):
         goals.clear()
         started = time.monotonic()
+        signal.alarm(SLOW)
         try:
             image, info = o.week()
+            signal.alarm(0)
         except Exception as error:                      # an input the oracle does not give: the run ends here
             with open(record, 'a') as out:
                 out.write(json.dumps({'stopped': str(error)[:200]}) + '\n')
             break
         week = image[oracle.WEEK]
-        (images / f'{name}-week{week:02d}.sav').write_bytes(image)
+        (images / f'{name}-{save_name}-week{week:02d}.sav').write_bytes(image)
         row = {'week': week, 'seconds': round(time.monotonic() - started), 'goals': [dict(x) for x in goals], 'image_sha256': sha(image), 'team_selections': len(info['team_selections'])}
         with open(record, 'a') as out:
             out.write(json.dumps(row, separators=(',', ':')) + '\n')
@@ -120,6 +131,29 @@ def tally(record):
     return allslots, human, forward
 
 
+WEIGHTS = {2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 3, 9: 6, 10: 6, 11: 6}      # F492: the slots' shares of 30 draws
+
+
+def binomial_tail(n, k, p, upper):
+    """P(X >= k) when `upper`, else P(X <= k), for X ~ Binomial(n, p)."""
+    from math import comb
+    mass = [comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(n + 1)]
+    return sum(mass[k:]) if upper else sum(mass[:k + 1])
+
+
+def summary():
+    out = {}
+    for path in sorted(HERE.glob('play-*-r0001.jsonl')):
+        rec = load(path)
+        allslots, human, forward = tally(rec)
+        goals = sum(human.values())
+        cf = sum(forward.values())
+        slot = next((s for s in forward), None)
+        out[f"{rec['arrangement']}/{rec['save']}"] = {'weeks': len([w for w in rec['weeks'] if 'week' in w]), 'human_goals': goals, 'human_by_slot': dict(sorted(human.items())), 'all_by_slot': dict(sorted(allslots.items())),
+                                   'forward_goals': cf, 'forward_by_slot': dict(sorted(forward.items()))}
+    return out
+
+
 def check():
     problems = []
     for path in sorted(HERE.glob('play-*-r0001.jsonl')):
@@ -141,14 +175,22 @@ def check():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run')
-    ap.add_argument('--weeks', type=int, default=40)
+    ap.add_argument('--save', default='league8', choices=SAVES)
+    ap.add_argument('--weeks', type=int, default=4)
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--summary', action='store_true')
     a = ap.parse_args()
+    if a.summary:
+        print(json.dumps(summary(), indent=1))
+        return 0
     if a.run:
-        record = HERE / f'play-{a.run}-r0001.jsonl'
+        record = HERE / f'play-{a.run}-{a.save}-r0001.jsonl'
+        if record.exists() and any('stopped' in line for line in record.read_text().splitlines()[1:]):
+            print(f'{record.name}: the block is stopped')
+            return 0
         with open(CACHE / 'capture.lock', 'w') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            run(a.run, a.weeks, record)
+            run(a.run, a.save, a.weeks, record)
         print('wrote', record.name)
         return 0
     return check()
