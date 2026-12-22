@@ -3,7 +3,7 @@
 
     python3 runs/T457/check.py --check       the listing (digests of the routine, the three runtime routines, every instruction of the four), the rule against the machine code on the named calls, on seeded random states
                                              and on the boundary calls (the answer, the calls to the stubs, the data segment, the regions, the stack)
-    python3 runs/T457/check.py --record      write four-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T457/check.py --record      write four-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (static/1-0-exe/code, data/), as rule 14 allows (the loader is T256's).
 """
@@ -31,7 +31,7 @@ def _load(name):
 
 ORACLE = _load('oracle')
 MODEL = _load('model')
-RECORD = HERE / 'four-r0001.json'
+RECORD = HERE / 'four-r0002.json'    # r0001 lists the zero padding of the regions as changed bytes (F452)
 CODE = ROOT / 'static/1-0-exe/code'
 FUZZ = [(1, 150), (2, 150), (3, 150), (4, 150)]       # (seed, calls)
 NAMES = list(ORACLE.ENTRIES)
@@ -515,7 +515,7 @@ def build_record():
     for claim, name, args, ds, regions, script in NAMED:
         want = machine(name, args, ds, regions, script)
         out.append({'claim': claim, 'routine': name, 'args': list(args), 'answer': want['ax'], 'calls': [list(c) for c in want['calls']], 'data_changed': changed(ds, want['ds']),
-                    'regions_changed': {k: changed(regions.get(k, b''), v) for k, v in want['regions'].items() if changed(regions.get(k, b''), v)}, 'balanced': want['balanced']})
+                    'regions_changed': {k: c for k, v in want['regions'].items() if (c := changed(regions.get(k, b'').ljust(len(v), b'\0'), v))}, 'balanced': want['balanced']})
     return {'task': 'T457', 'what': 'the answers, the calls to the stubs and the bytes written by 1B55:4759, 1998:186C, 1B55:24C3 and 1B55:500B run as machine code from the listing bytes', 'cases': out}
 
 
