@@ -135,7 +135,7 @@ def prefix_check(limit, lock_held=False):
         print(f"side {r['side']} id {r['id']} slots {r['slots']} p8_6 {r['p8_6']} calls {r['calls']} yes {r['yes']} |b0| {stat('all', 'abs_b0')} |b1| {stat('all', 'abs_b1')} b0B {stat('all', 'b0B')} b0D {stat('all', 'b0D')}")
     print(f"prefix {limit}: {len(got)} draws, {'identical' if same else 'DIFFERENT'} to week-01, {len(rows)} hook rows ({sum(r['kind'] == 'shot' for r in rows)} shots, {sum(r['kind'] == 'goal' for r in rows)} goals), {round(time.time() - t)} s")
     for r in rows[:12]:
-        print(' ', r['kind'], r['draw'], r['d09f'], r['clock'])
+        print(' ', r['kind'], r['draw'], r.get('d09f') or r['shooter'], r['clock'])
     return 0 if same else 1
 
 
