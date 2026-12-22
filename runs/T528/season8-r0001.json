@@ -1,0 +1,281 @@
+{
+ "task": "T528",
+ "cases": {
+  "2142: a later season shows the two movement lists": {
+   "routine": "2142",
+   "args": [],
+   "calls": 13,
+   "changed": 0,
+   "balanced": true,
+   "sha256": "92396ace03fb5eff1bc7c2ce26d084ced4275bf2b5ef8a9dd0109709fb4f8a28"
+  },
+  "2142: the first season (counter 1) does not": {
+   "routine": "2142",
+   "args": [],
+   "calls": 11,
+   "changed": 0,
+   "balanced": true,
+   "sha256": "083ae8b17b81e5df5a983093a7b46b065674cebafdea502efcb26a2fdcb382a9"
+  },
+  "2142: the counter is read after the seven calls": {
+   "routine": "2142",
+   "args": [],
+   "calls": 11,
+   "changed": 1,
+   "balanced": true,
+   "sha256": "23063cb215b0f187a54ca08e302d07f995c831aafd966c129b94f331caa08b1e"
+  },
+  "22CE: the rank of each place of the list": {
+   "routine": "22CE",
+   "args": [],
+   "calls": 3,
+   "changed": 175,
+   "balanced": true,
+   "sha256": "17731ac100fce987f434513a51ef81c4f67d08baa3dcf86728a20ad96e563e02"
+  },
+  "22CE: the list the sort leaves, not the one it found": {
+   "routine": "22CE",
+   "args": [],
+   "calls": 3,
+   "changed": 351,
+   "balanced": true,
+   "sha256": "00ec20a2f29bc17866d83c1e9b32ab42be1813bffee137581ccfc09354f27ecd"
+  },
+  "232F: the supporters after a later season": {
+   "routine": "232F",
+   "args": [],
+   "calls": 0,
+   "changed": 172,
+   "balanced": true,
+   "sha256": "00b0f9809508023a6cb8786fbac503785e3e909927cb4e1495eebfe85ac20785"
+  },
+  "232F: the first season changes nothing": {
+   "routine": "232F",
+   "args": [],
+   "calls": 0,
+   "changed": 0,
+   "balanced": true,
+   "sha256": "7450e58f8082bfcc94c0e753c935e4c9c45644e3f0b099ce22c11990ff36914c"
+  },
+  "3524: Return on a staff of the own club: sacked": {
+   "routine": "3524",
+   "args": [],
+   "calls": 13,
+   "changed": 1,
+   "balanced": true,
+   "sha256": "57728ea0eb0ff2b693fe6a0a40a064af193abf37d26e07de407a5002495c7599"
+  },
+  "3524: Return on a staff of another club: hired": {
+   "routine": "3524",
+   "args": [],
+   "calls": 13,
+   "changed": 1,
+   "balanced": true,
+   "sha256": "946128e41ca49f8284967272a7851bb0b64b9f9728d81fc93f30f158f6ffc4ce"
+  },
+  "3524: Escape at once draws, reads, moves the cursor and leaves": {
+   "routine": "3524",
+   "args": [],
+   "calls": 7,
+   "changed": 1,
+   "balanced": true,
+   "sha256": "afcc4f43f772ec2d25a3c9454eb8e72d1ed1cb5cfac50144c0911e457650a2c8"
+  },
+  "3524: the two role keys and a cursor key": {
+   "routine": "3524",
+   "args": [],
+   "calls": 48,
+   "changed": 1,
+   "balanced": true,
+   "sha256": "47e60b780f6ad0bc9747635e1a51c1c8435d5feff1b819c4a1e4814208608431"
+  },
+  "3B5C: a group of assistants (kind 0)": {
+   "routine": "3B5C",
+   "args": [
+    1,
+    0,
+    0
+   ],
+   "calls": 552,
+   "changed": 950,
+   "balanced": true,
+   "sha256": "0ab9ffd0f348ff7bbe1bbbacb95ec8ade24b9d119682d5fa0ee7e413ad06583b"
+  },
+  "3B5C: a group of physios (kind 1): 32 lower": {
+   "routine": "3B5C",
+   "args": [
+    201,
+    1,
+    0
+   ],
+   "calls": 552,
+   "changed": 946,
+   "balanced": true,
+   "sha256": "5c1de0de950b1c50337b9c72c2bd2cc9383b9b76867594419ae5d1c1b0ab02e8"
+  },
+  "3B5C: a kind above 127 indexes the club record backwards": {
+   "routine": "3B5C",
+   "args": [
+    1,
+    128,
+    0
+   ],
+   "calls": 552,
+   "changed": 949,
+   "balanced": true,
+   "sha256": "b785c2087039edd05ea7a38bf2c307361bddabe5cec0fdcc7bc21f33584a3aa4"
+  },
+  "3CB1: five groups of 200": {
+   "routine": "3CB1",
+   "args": [],
+   "calls": 5,
+   "changed": 0,
+   "balanced": true,
+   "sha256": "a60dc749f435bc54eb15826a1c6fcf8dd5eaa2c399f24a40dfc4e3bc0663105c"
+  },
+  "4A8F: the European Cup round of week 20": {
+   "routine": "4A8F",
+   "args": [
+    20,
+    1,
+    0
+   ],
+   "calls": 4,
+   "changed": 0,
+   "balanced": true,
+   "sha256": "a3575c57b165ab7c7afc6dda046c48f4c54f5865d004c8cddc657707502cf4bc"
+  },
+  "4A8F: week 27: no European Cup draw, no news screen": {
+   "routine": "4A8F",
+   "args": [
+    27,
+    0,
+    0
+   ],
+   "calls": 2,
+   "changed": 0,
+   "balanced": true,
+   "sha256": "4dd3a09ac03ee355dc1795c30ef139ec254a7b4f192d5a6d13d06bdb06771140"
+  },
+  "4D08: a league week": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 15,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "574f9b9e965fe761234c1d9046a8f5d1472ec64c112d9a48797d15b6b44dd82c"
+  },
+  "4D08: a cup week of kind 3 (group/replay)": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 18,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "bd8c939c1ba5d2e0eb5a0f553f4f03f67edb0c6c15e80dbf28280094ad4b3cb9"
+  },
+  "4D08: week 37 with kind 3": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 17,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "0799ad1f6297c87f0b97289fc61361a676ab733b56975c55cc1b591d30a1054e"
+  },
+  "4D08: week 51 with kind 4": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 15,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "302d28dd545ce75376653bdafaee4a562f2b92d0d2ffb2af4dab4e976e8c23c7"
+  },
+  "4D08: week 12: the ties of 20": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 19,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "9863d97b1c88aa8598971cdf9de50ecb3e5534efd4a1568cb2c29163b24f455c"
+  },
+  "4D08: week 22: the ties of 27": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 18,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "3509f2b79dcfd92fd5d325ecda69a2dae5f2b787e4d1de194e2effa1a6a0e5e3"
+  },
+  "4D08: week 33: the ties of 39": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 18,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "397f16dcef784f1a6c4d1705c17b7cafcbd1bc88ef6b07f35ad64f45ad8c4400"
+  },
+  "4D08: week 43: the ties of 48": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 20,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "4221f317cb99132c3ab959fe75e95e9559c3c575488f9ea0418fe959a25e5bc8"
+  },
+  "4D08: week 53: the final": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 19,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "f456ebe113a9089cd17974e7f197740676fd4c65282e01a9b9f1c958000edde7"
+  },
+  "4D08: week 58: the season ends": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 21,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "f3703eda8ef96e3d1cdffc55c9febfde03c8f4af33284467ec7e92d04117173b"
+  },
+  "4D08: week 36: a cup week next": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 18,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "c901c691c2c09a82e19199e02d334a832038a3d86ba72c04fe0dc3f91e384107"
+  },
+  "4D08: week 0": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 18,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "6267171fe1af1a7b243ffc03e4355ce52519f223064f025084581df6f986b3de"
+  },
+  "4D08: the season ends and the new season starts at week 0": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 19,
+   "changed": 178,
+   "balanced": true,
+   "sha256": "8c013b5a9c2faa4698c1d777d583fdb603503ab2ac6a254ebc940de7608e48ab"
+  },
+  "4D08: the record pointer is kept from the entry": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 17,
+   "changed": 179,
+   "balanced": true,
+   "sha256": "1b2abea944bb5ff0e64b2a86bf6133ab9d5486af8d4625cca1ba79ff4e0c0a56"
+  },
+  "4D08: the calendar kind is read after the matchday": {
+   "routine": "4D08",
+   "args": [],
+   "calls": 16,
+   "changed": 179,
+   "balanced": true,
+   "sha256": "bcac7e1d0641f915d3eb43a7c72eeafa51f18cbfec55e9d4188bd341e474a2c7"
+  }
+ }
+}
