@@ -478,3 +478,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
 - [T479 The domestic cups' round draw 06E8:0AD1, 102E, 106A and 1081 as machine code (F474)](T479.md)
 - [T544 Nine routines of segment 1B55 (amounts, the match and second-leg lines, the cup prize, the chairman's test, the free slot, the best-player records) as machine code (F539)](T544.md)
+- [T572 The cup round lists with the second-leg line run: the rows of two-legged ties (F567)](T572.md)
