@@ -81,17 +81,19 @@ def main():
             for entry in side['entries']:
                 if 0 < entry['id'] * 8 + 8 <= len(scorers.block(img, '[DS:D7BA]')):
                     entry.update(scorers.player(img, entry['id']))
-    chains, draws, screens = {}, [], []
+    chains, draws, screens, delays = {}, [], [], []
     for e in o.w.events[start:]:
         if e['kind'] == 'draw':
             draws.append([chains.setdefault(tuple(e['callers'][:6]), len(chains)), e['n']])
         elif e['kind'] == 'screen':
             screens.append([len(draws), e.get('action'), e['digest']])
+        elif e['kind'] == 'delay':      # T619: a timed delay left to run out, no key
+            delays.append([len(draws), e['digest']])
     score = scorers.block(img, '[DS:D7CE]')[58 * (club - 1) + week]
     eleven = [dict(place=p, id=i, **scorers.player(img, i)) for p, i in scorers.places(img, club)[:11]]
     doc = {'save': a.save, 'save_sha256': hashlib.sha256(raw).hexdigest(), 'club': club, 'week_before': week, 'week_after': info['week'], 'calendar_entry': calendar,
            'eleven': eleven, 'draws': len(draws), 'chains': [list(c) for c in chains], 'draw_chain_n': draws, 'result_byte': score, 'goals_for': score & 0xF, 'goals_against': score >> 4,
-           'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'screens': screens, 'goal_lists': goal_lists, 'harness': harness, 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
+           'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'screens': screens, 'delays': delays, 'goal_lists': goal_lists, 'harness': harness, 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
            'policy': POLICY, 'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows], 'range_215D': ranges, 'seconds': round(time.time() - t)}
     (out / 'image.1-0').write_bytes(img)
     with gzip.open(out / 'match.json.gz', 'wt') as f:
