@@ -426,13 +426,14 @@ def case_1e98(rng, club=None, human=None, cups=None, lines=None, squad=None, sam
     squad_at = offs['clubs'] + 0x3E * club - 0x3E
     squad = rng.choice([0, 1, 3, 20]) if squad is None else squad
     pids = []
+    base = rng.choice([100, 300, 1000])          # ids above 255 as well: both bytes of a kept id change
     for i in range(20):
-        pid = 100 + i if i < squad else 0
+        pid = base + i if i < squad else 0
         put(clubs, squad_at + 2 * i, pid, 2)
         pids.append(pid)
     for s, at in enumerate(second):
         for i in range(20):
-            pid = 200 + 20 * s + i if i < rng.choice([0, 2, 20]) else 0
+            pid = base + 20 + 20 * s + i if i < rng.choice([0, 2, 20]) else 0
             put(game, at + 2 * i, pid, 2)
             pids.append(pid)
     for pid in pids:
