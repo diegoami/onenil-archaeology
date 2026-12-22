@@ -53,7 +53,7 @@ def rule(name, args, st, script):
         stack.extend(w & 0xFFFF for w in words)
 
     def call(callee):
-        """A callee: it pops its words off the stack (they are recorded), its answer comes from the script (0 when the script has no more); a tuple answer also sets what `EFFECTS` names."""
+        """A callee: it pops its words off the stack (they are recorded), its answer comes from the script (every call a case makes is scripted); a tuple answer also sets what `EFFECTS` names."""
         n = POPS[callee]
         assert len(stack) >= n, callee          # a callee pops only the words the routine has pushed
         words = stack[len(stack) - n:]
@@ -65,7 +65,7 @@ def rule(name, args, st, script):
         calls.append((callee, *words))
         if len(calls) // len(ds):
             raise OverflowError('a loop that does not end')
-        answer = queue[callee].pop(0) if queue.get(callee) else 0
+        answer = queue[callee].pop(0)
         if isinstance(answer, tuple):
             ax = 0
             for target, value in zip(EFFECTS[callee], answer):
@@ -105,7 +105,7 @@ def rule(name, args, st, script):
         return n
 
     def draw_linear():
-        """`1C96(str, a, b, y, x, w)` (`retf 0xe`): the string is copied (`copy_string`); when the far pointer `DS:E0EE` is not nil (`DS:E0EE` or `DS:E0F0` is not 0) `1BE8(DS:E0EE, ss:frame, a, b, w, DS:E0E0 + y * 320 + x)` is called: the two
+        """`1C96(str, a, b, y, x, w)` (`retf 0xe`): the string is copied (`copy_string`); when the far pointer `DS:E0EE` is not nil (`DS:E0EE` or `DS:E0F0` is not 0) `1BE8(DS:E0F0, DS:E0EE, ss:frame, a, b, w, DS:E0E2, DS:E0E0 + y * 320 + x)` is called: the two
         bytes a and b are pushed as words whose high byte is the high byte of AX (the or of the pointer's two words)."""
         seg, off, a, b, y, x, w = args
         copy_string(seg, off)
@@ -129,7 +129,7 @@ def rule(name, args, st, script):
 
     def draw():
         """`1CEC(str, a, b, row, col)` (`retf 0xc`): the string is copied; nothing more when it is empty. When the byte `DS:E0DE` is not 0 (a linear screen): `1C96(ss:frame, a, b, row, col * 8, length * 8)`. Otherwise, when
-        the far pointer `DS:E0EA` is not nil: `1B83(2)`, then `1B97(ss:frame, DS:E0EA, DS:E0E0 + width * row + col, width, DS:E0E8, a, b)` with the width `DS:E0DC`, then `1B83(0)`."""
+        the far pointer `DS:E0EA` is not nil: `1B83(2)`, then `1B97(ss:frame, DS:E0EC, DS:E0EA, DS:E0E2, DS:E0E0 + width * row + col, width, DS:E0E8, a, b)` with the width `DS:E0DC`, then `1B83(0)`."""
         seg, off, a, b, row, col = args
         n = copy_string(seg, off)
         if n == 0:
@@ -198,7 +198,6 @@ def rule(name, args, st, script):
         call(REFRESH)
         setw(ss, bp - 0x14, 0x13)
         push(0x10, SS_SEG, bp - 0x14)
-        reg['DI'] = bp - 0x14
         call(INTR)
         reg['ES'], reg['DI'] = word(ds, 0xE0E2), word(ds, 0xE0E0)
         cell = memory(reg['ES'])
@@ -254,7 +253,7 @@ def rule(name, args, st, script):
     def start():
         """`1EEE()` (`retf`, the library's initialisation): `1485(DS:DE22, 0xFA0)` (the text buffer); `DS:E0E0` := `DS:A524:0` (the graphics buffer); `DS:DE26` := `DS:A522:0x6C` (the clock longword); `DS:E0DC` := 0x50; the seed
         pointer `DS:DE84` := `DS:A51C` (far); `181A()` (the clock: `DS:A51C`, `A51E`); the current directory (`141F`, `0B6D`): `DS:E080` (0x44), the default name `*.*` at `DS:E0C5` (0xC), a copy of `DS:E080` (0x52 bytes) at `DS:DFDC`
-        (`0A12`), the copyright text at `DS:DE30` (0x50); the old exit procedure `DS:A50C` saved at `DS:F920` and `24BC:1E8A` installed; `1DDA()`, `092B(DS:F918)`, `0CA0()`, `1A45()`; the pointers `DS:E0EA`, `E0EE` cleared and `DS:E0DA` := 1."""
+        (`0A12`), the copyright text at `DS:DE30` (0x50); the old exit procedure `DS:A50C` saved at `DS:F920` and `24BC:1E8A` installed; `1DDA()`, `092B(DS:F918)`, `0CA0()`, `1A45()`; the four words `DS:E0EA`, `E0EC`, `E0EE`, `E0F0` cleared and `DS:E0DA` := 1."""
         push(reg['DS'], 0xDE22, 0xFA0)
         call(ALLOC)
         reg['AX'], reg['DX'] = 0, word(ds, 0xA524)

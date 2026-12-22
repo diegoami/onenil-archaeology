@@ -356,7 +356,7 @@ def case_1eee(rng):
     for at in INIT_WORDS:
         dsw(ds, at, rng.choice([0, rng.randrange(1, 65536), rng.randrange(1, 65536)]))
     ds[0xE0DA], ds[0xE0DB] = rng.choice([0, 1, 2, rng.randrange(1, 256)]), rng.randrange(1, 256)
-    script = {'26C9:181A': [(rng.randrange(65536), rng.randrange(65536)) if rng.random() < .8 else rng.randrange(65536)], **answers(rng, '24BC:1485', '24BC:141F', '26C9:0B6D', '26C9:0A12', '24BC:1DDA', '24BC:092B', '24BC:0CA0', '24BC:1A45')}
+    script = {'26C9:181A': [(rng.randrange(65536), rng.randrange(65536)) if rng.random() < .8 else rng.randrange(65536)], '26C9:0B6D': [rng.randrange(65536) for _ in range(3)], **answers(rng, '24BC:1485', '24BC:141F', '26C9:0A12', '24BC:1DDA', '24BC:092B', '24BC:0CA0', '24BC:1A45')}
     return call('1EEE', (), ax=rng.choice(AX_CHOICES), cx=rng.choice(CX_CHOICES), junk=rng.randrange(1000), ds=ds, script=script)
 
 
@@ -548,7 +548,7 @@ def n_e(claim, a524=0xA000, a522=0x0040, old_exit=(0x5555, 0x6666), clock=(0x0A1
 
 n_e('1EEE: the initialisation: `1485(DS:DE22, 0xFA0)`; `DS:E0E0:E0E2` := 0:`DS:A524` (the graphics buffer); `DS:DE26:DE28` := 0x6C:`DS:A522` (the clock longword); `DS:E0DC` := 0x50; the seed pointer `DS:DE84:DE86` := `A51C`:DS; `181A()` (the clock: `DS:A51C` := CX = 0x0A1E, `DS:A51E` := DX = 0x1D32); the current directory (`141F`, `0B6D` to `DS:E080` 0x44); `*.*` to `DS:E0C5` (0xC); `0A12` the directory to `DS:DFDC` (0x52); the copyright text to `DS:DE30` (0x50); the old exit procedure `DS:A50C:A50E` (0x5555:0x6666) to `DS:F920:F922` and `24BC:1E8A` installed; `1DDA()`, `092B(DS:F918)`, `0CA0()`, `1A45()`; `DS:E0EA`, `E0EC`, `E0EE`, `E0F0` := 0; `DS:E0DA` := 1; AX = 0, DX = 0x24BC, DI = 0xF918')
 n_e('1EEE: ... another graphics segment (0xB800) and BIOS data segment (0x0123)', a524=0xB800, a522=0x0123)
-n_e('1EEE: ... the clock call answers a plain AX (the words `DS:A51C`, `A51E` keep their value)', answers_={'26C9:181A': [0x4444]})
+n_e('1EEE: ... the clock call answers a plain AX (the words `DS:A51C`, `A51E` keep their value)', answers_={'24BC:1485': [0x3001], '26C9:181A': [0x4444], '24BC:141F': [0x3003], '26C9:0B6D': [0x3004, 0x3005, 0x3006], '26C9:0A12': [0x3007], '24BC:1DDA': [0x3008], '24BC:092B': [0x3009], '24BC:0CA0': [0x300A], '24BC:1A45': [0x300B]})
 n_e('1EEE: ... the clock words 0xFFFF, 0 (a clock call that stores nothing else)', clock=(0xFFFF, 0))
 n_e('1EEE: ... the old exit procedure nil (0:0)', old_exit=(0, 0))
 n_e('1EEE: ... `DS:E0DA` was 0 and the byte after it 0x77 stays', ds_extra={0xE0DA: 0})
@@ -602,7 +602,7 @@ def boundary_cases():
     # 1DDA: the processor, the video memory, the offset of the buffer, the byte there
     for cpu, vga, off, cell in itertools.product(('386', '286', '8086'), (True, False), (0, 0xFF, 0x100, 0x101, 0x8000, 0xFFFF), (0, 0x7A, 0x85)):
         place = {off - 0x100 & 0xFFFF: cell}
-        cases.append(call('1DDA', (), junk=off & 0xFF, ax=cell, offsets={'screen': off}, cpu=cpu, vga=vga, screen=place, script={'26B8:00B2': [(1, 2, 3, 4, 5)], '24BC:19ED': [off, cell]}))
+        cases.append(call('1DDA', (), junk=off & 0xFF, ax=cell, offsets={'screen': off}, cpu=cpu, vga=vga, screen=place, script={'26B8:00B2': [(1, 2, 3, 4, 5)], '24BC:19ED': [off, cell], '24BC:06BE': [1, 2], '24BC:1D87': [3, 4]}))
     # 1E4F: the length byte of the text
     for length, ax in itertools.product((0, 1, 2, 0x7F, 0x80, 0x81, 0xFF), (0xBEEF, 0)):
         cases.append(call('1E4F', (), junk=length, ax=ax, ds={0xDE30: length, 0xDE31: 0x99}, script=answers(rng, '24BC:1AB7', '24BC:19ED', '24BC:036D', '24BC:0D5F', '26C9:0878', '26C9:07E5')))
@@ -623,7 +623,7 @@ def boundary_cases():
         dsw(ds, 0xA50E, old[1])
         for at in (0xDE26, 0xDE28, 0xE0DC, 0xDE84, 0xDE86, 0xE0E0, 0xE0E2, 0xE0EA, 0xE0EC, 0xE0EE, 0xE0F0, 0xF920, 0xF922, 0xA51C, 0xA51E):
             dsw(ds, at, 0x5A5A + at)
-        cases.append(call('1EEE', (), junk=delay, ax=a524, cx=a522, ds=ds, script={'26C9:181A': [(a524 ^ 0xFFFF, a522 ^ 0xFFFF)], **answers(rng, '24BC:1485', '24BC:141F', '26C9:0B6D', '26C9:0A12', '24BC:1DDA', '24BC:092B', '24BC:0CA0', '24BC:1A45')}))
+        cases.append(call('1EEE', (), junk=delay, ax=a524, cx=a522, ds=ds, script={'26C9:181A': [(a524 ^ 0xFFFF, a522 ^ 0xFFFF)], '26C9:0B6D': [rng.randrange(65536) for _ in range(3)], **answers(rng, '24BC:1485', '24BC:141F', '26C9:0A12', '24BC:1DDA', '24BC:092B', '24BC:0CA0', '24BC:1A45')}))
     for name in ('1C96', '1CEC', '1DDA', '1EEE'):
         for _ in range(40):
             cases.append(CASES[name](rng))
