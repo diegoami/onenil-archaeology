@@ -36,9 +36,12 @@ def code():
     return _CODE
 
 
+_AT = {seg * 16 + off: name for (seg, off), (name, _) in STUBS.items()}
+_SHARED = []                # one machine: each Unicorn instance holds a large translator buffer
+
+
 class Machine:
     def __init__(self):
-        self.uc = None
         self.calls = []
 
     def _build(self):
@@ -46,12 +49,9 @@ class Machine:
         uc.mem_map(0, 0x100000)
         for address, byte in code().items():
             uc.mem_write(address, bytes([byte]))
-        self.at = {}
         for (seg, off), (name, pops) in STUBS.items():
             uc.mem_write(seg * 16 + off, b'\xca' + pops.to_bytes(2, 'little'))
-            self.at[seg * 16 + off] = name
-        self.exit_at = EXIT[0] * 16 + EXIT[1]
-        uc.hook_add(unicorn.UC_HOOK_CODE, self._hook)
+        uc.hook_add(unicorn.UC_HOOK_CODE, lambda u, a, n, user: _SHARED[0][1]._hook(u, a, n, user))
         return uc
 
     def _words(self, uc, count):
@@ -81,11 +81,14 @@ class Machine:
             off, seg, number = self._words(uc, 3)
             self.calls.append((name, number, bytes(uc.mem_read(seg * 16 + off, 8))))
 
-    def run(self, name, words, ds_words=(), text=b'', screen=b''):
-        """Run a routine with `words` as they are pushed; `ds_words` are (offset, value) words of the data segment."""
-        if self.uc is None:
-            self.uc = self._build()
-        uc = self.uc
+    def run(self, name, words, ds_words=(), text=b'', screen=b'', df=False):
+        """Run a routine with `words` as they are pushed; `ds_words` are (offset, value) words of the data segment;
+        `df` is the direction flag on entry."""
+        if not _SHARED:
+            _SHARED.append([self._build(), self])
+        uc = _SHARED[0][0]
+        _SHARED[0][1] = self
+        self.at, self.exit_at = _AT, EXIT[0] * 16 + EXIT[1]
         self.calls, self.exited = [], False
         uc.mem_write(DS * 16, bytes(0x10000))
         for offset, value in ds_words:
@@ -106,7 +109,7 @@ class Machine:
             uc.mem_write(SS * 16 + sp, struct.pack('<H', word))
         for reg, v in ((X.UC_X86_REG_SS, SS), (X.UC_X86_REG_SP, sp), (X.UC_X86_REG_DS, DS), (X.UC_X86_REG_ES, DS),
                        (X.UC_X86_REG_CS, LIB), (X.UC_X86_REG_BP, 0xE000), (X.UC_X86_REG_AX, 0xBEEF),
-                       (X.UC_X86_REG_EFLAGS, 2)):
+                       (X.UC_X86_REG_EFLAGS, 0x402 if df else 2)):
             uc.reg_write(reg, v)
         uc.emu_start(LIB * 16 + offset, LIB * 16 + 0xFFFF, count=400000)
         out = {'calls': list(self.calls), 'exited': self.exited}

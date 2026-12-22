@@ -3,7 +3,7 @@
 
     python3 runs/T493/check.py --check       the listing (digest of each routine, every instruction), the rules (model.py)
                                              against the machine code on named calls and seeded random states, the call sites
-    python3 runs/T493/check.py --record      write library-r0001.json (append-only: refuses to overwrite)
+    python3 runs/T493/check.py --record      write library-r0002.json (append-only: refuses to overwrite)
 
 Nothing of the executable is read: the bytes come from the committed listings (rule 14).
 """
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 CODE = ROOT / 'static/1-0-exe/code'
-RECORD = HERE / 'library-r0001.json'
+RECORD = HERE / 'library-r0002.json'
 
 
 def _load(name):
@@ -448,7 +448,7 @@ def one(machine, model, name, state):
         text, words = pascal(state['text']), [T, 0, S, state['at']]
         screen = state['screen']
         screen_writes = {state['at'] + k: v for k, v in model.reversed_cells(state['text']).items()}
-        want['df'] = bool(state['text'])
+        want['df'] = model.direction_after(state['text'], state['df'])
     elif name == '02B2':
         text, words = pascal(state['text']), [T, 0, state['attribute'], state['position']]
         screen = state['screen']
@@ -480,7 +480,7 @@ def one(machine, model, name, state):
     else:
         words = [state['top'], state['bottom'], state['left'], state['right']]
         want['calls'] = model.mouse_limits(state['left'], state['right'], state['top'], state['bottom'])
-    got = machine.run(name, words, ds_words, text, screen)
+    got = machine.run(name, words, ds_words, text, screen, df=state.get('df', False))
     calls = [(c[0], c[1], struct.unpack('<HxxHH', c[2])) if c[0] == '00B2' else c for c in got['calls']]
     out = []
     data = bytearray(0x10000)
@@ -523,7 +523,7 @@ def states(name, seed, count):
     screen = bytes(rng.randrange(256) for _ in range(0x1400))
     named = {
         '00E4': [{'text': b'abc', 'width': w} for w in (0, 3, 4, 5, 6, 7, 80, 163)] + [{'text': b'', 'width': 1}],
-        '0294': [{'text': t, 'at': 0x200, 'screen': screen} for t in (b'', b'a', b'abc')],
+        '0294': [{'text': t, 'at': 0x200, 'screen': screen, 'df': df} for t in (b'', b'a', b'abc') for df in (False, True)],
         '02B2': [{'text': b'Hi', 'attribute': 0x2F, 'position': p, 'mode': m, 'columns': 80, 'height': 16, 'screen': screen}
                  for p, m in ((1, 3), (81, 0x19), (81, 0x1A), (162, 0x101))],
         '036D': [{'mode': m, 'screen': screen} for m in (0, 3, 0x19, 0x1A, 0x101)],
@@ -540,7 +540,8 @@ def states(name, seed, count):
             out.append({'text': text, 'width': rng.choice([rng.randrange(81), min(len(text[:80]) + rng.randrange(-3, 8), 80)
                                                            % 256, rng.randrange(81, 161)])})
         elif name == '0294':
-            out.append({'text': _string(rng), 'at': 0x400 + rng.randrange(64), 'screen': screen})
+            out.append({'text': _string(rng), 'at': 0x400 + rng.randrange(64), 'screen': screen,
+                        'df': rng.random() < 0.5})
         elif name == '02B2':
             out.append({'text': _string(rng), 'attribute': rng.randrange(65536), 'position': rng.randrange(1, 1900),
                         'mode': rng.choice([0, 3, 0x19, 0x1A, 0xC8, rng.randrange(65536)]),

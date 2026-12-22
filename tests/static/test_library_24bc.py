@@ -22,13 +22,15 @@ def _load():
 
 check = _load()
 SOURCE = (ROOT / 'runs/T493/model.py').read_text()
-RECORD = json.loads((ROOT / 'runs/T493/library-r0001.json').read_text())
+RECORD = json.loads((ROOT / 'runs/T493/library-r0002.json').read_text())
 MUTANTS = [
     ('if spare >= 2 else', 'if spare >= 3 else'),
     ('spare >> 1', '(spare + 1) >> 1'),
     ('if len(result) < width:', 'if len(result) <= width:'),
     ('cut(result + SPACE)', 'cut(SPACE + result)'),
     ('return {-2 * i:', 'return {2 * i:'),
+    ('return True if source else before', 'return True'),
+    ('return True if source else before', 'return bool(source)'),
     ('source[len(source) - 1 - i]', 'source[i]'),
     ('if mode > GRAPHICS:\n        x', 'if mode >= GRAPHICS:\n        x'),
     ('(2 * position - 2)', '(2 * position)'),

@@ -36,6 +36,11 @@ def reversed_cells(source):
     return {-2 * i: source[len(source) - 1 - i] for i in range(len(source))}
 
 
+def direction_after(source, before):
+    """`0294`: an empty string jumps past the `std`, so the flag stays as the caller left it; else it stays set."""
+    return True if source else before
+
+
 def draw(text, attribute, position, mode, columns, width, height):
     """`02B2`: (the writes to the text screen {offset: byte}, the calls).
 
