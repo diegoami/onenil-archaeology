@@ -48,11 +48,14 @@ def main():
     if a.shots:
         sys.path.insert(0, str(HERE))
         import shots
-        rows = shots.install(o.w)
+        ranges = {}
+        rows = shots.install(o.w, ranges)
     for week in range(a.first_week, a.weeks + 1):
         t = time.time()
         start = len(o.w.events)
         first_row, draws_at_start = len(rows or []), o.w.draws
+        if rows is not None:
+            ranges.clear()
         try:
             img, info = o.week()
         except Exception as error:
@@ -78,7 +81,7 @@ def main():
                 import save
                 club = img[sum(size for _, size in save.BLOCKS[:[d for d, _ in save.BLOCKS].index('DS:DCBA')])]
                 json.dump({'week': info['week'], 'club': club, 'image_sha256': info['image_sha256'], 'draws': len(draws),
-                           'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows[first_row:]]}, f)
+                           'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows[first_row:]], 'range_215D': ranges}, f)
         with open(OUT / 'progress.log', 'a') as f:
             f.write(f"week {week}: {len(draws)} draws (oracle {info['draws']}), image {info['image_sha256'][:8]}, {doc['seconds']} s\n")
         print('week', week, len(draws), info['image_sha256'][:8], flush=True)

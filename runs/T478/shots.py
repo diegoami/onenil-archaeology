@@ -8,6 +8,9 @@
 The hooked addresses (static/1-0-exe/code/seg_0AB9_09.asm): `54E2` the resolution of a ball at the goal line (the actor is `DS:D09F`), `55EF` the caller that may reach it, `537C` not a goal, `53D7` the goal path,
 `54BB` the goal path not counted, `5083` a goal counted (its stack words: x, actor, side). A slot's player is the word +0xE of its scene record `DS:CCEF + 0x19 slot` (F325), a row of `DS:D7BA`; the side is 1 when the
 slot is below 12 (`1CD6`), its club the word `DS:D6E4 + 2 side`. `D0AE`/`D0AC`/`D0B0` are the match clock's bytes and words, kept raw.
+
+`215D(rec)` (F260, the shooting range test) is read at its `retf` (21D4, the far pointer argument and AL): it is called often, so it is kept as counts per (side, player): calls, answers of 1, the scene indices and positions p8[6] seen, and the minimum, maximum
+and mean of |+0|, |+1| (signed bytes) and +0Bh, +0Dh (raw), for all calls and for the calls answered 1.
 """
 import argparse
 import fcntl
@@ -25,8 +28,8 @@ OUT = ROOT / '.cache/oracle/T478'
 SITES = {'0AB9:54E2': 'shot', '0AB9:55EF': 'kick55EF', '0AB9:537C': 'not-goal', '0AB9:53D7': 'goal-path', '0AB9:54BB': 'goal-not-counted', '0AB9:5083': 'goal'}
 
 
-def install(week):
-    """Hook `week` (a match.Week); returns the list the hooks append to. `draw` is the week's draw counter from the Week's start."""
+def install(week, ranges=None):
+    """Hook `week` (a match.Week); returns the list the hooks append to. `draw` is the week's draw counter from the Week's start. `ranges` (a dict) collects the 215D counts."""
     rows = []
 
     def player(g, slot):
@@ -45,8 +48,29 @@ def install(week):
             rows.append(row)
         return fn
 
+    def in_range(g):
+        at = g.stack_word(6) * 16 + g.stack_word(4)
+        rec = g.mem(at, 0x10)
+        slot, ident = rec[7], rec[14] | rec[15] << 8
+        answer = g.reg('ax') & 0xFF
+        row = ranges.setdefault(f'{1 if slot < 12 else 0}:{ident}', {'side': 1 if slot < 12 else 0, 'id': ident, 'slots': [], 'p8_6': [], 'calls': 0, 'yes': 0, 'all': {}, 'when_yes': {}})
+        position = g.mem(g.far(0xD7BA) + 8 * ident, 8)[6]
+        if slot not in row['slots']:
+            row['slots'].append(slot)
+        if position not in row['p8_6']:
+            row['p8_6'].append(position)
+        row['calls'] += 1
+        row['yes'] += 1 if answer else 0
+        values = {'abs_b0': abs(rec[0] - 256 if rec[0] > 127 else rec[0]), 'abs_b1': abs(rec[1] - 256 if rec[1] > 127 else rec[1]), 'b0B': rec[11], 'b0D': rec[13]}
+        for group in ('all', 'when_yes') if answer else ('all',):
+            for name, v in values.items():
+                m = row[group].setdefault(name, [v, v, 0, 0])   # min, max, sum, count
+                m[0], m[1], m[2], m[3] = min(m[0], v), max(m[1], v), m[2] + v, m[3] + 1
+
     for address, kind in SITES.items():
         week.g.code_hook(address, hook(kind))
+    if ranges is not None:
+        week.g.code_hook('0AB9:21D4', in_range)
     return rows
 
 
@@ -67,7 +91,8 @@ def prefix_check(limit):
     want = [(tuple(reference['chains'][i]), n) for i, n in reference['draw_chain_n']][:limit]
     o = oracle.Oracle((ROOT / '.cache/One-Nil96/SAVE1.1-0').read_bytes(), team_policy='first-eligible-remaining-v2')
     cfg.set_watch(o, 1)
-    rows = install(o.w)
+    ranges = {}
+    rows = install(o.w, ranges)
     start = len(o.w.events)
 
     def stop(g):
@@ -81,6 +106,14 @@ def prefix_check(limit):
         pass
     got = sequence(o.w.events[start:])[:limit]
     same = got == want
+    club = o.w.g.rd(0xDCBA, 1)
+    sides = {side: o.w.g.rd(0xD6E4 + 2 * side) for side in (0, 1)}
+    with gzip.open(OUT / 'prefix-shots.json.gz', 'wt') as f:
+        json.dump({'limit': limit, 'identical': same, 'club': club, 'clubs_by_side': sides, 'rows': rows, 'range_215D': ranges}, f)
+    print('human club', club, 'clubs by side', sides)
+    for key, r in sorted(ranges.items(), key=lambda kv: (kv[1]['side'], kv[1]['slots'])):
+        stat = lambda group, name: '-' if name not in r[group] else '{0}/{1}/{2:.1f}'.format(r[group][name][0], r[group][name][1], r[group][name][2] / r[group][name][3])
+        print(f"side {r['side']} id {r['id']} slots {r['slots']} p8_6 {r['p8_6']} calls {r['calls']} yes {r['yes']} |b0| {stat('all', 'abs_b0')} |b1| {stat('all', 'abs_b1')} b0B {stat('all', 'b0B')} b0D {stat('all', 'b0D')}")
     print(f"prefix {limit}: {len(got)} draws, {'identical' if same else 'DIFFERENT'} to week-01, {len(rows)} hook rows ({sum(r['kind'] == 'shot' for r in rows)} shots, {sum(r['kind'] == 'goal' for r in rows)} goals), {round(time.time() - t)} s")
     for r in rows[:12]:
         print(' ', r['kind'], r['draw'], r['d09f'], r['clock'])
@@ -91,7 +124,7 @@ def build(week):
     path = OUT / f'week-{week:02d}-shots.json.gz'
     doc = json.load(gzip.open(path, 'rt'))
     return {'schema': 'watched-shots/1', 'week': week, 'club': doc['club'], 'image_sha256': doc['image_sha256'], 'draws': doc['draws'],
-            'rows_sha256': hashlib.sha256(json.dumps(doc['rows'], separators=(',', ':')).encode()).hexdigest(), 'rows': doc['rows']}
+            'range_215D': doc.get('range_215D', {}), 'rows_sha256': hashlib.sha256(json.dumps(doc['rows'], separators=(',', ':')).encode()).hexdigest(), 'rows': doc['rows']}
 
 
 def record_path(week):
