@@ -115,13 +115,13 @@ def rule(name, args, st, script):
         reg['AX'], reg['DX'] = word(table, at), word(table, at + 2)
 
     def copy_string(seg, off, buf):
-        """The Pascal string at the far pointer, cut to 0x50 bytes, into the frame at `buf`: the length byte and the bytes; AX takes CX, BX the data segment, CX is spent, SI ends after the bytes read."""
+        """The Pascal string at the far pointer, cut to 0x50 bytes, into the frame at `buf`: the length byte and the bytes; BX takes the data segment, CX is spent, SI ends after the bytes read (AX takes CX, which the next call overwrites)."""
         src = regions[SEGMENTS[seg]]
         n = min(src[off & 0xFFFF], 0x50)
         ss[buf & 0xFFFF] = n
         for k in range(n):
             ss[buf + 1 + k & 0xFFFF] = src[off + 1 + k & 0xFFFF]
-        reg['AX'], reg['BX'], reg['CX'], reg['ES'] = reg['CX'], DS_SEG, 0, SS_SEG
+        reg['BX'], reg['CX'], reg['ES'] = DS_SEG, 0, SS_SEG
         reg['SI'] = off + 1 + n & 0xFFFF
 
     def init_mouse():

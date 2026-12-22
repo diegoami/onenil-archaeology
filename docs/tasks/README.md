@@ -462,3 +462,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T369 The match engine's match driver (0AB9:7C3F) run as machine code (F364): the set-up, the main loop until the match is over and the clean-up](T369.md)
 - [T377 The match engine's human selection screen (0AB9:7EF0) run as machine code (F372)](T377.md) (#769)
 - [T373 The match engine's match-phase set-up and turn loop (0AB9:8434) run as machine code (F368)](T373.md) (#761)
+- [T500 The library routines 24BC:092B, 098F, 0D5F, 126D, 12CD, 1304, 1389, 13FA and 1485 (the mouse, the cursor, the printer and drive tests, file create/open, the allocator) as machine code (F495)](T500.md) (#902)
