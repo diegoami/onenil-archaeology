@@ -475,3 +475,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T376 The runtime's exit routine `26C9:0116` and its entry `011A` (F371): the error address, the exit procedures, the closing of the text files, the restore of the vectors, the message and the terminate, run as machine code from the committed listing's bytes](T376.md)
 - [T497 The centre forward bug (F492): the scorer's pick from DD02 as machine code, the goals by slot and position, human club against computer clubs](T497.md) (#895)
 - [T400 The match event steps `0AB9:6849` and `0AB9:6CCE` (F395), run as machine code from the committed listing's bytes](T400.md)
+- [T475 The competitions' sorts 01EF:3FC3, 40A1, 41EC and 4227 as machine code (F470)](T475.md)
