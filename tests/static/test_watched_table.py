@@ -17,7 +17,8 @@ def load(name, path):
 
 
 CHECK = load('t545_check_under_test', 'runs/T545/check.py')
-LATEST = json.loads(CHECK.records()[-1].read_text())
+LATEST = json.loads((ROOT / 'runs/T545/watched-r0004.json').read_text())      # the finding's three matches
+FOUR = json.loads((ROOT / 'runs/T545/watched-r0005.json').read_text())
 
 
 def test_records_and_reading():
@@ -31,6 +32,11 @@ def test_finding_counts():
                                   'human': {'goals': 1, 'marked': 10, 'reached': 1}}
     assert LATEST['by_position']['human:12'] == {'calls': 251, 'goals': 0, 'marks': 2, 'players': 3, 'shots': 2, 'yes': 3}
     assert LATEST['by_position']['computer:12'] == {'calls': 308, 'goals': 3, 'marks': 3, 'players': 3, 'shots': 3, 'yes': 0}
+
+
+def test_fourth_match_counts():
+    assert FOUR['arrivals'] == {'computer': {'goals': 6, 'marked': 8, 'reached': 6},
+                                'human': {'goals': 2, 'marked': 17, 'reached': 3}}
 
 
 def test_wrong_tables_are_found():
@@ -53,6 +59,8 @@ def test_marked_shot_rules():
     assert (got['reached'], got['goal']) == (True, True)
     assert table.marked_shots([mark, {'kind': 'kick55EF'}, {'kind': 'not-goal'}])[0]['goal'] is False
     assert table.marked_shots([dict(mark, mark_al=0)]) == []
+    later = [mark, {'kind': 'kick55EF'}, {'kind': 'setup-entry'}, {'kind': 'shot'}, {'kind': 'goal'}]
+    assert table.marked_shots(later)[0]['goal'] is False
 
 
 def test_wrong_reading_is_found():

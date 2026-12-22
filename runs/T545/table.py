@@ -37,8 +37,13 @@ def marked_shots(rows):
         if row['kind'] != MARK or not row.get('mark_al'):
             continue
         after = next((x['kind'] for x in rows[i + 1:] if x['kind'] in ('shot', 'kick55EF', SHOT)), None)
-        goal = after in ('shot', 'kick55EF') and next(
-            (x['kind'] for x in rows[i + 1:] if x['kind'] in (GOAL, 'not-goal')), None) == GOAL
+        goal = False
+        for x in rows[i + 1:]:      # this shot's own goal: none counts once another kick has begun
+            if x['kind'] == SHOT:
+                break
+            if x['kind'] in (GOAL, 'not-goal'):
+                goal = x['kind'] == GOAL
+                break
         out.append({'side': row['shooter']['side'], 'id': row['shooter']['id'], 'p8_6': row['shooter']['p8_6'],
                     'type': row['type'], 'reached': after in ('shot', 'kick55EF'), 'goal': goal})
     return out
