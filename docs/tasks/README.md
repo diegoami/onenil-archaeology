@@ -480,3 +480,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T401 The new-game oracle record for ENGL-94, ITAL-94 and SCOT-94: declared clock and answers, the build's draws, weeks 0-4 (F396)](T401.md) (#852)
 - [T559 The CI test chunks fit the runner's memory (F554): shared checker imports, case lists freed per module, one bounded mutant cap](T559.md)
 - [T513 The new game's squad builder `1B55:6284` and `56E7` (F508), run whole as machine code from the committed listing's bytes](T513.md)
+- [T483 The cups' draw helpers 06E8:0C68, 0CD0, 0DCC and the European cups' draws 120B and 1384 as machine code (F478)](T483.md)
