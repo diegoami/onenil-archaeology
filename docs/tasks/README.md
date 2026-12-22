@@ -487,11 +487,13 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T527 The fifteen draw sites F426 does not reach, their routines and the findings, seven of them run as machine code (F522)](T527.md)
 - [T484 Four finance routines as machine code: 06E8:021A (with 01DF), 2B23, 2D45 and 3B6B (F479)](T484.md) (#878)
 - [T549 The uninitialised word of 0AB9:1AE2 (F544)](T549.md) (#978)
+- [T505 Seven routines of segment 1B55: run records, top scorers, club bonus, managed squads (F500)](T505.md) (#959)
 - [T567 `1B55:5284`, `6557`, `6507`, `67BD` and `678A` run on their own account (F562), as machine code from the committed listing's bytes](T567.md)
 - [T528 Eight thin routines of segment 01EF (`2142`, `22CE`, `232F`, `3524`, `3B5C`, `3CB1`, `4A8F`, `4D08`: the season's steps, the staff browser loop, the new game's staff, the European rounds, the week advance) run whole as machine code (F523)](T528.md)
 - [T532 Nine thin routines of segment 06E8 (`0C23`, `0E75`, `2207`, `246E`, `24E9`, `25E7`, `26C3`, `2B01`, `32E3`: the cup entrants, the history record, the list reorder, the season's ageing) run whole as machine code (F527)](T532.md) (#930).
 - [T536 Five finance and transfer routines (`06E8:2DC6`, `3378`, `3576`, `01EF:01B2`, `1B55:7B63`: a player leaves, the marked teammate, the computer club's arrival, the week's list and contracts, too good for the club) run whole as machine code (F531)](T536.md) (#931).
 - [T468 The club statistics screens 01EF:198E, 19B7, 1C5B and 1D7A as machine code: the entry's gate, the eight categories and the form rows, the top scorers' rows (F463)](T468.md) (#862).
+- [T529 Ten routines of segments 0AB9 and 1B55 (F524)](T529.md) (#966)
 - [T457 Four match-area routines whole as machine code: 1B55:4759, 1998:186C, 1B55:24C3 and 1B55:500B (F452)](T457.md) (#858)
 - [T547 The stored-screen call, key read, text printers, number string and selection bar (F542), run as machine code from the committed listing's bytes](T547.md)
 - [T551 Nine screen, key and file-write routines of `232A` (F546), run as machine code from the committed listing's bytes](T551.md)
@@ -515,3 +517,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T599 The season list and the opening question (F594), run as machine code from the committed listing's bytes](T599.md)
 - [T603 The file routines of segment 232A (F598), run as machine code from the committed listing's bytes](T603.md)
 - [T607 Five list and drawing routines of segment 06E8 (F602), run as machine code from the committed listing's bytes](T607.md)
+- [T533 Five routines of segment 1B55 (F528), run as machine code from the committed listing's bytes](T533.md)
+- [T509 Five routines of segment 1B55 (F504)](T509.md) (#968)
