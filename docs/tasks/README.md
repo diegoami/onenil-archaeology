@@ -459,3 +459,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T411 The goal-chance contest of the watched engine (named by T403): 0AB9:D983, run as machine code (F406)](T411.md)
 - [T361 The match engine's per-player action mark (0AB9:293A) run as machine code (F356): the mark's two adjustments, the 2625 call, the human side's second adjustment block and the commentary line](T361.md)
 - [T499 The net writes of `0AB9:D5D6(1)` in week 1, callees included, in twelve scenarios (F494)](T499.md)
+- [T369 The match engine's match driver (0AB9:7C3F) run as machine code (F364): the set-up, the main loop until the match is over and the clean-up](T369.md)
