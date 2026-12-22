@@ -1,0 +1,25 @@
+{
+ "task": "T564",
+ "what": "AL, BP and DS at the return, the calls to the stubbed callees (names and what each reads; a string in hex) and the bytes written (data segment, regions, the watched stack) by 01EF:0626, 06A2, 1043, 10B1, 113B, 119D, 1207, 1278, 1324, 13BD and 1B55:5D5D, 5DC7 run as machine code from the listing bytes",
+ "counts": {"named": 18, "random": 1400, "boundary": 557},
+ "cases": [
+  {"claim":"0626: the rows from 4, one a player up to the count, after the kind's title","routine":"0626","args":[3,2],"value":[null,4951,10340],"calls":[["232A:052F",10340,12668,10340,56668],["232A:041B",7,"0553434f5554",2,60,10340,56668],["1B55:1FF1",8271,4,60],["1B55:1FF1",33432,5,60],["1B55:1FF1",15455,6,60],["1B55:1FF1",64937,7,60],["1B55:1FF1",58915,8,60],["1B55:1FF1",61898,9,60],["1B55:1FF1",49756,10,60]],"balanced":true,"changed":{"ds":[[56676,7],[56677,0]]}},
+  {"claim":"0626: ... at most twenty rows","routine":"0626","args":[1,1],"value":[null,4951,10340],"calls":[["232A:052F",10340,12668,10340,56668],["232A:041B",7,"08444f4d4553544943",2,60,10340,56668],["1B55:1FF1",11124,4,60],["1B55:1FF1",47324,5,60],["1B55:1FF1",22162,6,60],["1B55:1FF1",40388,7,60],["1B55:1FF1",32975,8,60],["1B55:1FF1",27815,9,60],["1B55:1FF1",4683,10,60],["1B55:1FF1",20759,11,60],["1B55:1FF1",56448,12,60],["1B55:1FF1",51581,13,60],["1B55:1FF1",48766,14,60],["1B55:1FF1",58307,15,60],["1B55:1FF1",35158,16,60],["1B55:1FF1",4708,17,60],["1B55:1FF1",3597,18,60],["1B55:1FF1",47712,19,60],["1B55:1FF1",60934,20,60],["1B55:1FF1",41741,21,60],["1B55:1FF1",49809,22,60],["1B55:1FF1",55523,23,60]],"balanced":true,"changed":{"ds":[[56676,7],[56677,0]]}},
+  {"claim":"0626: ... a window that wraps the word lists nothing","routine":"0626","args":[65517,1],"value":[null,4951,10340],"calls":[["232A:052F",10340,12668,10340,56668],["232A:041B",7,"08444f4d4553544943",2,60,10340,56668]],"balanced":true,"changed":{"ds":[[56676,7],[56677,0]]}},
+  {"claim":"06A2: a club under the minimum of its level refuses","routine":"06A2","args":[100],"value":[1,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"06A2: ... at the minimum it sells","routine":"06A2","args":[100],"value":[0,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"06A2: ... a human club never refuses","routine":"06A2","args":[1000],"value":[0,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"1043: the home flag passes a player of the home nation","routine":"1043","args":[32768],"value":[0,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"10B1: an age band passes the ages from its bound to below the next","routine":"10B1","args":[32768],"value":[1,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"113B: the low flag passes a rating below 9","routine":"113B","args":[32768],"value":[1,4951,10340],"calls":[["1B55:4E0C",1]],"balanced":true,"changed":{}},
+  {"claim":"119D: the low flag passes a confidence below 17","routine":"119D","args":[32768],"value":[1,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"1207: the unfit flag passes a player whose p15[8] is 0","routine":"1207","args":[32768],"value":[1,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"1278: a price band passes its bound and prices below the next","routine":"1278","args":[32768],"value":[0,4951,10340],"calls":[["1B55:485D",1],["1B55:485D",1]],"balanced":true,"changed":{}},
+  {"claim":"1324: a player of the own club is never listed","routine":"1324","args":[1,32768],"value":[0,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"13BD: the clubs in table order without the own, then the other manager's second list","routine":"13BD","args":[32768],"value":[null,4951,10340],"calls":[["1B55:4E0C",1],["1B55:485D",1],["1B55:485D",1],["1B55:485D",1],["1B55:485D",1],["1B55:4E0C",3],["1B55:485D",3],["1B55:485D",3],["1B55:485D",3],["1B55:485D",3],["1B55:4E0C",4],["1B55:485D",4],["1B55:485D",4],["1B55:485D",4],["1B55:485D",4]],"balanced":true,"changed":{"ds":[[483,1],[53724,1],[53726,3],[53728,4],[54918,3],[54919,0]],"ss":[[32762,1],[32763,0]]}},
+  {"claim":"5D5D: the players above 17 with a contract counter above 0 are counted","routine":"5D5D","args":[28672,100,32768],"value":[null,4951,10340],"calls":[],"balanced":true,"changed":{"ss":[[32764,2]]}},
+  {"claim":"5DC7: the limit is 22 plus (rating - 1) / 16: enough at it","routine":"5DC7","args":[1],"value":[1,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"5DC7: ... not enough one below","routine":"5DC7","args":[1],"value":[0,4951,10340],"calls":[],"balanced":true,"changed":{}},
+  {"claim":"5DC7: ... a rating of 0 divides toward 0: 22","routine":"5DC7","args":[2],"value":[1,4951,10340],"calls":[],"balanced":true,"changed":{}}
+ ]
+}
