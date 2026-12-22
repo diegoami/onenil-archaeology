@@ -55,8 +55,8 @@ def rule(name, args, st, script):
         table[(at + 1) & 0xFFFF] = value >> 8 & 0xFF
 
     def arg(k):
-        """The word the routine is pushed, counted from the last (k = 0) up (the return address is 4 bytes for a far routine, 2 for a near one)."""
-        return word(ss, bp + (4 if kind == 'near' else 6) + 2 * k)
+        """The word the far routine is pushed, counted from the last (k = 0) up (the return address is 4 bytes)."""
+        return word(ss, bp + 6 + 2 * k)
 
     def above(hi, lo, other_hi, other_lo):
         """`cmp hi, other_hi` signed, then `cmp lo, other_lo` unsigned when the high words are equal: the 32-bit signed order."""

@@ -37,7 +37,7 @@ ORACLE = _load('oracle')
 MODEL = _load('model')
 PINS_MODULE = _load('pins')
 PINS, CITED, CALLEES, PREFIX, ENTRY_SAVES = PINS_MODULE.PINS, PINS_MODULE.CITED, PINS_MODULE.CALLEES, PINS_MODULE.PREFIX, PINS_MODULE.ENTRY_SAVES
-RECORD = HERE / 'lib12-r0001.json'          # the newest record (a changed record is a new -r000N file: rule 13)
+RECORD = HERE / 'lib12-r0002.json'          # the newest record (a changed record is a new -r000N file: rule 13)
 CODE = ROOT / 'static/1-0-exe/code'
 FUZZ = {'18FF': [(1, 160), (2, 160)], '194F': [(1, 50)], '197C': [(1, 50)], '1991': [(1, 40)], '19A6': [(1, 200), (2, 200), (3, 200)], '19ED': [(1, 60)], '1A45': [(1, 70)], '1AB7': [(1, 30)], '1AD5': [(1, 50)],
         '1B08': [(1, 50)], '1B1C': [(1, 50)], '1B30': [(1, 150), (2, 150)]}       # {routine: [(seed, calls)]}
@@ -497,7 +497,7 @@ nw('19A6: the wait of 1 * 18 * 1 = 18 ticks from the clock 100 (target 118): `0C
 nw('19A6: ... a non-zero AL of `0C58` ends the wait at once (the answer is left in AX, DX holds the target\'s high word)', answers=[0x1201])
 nw('19A6: ... AL = 0 with AH set (0x0100) is not a key: the loop goes on', answers=[0x0100, 0x0001])
 nw('19A6: ... the key after two rounds', answers=[(0, 3), (0, 3), 0x55FF])
-nw('19A6: ... the clock equal to the target is not above: it goes on (one more tick ends it)', answers=[(0, 18), (0, 1)])
+nw('19A6: ... the clock equal to the target (118) is not above it: the loop goes on (the answers hold one more tick)', answers=[(0, 18), (0, 1)], seed=6)
 nw('19A6: ... the clock already above the target (the wait of 0): the first test after one answer 0 ends it', n=0, clock=100, answers=[(0, 1)])
 nw('19A6: ... the wait of 0 with the clock not moving: the answers end and the loop never ends (not run to infinity)', n=0, answers=[0])
 nw('19A6: ... the wait needs more answers than the script holds: it never ends', answers=[(0, 5)])
@@ -556,12 +556,12 @@ def n30(claim, args, linear=1, width=0x50, buf=(0x0010, 0xA000), seed=5, ax=0xBE
 
 n30('1B30: a linear screen (`DS:E0DE` = 1): rows 0x19 from the row 0 (0 * 320 + the buffer 0xA000:0x0010): `0222(0xA000, 0x0010, 0x19 * 320 = 0x1F40, 0)`', (0, 0x19, 0))
 n30('1B30: ... from the row 2, 3 rows, the fill 0xFF', (2, 3, 0xFF))
-n30('1B30: ... the byte after the mode byte does not matter: the mode byte 0 is a planar screen', (2, 3, 0xFF), linear=0)
+n30('1B30: ... the mode byte 0 is a planar screen: the fill word 0 goes to `0222` whatever the caller\'s fill is (0xFF)', (2, 3, 0xFF), linear=0)
 n30('1B30: ... planar: ports 0x3CE := 8, 0x3CF := 0xFF, 0x3CE := 0, 0x3CF := the fill\'s low byte (0x12); the bytes from row * width (2 * 0x50) for 3 rows of 0x50, the fill word 0', (2, 3, 0x1234), linear=0)
 n30('1B30: ... planar with the width 0x8000: the products pass 16 bits (DX takes the high word)', (3, 5, 1), linear=0, width=0x8000)
 n30('1B30: ... linear: the products are cut to a word (0xC8 rows * 320 = 0xFA00; 0x100 rows * 320 = 0x14000 -> 0x4000)', (0x100, 0x100, 0x55), linear=1)
 n30('1B30: ... the buffer offset wraps (0xFFF0 + 320)', (1, 1, 0), linear=1, buf=(0xFFF0, 0xB800))
-n30('1B30: ... the mode byte 0x100 as a word is 0 for the byte: planar', (0, 2, 3), linear=0x00)
+n30('1B30: ... a linear screen with the mode byte 2 (any non-zero byte): the same as 1', (0, 2, 3), linear=2)
 
 
 def boundary_cases():
