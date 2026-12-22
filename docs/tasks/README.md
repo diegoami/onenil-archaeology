@@ -494,3 +494,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T551 Nine screen, key and file-write routines of `232A` (F546), run as machine code from the committed listing's bytes](T551.md)
 - [T555 The panel call, tactics screen, staff order, bid gates and two league screens (F550), run as machine code from the committed listing's bytes](T555.md)
 - [T563 Eleven list, message-line, string and file-search routines (F558), run as machine code from the committed listing's bytes](T563.md)
+- [T521 The player panel's routines (F516), run as machine code from the committed listing's bytes](T521.md)
+- [T525 The league file name, save and quit, club lines and two club values (F520), run as machine code from the committed listing's bytes](T525.md)
+- [T571 The text field, its cursor, the scroll marks and the byte stepper (F566), run as machine code from the committed listing's bytes](T571.md)
+- [T575 The keyboard interrupt, the messages and the number and string routines (F570), run as machine code from the committed listing's bytes](T575.md)
+- [T579 The weekly finance and its steps (F574), run as machine code from the committed listing's bytes](T579.md)
