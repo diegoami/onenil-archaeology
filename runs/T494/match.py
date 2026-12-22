@@ -45,15 +45,17 @@ def main():
     rows = shots.install(o.w, ranges)
     start, draws_at_start, t = len(o.w.events), o.w.draws, time.time()
     img, info = o.week()
-    chains, draws = {}, []
+    chains, draws, screens = {}, [], []
     for e in o.w.events[start:]:
         if e['kind'] == 'draw':
             draws.append([chains.setdefault(tuple(e['callers'][:6]), len(chains)), e['n']])
+        elif e['kind'] == 'screen':
+            screens.append([len(draws), e.get('action'), e['digest']])
     score = scorers.block(img, '[DS:D7CE]')[58 * (club - 1) + week]
     eleven = [dict(place=p, id=i, **scorers.player(img, i)) for p, i in scorers.places(img, club)[:11]]
     doc = {'save': a.save, 'save_sha256': hashlib.sha256(raw).hexdigest(), 'club': club, 'week_before': week, 'week_after': info['week'], 'calendar_entry': calendar,
            'eleven': eleven, 'draws': len(draws), 'chains': [list(c) for c in chains], 'draw_chain_n': draws, 'result_byte': score, 'goals_for': score & 0xF, 'goals_against': score >> 4,
-           'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
+           'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'screens': screens, 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
            'policy': POLICY, 'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows], 'range_215D': ranges, 'seconds': round(time.time() - t)}
     (out / 'image.1-0').write_bytes(img)
     with gzip.open(out / 'match.json.gz', 'wt') as f:
