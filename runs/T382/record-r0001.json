@@ -1,0 +1,537 @@
+{
+ "task": "T382",
+ "what": "the effects of the routine 0AB9:A0A4 run as machine code from the listing bytes (the call to the stubbed routine with the word it pops, digests of the data windows after)",
+ "cases": [
+  {
+   "claim": "A0A4: the 15-byte row's byte +0xD = 3 gives the first word 1; 0098 answering non-zero ends the routine at once",
+   "routine": "A0A4",
+   "calls": [
+    [
+     "0098",
+     1,
+     2745,
+     41064
+    ]
+   ],
+   "clubs": "ad7facb2586fc6e9",
+   "pending": "ad7facb2586fc6e9",
+   "regions": {
+    "DCB0": "de47c9b27eb8d300",
+    "DCC8": "d4817aa5497628e7"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A0A4: 0098 false: 0B53, 44DC(player), 0BD2; 06E5 false ends the routine",
+   "routine": "A0A4",
+   "calls": [
+    [
+     "0098",
+     0,
+     2745,
+     41064
+    ],
+    [
+     "0B53",
+     2745,
+     41089
+    ],
+    [
+     "44DC",
+     7
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ]
+   ],
+   "clubs": "ad7facb2586fc6e9",
+   "pending": "ad7facb2586fc6e9",
+   "regions": {
+    "DCB0": "de47c9b27eb8d300",
+    "DCC8": "d4817aa5497628e7"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A0A4: no amount (the byte +0xC of the row is 0): 6447(player, the club byte DS:DCB9 + the record byte +4, 0, 0, 0), 67BD(list, index) and the club row's byte -0xC decremented",
+   "routine": "A0A4",
+   "calls": [
+    [
+     "0098",
+     0,
+     2745,
+     41064
+    ],
+    [
+     "0B53",
+     2745,
+     41089
+    ],
+    [
+     "44DC",
+     7
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "6447",
+     7,
+     5,
+     0,
+     0,
+     0
+    ],
+    [
+     "67BD",
+     14848,
+     16,
+     2
+    ]
+   ],
+   "clubs": "3c5539d1f06c15e1",
+   "pending": "ad7facb2586fc6e9",
+   "regions": {
+    "DCB0": "fe46842b8d71900b",
+    "DCC8": "d4817aa5497628e7"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A0A4: an amount: 483C(the byte +9), the product by 0A2A (AX = byte +0xC, BX:CX = the amount, DX = 0), 0B53, 07C9, 0BD2 twice, 06E5, 3875(1 or 2, amount)",
+   "routine": "A0A4",
+   "calls": [
+    [
+     "0098",
+     0,
+     2745,
+     41064
+    ],
+    [
+     "0B53",
+     2745,
+     41089
+    ],
+    [
+     "44DC",
+     7
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "483C",
+     6
+    ],
+    [
+     "0A2A",
+     4,
+     3,
+     258,
+     0
+    ],
+    [
+     "0B53",
+     2745,
+     41101
+    ],
+    [
+     "07C9",
+     1,
+     1032
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "0BD2",
+     2745,
+     41119
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "3875",
+     1,
+     1,
+     1032
+    ],
+    [
+     "6447",
+     7,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     "67BD",
+     14848,
+     16,
+     2
+    ]
+   ],
+   "clubs": "ad7facb2586fc6e9",
+   "pending": "512c3191274b39e3",
+   "regions": {
+    "DCB0": "de47c9b27eb8d300",
+    "DCC8": "d4817aa5497628e7"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A0A4: the pay-off's kind is 1 when the 8-byte row byte 0 equals DS:DCBA, else 2",
+   "routine": "A0A4",
+   "calls": [
+    [
+     "0098",
+     0,
+     2745,
+     41064
+    ],
+    [
+     "0B53",
+     2745,
+     41089
+    ],
+    [
+     "44DC",
+     7
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "483C",
+     0
+    ],
+    [
+     "0A2A",
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     "0B53",
+     2745,
+     41101
+    ],
+    [
+     "07C9",
+     0,
+     0
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "0BD2",
+     2745,
+     41119
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "3875",
+     1,
+     0,
+     0
+    ]
+   ],
+   "clubs": "ad7facb2586fc6e9",
+   "pending": "ad7facb2586fc6e9",
+   "regions": {
+    "DCB0": "3a0a7bff2059b736",
+    "DCC8": "d4817aa5497628e7"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A0A4: 3875 false: the amount is added into the pending contract 0x5E kind - 0x24 (32 bits, with the carry)",
+   "routine": "A0A4",
+   "calls": [
+    [
+     "0098",
+     0,
+     2745,
+     41064
+    ],
+    [
+     "0B53",
+     2745,
+     41089
+    ],
+    [
+     "44DC",
+     7
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "483C",
+     0
+    ],
+    [
+     "0A2A",
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     "0B53",
+     2745,
+     41101
+    ],
+    [
+     "07C9",
+     2,
+     1
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "0BD2",
+     2745,
+     41119
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "3875",
+     2,
+     2,
+     1
+    ],
+    [
+     "6447",
+     7,
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     "67BD",
+     14848,
+     16,
+     2
+    ]
+   ],
+   "clubs": "ad7facb2586fc6e9",
+   "pending": "cb2deac093ae4a72",
+   "regions": {
+    "DCB0": "98f393376873889f",
+    "DCC8": "d4817aa5497628e7"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A0A4: 3875 true ends the routine before the posting and the club row's decrement",
+   "routine": "A0A4",
+   "calls": [
+    [
+     "0098",
+     0,
+     2745,
+     41064
+    ],
+    [
+     "0B53",
+     2745,
+     41089
+    ],
+    [
+     "44DC",
+     7
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "483C",
+     0
+    ],
+    [
+     "0A2A",
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     "0B53",
+     2745,
+     41101
+    ],
+    [
+     "07C9",
+     0,
+     0
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "0BD2",
+     2745,
+     41119
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "3875",
+     1,
+     0,
+     0
+    ]
+   ],
+   "clubs": "ad7facb2586fc6e9",
+   "pending": "ad7facb2586fc6e9",
+   "regions": {
+    "DCB0": "de47c9b27eb8d300",
+    "DCC8": "d4817aa5497628e7"
+   },
+   "balanced": true
+  },
+  {
+   "claim": "A0A4: the second 06E5 false ends it",
+   "routine": "A0A4",
+   "calls": [
+    [
+     "0098",
+     0,
+     2745,
+     41064
+    ],
+    [
+     "0B53",
+     2745,
+     41089
+    ],
+    [
+     "44DC",
+     7
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ],
+    [
+     "483C",
+     0
+    ],
+    [
+     "0A2A",
+     4,
+     0,
+     0,
+     0
+    ],
+    [
+     "0B53",
+     2745,
+     41101
+    ],
+    [
+     "07C9",
+     0,
+     0
+    ],
+    [
+     "0BD2",
+     36864,
+     65244
+    ],
+    [
+     "0BD2",
+     2745,
+     41119
+    ],
+    [
+     "06E5",
+     36864,
+     64988
+    ]
+   ],
+   "clubs": "ad7facb2586fc6e9",
+   "pending": "ad7facb2586fc6e9",
+   "regions": {
+    "DCB0": "de47c9b27eb8d300",
+    "DCC8": "d4817aa5497628e7"
+   },
+   "balanced": true
+  }
+ ]
+}
