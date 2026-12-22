@@ -491,3 +491,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T468 The club statistics screens 01EF:198E, 19B7, 1C5B and 1D7A as machine code: the entry's gate, the eight categories and the form rows, the top scorers' rows (F463)](T468.md) (#862).
 - [T457 Four match-area routines whole as machine code: 1B55:4759, 1998:186C, 1B55:24C3 and 1B55:500B (F452)](T457.md) (#858)
 - [T547 The stored-screen call, key read, text printers, number string and selection bar (F542), run as machine code from the committed listing's bytes](T547.md)
+- [T551 Nine screen, key and file-write routines of `232A` (F546), run as machine code from the committed listing's bytes](T551.md)
