@@ -22,6 +22,9 @@ sys.dont_write_bytecode = True
 _spec = importlib.util.spec_from_file_location('t545_table', HERE / 'table.py')
 TABLE = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(TABLE)
+_spec = importlib.util.spec_from_file_location('t545_reading', HERE / 'reading.py')
+READING = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(READING)
 
 
 def source(commit, path):
@@ -87,6 +90,7 @@ def main():
     problems = [f'{p.name}: {x}' for p in records() for x in record_problems(json.loads(p.read_text()))]
     if not records():
         problems = ['no record']
+    problems += READING.problems()
     for problem in problems:
         print(problem)
     print('T545 check:', 'FAILED' if problems else 'ok')
