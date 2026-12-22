@@ -36,7 +36,7 @@ ORACLE = _load('oracle')
 MODEL = _load('model')
 PINS_MODULE = _load('pins')
 PINS, CITED, CALLEES = PINS_MODULE.PINS, PINS_MODULE.CITED, PINS_MODULE.CALLEES
-RECORD = HERE / 'squad-r0001.json'
+RECORD = HERE / 'squad-r0002.json'
 CODE = ROOT / 'static/1-0-exe/code'
 FUZZ = {'5A60': [(1, 110), (2, 110)], '5B3C': [(1, 70), (2, 70)], '5E79': [(1, 230), (2, 230), (3, 230)]}       # {routine: [(seed, calls)]}
 NAMES = list(ORACLE.ENTRIES)
@@ -357,7 +357,7 @@ def case_5b3c(rng):
 # ---- 5E79: the generator of a new player
 
 def gen_state(rng, m, club, slot, kind=5, club_of=7, menu=0, screen=None, randoms=None, table=None, found=0, check=None, owner=0, rank=0, near=(1, 2), cls=0x41, tier=0x33, word=0x0100, health=0x41, counter=0x20,
-              offsets=None, rating_cell=0x77, extra=None, others=None):
+              offsets=None, rating_cell=0x77, extra=None, others=None, bonus=None):
     """The state of a call of `5E79(m, club)`: the answers of the stubs (`menu` `5CFB`, `screen` `5A60` (the default: the kind `kind`), `slot` `5B3C`, `randoms` the draws `076D` in order, `found` the position `0BFE` finds, `check` `4E81`,
     `owner` `1B8E`, `cls` `5E5C`, `near` the two answers of `5CA9`, `rank` `0D1C`), the manager's club (`club_of`, the byte `DS:DCB9 + m`), the table cells `table` {draw: byte} (`DS:0DA6 + 14 * kind + draw`), and junk
     in every cell the routine reads or writes: the player's rows (the position bytes `health` +4), the club's record (the byte +7 below the next record `tier`, the word +0x10 below it `word`, the counter +0xC below it `counter`), the cells of
@@ -381,6 +381,8 @@ def gen_state(rng, m, club, slot, kind=5, club_of=7, menu=0, screen=None, random
     junk(rng, club62, base - 0x10, 0, 0x10)
     putw(club62, base - 0x10, word)
     put(club62, base - 0xC, counter)
+    if bonus is not None:
+        put(club62, base - 0xB, bonus)
     junk(rng, club62, offs['club62'] + 0x3E * (club & 0xFF) - 7, 0, 7)
     put(club62, offs['club62'] + 0x3E * (club & 0xFF) - 7, tier)
     junk(rng, rec, offs['rec'] + 0x28 * m + 0x28, 0, 0x30)
@@ -453,7 +455,7 @@ def na(claim, flag=1, seed=5, ax=0xBEEF, steps=None, **kw):
 
 na('5A60: the flag 0: no call to the helper `59C1`; the word `0098` is pushed is the entry AX with its low byte 0 (0xBE00), then `cs` and 0x5A31 (the text); the key byte 1 leaves the screen with AL 0xFF and AH of the last answer (0x12); DX untouched', flag=0)
 na('5A60: a nonzero flag asks `59C1(bp)` first; its answer 0 gives the low byte 0: `0098(0, cs, 0x5A31)`', flag=1, asks=[0])
-na('5A60: the helper\'s answer 0x0001 gives the low byte 1 (the word pushed is 0xBE01)', asks=[1])
+na('5A60: the helper\'s answer 0x0001 gives the low byte 1 (the word pushed is 1: its high byte is the answer\'s, 0, not the entry AX\'s)', asks=[1])
 na('5A60: ... any nonzero low byte is 1: 0x5580 pushes 0x5501', asks=[0x5580])
 na('5A60: ... the answer\'s high byte is the word\'s high byte: 0x0100 pushes 0x0100', asks=[0x0100])
 na('5A60: the flag is a byte: 0x0100 asks nothing (as 0)', flag=0x0100)
@@ -472,7 +474,7 @@ na('5A60: ... the byte `DS:DE88` already 1 and no key read\'s effect: the screen
 na('5A60: ... already 2: it ends with the line `DS:12E0` less one (the choice byte 7: 6)', keys=[7], key0=2, choice0=7)
 na('5A60: ... 3 and no more effect: it never ends', keys=[], key0=3, steps=40000)
 na('5A60: the key byte 1 with the choice 0xFF in the byte `12E0` leaves AL 0xFF without reading the choice', keys=[(0x00FF, 1, 0xFF)])
-na('5A60: the AX the lines are pushed with: the first line takes the AH of the title\'s answer (0x7700), the others the previous line\'s: the answers of `041B` 0x1100, 0x2200 ...', title=[0x1111, 0x7700], lines=[0x0100 * k for k in range(1, 15)])
+na('5A60: the AX the lines are pushed with: the first line has AH 0 (`xor ax, ax` after the title: the title\'s answer 0x7700 is not used), the others the high byte of the previous line\'s answer (`041B`: 0x0100, 0x0200 ...)', title=[0x1111, 0x7700], lines=[0x0100 * k for k in range(1, 15)])
 
 
 # ---- 5B3C
@@ -569,13 +571,14 @@ n9('5E79: ... 0x0100 is 0: two draws', rank=0x0100)
 n9('5E79: ... the two draws: `076D(the byte of the entry `DS:DCC8`..., word * 4 + 2)`, then `076D(0xB1 - the club\'s byte -0xB)`: the rating is their sum', rank=0, club=3, word=0x0102, rating_cell=0x5A)
 n9('5E79: ... the table `DS:DCC8`\'s entry is the club\'s word (-0x10) times 4: 0x4000 wraps to 0', word=0x4000)
 n9('5E79: ... 0xFFFF * 4 on 16 bits = 0xFFFC', word=0xFFFF)
-n9('5E79: ... the rating byte 0xFF: `0xB1 - 0xFF` is a 16-bit word (0xFFB2)', counter=0x20)
+n9('5E79: ... the club\'s byte -0xB 0xFF: the second draw is asked `0xB1 - 0xFF` as a 16-bit word (0xFFB2)', bonus=0xFF)
+n9('5E79: ... the byte 0: the second draw is asked 0xB1', bonus=0)
 n9('5E79: the rating (r + 0x4F) / 2 is signed: 0x7FB1 + 0x4F = 0x8000: -16384, the byte +3 is 0 and the remainder 0', rank=0, randoms=[4, 0xC, 0x12, 1, 0x7FB0, 1, 3])
-n9('5E79: ... 0x7FB0 + 1 + 0x4F = 0x8000 - ...: the sum 0xFFB0 + 0 = -0x50 + 0x4F = -1: the quotient 0 and the remainder -1 (DX 0xFFFF)', randoms=[4, 0xC, 0x12, 1, 0xFFB0, 0, 3])
+n9('5E79: ... the sum 0xFFB0 + 0 = -0x50, plus 0x4F = -1: the quotient 0 (toward zero) and the remainder -1 (DX 0xFFFF)', randoms=[4, 0xC, 0x12, 1, 0xFFB0, 0, 3])
 n9('5E79: ... an odd sum: 0x20 + 0x31 + 0x4F = 0xA0 / 2 = 0x50 remainder 0; 0x20 + 0x30 + 0x4F = 0x9F: 0x4F remainder 1', randoms=[4, 0xC, 0x12, 1, 0x20, 0x31, 3])
 n9('5E79: ... the sum 0xFFFF (-1) + 0x4F', randoms=[4, 0xC, 0x12, 1, 0xFFFF, 0, 3])
 n9('5E79: ... a negative quotient: the sum -0x51 + 0x4F = -2 / 2 = -1: the byte +3 is 0xFF and [bp - 0xC] 0xFFFF', randoms=[4, 0xC, 0x12, 1, 0xFFAF, 0, 3])
-n9('5E79: ... -3 / 2 = -1 remainder -1', randoms=[4, 0xC, 0x12, 1, 0xFFAD, 0, 3])
+n9('5E79: ... -3 / 2 = -1 remainder -1 (the sum 0xFFAE + 0 = -0x52, plus 0x4F)', randoms=[4, 0xC, 0x12, 1, 0xFFAE, 0, 3])
 n9('5E79: the byte +4 less the draw `076D(byte +4 / 2)`: 0x41 -> 0x20 asked, answer 3: 0x3E', health=0x41, randoms=[4, 0xC, 0x12, 1, 0x20, 0x30, 3])
 n9('5E79: ... the draw\'s low byte only: 0x0105 takes 5', health=0x41, randoms=[4, 0xC, 0x12, 1, 0x20, 0x30, 0x0105])
 n9('5E79: ... a draw over the byte wraps: 0x10 - 0x20', health=0x10, randoms=[4, 0xC, 0x12, 1, 0x20, 0x30, 0x20])
@@ -586,6 +589,7 @@ n9('5E79: the byte +1 of a nonzero kind is `076D(3)` + 0xE (low byte): 0xFFF3 + 
 n9('5E79: a loop that the draws do not end (no more draws: the answer 0 and the table\'s byte 0 under the limit): never returns', randoms=[4, 3], table={3: 0, 0: 0}, steps=40000)
 n9('5E79: ... a position over 3 and a check that never answers 1: never returns', found=9, check=[0, 0], randoms=[4, 0xC, 0xC, 0xC], table={0xC: 0xFF, 0: 0xFF}, steps=40000)
 n9('5E79: ... the check\'s answers end: the answer 0 is not 1: never returns even with the table taking every draw', found=9, check=[], table={0xC: 0xFF}, randoms=[4, 0xC], steps=40000)
+n9('5E79: the draws end (the draw is 0 from then on, the table takes it) but the check\'s answers go on: it is asked each time and the third answer, 1, is the expected one for a position over 3: taken', found=9, check=[0, 0, 1], randoms=[4], table={0: 0xFF})
 n9('5E79: a position of 1 to 3 and the answers ending: the check\'s 0 is the expected: the first draw taken', found=1, check=[], randoms=[4, 0xC], table={0xC: 0xFF, 0: 0xFF})
 n9('5E79: the stubs\' answers do not reach the result: `0C6F`, the wipes, `535B`, `5284`, `5C2F`, `53FB` answer 0x1234 and AX is still the slot', slot=0x0777,
    others={'26C9:0C6F': [0x1234], '24BC:0222': [0x1234, 0x1234], '1B55:535B': [0x1234], '1B55:5284': [0x1234], '1B55:5C2F': [0x1234], '1B55:53FB': [0x1234]})
@@ -597,7 +601,7 @@ def boundary_cases():
     cases = []
     rng = random.Random(99)
     # 5A60: the flag and the two first answers; the key bytes against the choice byte
-    for flag, ask, asked in itertools.product((0, 1, 0x100, 0xFF), (0, 1, 0x100, 0x5580), (0, 0x100, 1, 0x5601)):
+    for flag, ask, asked in itertools.product((0, 1, 0x100, 0xFF, 0x80), (0, 1, 0x100, 0x5580), (0, 0x100, 1, 0x5601)):
         s = random.Random(flag ^ ask)
         cases.append(call('5A60', (flag,), junk=ask & 0xFF, ax=0xA5C3, **screen_state(s, asks=[ask], asked=[asked], keys=[(0x7700, 1, 3)])))
     for key, choice, key0 in itertools.product((0, 1, 2, 3, 0xFF), (0, 1, 2, 0x7F, 0x80, 0xFF), (0, 1, 2)):
