@@ -479,3 +479,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T479 The domestic cups' round draw 06E8:0AD1, 102E, 106A and 1081 as machine code (F474)](T479.md)
 - [T401 The new-game oracle record for ENGL-94, ITAL-94 and SCOT-94: declared clock and answers, the build's draws, weeks 0-4 (F396)](T401.md) (#852)
 - [T559 The CI test chunks fit the runner's memory (F554): shared checker imports, case lists freed per module, one bounded mutant cap](T559.md)
+- [T552 Six transfer routines of segment 01EF (the club's answer, the scout's screens, the sack, hire and pool draw) as machine code (F547)](T552.md) (#948)
