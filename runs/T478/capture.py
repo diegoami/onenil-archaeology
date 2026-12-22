@@ -33,6 +33,7 @@ def main():
     ap.add_argument('--weeks', type=int, default=9, help='the last week to capture')
     ap.add_argument('--first-week', type=int, default=1)
     ap.add_argument('--resume-from', help='the image of this capture the week before --first-week: the run goes on from it')
+    ap.add_argument('--shots', action='store_true', help='also log every shot (runs/T478/shots.py, observe-only hooks) into week-NN-shots.json.gz')
     a = ap.parse_args()
     import oracle
     import configuration as cfg
@@ -43,9 +44,15 @@ def main():
     raw = Path(a.resume_from).read_bytes() if a.resume_from else SAVE.read_bytes()
     o = oracle.Oracle(raw, team_policy=POLICY)
     setting = cfg.set_watch(o, 1)
+    rows = None
+    if a.shots:
+        sys.path.insert(0, str(HERE))
+        import shots
+        rows = shots.install(o.w)
     for week in range(a.first_week, a.weeks + 1):
         t = time.time()
         start = len(o.w.events)
+        first_row, draws_at_start = len(rows or []), o.w.draws
         try:
             img, info = o.week()
         except Exception as error:
@@ -66,6 +73,12 @@ def main():
         (IMAGES / f'week-{week:02d}-{img[144042]:02d}.1-0').write_bytes(img)
         with gzip.open(OUT / f'week-{week:02d}.json.gz', 'wt') as f:
             json.dump(doc, f)
+        if rows is not None:
+            with gzip.open(OUT / f'week-{week:02d}-shots.json.gz', 'wt') as f:
+                import save
+                club = img[sum(size for _, size in save.BLOCKS[:[d for d, _ in save.BLOCKS].index('DS:DCBA')])]
+                json.dump({'week': info['week'], 'club': club, 'image_sha256': info['image_sha256'], 'draws': len(draws),
+                           'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows[first_row:]]}, f)
         with open(OUT / 'progress.log', 'a') as f:
             f.write(f"week {week}: {len(draws)} draws (oracle {info['draws']}), image {info['image_sha256'][:8]}, {doc['seconds']} s\n")
         print('week', week, len(draws), info['image_sha256'][:8], flush=True)
