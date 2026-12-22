@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from mutant_cap import mutant_cap
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
@@ -149,25 +150,11 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
 ]
 
 
-def _mutant_cap(old_limit):
-    """The address-space cap for one mutant: 6 GiB above what the process already maps (the tests before it in a CI chunk can leave it large), never above the limits already set."""
-    size = 0
-    with open('/proc/self/status') as status:
-        for line in status:
-            if line.startswith('VmSize:'):
-                size = int(line.split()[1]) * 1024
-    cap = size + (6 << 30)
-    for limit in old_limit:
-        if limit != resource.RLIM_INFINITY:
-            cap = min(cap, limit)
-    return cap
-
-
 
 @pytest.mark.parametrize('old,new', MUTANTS, ids=[str(i) for i in range(len(MUTANTS))])
 def test_a_wrong_rule_is_found(old, new):
     old_limit = resource.getrlimit(resource.RLIMIT_AS)
-    resource.setrlimit(resource.RLIMIT_AS, (_mutant_cap(old_limit), old_limit[1]))      # a wrong reading may never end the loop: the model grows without bound and fails with MemoryError
+    resource.setrlimit(resource.RLIMIT_AS, (mutant_cap(old_limit), old_limit[1]))      # a wrong reading may never end the loop: the model grows without bound and fails with MemoryError
     try:
         found = check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
     except MemoryError:                     # a runaway mutant: the rule is found wrong (the real rule stays far below the cap)
