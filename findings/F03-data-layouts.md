@@ -125,3 +125,4 @@
   not: colours 6 and 8..15 use DAC 20 and 56..63), which decides what the palette changes on screen.
 
 > **Correction (F411, T416):** this table's offsets are `ENGL-94.DAT`'s. R12 is `N + 1` bytes, N the file's own R04, so from R13 on every offset moves by `(N + 1) - 26,043`: R20 is at 59,084 (ENGL-94), **59,114 (ENGL-95), 60,632 (ITAL-94), 59,136 (SCOT-94)**. See `findings/F411.md` for all four files.
+- Pointer (F499, T504): R22's reading of `24BC:1AD5` (INT 10h AX = 0x1012, BX = 0, CX = 0x10, ES:DX = the pointer) is confirmed by the routine run as machine code; its other caller is `24BC:1A45`, which loads `DS:F575` after a 0x30-byte copy of `DS:A47C` (`findings/F499.md`).

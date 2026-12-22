@@ -172,9 +172,9 @@ def rule(name, args, st, script):
         return done()
 
     def wait():
-        """`19A6(n)`: the target is the clock longword plus ((n * 18 as a word) * DS:E0DA as a word), kept in the frame (the 32-bit sum, the high word 0 added with the carry); the loop calls `0C58` (a key or a click): a non-zero
+        """`19A6(n)`: the target is the clock longword plus (n * 18 * the byte DS:E0DA, cut to a word), kept in the frame (the 32-bit sum, the high word 0 added with the carry); the loop calls `0C58` (a key or a click): a non-zero
         AL ends it; else it ends when the clock is above the target as a signed 32-bit number."""
-        scaled = (arg(0) * 0x12 & 0xFFFF) * ds[DELAY_AT] & 0xFFFF
+        scaled = arg(0) * 0x12 * ds[DELAY_AT] & 0xFFFF          # the word the `imul` leaves times the byte, the low word of the `mul` (the same number as the whole product modulo 0x10000)
         table, at = clock()
         reg['ES'], reg['DI'] = word(ds, TICK_AT + 2), at
         total = scaled + word(table, at)
