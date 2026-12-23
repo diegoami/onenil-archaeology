@@ -537,3 +537,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T472 Three season-end routines 01EF:1EAA, 21F0 and 25BC as machine code: the levels and places and the level moves in the caller's frame, the recursive quicksort by byte +0x34, the saturating add (F467)](T472.md) (#864).
 - [T487 The season's six-entry list routines 06E8:1BB4, 1BEE, 1C24, 1C86 and the week count 2593 as machine code (F482)](T487.md)
 - [T476 Three season routines 01EF:2AB4, 2CD1 and 2EFA as machine code: the human managers' step, the new-season head, the order of the staff list (F471)](T476.md) (#867).
+- [T524 Weeks 5-8 from the saves that are distinct states, Watch match off (F519)](T524.md)
