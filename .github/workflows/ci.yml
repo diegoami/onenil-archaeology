@@ -474,3 +474,4 @@ jobs:
           python3 runs/T539/check.py --check
           python3 runs/T543/check.py --check
           python3 runs/T644/check.py --check
+          python3 -B runs/T645/check.py --check

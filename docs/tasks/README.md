@@ -571,3 +571,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T539 The squad browser drawing and the title-screen wrapper run as machine code (F534)](T539.md)
 - [T543 Library leftovers run as machine code (F538)](T543.md)
 - [T644 The tactics screen as drawn: its keys, its callers before a match and in play, the screen print (F639)](T644.md) (#1002)
+- [T645 The captain and set-piece-taker screens: what is drawn, keys, cursor and the timed delay (F640)](T645.md) (#1005)
