@@ -581,3 +581,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T651 A new game as drawn: the season list, the number of players, the club browser's pages and the nationality list, with every key (F646)](T651.md) (#1011).
 - [T653 The week's boxes and questions for a human's club, as drawn (F648)](T653.md) (#1013)
 - [T654 The staff message 01EF:36E5 as drawn (F649)](T654.md) (#1014)
+- [T652 Which of the human's choices during a watched match reach the engine (F647)](T652.md)
