@@ -62,7 +62,6 @@ CLAIMS = {
         ('release', 'release-15', 'finance', 0, 58): (0, 71250),
         ('release', 'release-17', 'finance', 0, 58): (0, 331800),
         ('young', 'young-release', 'finance', 0, 58): (0, 71250),
-        ('young', 'young-release', 'players8', 2595, 1): (17, 0),
         ('release', 'release-15', 'clubs', 129, 50): (18, 17),
         ('release', 'youth-hire', 'clubs', 129, 50): (18, 19),
         ('release', 'youth-hire', 'players15', 3532, 13): (0, 3),
@@ -88,6 +87,7 @@ CLAIMS = {
     'young_change': {'player': 2595, 'offset': 1, 'from': 29, 'to': 17},
     # the week after the release is one image whether the released player was 29 or 17
     'young_week_equals': ('release', 'release-15'),
+    'young_age_cleared': (17, 0),
 }
 
 
@@ -192,6 +192,10 @@ def young_problems(records, claims):
     for name, visit in visits.items():
         if {k: visit['image_change'][k] for k in claims['young_change']} != claims['young_change']:
             out.append(f'{name}: the declared change is another')
+    age = [(a, b) for table, row, offset, a, b in against(visits['young-release'])
+           if (table, row, offset) == ('players8', 2595, 1)]
+    if age != [claims['young_age_cleared']]:
+        out.append(f'the age byte of the released youth goes {age}')
     record, name = claims['young_week_equals']
     if visits['young-release']['week']['image_sha256'] != records[record]['visits'][name]['week']['image_sha256']:
         out.append('the week after the young release is another')
