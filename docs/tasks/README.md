@@ -587,3 +587,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
 - [T494 One watched week from each of six later saves (F489)](T494.md)
 - [T642 A declared key script for a watched match (F637)](T642.md)
+- [T641 The stops a watched match makes for the human: the substitution notice, the interval, the kick order, the result screen (F636)](T641.md)
