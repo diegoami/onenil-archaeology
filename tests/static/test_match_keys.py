@@ -46,8 +46,9 @@ WRONG_CLAIMS = {
     'leaving leaves the drawn characters alone': lambda c: c.__setitem__('left_alone_record_bytes', (0x12,)),
     'a tactic does not change play': lambda c: c['screens'].__setitem__('tactics-toggle', (True, ('tactics',))),
     'Return on the first tactic flips the second bit': lambda c: c.__setitem__('tactics_bit_of_row_1', 2),
-    'the taker is written to the club': lambda c: c['screens'].__setitem__('taker', (False, ('tactics',))),
-    'the first taker row is bit 0': lambda c: c.__setitem__('taker_byte', 1),
+    'a player\'s own tactic is written to the club': lambda c: c['screens'].__setitem__('taker', (False, ('tactics',))),
+    'the first row of a player\'s own tactics sets its value, not the override':
+        lambda c: c.__setitem__('own_tactics_byte', 1),
     'Return swaps at once in open play':
         lambda c: c['screens'].__setitem__('ask-substitution', (False, ('squad',))),
     'the request lapses with the notice':

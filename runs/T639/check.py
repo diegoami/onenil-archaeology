@@ -61,7 +61,8 @@ CLAIMS = {
                          'other-side': ((0xD1D4, 0xD1DA), (0xD676, 0xD682))},
     'left_alone_record_bytes': (4, 0x12),
     'tactics_bit_of_row_1': 1,
-    'taker_byte': 16,
+    # the player's own tactics byte after Return on row 1 (the record names it `taker_bits`): the override of row 1
+    'own_tactics_byte': 16,
     # after a request: (the draws as with no request, the request still standing at the end)
     'substitution': {'notice-let-pass': (True, 1), 'opened-and-left': (True, 1), 'substitute': (False, 0)},
     'places_swapped': (11, 12),
@@ -182,8 +183,8 @@ def screen_problems(record, claims):
     if base['tactics'] ^ runs['tactics-toggle']['state_at_end']['tactics'] != claims['tactics_bit_of_row_1']:
         out.append('the first tactics row does not flip that bit')
     bits = [(a, b) for a, b in zip(base['taker_bits'], runs['taker']['state_at_end']['taker_bits']) if a != b]
-    if bits != [(0, claims['taker_byte'])]:
-        out.append(f'the taker byte goes {bits}')
+    if bits != [(0, claims['own_tactics_byte'])]:
+        out.append(f"a player's own tactics byte goes {bits}")
     return out
 
 
