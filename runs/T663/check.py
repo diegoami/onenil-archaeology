@@ -59,15 +59,25 @@ def refused_bids(rec, seed_bytes=2, second_pending=START_BID):
     return problems
 
 
-def money(rec, slack=20000, step=1000):
-    """The chairman lets a bid through up to funds + overdraft + 20,000, and posts it as a pending purchase; one step over, the bid screen ends with his refusal."""
+def bid_of(doc):
+    """The offer on the screen when Return made it: 370,000 and the keys pressed after the two Returns that open it."""
+    step = {'Home': 100000, 'End': -100000, 'PgUp': 10000, 'PgDn': -10000, 'Up': 1000, 'Down': -1000}
+    total = START_BID
+    for s in doc['steps'][2:]:
+        if s['key'] == 'Return':
+            return total
+        total += step[s['key']]
+
+
+def money(rec, slack=20000):
+    """The chairman refuses a bid exactly when it is over funds + overdraft + 20,000 (3,392,000 passes, 3,393,000 does not); a bid that passes is posted as a pending purchase."""
     problems = []
     limit = FUNDS + OVERDRAFT + slack
-    for name, bid, refused in (('bid-over-funds', START_BID + 6 * 100000, False), ('bid-at-limit', limit, False),
-                               ('bid-over-limit', limit + step, True), ('bid-over-overdraft', START_BID + 31 * 100000, True)):
+    for name in ('bid-over-funds', 'bid-at-limit', 'bid-over-limit', 'bid-over-overdraft'):
         doc = rec['scenarios'][name]
-        if (said(doc)[:1] == ['chairman-money']) != refused:
-            problems.append(f'{name}: {said(doc)}')
+        bid, refused = bid_of(doc), said(doc)[:1] == ['chairman-money']
+        if refused != (bid > limit):
+            problems.append(f'{name}: {bid} against {limit}, {said(doc)}')
         if name == 'bid-over-funds' and (s32(doc['changes'], 0x32) != bid or not bid > FUNDS):
             problems.append(f'{name}: pending {s32(doc["changes"], 0x32)}')
         if refused and not only_seed(doc):

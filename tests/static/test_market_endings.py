@@ -20,7 +20,8 @@ def test_a_wrong_account_of_a_refused_bid_is_refused():
 
 def test_another_money_limit_is_refused():
     assert check.money(REC, slack=0)
-    assert check.money(REC, slack=40000)
+    assert check.money(REC, slack=19000)
+    assert check.money(REC, slack=21000)
 
 
 def test_a_wrong_gate_message_is_refused():
