@@ -565,3 +565,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
 - [T494 One watched week from each of six later saves (F489)](T494.md)
 - [T640 The screens during a watched match, as drawn (F635)](T640.md)
+- [T643 The match view as drawn: score, clock, commentary, row 25 and the pitch (F638)](T643.md) (#1001)
