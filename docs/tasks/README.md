@@ -457,6 +457,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T340 Seven small routines (1998:0100, 0134, 093F, 1394, 1B99; 0AB9:C3C6, D1DD): the speaker's pitch, the buffer copy, a player's second record, the human-club test, the selection swap and the human club's check (F335), run as machine code from the committed listing's bytes with the callees stubbed](T340.md) (#734).
 - [T344 The player screen 0AB9:C4CD with the hotkey routine C4B3: the eight items, their flags, the keys (F339), run as machine code from the committed listing's bytes with the screens, the menu and the item routines stubbed](T344.md) (#736).
 - [T397 The original's drawn cup tie to the shoot-out: D904's answers, 8434's goals and the winner's high nibble 8 (F392)](T397.md) (#846)
+- [T474 The routines `1B55:4F05` and `50EB` (F469): a player flagged by his position and kind, and the four ratings of a side, run as machine code from the committed listing's bytes](T474.md) (#872).
 - [T348 The result store 0AB9:E679: both clubs' results, the played marks and the follow-up by kind (F343), run as machine code from the committed listing's bytes with the callees stubbed](T348.md) (#737).
 - [T471 The new game's main menu loop 0006:1B52, the page-keys screen 0006:0F7B and 26C9:1986 as machine code (F466)](T471.md)
 - [T357 The match engine's entity placement (0AB9:6E28) run as machine code (F352): the old cell restored, the new cell drawn on the map, the step byte of the placed record](T357.md)
@@ -472,6 +473,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T365 Two routines of the match engine's side change (0AB9:4EAA, 53D7) run as machine code (F360): the computer side's pick and the pitch's side swap with the clamps, the counter and the notice](T365.md)
 - [T368 The runtime's VGA routines (`24BC:1B83`, `1B97`, `1BE8`) and speaker routines (`232A:022E`, `0240`, `0256`): the mode register, the planar column drawing, the glyph line and the speaker gate (F363), run as machine code from the committed listing's bytes](T368.md)
 - [T501 The human centre forward's goals by lineup slot in runs of the original, and 1B55:5C6E as machine code (F496)](T501.md) (#917)
+- [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)
 - [T372 The runtime's DOS boundaries (`26C9:0232`, `021F`, `0218`, `0602`; `26B8:00A7`, `00B2`): the console and hex output, the call through a file record's pointer and the interrupt call with a register record (F367), run as machine code from the committed listing's bytes](T372.md)
 - [T520 Weeks 3 and 4 of season 2 for `post-league30`: onenil's Gate E cross-check (F515)](T520.md)
 - [T376 The runtime's exit routine `26C9:0116` and its entry `011A` (F371): the error address, the exit procedures, the closing of the text files, the restore of the vectors, the message and the terminate, run as machine code from the committed listing's bytes](T376.md)
@@ -544,6 +546,28 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T469 Two unread routines run as machine code: 0006:1E82 (empty) and 01EF:49EE (the club browser's left list) (F464)](T469.md) (#865)
 - [T470 The routines `0AB9:ED8F`, `1B55:0055` and `1B55:0EA2` (F465): the boot's screen pointers, the file-load failure message and a club's shade, run as machine code from the committed listings' bytes](T470.md) (#870).
 - [T611 The oracle's key at the under-18 wage screen (F606): Escape, the player is released](T611.md)
+- [T473 The player-name printer 1B55:1FF1 run as machine code (F468); 1B8E and 4A37 already read](T473.md) (#877)
+- [T488 Four squad routines as machine code: 0AB9:8D6F (the player details panel), 1998:15FA, 1B55:20B1 and 1B55:223F (F483)](T488.md) (#880)
+- [T482 The Pascal Real routines of segment 26C9, `0FB1` ... `1330` (F477): add, subtract, multiply, divide, longint to real, real to integer and the comparisons, run as machine code from the committed listings' bytes](T482.md) (#886).
+- [T477 The start-up install check (1B55:7BDE) run as machine code (F472); 1B55:7B63 is already read in F193](T477.md)
 - [T619 The oracle lets the timed delays run out: weeks 1-56 and the season's end again (F614)](T619.md)
+- [T496 The squad screen 1B55:5A60, the free-id scan 1B55:5B3C and the new-player generator 1B55:5E79 as machine code (F491)](T496.md) (#889)
+- [T503 The Pascal runtime's routines `26C9:00B1` … `074E` (sixteen): processor probe, console digits, GetMem/FreeMem/MaxAvail, text-file Assign/Reset/Rewrite and buffer routines, as machine code (F498)](T503.md)
+- [T507 The Pascal runtime's routines `26C9:07A5` … `0A03` (fifteen): Readln/Writeln/Write string, ParamStr, GetDir, ChDir/MkDir/RmDir and the flush calls, as machine code (F502)](T507.md)
+- [T511 The Pascal runtime's routines `26C9:139F` … `1955` (ten): Sqrt, Ln, Exp, ArcTan, Randomize, Val, as machine code (F506)](T511.md)
+- [T485 Four routines of the helper unit 232A (011D, 07F6, 0869, 0F16) run as machine code (F480)](T485.md)
+- [T432 The clock beyond the seed: every reader of the DOS date and time and the date's effect on a new game (F427, Gate N A11)](T432.md)
+- [T500 The library routines 24BC:092B, 098F, 0D5F, 126D, 12CD, 1304, 1389, 13FA and 1485 (the mouse, the cursor, the printer and drive tests, file create/open, the allocator) as machine code (F495)](T500.md) (#902)
+- [T504 The library routines 24BC:18FF, 194F, 197C, 1991, 19A6, 19ED, 1A45, 1AB7, 1AD5, 1B08, 1B1C and 1B30 (the timer handler and its set-up, the wait, the text mode and palette set-up, the VGA graphics controller and screen fill) as machine code (F499)](T504.md) (#904)
+- [T508 The library routines 24BC:1C96, 1CEC, 1D87, 1DDA, 1E4F, 1E8A and 1EEE (the string draws, the video refresh switch, the processor and video test, the shut-down screen, the exit procedure and the initialisation with the seed rule) as machine code (F503)](T508.md) (#906)
+- [T523 The last unread runtime routines of `26C9`: the heap allocator, the hex printers and the string copy, assign, append and compare, as machine code (F518)](T523.md)
+- [T535 The random generator and the runtime set helpers run as machine code (F530)](T535.md)
+- [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)
 - [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
+- [T494 One watched week from each of six later saves (F489)](T494.md)
+- [T640 The screens during a watched match, as drawn (F635)](T640.md)
+- [T643 The match view as drawn: score, clock, commentary, row 25 and the pitch (F638)](T643.md) (#1001)
+- [T576 The reading census again, from what the checkers execute: 913 of 940 routines run, the rest bucketed for the owner (F571)](T576.md) (#973)
+- [T539 The squad browser drawing and the title-screen wrapper run as machine code (F534)](T539.md)
+- [T543 Library leftovers run as machine code (F538)](T543.md)
 - [T638 Three watched weeks from T619's images: extra time and a shoot-out in week 41 (F633)](T638.md)

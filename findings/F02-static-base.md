@@ -146,3 +146,9 @@
   contests (the next reading of 0AB9, O-M3a).
 - The fields of the record at `[DS:D7D2]` beyond byte 0, and what `1B55:5516` / `1B55:56E7` seed.
 - Item 6 and item 13 need a run.
+- Pointer (F506, T511): **confirmed** — `26C9:181A` is `Randomize`: DOS function 2Ch, `CX` to `DS:A51C`, `DX` to `DS:A51E`, read whole as machine code (F506).
+
+- Pointer (F503, T508): item 4's seed initialisation is read in full from `24BC:1EEE` run as machine code: `DS:DE84:DE86` := `DS:A51C` (`1F1F-1F27`, the only absolute stores to either word), then `26C9:181A` (DOS 2Ch) stores CX at `DS:A51C` (hour * 256 + minute) and DX at `DS:A51E`; the generator and the other writers are as above (`findings/F503.md`, rule 7).
+
+
+- [T535, F530] The runtime's random generator (`24BC:0CDC`, `0D01`, `0D1C`, `0CA0`) and set helpers (`26C9:0C81`, `0D94`, `0DAA`) are now run as machine code: the formula `((x'·n) >> 16) + 1` with `x' = x·0x7ABD + 0x1B0F mod 2^16` is confirmed at the instruction (`n` = 0 gives 1, `n` is unsigned); `0D1C` leaves the draw's high byte in `AH` (callers use only `AL`).

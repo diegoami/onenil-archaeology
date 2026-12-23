@@ -50,3 +50,5 @@ F10's separate watched reference does not establish this prefix's full-match
 outcome. No full watched/native/player-motion parity follows. Prior quick
 results and evidence are preserved. Native issue62/35 remains open for actual
 detailed play-by-play;the existing summary preview does not satisfy the owner.
+
+Pointer (F638, T643): how a commentary record is drawn on the match view (rows 2 to 4) is read in F638 §4.

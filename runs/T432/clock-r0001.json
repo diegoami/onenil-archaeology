@@ -1,0 +1,315 @@
+{
+ "schema": "clock-readers/1",
+ "code_commit": "2d7857721de26cf914fe854418349c4b20214161",
+ "answers": "set A of runs/T323",
+ "image_scan": {
+  "unpacked_sha256": "887ed2a92767950e5309b2052409f875668605939b69e00737aa3047022b9f51",
+  "module_bytes": 207728,
+  "mov_ah_2A": [],
+  "mov_ah_2C": [
+   "284AA"
+  ],
+  "mov_ax_xx2A": [],
+  "mov_ax_xx2C": [],
+  "int_21": 34,
+  "int_1A": []
+ },
+ "listing_census": {
+  "sites_by_ah": {
+   "06": 1,
+   "0E": 1,
+   "19": 2,
+   "1A": 2,
+   "25": 7,
+   "2C": 1,
+   "30": 1,
+   "35": 2,
+   "47": 1,
+   "4C": 1,
+   "4E": 1,
+   "4F": 1
+  },
+  "sites_without_ah": [
+   "26C9:0A09"
+  ],
+  "sites_in_data_lines": [
+   {
+    "at": "26C9:00E6+C",
+    "ah_before": "54"
+   },
+   {
+    "at": "26C9:0623+4",
+    "ah_before": "3F"
+   },
+   {
+    "at": "26C9:0653+6",
+    "ah_before": "40"
+   },
+   {
+    "at": "26C9:0673+B",
+    "ah_before": "40"
+   },
+   {
+    "at": "26C9:0693+5",
+    "ah_before": "3E"
+   },
+   {
+    "at": "26C9:0EEF+6",
+    "ah_before": "30"
+   },
+   {
+    "at": "26C9:0F0F+2",
+    "ah_before": "44"
+   },
+   {
+    "at": "26C9:0F5F+1",
+    "ah_before": "42"
+   },
+   {
+    "at": "26C9:0F6F+8",
+    "ah_before": "42"
+   },
+   {
+    "at": "26C9:0F7F+5",
+    "ah_before": "3F"
+   },
+   {
+    "at": "26C9:0F9F+7",
+    "ah_before": "42"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "d1",
+   "why": "the base date (T404)",
+   "date": [
+    1995,
+    8,
+    1,
+    2
+   ],
+   "time": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "draws": {
+    "count": 61495,
+    "sequence_sha256": "710351a553e25f281d61c2ef35fda2b434244582e598e283be0de6672caf25cf"
+   },
+   "memory_sha256": "f0d26f5743ffadc3a4132c0d681b969a5ef91b123f4a9129b0b66e868a549767",
+   "memory_bytes": 440208,
+   "dos_calls": {
+    "1A": 5,
+    "2C": 1,
+    "3D": 5,
+    "3E": 5,
+    "3F": 7867,
+    "4E": 1,
+    "4F": 4
+   },
+   "clock_calls": [
+    {
+     "ah": "2C",
+     "at": "26C9:181E"
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "why": "the next day",
+   "date": [
+    1995,
+    8,
+    2,
+    3
+   ],
+   "time": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "draws": {
+    "count": 61495,
+    "sequence_sha256": "710351a553e25f281d61c2ef35fda2b434244582e598e283be0de6672caf25cf"
+   },
+   "memory_sha256": "f0d26f5743ffadc3a4132c0d681b969a5ef91b123f4a9129b0b66e868a549767",
+   "memory_bytes": 440208,
+   "dos_calls": {
+    "1A": 5,
+    "2C": 1,
+    "3D": 5,
+    "3E": 5,
+    "3F": 7867,
+    "4E": 1,
+    "4F": 4
+   },
+   "clock_calls": [
+    {
+     "ah": "2C",
+     "at": "26C9:181E"
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "why": "a leap day",
+   "date": [
+    1996,
+    2,
+    29,
+    4
+   ],
+   "time": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "draws": {
+    "count": 61495,
+    "sequence_sha256": "710351a553e25f281d61c2ef35fda2b434244582e598e283be0de6672caf25cf"
+   },
+   "memory_sha256": "f0d26f5743ffadc3a4132c0d681b969a5ef91b123f4a9129b0b66e868a549767",
+   "memory_bytes": 440208,
+   "dos_calls": {
+    "1A": 5,
+    "2C": 1,
+    "3D": 5,
+    "3E": 5,
+    "3F": 7867,
+    "4E": 1,
+    "4F": 4
+   },
+   "clock_calls": [
+    {
+     "ah": "2C",
+     "at": "26C9:181E"
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "why": "the last day of 1999",
+   "date": [
+    1999,
+    12,
+    31,
+    5
+   ],
+   "time": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "draws": {
+    "count": 61495,
+    "sequence_sha256": "710351a553e25f281d61c2ef35fda2b434244582e598e283be0de6672caf25cf"
+   },
+   "memory_sha256": "f0d26f5743ffadc3a4132c0d681b969a5ef91b123f4a9129b0b66e868a549767",
+   "memory_bytes": 440208,
+   "dos_calls": {
+    "1A": 5,
+    "2C": 1,
+    "3D": 5,
+    "3E": 5,
+    "3F": 7867,
+    "4E": 1,
+    "4F": 4
+   },
+   "clock_calls": [
+    {
+     "ah": "2C",
+     "at": "26C9:181E"
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "why": "the first day of 2000",
+   "date": [
+    2000,
+    1,
+    1,
+    6
+   ],
+   "time": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "draws": {
+    "count": 61495,
+    "sequence_sha256": "710351a553e25f281d61c2ef35fda2b434244582e598e283be0de6672caf25cf"
+   },
+   "memory_sha256": "f0d26f5743ffadc3a4132c0d681b969a5ef91b123f4a9129b0b66e868a549767",
+   "memory_bytes": 440208,
+   "dos_calls": {
+    "1A": 5,
+    "2C": 1,
+    "3D": 5,
+    "3E": 5,
+    "3F": 7867,
+    "4E": 1,
+    "4F": 4
+   },
+   "clock_calls": [
+    {
+     "ah": "2C",
+     "at": "26C9:181E"
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "why": "the base date with an inconsistent weekday",
+   "date": [
+    1995,
+    8,
+    1,
+    5
+   ],
+   "time": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "draws": {
+    "count": 61495,
+    "sequence_sha256": "710351a553e25f281d61c2ef35fda2b434244582e598e283be0de6672caf25cf"
+   },
+   "memory_sha256": "f0d26f5743ffadc3a4132c0d681b969a5ef91b123f4a9129b0b66e868a549767",
+   "memory_bytes": 440208,
+   "dos_calls": {
+    "1A": 5,
+    "2C": 1,
+    "3D": 5,
+    "3E": 5,
+    "3F": 7867,
+    "4E": 1,
+    "4F": 4
+   },
+   "clock_calls": [
+    {
+     "ah": "2C",
+     "at": "26C9:181E"
+    }
+   ]
+  }
+ ],
+ "verdict": {
+  "draws_equal": true,
+  "memory_equal": true,
+  "dos_calls_equal": true,
+  "date_calls": 0,
+  "time_calls_per_run": [
+   1
+  ]
+ }
+}
