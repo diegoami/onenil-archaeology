@@ -526,3 +526,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T540 The library helpers 24BC:034B, 0568, 0598, 0702, 0C58 and 1054 (the attribute painter, the save and restore of the 25th row, the message with a key wait, the keypress test and the file close) as machine code (F535)](T540.md) (#934)
 - [T544 Nine routines of segment 1B55 (amounts, the match and second-leg lines, the cup prize, the chairman's test, the free slot, the best-player records) as machine code (F539)](T544.md)
 - [T572 The cup round lists with the second-leg line run: the rows of two-legged ties (F567)](T572.md)
+- [T548 Six routines of segment 0006 (the fixture list, the nationality prompt, the transfer log, the configuration box, the left panel, the season history) as machine code (F543)](T548.md) (#940)
