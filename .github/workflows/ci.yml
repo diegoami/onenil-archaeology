@@ -283,6 +283,9 @@ jobs:
           python3 runs/T470/check.py --check
           python3 runs/T474/check.py --check
           python3 runs/T482/check.py --check
+          python3 runs/T478/check.py --check
+          python3 runs/T478/shots.py --check
+          python3 runs/T494/record.py --check
           python3 runs/T398/check.py --check
           python3 runs/T462/check.py --check
           python3 runs/T402/check.py --check
