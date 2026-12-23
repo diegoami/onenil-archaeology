@@ -23,7 +23,7 @@ scope = _load('ci_scope')
 WORKFLOW = (ROOT / '.github/workflows/ci.yml').read_text()
 
 
-@pytest.mark.parametrize('n', [1, 2, 6, 7, 40])
+@pytest.mark.parametrize('n', [1, 2, 6, 7, 8, 40])
 def test_every_test_file_is_in_exactly_one_chunk(n):
     files = chunks.test_files()
     dealt, _ = chunks.deal(files, chunks.load_weights(), n)
@@ -33,9 +33,10 @@ def test_every_test_file_is_in_exactly_one_chunk(n):
 
 def test_the_chunks_are_balanced_within_the_heaviest_file():
     files, weights = chunks.test_files(), chunks.load_weights()
-    _, loads = chunks.deal(files, weights, 6)
+    n = int(re.search(r'ci_chunks\.py (\d+) ', WORKFLOW).group(1))
+    _, loads = chunks.deal(files, weights, n)
     heaviest = max(weights.get(f, chunks.DEFAULT) for f in files)
-    assert max(loads) <= sum(loads) / 6 + heaviest
+    assert max(loads) <= sum(loads) / n + heaviest
 
 
 def test_the_deal_is_deterministic():
@@ -55,6 +56,23 @@ def test_the_workflow_uses_the_chunk_count_it_deals():
     n = int(re.search(r'ci_chunks\.py (\d+) ', WORKFLOW).group(1))
     listed = re.search(r'chunk: \[([0-9, ]+)\]', WORKFLOW).group(1)
     assert [int(x) for x in listed.split(',')] == list(range(n))
+
+
+def test_every_checker_line_runs_in_exactly_one_shard():
+    listed = [int(x) for x in re.search(r'shard: \[([0-9, ]+)\]', WORKFLOW).group(1).split(',')]
+    shards = int(re.search(r'SHARDS: "(\d+)"', WORKFLOW).group(1))
+    assert listed == list(range(shards))
+    # the workflow's own python3 function, run over its own checker lines with a `command python3` that only records them
+    job = WORKFLOW[WORKFLOW.index('          line=0\n'):]
+    script = '\n'.join(line[10:] for line in job.splitlines() if line.startswith('          '))
+    lines = [line.strip() for line in script.splitlines() if line.startswith('python3 ')]
+    ran = []
+    for shard in listed:
+        stub = 'command() { shift; echo "RAN $*"; }\n'
+        out = subprocess.run(['bash', '-c', stub + script], capture_output=True, text=True, env={'SHARD': str(shard), 'SHARDS': str(shards), 'PATH': '/usr/bin:/bin'}, cwd=ROOT)
+        assert out.returncode == 0, out.stderr
+        ran += ['python3 ' + line[4:] for line in out.stdout.splitlines() if line.startswith('RAN ')]
+    assert lines and sorted(ran) == sorted(lines)
 
 
 def test_the_chunk_script_prints_the_files_of_a_chunk():

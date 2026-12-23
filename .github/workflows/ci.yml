@@ -9,7 +9,7 @@ concurrency:
 # The jobs run in parallel (2026-12-17: the one serial job took about 47 minutes, 42 of them in pytest):
 #   changes    decides whether the change is docs-only (docs/**, CLAUDE.md, README.md): then the heavy jobs are skipped
 #   fast       always: the original-file scan, the generated index and week graph, the two docs-reading tests (seconds)
-#   tests      the suite in 6 chunks of files, balanced by tools/ci_weights.json (tools/ci_chunks.py)
+#   tests      the suite in 8 chunks of files, balanced by tools/ci_weights.json (tools/ci_chunks.py)
 #   runchecks  the run checkers (the long list at the end of this file: a new task appends its line there)
 #   checks     the one status to require: it fails when any job above failed (a skipped heavy job is fine for a docs-only change)
 jobs:
@@ -60,7 +60,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0, 1, 2, 3, 4, 5]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,7 +72,7 @@ jobs:
       # One chunk of the test files (tools/ci_chunks.py): a separate process and runner per chunk, as
       # tools/run_static_tests.sh does, since one pytest process over the whole suite grows past the memory.
       - run: |
-          files=$(python3 tools/ci_chunks.py 6 ${{ matrix.chunk }})
+          files=$(python3 tools/ci_chunks.py 8 ${{ matrix.chunk }})
           python3 -m pytest -q $files
   checks:
     needs: [changes, fast, tests, runchecks]
@@ -89,13 +89,13 @@ jobs:
     needs: changes
     if: needs.changes.outputs.heavy == 'true'
     runs-on: ubuntu-24.04
-    # [designed: 2026-12-19] the checker list runs in 4 shards (one checker line in 4 per shard,
+    # [designed: 2026-12-19; 5 shards from 2026-12-23] the checker list runs in 5 shards (one checker line in 5 per shard,
     # by its position): the serial list had reached about 40 minutes. A new task still appends its
     # line at the end of this file; the shard is chosen by the python3 function below.
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -109,7 +109,7 @@ jobs:
       # pass silently — pytest never executed them).
       - env:
           SHARD: ${{ matrix.shard }}
-          SHARDS: "4"
+          SHARDS: "5"
         run: |
           # each python3 line below is one checker: this shard runs the lines whose position modulo
           # SHARDS is SHARD (the checkers' own subprocesses use the real interpreter)

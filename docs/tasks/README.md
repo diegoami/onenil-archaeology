@@ -580,3 +580,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T638 Three watched weeks from T619's images: extra time and a shoot-out in week 41 (F633)](T638.md)
 - [T651 A new game as drawn: the season list, the number of players, the club browser's pages and the nationality list, with every key (F646)](T651.md) (#1011).
 - [T653 The week's boxes and questions for a human's club, as drawn (F648)](T653.md) (#1013)
+- [T655 The balance of the CI test groups](T655.md)
