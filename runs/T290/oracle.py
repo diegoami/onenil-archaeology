@@ -85,7 +85,8 @@ class Scene:
             return
         _s, _o, far, kinds, regs = STUBS[name]
         sp = uc.reg_read(X.UC_X86_REG_SP) + (4 if far else 2)
-        words = [int.from_bytes(uc.mem_read(SS_SEG * 16 + sp + 2 * i, 2), 'little') for i in range(len(kinds))][::-1]      # in the order pushed
+        raw = uc.mem_read(SS_SEG * 16 + sp, 2 * len(kinds)) if kinds else b''      # one read for all the words
+        words = [raw[2 * i] | raw[2 * i + 1] << 8 for i in range(len(kinds))][::-1]      # in the order pushed
         logged = [uc.reg_read({'AX': X.UC_X86_REG_AX, 'DX': X.UC_X86_REG_DX}[r]) for r in regs]
         self.calls.append((name,) + tuple(w & 0xFF if k == 'b' else w for w, k in zip(words, kinds)) + tuple(logged))
         script = self.rets.get(name)
