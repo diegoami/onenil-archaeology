@@ -175,10 +175,10 @@ def write(stem, data):
 
 
 def mark(scratch):
-    """T652's forks from its two states in league8's watched match: no key; the panel of the player in place 11 opened
+    """T652's forks from its two states in league8's watched match: no key; the panel of the player in place 2 opened
     and left; Mark taken once and twice (four Downs, then Return)."""
     T652 = module('t662_t652', 'runs/T652/observe.py')
-    lead = [SPACE] + [DOWN] * 10 + [T, DOWN, DOWN, DOWN, DOWN]
+    lead = [SPACE, DOWN, T, DOWN, DOWN, DOWN, DOWN]
     table = {'none': {'polls': [], 'waits': []},
              'look': {'polls': [ESC], 'waits': lead + [ESC, ESC, RETURN]},
              'mark-once': {'polls': [ESC], 'waits': lead + [RETURN, ESC, ESC, RETURN]},
