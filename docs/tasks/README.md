@@ -565,3 +565,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)
 - [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
 - [T494 One watched week from each of six later saves (F489)](T494.md)
+- [T652 Which of the human's choices during a watched match reach the engine (F647)](T652.md)
