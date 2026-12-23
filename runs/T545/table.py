@@ -85,6 +85,16 @@ def arrivals(matches):
     return {k: dict(sorted(v.items())) for k, v in sorted(total.items())}
 
 
+def arrivals_by_side(matches):
+    """The same counts by side number: side 1 (scene slots 1-11) and side 0."""
+    total = collections.defaultdict(collections.Counter)
+    for match in matches:
+        for shot in match.get('marked_shots', []):
+            total[f"side {shot['side']}"].update(
+                {'marked': 1, 'reached': int(shot['reached']), 'goals': int(shot['goal'])})
+    return {k: dict(sorted(v.items())) for k, v in sorted(total.items())}
+
+
 def reorderings(match):
     """The human eleven's players whose slot in the match is not their place in the squad list (`164F`)."""
     out = []

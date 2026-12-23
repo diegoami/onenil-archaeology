@@ -44,6 +44,10 @@ def test_human_on_side_0():
     assert [m['data'].get('human_side', 1) for m in five['matches']] == [1, 1, 1, 1, 0]
     assert five['arrivals'] == {'computer': {'goals': 6, 'marked': 10, 'reached': 6},
                                 'human': {'goals': 5, 'marked': 25, 'reached': 6}}
+    seven = json.loads((ROOT / 'runs/T545/watched-r0007.json').read_text())
+    assert seven['arrivals'] == five['arrivals']
+    assert seven['arrivals_by_side'] == {'side 0': {'goals': 9, 'marked': 16, 'reached': 9},
+                                         'side 1': {'goals': 2, 'marked': 19, 'reached': 3}}
     assert CHECK.TABLE.asked_and_held({}) == {}
     ticks = {'ticks': {'7C76:0:0:0': 3, '7C76:1:0:1': 4, '7D76:0:0:0': 9}}
     assert CHECK.TABLE.asked_and_held(ticks) == {'ticks': {'all': 7, 'held': 3}}
