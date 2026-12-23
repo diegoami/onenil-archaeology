@@ -54,12 +54,14 @@ def problems(read=j):
             need(r['calendar_entry'] == [4, 112, 16] and (home, away) == (112, 130), 'A: the tie')
             need([e['at'] for e in r['shootout'] if e['at'] not in ('kick', 'kicked')] == ['d904-first', '7E73', '7EBE', 'd904-second', 'shootout-start', 'shootout-end'], 'A: the steps')
             need(len(kicks) == len(after) == 9 and r['shootout'][-1]['D0C4_D0C5'] == [2, 4], 'A: nine kicks, 112 wins 4-2')
+            takers = [x['shooter']['id'] for x in r['rows'] if x['kind'] == 'setup-entry' and x['draw'] >= kicks[0]['draw']]
+            need(takers == [2236, 2581, 2229, 2582, 2228, 2592, 2238, 2594, 2227], 'A: the takers of the set-ups')
             score = [0, 0]
             for n, (k, x) in enumerate(zip(kicks, after), 1):
                 gained = [x['D0C4_D0C5'][i] - k['before'][i] for i in (0, 1)]
                 need(k['before'] == score and gained in ([0, 0], [1, 0] if k['side'] == 0 else [0, 1]) and k['club'] == (130, 112)[k['side']], f'A: kick {n}')
                 score = x['D0C4_D0C5']
-                need(f"| {n} | {k['club']} | {k['side']} | {k['id']} | {'in' if any(gained) else 'not in'} | {score[0]}-{score[1]} | {k['draw']:,} |" in finding, f'A: kick {n} in the table')
+                need(f"| {n} | {k['club']} | {k['side']} | {takers[n - 1]} | {'in' if any(gained) else 'not in'} | {score[0]}-{score[1]} | {k['draw']:,} |" in finding, f'A: kick {n} in the table')
             start = kicks[0]['draw']
             need([s[1] for s in r['screens'] if s[0] == start] == ['space'] + ['Return'] * 10, 'A: the keys at the shoot-out')
             need(sum(x['kind'] == 'goal-path' for x in r['rows']) == sum(score), 'A: the goal paths are the kicks in')
