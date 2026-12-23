@@ -224,7 +224,7 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir, table=None, after=AFTER_TIC
             pid = os.fork()
             if pid == 0:
                 state['child'] = {'key': name, 'events_from': len(w.events), 'routines': [], 'screens_waited': 0,
-                                  'trail': []}
+                                  'trail': [], 'notices': []}
                 state['from'] = w.draws
                 state['script'] = list(codes[1:])
                 if codes:
@@ -267,6 +267,16 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir, table=None, after=AFTER_TIC
                                    g.rd(0xD6E2, 1)])
             give(code)
 
+    def notice(g):
+        # the timed notice of the stoppage pass (6A7A calls 24BC:19A6 and then asks whether a key waits): a key only
+        # counts when it is pressed within the time, so the next scripted key is given as the wait begins
+        child = state['child']
+        if child and g.image_address(g.stack_word(2), g.stack_word(0)) == '0AB9:6AFE':
+            code = state['script'].pop(0) if state['script'] else None
+            child['notices'].append([state['ticks'], code, g.rd(0xD6E2, 1), g.rd(0xD0BA, 1)])
+            if code is not None:
+                give(code)
+
     def halt(g):
         if state['child']:
             state['child']['state_at_return'] = state['child'].get('state_at_return')
@@ -282,6 +292,7 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir, table=None, after=AFTER_TIC
     g.code_hook('24BC:0C58', poll)
     g.code_hook('0AB9:79EC', returned)
     g.code_hook('24BC:0C17', waits)
+    g.code_hook('24BC:19A6', notice)
     g.code_hook('26C9:0116', halt)
     for address in ROUTINES:
         g.code_hook(address, lambda g, a=address: entered(g, a))
@@ -309,7 +320,10 @@ SCREENS = {
     'ask-twice': _PLAYERS + [2, 2] + _OUT,
 }
 # the request and, at the stoppage that follows, its notice (Return), the team screen (Space) and the swap
-SUBSTITUTION = {'none': [], 'substitute': _PLAYERS + [2] + _OUT + [2, 0x20] + _SWAP + _OUT}
+SUBSTITUTION = {'none': [],                                       # nothing asked
+                'notice-let-pass': _PLAYERS + [2] + _OUT,          # asked; no key at the notice
+                'opened-and-left': _PLAYERS + [2] + _OUT + [2, 2],  # a key at the notice; PLAY GAME
+                'substitute': _PLAYERS + [2] + _OUT + [2, 0x20] + _SWAP + _OUT}
 SUBSTITUTION_TICKS = 250
 
 
