@@ -100,6 +100,29 @@ def image(name):
 
 T657.VISITS, T657.image = VISITS, image
 
+# what a waiting screen says, as tags of this task (no text of the original is recorded): (tag, words looked for)
+SAYS = (('chairman', "chairman won't"), ('rejected', 'REJECTED'), ('money', 'not enough money'),
+        ('internationals', 'internationals :'), ('disagreement', 'DISAGREEMENT'), ('agreement', 'IN AGREEMENT'),
+        ('accepted', 'CONTRACT ACCEPTED'), ('listed', 'on the transfer market'), ('not-interested', 'not interested'),
+        ('agrees', 'agrees to join'), ('sack-question', 'Sack '), ('cost-question', 'It will cost you'))
+
+
+def tagged(name, out):
+    """One visit by T657's runner, with the tags of each screen a key was given at."""
+    import savestate
+    said, plain = {}, savestate.Screen.digest
+
+    def digest(screen):
+        found, text = plain(screen), screen.text()
+        said[found] = [tag for tag, words in SAYS if words in text]
+        return found
+
+    savestate.Screen.digest = digest
+    T657.run(name, out)
+    visit = json.loads((out / f'{name}.json').read_text())
+    visit['said'] = [[at_key, said[key[2]]] for at_key, key in enumerate(visit['keys']) if said[key[2]]]
+    (out / f'{name}.json').write_text(json.dumps(visit))
+
 
 def menu(scratch, stem, names):
     out = Path(scratch)
@@ -112,7 +135,7 @@ def menu(scratch, stem, names):
             running.remove(os.wait()[0])
         pid = os.fork()
         if pid == 0:
-            T657.run(name, out)
+            tagged(name, out)
             sys.stdout.flush()
             os._exit(0)
         running.append(pid)
