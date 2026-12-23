@@ -41,6 +41,9 @@ WRONG_CLAIMS = {
     'the view does not change play': lambda c: c['view_changes_draws'].__setitem__('view1', False),
     'leaving the team screen changes play':
         lambda c: c['screens'].__setitem__('leave', (False, ())),
+    'a look at the other side writes nothing':
+        lambda c: c['left_alone_cells'].__setitem__('other-side', ()),
+    'leaving leaves the drawn characters alone': lambda c: c.__setitem__('left_alone_record_bytes', (0x12,)),
     'a tactic does not change play': lambda c: c['screens'].__setitem__('tactics-toggle', (True, ('tactics',))),
     'Return on the first tactic flips the second bit': lambda c: c.__setitem__('tactics_bit_of_row_1', 2),
     'the taker is written to the club': lambda c: c['screens'].__setitem__('taker', (False, ('tactics',))),

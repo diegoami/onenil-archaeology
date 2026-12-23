@@ -55,6 +55,11 @@ CLAIMS = {
         'tactics-toggle': (False, ('tactics',)), 'tactics-twice': (True, ()), 'taker': (False, ('taker_bits',)),
         'ask-substitution': (True, ('D6E2',)), 'ask-twice': (True, ()),
     },
+    # opened and left: the only data-segment cells that differ from the run with no key, besides the timer, text
+    # scratch and the key itself; and the two bytes of the on-pitch records (25 bytes each from DS:CCEF)
+    'left_alone_cells': {'leave': (), 'match-stats': (), 'players-look': (),
+                         'other-side': ((0xD1D4, 0xD1DA), (0xD676, 0xD682))},
+    'left_alone_record_bytes': (4, 0x12),
     'tactics_bit_of_row_1': 1,
     'taker_byte': 16,
     # after a request: (the draws as with no request, the request still standing at the end)
@@ -153,6 +158,27 @@ def screen_problems(record, claims):
         found = tuple(k for k in watched if run['state_at_end'][k] != base[k])
         if found != writes:
             out.append(f'{key}: changes {found}, not {writes}')
+    where = record['snapshot']['where']
+    scratch = {0xD5A, 0xDD64, 0xCF32, 0xCF39, 0xCF40, 0xDE88, 0xDE89, 0xDE8A, 0xDE8B}
+    screens = [where['pointers']['D092'], where['pointers']['D096'], where['pointers']['D096'] - 4000]
+    for key, cells in claims['left_alone_cells'].items():
+        for moment in ('step', 'later'):
+            found = runs[key][f'differs_{moment}']
+            for offset in (start + i for start, length in found['ds'] for i in range(length)):
+                if offset in scratch or any(a <= offset <= b for a, b in cells):
+                    continue
+                if 0xCCEF <= offset < 0xCCEF + 25 * 23 and (offset - 0xCCEF) % 25 in claims['left_alone_record_bytes']:
+                    continue
+                out.append(f'{key}: DS:{offset:04X} differs')
+                break
+            for address in (start + i for start, length in found['other'] for i in range(length)):
+                # the screen buffers, the BIOS tick count; the stack
+                if any(a <= address < a + 4000 for a in screens) or address in (0x46C, 0x46D):
+                    continue
+                if where['ss'] <= address < where['ss'] + 0x4000:
+                    continue
+                out.append(f'{key}: the byte at {address:05X} differs')
+                break
     if base['tactics'] ^ runs['tactics-toggle']['state_at_end']['tactics'] != claims['tactics_bit_of_row_1']:
         out.append('the first tactics row does not flip that bit')
     bits = [(a, b) for a, b in zip(base['taker_bits'], runs['taker']['state_at_end']['taker_bits']) if a != b]
