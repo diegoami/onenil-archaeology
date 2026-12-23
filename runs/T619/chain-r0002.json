@@ -1,0 +1,60 @@
+{
+ "task": "T619",
+ "weeks": "chain-r0001.json",
+ "calls": [
+  {
+   "call": 1,
+   "record": "season/call-01-r0001.json",
+   "week_before": 56,
+   "week_after": 57,
+   "start_sha256": "5499da5b49d48c982ad71caa08f7110671fcb7ef29140165cd22507802edeae6",
+   "end_sha256": "fede5bad7cbd989178c2a2a1025aed451935814866d2aede0cc469f6e8812455",
+   "start_from": "measured: the week-56 image loaded"
+  },
+  {
+   "call": 2,
+   "record": "season/call-02-r0001.json",
+   "week_before": 57,
+   "week_after": 0,
+   "start_sha256": "fede5bad7cbd989178c2a2a1025aed451935814866d2aede0cc469f6e8812455",
+   "end_sha256": "8a08d8fba48fdd5dddfcf76e740c699e144111e461711390b20a6eef705fef3d",
+   "start_from": "derived: the same oracle process went on, no image loaded between the calls"
+  },
+  {
+   "call": 3,
+   "record": "season/call-03-r0002.json",
+   "week_before": 0,
+   "week_after": 1,
+   "start_sha256": "8a08d8fba48fdd5dddfcf76e740c699e144111e461711390b20a6eef705fef3d",
+   "end_sha256": "4ccdda3915030a3f11173c3fad41b81882e87eae8408f0cf74452402c721d19d",
+   "start_from": "measured: call 2's image loaded (the stopped call-03-r0001 is not in the chain)"
+  },
+  {
+   "call": 4,
+   "record": "season/call-04-r0001.json",
+   "week_before": 1,
+   "week_after": 2,
+   "start_sha256": "4ccdda3915030a3f11173c3fad41b81882e87eae8408f0cf74452402c721d19d",
+   "end_sha256": "2c58a5cbba3c3b27bca89d399d443cd844276a9bec286844ac97a5b6c0590f6d",
+   "start_from": "derived: the same oracle process went on, no image loaded between the calls"
+  },
+  {
+   "call": 5,
+   "record": "season/call-05-r0001.json",
+   "week_before": 2,
+   "week_after": 3,
+   "start_sha256": "2c58a5cbba3c3b27bca89d399d443cd844276a9bec286844ac97a5b6c0590f6d",
+   "end_sha256": "176914cb26a4fe11793cffe03bd8b3f78aaa31a0f83f176500fb8145ccfba0f2",
+   "start_from": "derived: the same oracle process went on, no image loaded between the calls"
+  },
+  {
+   "call": 6,
+   "record": "season/call-06-r0001.json",
+   "week_before": 3,
+   "week_after": 4,
+   "start_sha256": "176914cb26a4fe11793cffe03bd8b3f78aaa31a0f83f176500fb8145ccfba0f2",
+   "end_sha256": "e67d1d27584cb3c06c928829927d566f76f9024957677500de9242c6878301b1",
+   "start_from": "derived: the same oracle process went on, no image loaded between the calls"
+  }
+ ]
+}
