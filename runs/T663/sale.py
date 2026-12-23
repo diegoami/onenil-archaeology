@@ -47,6 +47,10 @@ def run(o, player, answer, max_weeks):
         if state.get('after') is not None:        # the first key after the answered box: what the answer wrote
             state['after']['changes'] = h.diff(state['after'].pop('before'), o.image())
             state['after'] = None
+        if player == 'keeper' and state['taken'] is not None and state['week'] > state['taken'] and 'PLAY GAME' in text:      # the week with no goalkeeper
+            out.setdefault('prematch', []).append({'digest': sc.digest(), 'key': list(keys), 'last_row': text.splitlines()[-1].strip()})
+            if len(out['prematch']) == 12:
+                raise RuntimeError('the pre-match screen repeats')
         if keys == ('n',) and name in text and '(Y/N)' in text.splitlines()[-1] and state['taken'] is None:
             state['taken'] = state['week']
             offer = {'week': state['week'], 'draws': o.w.draws, 'screen_sha256': sc.digest(), 'private_text': text, 'key': answer, 'before': o.image()}

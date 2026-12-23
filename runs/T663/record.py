@@ -16,7 +16,8 @@ import endings  # noqa: E402
 h, OUT = endings.h, endings.OUT
 # name: a word or two that the message's row holds, lower case
 MESSAGES = {'bid-refused': 'refused', 'chairman-money': 'release the money', 'unwilling': 'want to join', 'enough-players': 'enough players', 'full-squad': 'full squad',
-            'player-rejects': 'rejected', 'contract-accepted': 'contract accepted', 'agreement': 'in agreement', 'disagreement': 'disagreement', 'sell-question': '(y/n)'}
+            'player-rejects': 'rejected', 'contract-accepted': 'contract accepted', 'agreement': 'in agreement', 'disagreement': 'disagreement', 'sell-question': '(y/n)',
+            'too-few-players': 'insufficient players', 'no-goalkeeper': 'no goalkeeper'}
 BLOCKS = {d: at for d, at, _ in h.blocks()}
 PID, HUMAN = 2595, 129          # the listed reserve's player row; the human club's 0-based record
 
@@ -95,11 +96,10 @@ def player_keeper(image):
 
 def keeper():
     doc = json.loads((OUT / 'sale-keeper-y.json').read_text())
-    error = doc['week_error']
-    keys = [e['action'] for e in error['last_events']]
-    return {'list_keys': doc['list_keys'], 'offer': {k: doc['offers'][0][k] for k in ('week', 'draws', 'screen_sha256', 'key')},
-            'weeks': [{**w, **player_keeper((OUT / f"sale-keeper-y-week{w['week']:02d}.1-0").read_bytes())} for w in doc['weeks']],
-            'stopped_in_week': error['week'], 'error': error['error'], 'last_keys': keys, 'last_screens': len({e['digest'] for e in error['last_events']})}
+    weeks = [{**w, **player_keeper((OUT / f"sale-keeper-y-week{w['week']:02d}.1-0").read_bytes())} for w in doc['weeks']]
+    return {'list_keys': doc['list_keys'], 'offer': {k: doc['offers'][0][k] for k in ('week', 'draws', 'screen_sha256', 'key')}, 'weeks': weeks,
+            'stopped_in_week': doc['week_error']['week'],
+            'prematch': [{'digest': p['digest'], 'key': p['key'], 'messages': messages(p['last_row'])} for p in doc['prematch']]}
 
 
 def main():

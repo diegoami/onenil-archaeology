@@ -20,7 +20,13 @@ def load():
 
 
 def said(doc):
-    return [m for s in doc['steps'] for m in s.get('messages', [])]
+    """The messages in order; one that stays on the screen over several keys is counted once."""
+    out, before = [], []
+    for step in doc['steps']:
+        now = step.get('messages', [])
+        out += [m for m in now if m not in before]
+        before = now
+    return out
 
 
 def s32(rows, offset):
@@ -153,11 +159,12 @@ def sale(rec, price=975000, mark=2):
     return problems
 
 
-def keeper_sold(rec, screens=1):
-    """With the goalkeeper sold, the next week stops at one screen that Return only redraws."""
+def keeper_sold(rec, first='too-few-players', after='no-goalkeeper'):
+    """With the goalkeeper sold the next week does not start: PLAY GAME answers `first` once, then `after` every time."""
     doc = rec['keeper_sold']
-    ok = doc['stopped_in_week'] == 4 and set(doc['last_keys']) == {'Return'} and doc['last_screens'] == screens and [w['week'] for w in doc['weeks']] == [1, 2, 3]
-    return [] if ok else [f'keeper: week {doc["stopped_in_week"]}, {doc["last_screens"]} screens']
+    shown = [p['messages'][0] for p in doc['prematch'] if p['messages']]
+    ok = doc['stopped_in_week'] == 4 and [w['week'] for w in doc['weeks']] == [1, 2, 3] and shown[:1] == [first] and len(shown) > 2 and set(shown[1:]) == {after}
+    return [] if ok else [f'keeper: week {doc["stopped_in_week"]}, {shown}']
 
 
 def all_problems():

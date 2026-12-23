@@ -43,5 +43,6 @@ def test_another_price_or_mark_is_refused():
     assert check.sale(REC, mark=1)
 
 
-def test_a_keeper_week_with_two_screens_is_refused():
-    assert check.keeper_sold(REC, screens=2)
+def test_a_wrong_answer_to_a_week_without_a_goalkeeper_is_refused():
+    assert check.keeper_sold(REC, first='no-goalkeeper')
+    assert check.keeper_sold(REC, after='too-few-players')
