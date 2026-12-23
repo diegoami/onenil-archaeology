@@ -532,3 +532,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T629 The three decision screens as drawn: every text, row, column and colour (F624)](T629.md)
 - [T630 The season-end and saving screens as drawn (F625)](T630.md)
 - [T564 Twelve transfer routines (the scout's rows, tests, filter and walk, the club-minimum refusal, the chairman's squad limit) as machine code (F559)](T564.md) (#965)
+- [T634 What the dismissal's last step reads and changes (F629)](T634.md) (#987)
