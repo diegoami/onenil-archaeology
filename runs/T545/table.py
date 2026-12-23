@@ -13,7 +13,7 @@ def extract(source):
     """The compact form of one source record: identifiers, positions, counts (no names, no bytes of the game)."""
     players = {}
     for entry in source['range_215D'].values():
-        players[entry['id']] = {'side': entry['side'], 'slots': entry['slots'], 'p8_6': entry['p8_6'],
+        players[entry['id']] = player = {'side': entry['side'], 'slots': entry['slots'], 'p8_6': entry['p8_6'],
                                 'calls': entry['calls'], 'yes': entry['yes']}
     events = []
     for row in source['rows']:
@@ -25,8 +25,34 @@ def extract(source):
                        'mark': row.get('mark_al'), 'draw': row['draw']})
     eleven = [{'place': e['place'], 'id': e['id'], 'p8_6': e['position_p8_6'], 'p8_7': e['first_position_p8_7']}
               for e in source.get('eleven', [])]
+    for entry in source['range_215D'].values():
+        players[entry['id']].update(asked_and_held(entry))
     return {'club': source['club'], 'players': players, 'events': events, 'eleven': eleven,
-            'marked_shots': marked_shots(source['rows'])}
+            'marked_shots': marked_shots(source['rows']), 'human_side': human_side(source)}
+
+
+def human_side(source):
+    """The side (scene slots 1-11 are side 1) whose club is the human's, read from the hook rows."""
+    sides = {who['side'] for row in source['rows'] for who in (row.get('shooter'), row.get('scorer'), row.get('d09f'))
+             if who and who.get('club') == source['club']}
+    if len(sides) != 1:
+        raise ValueError(f'the human club is on sides {sorted(sides)}')
+    return sides.pop()
+
+
+def asked_and_held(entry):
+    """`215D`'s callers, and the match-loop ticks (caller `7C76`) as actor: all of them, and those with `CF53` clear
+    (the ball not in flight). A source without these hooks gets neither key: not recorded, which is not 0."""
+    out = {}
+    if 'by_caller' in entry:
+        out['by_caller'] = entry['by_caller']
+    if 'ticks' in entry:
+        loop = {k.split(':')[1]: 0 for k in entry['ticks']}
+        for key, count in entry['ticks'].items():
+            if key.split(':')[0] == '7C76':
+                loop[key.split(':')[1]] += count
+        out['ticks'] = {'all': sum(loop.values()), 'held': loop.get('0', 0)}
+    return out
 
 
 def marked_shots(rows):
@@ -49,12 +75,22 @@ def marked_shots(rows):
     return out
 
 
-def arrivals(matches, human_side=1):
+def arrivals(matches):
     """Marked shots, those that reached the line, and the goals among them, for the human side and the other."""
     total = collections.defaultdict(collections.Counter)
     for match in matches:
         for shot in match.get('marked_shots', []):
-            total['human' if shot['side'] == human_side else 'computer'].update(
+            total['human' if shot['side'] == match.get('human_side', 1) else 'computer'].update(
+                {'marked': 1, 'reached': int(shot['reached']), 'goals': int(shot['goal'])})
+    return {k: dict(sorted(v.items())) for k, v in sorted(total.items())}
+
+
+def arrivals_by_side(matches):
+    """The same counts by side number: side 1 (scene slots 1-11) and side 0."""
+    total = collections.defaultdict(collections.Counter)
+    for match in matches:
+        for shot in match.get('marked_shots', []):
+            total[f"side {shot['side']}"].update(
                 {'marked': 1, 'reached': int(shot['reached']), 'goals': int(shot['goal'])})
     return {k: dict(sorted(v.items())) for k, v in sorted(total.items())}
 
@@ -93,12 +129,12 @@ def rows_of(match):
     return sorted(out.values(), key=lambda r: (r['side'], r['p8_6'], r['id']))
 
 
-def by_position(matches, human_side=1):
+def by_position(matches):
     """Sums over matches by (side, current position): player-matches, calls, yes, shots, marks, goals."""
     total = collections.defaultdict(lambda: collections.Counter())
     for match in matches:
         for row in rows_of(match):
-            side = 'human' if row['side'] == human_side else 'computer'
+            side = 'human' if row['side'] == match.get('human_side', 1) else 'computer'
             total[(side, row['p8_6'])].update({'players': 1, 'calls': row['calls'], 'yes': row['yes'],
                                                'shots': row['shots'], 'marks': row['marks'], 'goals': row['goals']})
     return {f'{side}:{position}': dict(sorted(total[(side, position)].items()))

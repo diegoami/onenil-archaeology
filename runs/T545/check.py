@@ -45,6 +45,7 @@ def build(commit, paths):
     data = json.loads(json.dumps(data))
     return {'schema': 't545-watched/1', 'commit': commit, 'matches': matches,
             'by_position': TABLE.by_position(data), 'arrivals': TABLE.arrivals(data),
+            'arrivals_by_side': TABLE.arrivals_by_side(data),
             'reordered': [TABLE.reorderings(m) for m in data]}
 
 
@@ -56,6 +57,8 @@ def record_problems(record):
         out.append('by_position differs')
     if 'arrivals' in record and record['arrivals'] != TABLE.arrivals(data):
         out.append('arrivals differs')
+    if 'arrivals_by_side' in record and record['arrivals_by_side'] != TABLE.arrivals_by_side(data):
+        out.append('arrivals_by_side differs')
     if record['reordered'] != [TABLE.reorderings(m) for m in data]:
         out.append('reordered differs')
     for match in record['matches']:
@@ -91,6 +94,13 @@ def main():
     if not records():
         problems = ['no record']
     problems += READING.problems()
+    for path in sorted(HERE.glob('sides-r*.json')):
+        for match in json.loads(path.read_text())['matches']:
+            # side 1 (slots 1-11) is the home club in every entry: its calendar venue nibble is 1, the other's is not
+            home, away = match['entries']['1-11'], match['entries']['12-22']
+            if (home['calendar'][2] & 15, away['calendar'][2] & 15) != (1, 0) or home['calendar'][1] != away['club'] \
+                    or away['calendar'][1] != home['club']:
+                problems.append(f'{path.name}: {match["path"]}: side 1 is not the home club')
     for problem in problems:
         print(problem)
     print('T545 check:', 'FAILED' if problems else 'ok')
