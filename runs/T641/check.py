@@ -184,9 +184,24 @@ def kick_order(recs, orders=None, first=2, out_of=10):
     return problems
 
 
+def watched_interval(recs, same_writes=True):
+    """In a watched match the interval's answers change the save as they do with Watch off, cost no draw, and the next 300 draws do not depend on the answer."""
+    problems = []
+    watched, off = recs['winterval'], recs['interval']
+    if watched['hit']['watch'] != 1 or off['hit']['watch'] != 0:
+        problems.append('winterval: not the watched and the unwatched run')
+    base = watched['variants']['play']['after']['sequence_sha256']
+    for name, v in watched['variants'].items():
+        if (save_rows(v) == save_rows(off['variants'][name])) != same_writes:
+            problems.append(f'winterval {name}: the save changes against Watch off')
+        if v['at_return']['draws'] or v['after']['sequence_sha256'] != base:
+            problems.append(f'winterval {name}: the draws')
+    return problems
+
+
 def all_problems():
     recs = records()
-    return pins() + notice_keys(recs) + forced_opens(recs) + stops_cost_no_draw(recs) + later_draws(recs) + substitution(recs) + refused_changes_nothing_more(recs) + resort(recs) + tactics(recs) + full_time(recs) + kick_order(recs)
+    return pins() + notice_keys(recs) + forced_opens(recs) + stops_cost_no_draw(recs) + later_draws(recs) + substitution(recs) + refused_changes_nothing_more(recs) + resort(recs) + tactics(recs) + full_time(recs) + kick_order(recs) + watched_interval(recs)
 
 
 def main():

@@ -59,3 +59,7 @@ def test_a_wrong_cited_line_is_refused():
 def test_a_wrong_kick_order_is_refused():
     assert check.kick_order(RECORDS, orders={'undo': list(range(1, 11))})
     assert check.kick_order(RECORDS, out_of=11)
+
+
+def test_a_watched_interval_that_writes_otherwise_is_refused():
+    assert check.watched_interval(RECORDS, same_writes=False)
