@@ -1,0 +1,166 @@
+{
+ "task": "T469",
+ "what": "the calls to the screen stubs and the bytes written by 0006:1E82 and 01EF:49EE run as machine code from the listing bytes",
+ "cases": [
+  {
+   "claim": "1E82: an empty far procedure: nothing changes, the stack is balanced",
+   "routine": "1E82",
+   "args": [],
+   "calls": [],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "49EE(page): the heading from the first place's club (the byte +0x37 of its row selects the kind: DS:A23C + kind and the 16-byte entry DS:DCE6 + 16 kind), then the 16 places page ... page + 15 on the lines 5 ... 20",
+   "routine": "49EE",
+   "args": [
+    32
+   ],
+   "calls": [
+    [
+     "052F",
+     56668,
+     10340,
+     19986,
+     10340
+    ],
+    [
+     "041B",
+     56668,
+     10340,
+     3,
+     3,
+     56550,
+     10340,
+     14
+    ],
+    [
+     "0EE3",
+     3,
+     5,
+     7
+    ],
+    [
+     "0EE3",
+     3,
+     6,
+     8
+    ],
+    [
+     "0EE3",
+     3,
+     7,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     8,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     9,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     10,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     11,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     12,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     13,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     14,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     15,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     16,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     17,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     18,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     19,
+     0
+    ],
+    [
+     "0EE3",
+     3,
+     20,
+     0
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  },
+  {
+   "claim": "49EE: a page whose last place wraps past 0xFFFF draws no place",
+   "routine": "49EE",
+   "args": [
+    65521
+   ],
+   "calls": [
+    [
+     "052F",
+     56668,
+     10340,
+     19986,
+     10340
+    ],
+    [
+     "041B",
+     56668,
+     10340,
+     3,
+     3,
+     56550,
+     10340,
+     14
+    ]
+   ],
+   "data_changed": [],
+   "balanced": true
+  }
+ ]
+}

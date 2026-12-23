@@ -541,3 +541,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T491 The season's end-of-year list moves 06E8:27AA, 2836, 28E5, 2956, 29E7 and 2A76 as machine code (F486)](T491.md)
 - [T495 The finance screens 1B55:38EF, 2DB9 and 2B43 as machine code (F490)](T495.md)
 - [T480 Three competition routines as machine code: the league order 01EF:4305 and 4450 (with the quicksort 4227 and the swap 24BC:0203 run for real) and the weekly cup handler 01EF:4ACD: the dispatch on the class table, the managers' screens, the cups' pages (F475), run from the committed listing's bytes with the handler's callees stubbed](T480.md) (#873).
+- [T469 Two unread routines run as machine code: 0006:1E82 (empty) and 01EF:49EE (the club browser's left list) (F464)](T469.md) (#865)
