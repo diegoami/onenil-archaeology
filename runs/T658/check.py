@@ -97,9 +97,57 @@ def draws_against_control(rec, equal_weeks=3):
     return problems
 
 
+QUIET = ('market-look', 'market-next-league', 'market-browse', 'scout-look', 'scout-search', 'watch-look', 'watch-set-clear', 'teams-look', 'job-refused', 'job-declined')
+
+
+def quiet_visits(rec, quiet=QUIET):
+    """Opening, browsing, searching, undoing a mark, a refused or declined application: no saved byte is left changed and the week is the control's."""
+    problems = []
+    for name in quiet:
+        doc = rec['scenarios'][name]
+        if doc['changes'] or doc['week']['changes_from_control'] or doc['week']['image_sha256'] != rec['control_week']['image_sha256'] or not doc['on_main_menu']:
+            problems.append(f'{name}: {len(doc["changes"])} bytes, the week {len(doc["week"]["changes_from_control"])} from the control')
+    return problems
+
+
+def abandoned_bids(rec, bytes_changed=2):
+    """A bid left before the contract changes the two bytes at DS:DE84 only, costs draws, and the week's image is the control's."""
+    problems = []
+    for name in ('market-bid-abort', 'market-offer-abort'):
+        doc = rec['scenarios'][name]
+        if [r[:2] for r in doc['changes']] != [['[DS:DE84]', 0], ['[DS:DE84]', 1]][:bytes_changed] or not sum(s['draws'] for s in doc['steps']) or doc['week']['changes_from_control']:
+            problems.append(f'{name}: {doc["changes"]}')
+    return problems
+
+
+def writes(rec, sizes=None):
+    """What each action leaves in the saved image, by block."""
+    sizes = sizes or {'scout-toggle': {'[DS:D7D2]': 1}, 'watch-set': {'[DS:D7C2]': 2},
+                      'market-buy': {'[DS:D7BA]': 7, '[DS:D7BE]': 10, '[DS:D7C2]': 5, '[DS:DE84]': 2, '[DS:DCC0]': 4, '[DS:DCC4]': 5, '[DS:D7AA]': 1, '[DS:DCE2]': 11},
+                      'job-taken': {'[DS:D7BA]': 1, '[DS:D7BE]': 26, '[DS:D7C2]': 3, '[DS:D7D2]': 1, 'DS:DCBA': 1, '[DS:DE84]': 2, '[DS:DCC4]': 3, '[DS:DCC8]': 7, '[DS:DCD4]': 2, '[DS:DCCC]': 16, '[DS:DCD0]': 2}}
+    problems = []
+    for name, want in sizes.items():
+        got = {}
+        for r in rec['scenarios'][name]['changes']:
+            got[r[0]] = got.get(r[0], 0) + 1
+        if got != want:
+            problems.append(f'{name}: {got}')
+        if not rec['scenarios'][name]['week']['changes_from_control']:
+            problems.append(f'{name}: the week equals the control')
+    return problems
+
+
+def opening_the_club_browser(rec, while_open=64):
+    """Other teams rewrites the order table DS:D7D6 while it is open and puts it back on leaving."""
+    steps = rec['scenarios']['teams-look']['steps']
+    got = [s['changed_bytes'] for s in steps]
+    return [] if got == [while_open, while_open] and not rec['scenarios']['teams-look']['changes'] else [f'teams-look: {got}']
+
+
 def all_problems():
-    rec = load('stadium')
-    return purchase(rec) + nothing_written_without_work(rec) + countdown(rec) + draws_against_control(rec)
+    rec, menus = load('stadium'), load('menu')
+    return (purchase(rec) + nothing_written_without_work(rec) + countdown(rec) + draws_against_control(rec)
+            + quiet_visits(menus) + abandoned_bids(menus) + writes(menus) + opening_the_club_browser(menus))
 
 
 def main():

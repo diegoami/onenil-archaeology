@@ -586,3 +586,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T489 The Turbo Pascal screen unit 245A (14 routines) run as machine code (F484)](T489.md) (#911)
 - [T490 The current-directory routine `24BC:141F` and the DOS wrapper `26C9:092C` (F485), run as machine code from the committed listing's bytes](T490.md)
 - [T655 The balance of the CI test groups](T655.md)
+- [T658 Menu actions run in the original: stadium work, market and scout, watch mark, job application (F653)](T658.md)

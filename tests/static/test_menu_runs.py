@@ -7,6 +7,7 @@ spec = importlib.util.spec_from_file_location('t658_check', ROOT / 'runs/T658/ch
 check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 STADIUM = check.load('stadium')
+MENU = check.load('menu')
 
 
 def test_the_records_hold_the_claims():
@@ -32,3 +33,20 @@ def test_a_wrong_countdown_is_refused():
 def test_another_point_of_divergence_is_refused():
     assert check.draws_against_control(STADIUM, equal_weeks=2)
     assert check.draws_against_control(STADIUM, equal_weeks=4)
+
+
+def test_a_writing_visit_called_quiet_is_refused():
+    assert check.quiet_visits(MENU, quiet=('watch-set',))
+
+
+def test_a_wrong_account_of_an_abandoned_bid_is_refused():
+    assert check.abandoned_bids(MENU, bytes_changed=1)
+
+
+def test_wrong_write_counts_are_refused():
+    assert check.writes(MENU, sizes={'watch-set': {'[DS:D7C2]': 1}})
+    assert check.writes(MENU, sizes={'market-look': {}})
+
+
+def test_a_browser_that_writes_nothing_is_refused():
+    assert check.opening_the_club_browser(MENU, while_open=0)

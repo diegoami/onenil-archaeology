@@ -23,7 +23,7 @@ SCENARIOS = {
     'market-browse': (MARKET, ['Return', 'Down', 'Down', 'Escape']),
     'market-bid-abort': (MARKET, ['Return', 'Return', 'Escape', 'Escape']),
     'market-offer-abort': (MARKET, ['Return', 'Return', 'Return', 'Escape', 'Escape', 'Escape']),
-    'market-buy': (MARKET, ['Return'] * 8 + ['space', 'Escape']),          # bid, the value offered, the contract as proposed
+    'market-buy': (MARKET, ['Return'] * 8 + ['space', 'Escape', 'Escape']),          # bid, the value offered, the contract as proposed, the list, the main menu
     'scout-look': (SCOUT, ['Return', 'Escape']),
     'scout-toggle': (SCOUT, ['Return', 'Left', 'Return', 'Escape']),
     'scout-search': (SCOUT, ['Return', 'Return', 'Escape', 'Escape']),
