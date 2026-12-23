@@ -550,3 +550,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T482 The Pascal Real routines of segment 26C9, `0FB1` ... `1330` (F477): add, subtract, multiply, divide, longint to real, real to integer and the comparisons, run as machine code from the committed listings' bytes](T482.md) (#886).
 - [T477 The start-up install check (1B55:7BDE) run as machine code (F472); 1B55:7B63 is already read in F193](T477.md)
 - [T619 The oracle lets the timed delays run out: weeks 1-56 and the season's end again (F614)](T619.md)
+- [T496 The squad screen 1B55:5A60, the free-id scan 1B55:5B3C and the new-player generator 1B55:5E79 as machine code (F491)](T496.md) (#889)
