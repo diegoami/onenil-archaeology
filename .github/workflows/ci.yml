@@ -488,3 +488,6 @@ jobs:
           python3 runs/T654/check.py --check
           python3 runs/T486/check.py --check
           python3 runs/T490/check.py --check
+          python3 runs/T643/check.py --check
+          python3 runs/T531/census.py --check
+          python3 runs/T646/check.py --check
