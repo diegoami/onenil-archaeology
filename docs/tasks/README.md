@@ -546,3 +546,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T611 The oracle's key at the under-18 wage screen (F606): Escape, the player is released](T611.md)
 - [T619 The oracle lets the timed delays run out: weeks 1-56 and the season's end again (F614)](T619.md)
 - [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
+- [T638 Three watched weeks from T619's images: extra time and a shoot-out in week 41 (F633)](T638.md)
