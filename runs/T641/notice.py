@@ -28,6 +28,9 @@ FORCED = {'forced-none': [None, 'Return'], 'forced-escape': ['Escape', 'Return']
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--image', required=True)
+    ap.add_argument('--lock-held', action='store_true')
+    ap.add_argument('--heal', action='store_true', help="declared intervention: at the stop, bytes +8 and +0xB of the rows of the human club's eleven are set back to the week's start values")
+    ap.add_argument('--hurt', type=int, help="declared intervention: at the stop, byte +8 of the row of the human club's player at this place is set to 0 (4F89 then answers that the player is out)")
     ap.add_argument('--watch', type=int, default=0)
     ap.add_argument('--hit', type=int, default=1)
     ap.add_argument('--after', type=int, default=120)
@@ -36,7 +39,8 @@ def main():
     ap.add_argument('--only', help='comma-separated variants')
     a = ap.parse_args()
     lock = open(h.ROOT / '.cache/capture.lock', 'w')
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    if not a.lock_held:
+        fcntl.flock(lock, fcntl.LOCK_EX)
     h.OUT.mkdir(parents=True, exist_ok=True)
     o = h.build(a.image, a.watch)
     g = o.w.g
@@ -55,6 +59,8 @@ def main():
             return
         info = {'flag': g.stack_word(4) & 0xFF, 'side': g.stack_word(2) & 0xFF, 'D6E0': [g.rd(0xD6E0, 1), g.rd(0xD6E1, 1)], 'D6DE': [g.rd(0xD6DE, 1), g.rd(0xD6DF, 1)], 'D6DD': g.rd(0xD6DD, 1),
                 'D0AE': g.rd(0xD0AE), 'D0B4': g.rd(0xD0B4), 'D6E2': g.rd(0xD6E2, 1), 'D0BA': g.rd(0xD0BA, 1), 'DE8A': g.rd(0xDE8A), 'draws': o.w.draws - o.draws_before, 'watch': a.watch}
+        info['eleven'] = h.eleven(o, a.image, a.heal, a.hurt)
+        info.update(heal=a.heal, hurt=a.hurt)
         print('hit', info, flush=True)
         chosen = FORCED if a.force else VARIANTS
         if a.only:

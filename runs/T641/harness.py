@@ -133,3 +133,25 @@ def finish(o, child):
                         'save_from_return': image_changes(done['save'], now['save']), 'save_sha256': hashlib.sha256(now['save']).hexdigest()}
     (OUT / f"{out['name']}-{out['variant']}.json").write_text(json.dumps(out))
     os._exit(0)
+
+
+def eleven(o, image, heal=False, hurt=None):
+    """The human club's eleven at this moment, and the two declared interventions on their 15-byte rows. Return [[place, player, byte +8, byte +0xB, the same two at the week's start]]."""
+    g = o.w.g
+    club = g.rd(0xDCBA, 1)
+    words = g.far(0xD7C2) + 62 * (club - 1)
+    rows = g.far(0xD7BE)
+    start = Path(image).read_bytes()
+    base = next(at for dest, at, size in blocks() if dest == '[DS:D7BE]')
+    out = []
+    for place in range(1, 12):
+        player = g.word_at(words + 2 * (place - 1))
+        was = [start[base + 15 * player + 8], start[base + 15 * player + 11]]
+        now = [g.mem(rows + 15 * player + 8, 1)[0], g.mem(rows + 15 * player + 11, 1)[0]]
+        out.append([place, player, now[0], now[1], was[0], was[1]])
+        if heal:
+            g.put(rows + 15 * player + 8, bytes([was[0]]))
+            g.put(rows + 15 * player + 11, bytes([was[1]]))
+        if hurt == place:
+            g.put(rows + 15 * player + 8, b'\0')
+    return out
