@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""T638 (F633): the three records against T619's week records, against themselves and against the finding's table. Reads tracked files only.
+"""T638 (F633): the three records against T619's week records, against themselves and against the finding's table; and `DA41` run on T643's made-up match. Reads tracked files only.
 
     python3 runs/T638/check.py --check
 """
 import hashlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -24,6 +25,26 @@ def shown(record):
     return home['club'], away['club'], home['count'], away['count']
 
 
+def pitch_cells_in_set():
+    """`88DA` and `DA41` on T643's made-up match (runs/T643/): the cells of the built view's pitch rows r = -9 to 9 whose character is in the set `DS:0D36`, which `6F98` refuses a step on."""
+    def load(name, path):
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    oracle = load('t638_t643_oracle', ROOT / 'runs/T643/oracle.py')
+    states = load('t638_t643_states', ROOT / 'runs/T643/states.py')
+    machine = oracle.Machine()
+    ds, regions = states.world(oracle)
+    machine.start(ds, regions)
+    machine.call('0AB9:88DA', near=True)
+    machine.call('0AB9:DA41', near=True)
+    view = machine.read(oracle.BACKGROUND, 4000)
+    blocked = ds[0x0D36:0x0D56]
+    in_set = lambda row: [(row, col) for col in range(80) if blocked[view[160 * row + 2 * col] >> 3] >> (view[160 * row + 2 * col] & 7) & 1]
+    return any(blocked), [cell for r in range(-9, 10) for cell in in_set(14 + r)]
+
+
 def problems(read=j):
     out = []
 
@@ -32,6 +53,8 @@ def problems(read=j):
             out.append(what)
 
     finding = (ROOT / 'findings/F633.md').read_text()
+    has_set, cells = pitch_cells_in_set()
+    need(has_set and cells == [], f'a fresh pitch holds cells of the set DS:0D36: {cells[:5]}')
     for run, (start, week) in RUNS.items():
         r = read(HERE / f'run-{run}-r0001.json')
         before = read(ROOT / f'runs/T619/weeks/week-{start:02d}-r0001.json')['entry']
