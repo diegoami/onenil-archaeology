@@ -443,6 +443,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
+- [T466 The routines `1998:00D6`, `015A` and `01E0` (F461), a wait, a note of the PC speaker and a jingle, run as machine code from the committed listing's bytes](T466.md) (#850).
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
