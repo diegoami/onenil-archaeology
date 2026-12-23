@@ -166,9 +166,27 @@ def full_time(recs, squad_bytes=(('[DS:D7BA]', 6),)):
     return problems
 
 
+def kick_order(recs, orders=None, first=2, out_of=10):
+    """The order picked for the keys given, and the human side's kickers are that string read from index 1."""
+    orders = orders or {'list': list(range(1, 11)), 'second-first': [2, 1] + list(range(3, 11)), 'undo': list(range(2, 11)) + [1]}
+    problems = []
+    variants = recs['shoot']['variants']
+    for name, want in orders.items():
+        v = variants[name]
+        order = v['order']
+        if order['slots'] != want or order['length'] != out_of or order['side'] != 1:
+            problems.append(f'shoot {name}: the order {order}')
+        kicked = [slot for side, index, slot, draws in v['kicks'] if side == order['side']]
+        if kicked[:first + 3] != want[:first + 3]:
+            problems.append(f'shoot {name}: the kickers {kicked[:5]}')
+    if len({v['kicks'][0][3] for v in variants.values()}) != 1 or variants['list']['kicks'][0][3] != recs['shoot']['hit']['draws']:
+        problems.append('shoot: a draw was made while choosing')
+    return problems
+
+
 def all_problems():
     recs = records()
-    return pins() + notice_keys(recs) + forced_opens(recs) + stops_cost_no_draw(recs) + later_draws(recs) + substitution(recs) + refused_changes_nothing_more(recs) + resort(recs) + tactics(recs) + full_time(recs)
+    return pins() + notice_keys(recs) + forced_opens(recs) + stops_cost_no_draw(recs) + later_draws(recs) + substitution(recs) + refused_changes_nothing_more(recs) + resort(recs) + tactics(recs) + full_time(recs) + kick_order(recs)
 
 
 def main():

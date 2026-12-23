@@ -27,9 +27,11 @@ def ds_part(changes):
 
 def variant(doc):
     out = {'keys': doc['keys'], 'waits': [{'draws': m['draws'], 'key': m['key'], 'D6E0': m['D6E0'], 'screen_sha256': m['screen']} for m in doc['menus']]}
-    for key in ('error', 'order', 'kicks', 'shootout', 'per_kick'):
+    for key in ('error', 'order', 'kicks', 'shootout'):
         if key in doc:
             out[key] = doc[key]
+    if 'per_kick' in doc:
+        out['per_kick'] = [{'draws': len(k['draws']), 'sequence_sha256': digest(k['draws']), 'score_after': k['score_after']} for k in doc['per_kick']]
     at = doc.get('at_return')
     if at:
         out['at_return'] = {'draws': at['draws'], 'sequence_sha256': digest(at['sequence']), 'ds': ds_part(at['ds']), 'save': at['save']}

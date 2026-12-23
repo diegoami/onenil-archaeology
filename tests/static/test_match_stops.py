@@ -54,3 +54,8 @@ def test_a_full_time_screen_that_wrote_nothing_at_the_squad_is_refused():
 
 def test_a_wrong_cited_line_is_refused():
     assert check.pins({'seg_0AB9_11.asm': ['6BC4  6A 00           push 0']})
+
+
+def test_a_wrong_kick_order_is_refused():
+    assert check.kick_order(RECORDS, orders={'undo': list(range(1, 11))})
+    assert check.kick_order(RECORDS, out_of=11)
