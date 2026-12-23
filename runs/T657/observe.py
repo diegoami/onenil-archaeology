@@ -125,7 +125,7 @@ def image(name):
 
 def run(name, out):
     import oracle
-    raw = shipped()
+    raw = image(name)
     import configuration
     o = oracle.Oracle(raw, team_policy=POLICY)
     g = o.w.g
