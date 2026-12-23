@@ -15,9 +15,9 @@ COLOURS = (14, 3, 2, 12, 6)                      # `DS:A23C`: the league's colou
 OWN, BARE = 15, 9                                # a manager's club; the dashed field, and a row without a club
 DASHES = 15
 TITLE_ROW, FIRST_ROW, NAME_COLUMN, PROMPT_ROW = 2, 4, 7, 25
-# the ten numbers in the order printed: the record's offset, its bytes, the column the number ends on
-NUMBERS = ((0, 1, 26), (2, 1, 31), (4, 1, 36), (6, 1, 41), (3, 1, 46), (5, 1, 51), (7, 1, 56), (8, 2, 62), (10, 2, 68),
-           (1, 1, 74))
+# the ten numbers in the order printed: the record's offset and the column the number ends on; from `WORDS` a word
+NUMBERS = ((0, 26), (2, 31), (4, 36), (6, 41), (3, 46), (5, 51), (7, 56), (8, 62), (10, 68), (1, 74))
+WORDS = 8
 FILL, SIDE, CALM, FLASH = 0xFE, ' ', 3, 0x87
 PRINTED_BYTES = 2 + 24 * (80 + 2) + 1            # a start code, the rows 1 to 24 with their ends, an end code
 
@@ -76,7 +76,8 @@ def grid(world, page, browse):
             attribute = OWN if club in humans(world) else COLOURS[world['levels'][club]]
             put(out, row, NAME_COLUMN, world['names'][club].encode('cp437'), attribute)
         record = world['records'][club]
-        for offset, size, end in NUMBERS:
+        for offset, end in NUMBERS:
+            size = 2 if offset >= WORDS else 1
             text = str(int.from_bytes(record[offset:offset + size], 'little')).encode()
             put(out, row, end - len(text) + 1, text, attribute)
     return out

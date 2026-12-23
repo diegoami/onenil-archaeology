@@ -52,7 +52,9 @@ def pstr(address):
 
 
 def question_text():
-    return pstr(QUESTION) + pstr(SUFFIX)
+    if 'question' not in CACHE:                            # reading the listings takes a tenth of a second
+        CACHE['question'] = pstr(QUESTION) + pstr(SUFFIX)
+    return CACHE['question']
 
 
 def routine_bytes(where):
