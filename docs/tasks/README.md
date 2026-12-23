@@ -458,3 +458,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T357 The match engine's entity placement (0AB9:6E28) run as machine code (F352): the old cell restored, the new cell drawn on the map, the step byte of the placed record](T357.md)
 - [T411 The goal-chance contest of the watched engine (named by T403): 0AB9:D983, run as machine code (F406)](T411.md)
 - [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
+- [T494 One watched week from each of six later saves (F489)](T494.md)
