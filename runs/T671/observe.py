@@ -33,7 +33,8 @@ NOTICE, EXPIRY = ('league8', 2592), ('interrupted-week-file', 2596)
 AS_PROPOSED = [RETURN] * 5 + [SPACE]
 # one more year, the wage up ten steps, then the offer
 OTHER = [UP, RETURN] + [UP] * 10 + [RETURN] * 4 + [SPACE]
-# the length up three steps and the wage down thirty; offered again (five Returns) until the screen leaves
+# Up on the length field wraps from 1 to 4: three Ups from 1 year make 2 (the visit `notice-yes-up3` shows it).
+# The length stepped three times and the wage down thirty; offered again (five Returns) until the screen leaves
 LOW = [UP] * 3 + [RETURN] + [DOWN] * 30 + [RETURN] * 4 + [SPACE] + ([RETURN] * 5 + [SPACE]) * 4
 
 # name: (save and player, the declared keys, the visit it is compared with)
@@ -42,10 +43,16 @@ VISITS = {
     'notice-yes': (NOTICE, [YES] + AS_PROPOSED, 'notice-no'),
     'notice-yes-other': (NOTICE, [YES] + OTHER, 'notice-no'),
     'notice-yes-refused': (NOTICE, [YES] + LOW, 'notice-no'),
+    'notice-yes-up3': (NOTICE, [YES] + [UP] * 3 + AS_PROPOSED, 'notice-no'),
     'expiry-usual': (EXPIRY, [], None),
     'expiry-other': (EXPIRY, OTHER, 'expiry-usual'),
     'expiry-refused': (EXPIRY, LOW, 'expiry-usual'),
 }
+
+
+# what a waiting screen says, as tags of this task (no text of the original is recorded)
+SAYS = (('question', 'Do you want to offer'), ('rejected', 'REJECTED'), ('disagreement', 'DISAGREEMENT'),
+        ('accepted', 'CONTRACT ACCEPTED'), ('contract', 'OFFER CONTRACT'), ('any-key', 'hit any key'))
 
 
 def read(save_name):
@@ -117,7 +124,9 @@ def run(name, out):
                 keys[-1]['changes'] = note(now)
             else:
                 state['before_first_key'] = note(now)
-            keys.append({'key': todo[0], 'draws': o.w.draws - first, 'screen_sha256': g.screen().digest()})
+            screen = g.screen()
+            keys.append({'key': todo[0], 'draws': o.w.draws - first, 'screen_sha256': screen.digest(),
+                         'says': [tag for tag, words in SAYS if words in screen.text()]})
             g.put(ds + T657.QUEUE_COUNT, (1).to_bytes(2, 'little'))
             g.put(ds + T657.QUEUE, todo.pop(0).to_bytes(2, 'little'))
 
@@ -133,14 +142,13 @@ def run(name, out):
                                            'team_selections')})
         state['done'] = True
         state['on'] = False
-    if state.get('screen') is None:
-        raise SystemExit('the contract question did not come')
+    assert calls, 'no contract question came'
     for call in calls:
         if call[0] == 'C335':
             del call[2]
     result = {'save': save_name, 'save_sha256': T657.sha(read(save_name)), 'player': pid,
               'start_image_sha256': T657.sha(start), 'keys': keys, 'keys_not_asked': todo,
-              'before_first_key': state.get('before_first_key', []), 'calls': calls, 'screen': state['screen'],
+              'before_first_key': state.get('before_first_key', []), 'calls': calls, 'screen': state.get('screen'),
               'weeks': weeks}
     (out / f'{name}.json').write_text(json.dumps(result))
 
