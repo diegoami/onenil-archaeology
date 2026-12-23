@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def _load(name):
     return module
 
 
-ORACLE, STATES = _load('oracle'), _load('states')
+ORACLE, STATES, MODEL = _load('oracle'), _load('states'), _load('model')
 _MACHINE = []
 
 
@@ -154,6 +155,84 @@ def leak_problems(screens=None):
             for x in leaks(screen)[:5]]
 
 
+# ---------------------------------------------------------------- the model of the keys against the machine code
+
+CODES = [c for c in range(256) if c != 0xCD]           # the screen print's key is F639's
+COUNTS = (0, 1, 2, 3, 30)
+
+
+def walk_cases():
+    """On each number of records: every code but Escape, then runs of the cursor's keys and Return; Escape last."""
+    rng = random.Random(650)
+    pool = [2, 5, 6, 7, 8] * 3 + [9, 10, 11, 12, 13, 32, ord('Y'), 0]
+    out = []
+    for count in COUNTS:
+        codes = [c for c in CODES if c != 1]
+        rng.shuffle(codes)
+        out.append((count, tuple(codes) + (1,)))
+        out.append((count, tuple(rng.choice(pool) for _ in range(80)) + (1,)))
+    return out
+
+
+def answer_cases():
+    return list(CODES)
+
+
+_KEYS = []
+
+
+def key_machine():
+    if not _KEYS:
+        _KEYS.append(ORACLE.KeyMachine())
+    return _KEYS[0]
+
+
+def observe_walk(count, keys):
+    m = key_machine()
+    ds, regions = STATES.world(ORACLE, seasons=count)
+    result = m.run('0006:1A67', [], ds, regions, list(keys), near=True, max_steps=2_000_000_000)
+    labels = []
+    for shot in result['shots']:
+        row = shot['screen'][0:160:2]
+        labels.append(row[73:80].decode('cp437'))
+    if count == 0:                               # the notice, not a page
+        labels = []
+    return result['returned'], len(m.keys), labels, [name for _, name in m.opened]
+
+
+def observe_answer(code):
+    m = key_machine()
+    ds, regions = STATES.world(ORACLE)
+    routine, words, near, _ = STATES.QUESTION
+    result = m.run(routine, words, ds, regions, [code], near=near)
+    return bool(result['al']) if result['returned'] else None
+
+
+def expected_walk(model, count, keys):
+    pages, opened = model.walk(count, keys)
+    used = 1 if count == 0 else keys.index(1) + 1
+    return True, len(keys) - used, [model.label(model.year_of(count, c)) for c in pages], opened
+
+
+def comparison_problems(model=None, walks=None, answers=None):
+    model = model or MODEL
+    out = []
+    for count, keys in walk_cases() if walks is None else walks:
+        got, want = observe_walk(count, keys), expected_walk(model, count, keys)
+        for what, a, b in zip(('returned', 'keys left', 'pages', 'files'), got, want):
+            if a != b:
+                out.append(f'{count} seasons: {what}: the machine code {str(a)[:80]}, the model {str(b)[:80]}')
+        if len(out) >= 5:
+            return out
+    for code in answer_cases() if answers is None else answers:
+        got, want = observe_answer(code), model.answer(code)
+        if got != want:
+            out.append(f'the question, key {code}: {got}, the model {want}')
+        if len(out) >= 5:
+            break
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
@@ -168,7 +247,7 @@ def main():
                     out.write(text(draw(screen)))
                 print(path.name, path.stat().st_size)
         return 0
-    found = record_problems() + leak_problems()
+    found = comparison_problems() + record_problems() + leak_problems()
     for line in found[:30]:
         print(line)
     print('T650 check:', 'FAILED' if found else 'ok')

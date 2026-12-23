@@ -25,8 +25,19 @@ VIEWER = 0x0006 * 16 + 0x14E2
 
 
 class Machine(BASE.Machine):
+    track = True
+
     def __init__(self):
-        super().__init__()
+        if self.track:
+            super().__init__()
+        else:                               # the base adds a hook on every write into the screen buffers
+            real = unicorn.Uc.hook_add
+            unicorn.Uc.hook_add = lambda uc, kind, *a, **k: (None if kind == unicorn.UC_HOOK_MEM_WRITE
+                                                             else real(uc, kind, *a, **k))
+            try:
+                super().__init__()
+            finally:
+                unicorn.Uc.hook_add = real
         self.decoded, self.opened, self.given = set(), [], 0
         self.uc.hook_add(unicorn.UC_HOOK_CODE, self.viewer, None, VIEWER, VIEWER)
 
@@ -59,3 +70,22 @@ class Machine(BASE.Machine):
         base = REGIONS['screen'][1] * 16
         out['after'] = (bytes(self.uc.mem_read(base, 4000)), [self.origin.get(base + k) for k in range(4000)])
         return out
+
+
+class KeyMachine(Machine):
+    """The same machine for the key rules alone: no cell's origin, and of each screen only its first row."""
+    track = False
+
+    def key_read(self, uc, address, size, _):
+        if not self.keys:
+            uc.emu_stop()
+            return
+        self.shots.append({'screen': bytes(uc.mem_read(REGIONS['screen'][1] * 16, 160))})
+        self.given += 1
+        key = self.keys.pop(0)
+        uc.mem_write(DS_SEG * 16 + 0xDE8E, (1).to_bytes(2, 'little'))
+        uc.mem_write(DS_SEG * 16 + 0xDE90, key.to_bytes(2, 'little'))
+
+    def run(self, *args, **kwargs):
+        self.opened, self.given = [], 0
+        return BASE.Machine.run(self, *args, **kwargs)
