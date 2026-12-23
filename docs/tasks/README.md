@@ -553,3 +553,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T496 The squad screen 1B55:5A60, the free-id scan 1B55:5B3C and the new-player generator 1B55:5E79 as machine code (F491)](T496.md) (#889)
 - [T503 The Pascal runtime's routines `26C9:00B1` … `074E` (sixteen): processor probe, console digits, GetMem/FreeMem/MaxAvail, text-file Assign/Reset/Rewrite and buffer routines, as machine code (F498)](T503.md)
 - [T507 The Pascal runtime's routines `26C9:07A5` … `0A03` (fifteen): Readln/Writeln/Write string, ParamStr, GetDir, ChDir/MkDir/RmDir and the flush calls, as machine code (F502)](T507.md)
+- [T511 The Pascal runtime's routines `26C9:139F` … `1955` (ten): Sqrt, Ln, Exp, ArcTan, Randomize, Val, as machine code (F506)](T511.md)
