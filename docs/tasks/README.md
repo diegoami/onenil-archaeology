@@ -523,3 +523,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T537 Ten routines of segment 1B55: staff, club and team panels and the chairman's money (F532), run as machine code from the committed listing's bytes](T537.md)
 - [T568 Eleven staff and career routines (the bonus, the panel, the hire, the sack, the browser frame, the exchange, the results and table screens) as machine code (F563)](T568.md) (#971)
 - [T620 The store of a league result (F615), run as machine code from the committed listing's bytes](T620.md)
+- [T634 What the dismissal's last step reads and changes (F629)](T634.md) (#987)
