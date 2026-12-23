@@ -25,11 +25,14 @@ def main():
     ap.add_argument('--save', default='league16')
     ap.add_argument('--lead', type=int, default=4)
     ap.add_argument('--force', type=int, default=1)
+    ap.add_argument('--no-delays', action='store_true', help='declared intervention: DS:E0DA := 0 at each entry of 24BC:19A6, so the timed delays end at once')
+    ap.add_argument('--lock-held', action='store_true')
     a = ap.parse_args()
     import oracle
     import configuration as cfg
     lock = open(h.ROOT / '.cache/capture.lock', 'w')
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    if not a.lock_held:
+        fcntl.flock(lock, fcntl.LOCK_EX)
     h.OUT.mkdir(parents=True, exist_ok=True)
     stored = h.OUT / f'{a.save}-lead{a.lead}.1-0'
     if not stored.exists():
@@ -42,6 +45,13 @@ def main():
     o = h.build(stored, 0)
     g = o.w.g
     child, forced = [], []
+    delays = [0]
+
+    def no_delay(g):
+        delays[0] += 1
+        if a.no_delays:
+            g.put(g.DS * 16 + 0xE0DA, b'\0')
+    g.code_hook('24BC:19A6', no_delay)
 
     def level(g):           # declared intervention (T397): the match is level when the two tests read it
         goals = a.force if not forced else max(g.rd(0xD0C4, 1), g.rd(0xD0C5, 1))
@@ -66,7 +76,7 @@ def main():
     def selection(g):
         if child:
             return
-        info = {'clubs': [g.rd(0xD6E4), g.rd(0xD6E6)], 'draws': o.w.draws - o.draws_before, 'forced_goals': forced, 'save': a.save, 'lead': a.lead}
+        info = {'clubs': [g.rd(0xD6E4), g.rd(0xD6E6)], 'draws': o.w.draws - o.draws_before, 'forced_goals': forced, 'save': a.save, 'lead': a.lead, 'no_delays_intervention': a.no_delays, 'delays_before': delays[0]}
         print('hit', info, flush=True)
         role = h.fork_variants(o, {k: [None] + v for k, v in VARIANTS.items()}, '0AB9:E101', 0, 'shoot', info, extra={'0AB9:84CE': order, '0AB9:83A5': kicker, '0AB9:E101': goals})
         if role[0] == 'child':
