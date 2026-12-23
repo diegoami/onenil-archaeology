@@ -442,13 +442,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T396 The slot choice `0AB9:9882`, the kind `1B55:4E81` and the match tick `0AB9:7A02` with `7B19` (F391), run as machine code from the committed listing's bytes](T396.md)
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
 - [T462 The routines `0AB9:E479`, `00D6`, `09BD`, `D29E` and `EAB6` (F457), run as machine code from the committed listings' bytes with the Pascal string library run for real](T462.md) (#844).
-- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
-- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
 - [T466 The routines `1998:00D6`, `015A` and `01E0` (F461), a wait, a note of the PC speaker and a jingle, run as machine code from the committed listing's bytes](T466.md) (#850).
-- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
-- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
-- [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
 - [T444 What the stubbed callees really do: a census of the real callees of the stub-based models, run in place (F439, Gates A and B A12)](T444.md)
 - [T336 The manager's squad set-up 1B55:68EB (with the call of 7777 the plan calls 6B5A) (F331), run as machine code from the committed listing's bytes with six callees stubbed](T336.md) (#726).
 - [T364 The seasonal value 1B55:4E0C, the long maximum 24BC:04C0 and the squad step 1998:16B1 (F359), run as machine code from the committed listing's bytes with the fitness, decay, card and random routines stubbed](T364.md) (#775).
@@ -586,3 +581,10 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T489 The Turbo Pascal screen unit 245A (14 routines) run as machine code (F484)](T489.md) (#911)
 - [T490 The current-directory routine `24BC:141F` and the DOS wrapper `26C9:092C` (F485), run as machine code from the committed listing's bytes](T490.md)
 - [T655 The balance of the CI test groups](T655.md)
+- [T643 The match view as drawn: score, clock, commentary, row 25 and the pitch (F638)](T643.md) (#1001)
+- [T646 The match view checked against a run of the original (F641)](T646.md) (#1016)
+- [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)
+- [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
+- [T494 One watched week from each of six later saves (F489)](T494.md)
+- [T642 A declared key script for a watched match (F637)](T642.md)
+- [T641 The stops a watched match makes for the human: the substitution notice, the interval, the kick order, the result screen (F636)](T641.md)
