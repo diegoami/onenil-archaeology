@@ -473,6 +473,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T365 Two routines of the match engine's side change (0AB9:4EAA, 53D7) run as machine code (F360): the computer side's pick and the pitch's side swap with the clamps, the counter and the notice](T365.md)
 - [T368 The runtime's VGA routines (`24BC:1B83`, `1B97`, `1BE8`) and speaker routines (`232A:022E`, `0240`, `0256`): the mode register, the planar column drawing, the glyph line and the speaker gate (F363), run as machine code from the committed listing's bytes](T368.md)
 - [T501 The human centre forward's goals by lineup slot in runs of the original, and 1B55:5C6E as machine code (F496)](T501.md) (#917)
+- [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)
 - [T372 The runtime's DOS boundaries (`26C9:0232`, `021F`, `0218`, `0602`; `26B8:00A7`, `00B2`): the console and hex output, the call through a file record's pointer and the interrupt call with a register record (F367), run as machine code from the committed listing's bytes](T372.md)
 - [T520 Weeks 3 and 4 of season 2 for `post-league30`: onenil's Gate E cross-check (F515)](T520.md)
 - [T376 The runtime's exit routine `26C9:0116` and its entry `011A` (F371): the error address, the exit procedures, the closing of the text files, the restore of the vectors, the message and the terminate, run as machine code from the committed listing's bytes](T376.md)
@@ -566,3 +567,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T494 One watched week from each of six later saves (F489)](T494.md)
 - [T640 The screens during a watched match, as drawn (F635)](T640.md)
 - [T643 The match view as drawn: score, clock, commentary, row 25 and the pitch (F638)](T643.md) (#1001)
+- [T576 The reading census again, from what the checkers execute: 913 of 940 routines run, the rest bucketed for the owner (F571)](T576.md) (#973)
