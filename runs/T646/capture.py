@@ -74,6 +74,8 @@ class Recorder:
         g = self.g
         self.stored_cells = {at: [c for c, _, _ in ORACLE643.walk_block(DATA, at)[2]] for at in REPLAY.VIEW}
         self.model = REPLAY.Model(DATA, self.stored_cells)
+        self.product = REPLAY.Model(DATA, self.stored_cells, speed=REPLAY.speed_product)
+        self.product_count = collections.Counter()
         self.bases = {name: g.far(off) for name, off in
                       (('screen', 0xDD58), ('background', 0xD092), ('back', 0xDD5C), ('saved', 0xDD60))}
         assert len(set(self.bases.values())) == 4
@@ -346,6 +348,11 @@ class Recorder:
         if left is not None:
             entry['after'] = left
         state_wrong = expected is not None and expected != left
+        if name != 'DA41':                    # the same call with the speed `0B3F` computes (F641)
+            again, expected_again = self.product.apply(name, clean, bytearray(before), bytearray(self.bg))
+            if bytes(again) != now or (expected_again is not None and expected_again != left):
+                self.product_count[name] += 1
+                entry['mismatch_product'] = True
         if wrong or state_wrong:
             self.mismatch_count[name] += 1
             if len(self.mismatches) < 40:
@@ -408,9 +415,10 @@ class Recorder:
                           and not c['m']['loose'] for c in calls),
             'second-half': any(c['f'] == '6E28' and not c['m']['first_half'] for c in calls),
             'clock': any(c['f'] == '00D6' for c in calls),
-            'ball-in-air': any(c['f'] == '0A16' and c['m']['ball']['airborne'] and REPLAY.speed(c['m']['ball']) > 2
-                               for c in calls),
+            'ball-in-air': any(c['f'] == '0A16' and c['m']['ball']['airborne']
+                               and REPLAY.speed_product(c['m']['ball']) > 2 for c in calls),
             'mismatch': any(c.get('mismatch') for c in calls),
+            'mismatch-product': any(c.get('mismatch_product') for c in calls),
         }
         for kind, yes in found.items():
             if yes:
@@ -463,7 +471,7 @@ class Recorder:
         self.tick += 1
         if self.tick % 100 == 0:
             print(f'tick {self.tick} draws {self.w.draws} clock {self.rd(0xD0AE, 2)}+{self.rd(0xD0B4, 2)} calls '
-                  f'{sum(self.calls.values())} mismatches {dict(self.mismatch_count)} between {self.between_calls} '
+                  f'{sum(self.calls.values())} mismatches {dict(self.mismatch_count)} product {dict(self.product_count)} between {self.between_calls} '
                   f'{round(time.time() - self.started)} s', flush=True)
         if self.stop_ticks and self.tick > self.stop_ticks:
             raise Done
@@ -476,6 +484,7 @@ class Recorder:
     def totals(self):
         live = self.g.mem(self.g.DS * 16, 0x10000)
         return {'calls': dict(self.calls), 'ticks': self.tick, 'mismatches_by_routine': dict(self.mismatch_count),
+ 'mismatches_with_the_product': dict(self.product_count),
                 'first_mismatches': self.mismatches, 'calls_with_cells_changed_between': self.between_calls,
                 'cells_changed_between': self.between_cells, 'first_changes_between': self.between_first,
                 'screen_writers_outside_the_drawing_calls': dict(self.writers.most_common(40)),

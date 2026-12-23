@@ -30,12 +30,18 @@ def empty():
     return bytearray(S * 2000)
 
 
-def speed(ball):
-    """`0B3F`: (|vx| + |vy|) / t."""
+def speed_f638(ball):
+    """The speed as F638 reads `0B3F`: (|vx| + |vy|) / t. It is what the model of F638 is given here."""
     return (abs(ball['vx']) + abs(ball['vy'])) // ball['t'] if ball['t'] else 0
 
 
-def ball_in(ball):
+def speed_product(ball):
+    """The speed as `0B3F` computes it (F641): `26C9:0A2A` is the long multiplication, so (|vx| + |vy|) * t, of which
+    the low word is returned (compared with 2 unsigned)."""
+    return (abs(ball['vx']) + abs(ball['vy'])) * ball['t'] & 0xFFFF
+
+
+def ball_in(ball, speed):
     return {'position': tuple(ball['position']), 'previous': tuple(ball['previous']), 'airborne': ball['airborne'],
             'speed': speed(ball)}
 
@@ -45,9 +51,9 @@ def mark_in(mark):
 
 
 class Model:
-    def __init__(self, ds, stored_cells, model=MODEL):
+    def __init__(self, ds, stored_cells, model=MODEL, speed=speed_f638):
         """`ds`: the data segment's initial image (committed listing); `stored_cells`: {address: [cell, ...]}."""
-        self.ds, self.m = ds, model
+        self.ds, self.m, self.speed = ds, model, speed
         self.blocks = [[(cell, 0, 0) for cell in stored_cells[at]] for at in VIEW]
         self.box = self.blocks[2]
 
@@ -65,12 +71,12 @@ class Model:
             player = dict(mem['player'], position=tuple(mem['player']['position']),
                           previous=tuple(mem['player']['previous']))
             game = {'first_half': mem['first_half'], 'carrier': mem['carrier'], 'loose': mem['loose'],
-                    'ball': ball_in(mem['ball'])}
+                    'ball': ball_in(mem['ball'], self.speed)}
             m.player_draw(out, background, ds, mem['style'], player, game, mem['outfield'], mem['keeper'])
             left = {'toggle': player['toggle'], 'previous': list(player['previous']),
                     'ball_position': list(game['ball']['position']), 'ball_previous': list(game['ball']['previous'])}
         elif name == '0A16':
-            ball = ball_in(mem['ball'])
+            ball = ball_in(mem['ball'], self.speed)
             m.ball_draw(out, background, ball, ds)
             left = {'ball_previous': list(ball['previous'])}
         elif name == '087B':
