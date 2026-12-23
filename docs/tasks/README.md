@@ -530,3 +530,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T560 Six routines of the season screens (the name prompt, the past-season viewer, the history page, the load by name) as machine code (F555)](T560.md) (#958)
 - [T628 The main menu without a club: what is drawn and what each key does (F623), run as machine code from the committed listing's bytes](T628.md) (#985)
 - [T629 The three decision screens as drawn: every text, row, column and colour (F624)](T629.md)
+- [T630 The season-end and saving screens as drawn (F625)](T630.md)
