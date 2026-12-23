@@ -137,3 +137,5 @@
 > the original's screens: 5, 6 and 15 are not the BIOS's] No `Intr($10)` in the listings has AX=1003h
 > and none writes the ports 3C0h or 3C8h-3C9h, so the attribute's top bit keeps the BIOS default of a
 > text mode: [derived] it **blinks**, and a background has only the colours 0-7.
+
+- Pointer (F499, T504): R22's reading of `24BC:1AD5` (INT 10h AX = 0x1012, BX = 0, CX = 0x10, ES:DX = the pointer) is confirmed by the routine run as machine code; its other caller is `24BC:1A45`, which loads `DS:F575` after a 0x30-byte copy of `DS:A47C` (`findings/F499.md`).
