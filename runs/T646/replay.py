@@ -31,14 +31,13 @@ def empty():
 
 
 def speed_f638(ball):
-    """The speed as F638 reads `0B3F`: (|vx| + |vy|) / t. It is what the model of F638 is given here."""
+    """The speed as F638 first read `0B3F`: (|vx| + |vy|) / t; wrong (F641), kept to show which calls differ under it."""
     return (abs(ball['vx']) + abs(ball['vy'])) // ball['t'] if ball['t'] else 0
 
 
 def speed_product(ball):
-    """The speed as `0B3F` computes it (F641): `26C9:0A2A` is the long multiplication, so (|vx| + |vy|) * t, of which
-    the low word is returned (compared with 2 unsigned)."""
-    return (abs(ball['vx']) + abs(ball['vy'])) * ball['t'] & 0xFFFF
+    """The speed as `0B3F` computes it, by the corrected model (`model.ball_speed`, F261 item 4)."""
+    return MODEL.ball_speed(ball['vx'], ball['vy'], ball['t'])
 
 
 def ball_in(ball, speed):
