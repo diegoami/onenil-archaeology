@@ -89,6 +89,54 @@ def clear_ring(m):
 
 def do(m, action):
     what, value = action
+    ds_record = lambda slot: DS + REC + 25 * slot
+    if what == 'start':
+        m.call('1998:09E9', [ORACLE.DS_SEG, BALL])
+        for at in (OFFICIALS, OFFICIALS + 7, OFFICIALS + 14, MARK):
+            m.call('1998:0987', [ORACLE.DS_SEG, at])
+        m.call('0AB9:75E5', near=True)
+        return
+    if what == 'teams':
+        for slot, position in STATES.FORMATION.items():
+            m.poke(ds_record(slot), record_of({'slot': slot, 'position': position, 'previous': OFF, 'toggle': 0}, slot))
+            m.poke(ORACLE.REGIONS['p8'][1] * 16 + 8 * slot + 6, bytes([STATES.ROLES[slot]]))
+        for slot in DATA[0x0B17 + 1:0x0B17 + 23]:
+            m.call('0AB9:6E28', [ORACLE.DS_SEG, REC + 25 * slot])
+        return
+    if what == 'officials':
+        m.call('0AB9:033E', near=True)
+        for i in range(3):
+            m.call('1998:087B', [ORACLE.DS_SEG, OFFICIALS + 7 * i])
+        return
+    if what == 'ball':
+        m.poke(DS + BALL, pos(value))
+        m.call('1998:0A16', [ORACLE.DS_SEG, BALL])
+        return
+    if what == 'carry':
+        m.poke(DS + 0xD09F, bytes([value[0]]))
+        m.poke(DS + 0xCF53, bytes([value[1]]))
+        return
+    if what == 'move':
+        slot, position, heading = value
+        m.poke(ds_record(slot), pos(position))
+        m.poke(ds_record(slot) + 0x10, bytes([heading]))
+        m.call('0AB9:6E28', [ORACLE.DS_SEG, REC + 25 * slot])
+        return
+    if what == 'card':
+        referee = m.read(DS + OFFICIALS + 14, 2)
+        m.call('1998:09A3', [int.from_bytes(bytes(value), 'little'), int.from_bytes(referee, 'little'),
+                             ORACLE.DS_SEG, MARK])
+        return
+    if what == 'away':
+        m.call('1998:093F', [ORACLE.DS_SEG, MARK])
+        return
+    if what == 'lines':
+        column, shape, flag = value
+        m.poke(DS + 0xCF47, bytes([column & 0xFF]))
+        m.poke(DS + 0xCF5A, bytes(shape))
+        m.poke(DS + 0xD0BC, bytes([flag]))
+        m.call('0AB9:760C', near=True)
+        return
     if what == 'clock':
         m.call('0AB9:00D6', [value, 3], near=True)
     elif what == 'score':
@@ -292,8 +340,96 @@ def hang_cases():
     return cases
 
 
+OFF, WAITING = (11, 0), (-9, 0)
+REC, BALL, OFFICIALS, MARK = 0xCCEF, 0xCF46, 0xCF2E, 0xCF56
+
+
+def place(rng, rows=(-9, 9), columns=(-39, 39)):
+    """A position: now and then off the pitch, often in a few busy places (so that things meet)."""
+    pick = rng.random()
+    if pick < 0.15:
+        return (rng.randint(-1, 1), rng.randint(-1, 1))
+    if pick < 0.3:
+        return (rng.choice([-6, -5, 0, 5, 6]), rng.choice([-39, -38, -37, -26, -25, -24, 24, 25, 26, 37, 38, 39]))
+    return (rng.randint(*rows), rng.randint(*columns))
+
+
+def a_player(rng, slot):
+    position = OFF if rng.random() < 0.1 else place(rng)
+    pick = rng.random()
+    previous = position if pick < 0.2 else OFF if pick < 0.3 else place(rng)
+    if pick > 0.8 and position != OFF:                  # a step along one axis
+        previous = (position[0], position[1] + rng.choice([-1, 1])) if pick < 0.9 else (position[0] + rng.choice([-1, 1]), position[1])
+    return {'slot': slot, 'position': position, 'previous': previous, 'toggle': rng.randrange(2),
+            'heading': rng.randrange(1, 6), 'role': rng.randrange(14)}
+
+
+def a_ball(rng):
+    position = OFF if rng.random() < 0.1 else place(rng)
+    previous = OFF if rng.random() < 0.15 else position if rng.random() < 0.2 else place(rng)
+    return {'position': position, 'previous': previous, 'airborne': rng.randrange(2), 'speed': rng.choice([0, 1, 2, 3, 4, 9])}
+
+
+def turn_cases():
+    rng = random.Random(6437)
+    cases = []
+    for i in range(900):
+        slot = rng.choice([1, 12]) if i % 4 == 0 else rng.randrange(1, 23)
+        player = a_player(rng, slot)
+        other = rng.randrange(1, 23)
+        game = {'left': rng.choice([0, 45, 46, 90]), 'half': 45, 'carrier': slot if rng.random() < 0.5 else other,
+                'loose': int(rng.random() < 0.25), 'ball': a_ball(rng)}
+        if player['position'] == OFF and game['carrier'] == slot:
+            game['carrier'] = slot % 22 + 1                  # nobody off the pitch has the ball
+        cases.append(('turn', i, rng.randrange(5), player, game))
+    return cases
+
+
+def ball_cases():
+    rng = random.Random(6438)
+    return [('ball', i, a_ball(rng), rng.randrange(3)) for i in range(150)]
+
+
+def a_mark(rng):
+    position, pick = place(rng), rng.random()
+    previous = position if pick < 0.2 else WAITING if pick < 0.3 else place(rng)
+    return {'position': position, 'previous': previous, 'glyph': (rng.randrange(256), rng.choice([5, 14]))}
+
+
+def mark_cases():
+    rng = random.Random(6439)
+    shapes = [(0xFE, 0x0E), (0xFE, 0x0C), (0xAF, 0x0E), (0xAE, 0x0E)]
+    cases = [('mark', i, rng.choice(['draw', 'away', 'beside']), a_mark(rng), rng.choice(shapes), place(rng, columns=(-38, 38)),
+              rng.randrange(8)) for i in range(400)]
+    return cases
+
+
+def officials_cases():
+    rng = random.Random(6440)
+    cases = []
+    for i in range(200):
+        officials = [{'position': place(rng), 'previous': place(rng) if rng.random() < 0.7 else None} for _ in range(3)]
+        for official in officials:
+            if official['previous'] is None:
+                official['previous'] = official['position']
+        state = {'officials': officials, 'carrier': rng.randrange(1, 23), 'left': rng.choice([10, 45, 46, 80]),
+                 'toggles': (rng.randrange(2), rng.randrange(2)), 'ball_column': rng.choice([-20, -1, 0, 1, 20]),
+                 'flag': rng.randrange(2), 'shape': rng.choice([(0xAF, 0x0E), (0xAE, 0x0E)])}
+        columns = {}
+        for slot in range(1, 23):
+            low, high = rng.choice([(-39, 39), (1, 39), (-39, -1), (0, 0)])
+            columns[slot] = rng.randint(low, high)
+        cases.append(('officials', i, state, columns, rng.choice(['glyphs', 'lines', 'start'])))
+    return cases
+
+
+def pitch_cases():
+    return turn_cases() + ball_cases() + mark_cases() + officials_cases()
+
+
 def all_cases():
-    return (board_cases() + score_cases() + clock_cases() + step_cases() + talk_cases() + speed_cases() + hang_cases())
+    return (board_cases() + score_cases() + clock_cases() + step_cases() + talk_cases() + speed_cases() + hang_cases()
+            + pitch_cases())
 
 
 def ring_bytes(entry):
@@ -302,6 +438,183 @@ def ring_bytes(entry):
         return b'\xff'
     code, first, second, side = entry
     return bytes([code]) + word(first) + word(second) + bytes([side])
+
+
+def pos(position):
+    return bytes([position[0] & 0xFF, position[1] & 0xFF])
+
+
+def unpos(data):
+    return tuple(MODEL.signed(b) for b in data)
+
+
+def record_of(player, number=0):
+    """A player's 25-byte record: position, previous position, glyph, toggle, place in the 22, number, heading."""
+    body = bytearray(25)
+    body[0:4] = pos(player['position']) + pos(player['previous'])
+    body[6], body[7] = player['toggle'], player['slot']
+    body[0x0E:0x10] = word(number)
+    body[0x10] = player.get('heading', 5)
+    return bytes(body)
+
+
+def ball_of(ball):
+    body = bytearray(15)
+    body[0:4] = pos(ball['position']) + pos(ball['previous'])
+    body[4:6] = bytes([7, 15])
+    body[7:9], body[11:13], body[14] = word(ball['speed']), word(1), ball['airborne']
+    return bytes(body)
+
+
+def scene(rng, spots, marks=()):
+    """A made-up screen and background: the screen shows the background except where the noise says otherwise; the
+    cells at `spots` hold a ball, an official, a mark, the background or noise."""
+    background = noise(rng)
+    screen = bytearray(background)
+    for _ in range(300):
+        at = 2 * rng.randrange(2000)
+        screen[at:at + 2] = noise(rng, 2)
+    for spot in spots:
+        if spot == OFF:
+            continue
+        at = MODEL.index(spot)
+        kind = rng.randrange(5)
+        if kind == 1:
+            screen[at:at + 2] = bytes([rng.choice([7, 9]), 15])
+        elif kind == 2:
+            screen[at:at + 2] = bytes([rng.randrange(256), 5])
+        elif kind == 3:
+            screen[at:at + 2] = bytes(rng.choice([(0xFE, 0x0E), (0xFE, 0x0C), (0xAF, 0x0E), (0xAE, 0x0E)]))
+        elif kind == 4:
+            screen[at:at + 2] = background[at:at + 2]
+    return bytes(background), bytes(screen)
+
+
+def pitch_observe(case, m, rng):
+    kind = case[0]
+    if kind == 'turn':
+        _, _, style, player, game = case
+        spots = [player['position'], player['previous'], game['ball']['position'], game['ball']['previous']]
+        if player['position'] != OFF:
+            spots += [MODEL.carried(player['position'], way, player['heading']) for way in (-1, 1)]
+    elif kind == 'ball':
+        spots = [case[2]['position'], case[2]['previous']]
+    elif kind == 'mark':
+        spots = [case[3]['position'], case[3]['previous']]
+    else:
+        spots = [o[key] for o in case[2]['officials'] for key in ('position', 'previous')]
+    background, screen = scene(rng, spots)
+    ds, regions = STATES.world(ORACLE, style=case[2] if kind == 'turn' else 4)
+    m.start(ds, regions)
+    m.call('0AB9:88DA', near=True)
+    m.poke(ORACLE.BACKGROUND, background)
+    m.poke(ORACLE.SCREEN, screen)
+    out = {'background': background, 'before': screen}
+    if kind == 'turn':
+        _, _, style, player, game = case
+        slot = player['slot']
+        number = slot
+        m.poke(ORACLE.REGIONS['p8'][1] * 16 + 8 * number + 6, bytes([player['role']]))
+        m.poke(DS + REC + 25 * slot, record_of(player, number))
+        m.poke(DS + BALL, ball_of(game['ball']))
+        m.poke(DS + 0xD0AE, word(game['left']))
+        m.poke(DS + 0xD09F, bytes([game['carrier']]))
+        m.poke(DS + 0xCF53, bytes([game['loose']]))
+        m.call('0AB9:6E28', [ORACLE.DS_SEG, REC + 25 * slot])
+        rec, ball = m.read(DS + REC + 25 * slot, 25), m.read(DS + BALL, 6)
+        out['after'] = (m.read(ORACLE.SCREEN, 4000), rec[2:4], rec[6], ball[0:2], ball[2:4])
+    elif kind == 'ball':
+        _, _, ball, _ = case
+        m.poke(DS + BALL, ball_of(ball))
+        m.call('1998:0A16', [ORACLE.DS_SEG, BALL])
+        out['after'] = (m.read(ORACLE.SCREEN, 4000), m.read(DS + BALL + 2, 2))
+    elif kind == 'mark':
+        _, _, what, mark, shape, beside, _ = case
+        m.poke(DS + MARK, pos(mark['position']) + pos(mark['previous']) + bytes(mark['glyph']) + b'\0')
+        if what == 'draw':
+            m.call('1998:087B', [ORACLE.DS_SEG, MARK])
+        elif what == 'away':
+            m.call('1998:093F', [ORACLE.DS_SEG, MARK])
+        else:
+            m.call('1998:09A3', [int.from_bytes(bytes(shape), 'little'), int.from_bytes(pos(beside), 'little'),
+                                 ORACLE.DS_SEG, MARK])
+        out['after'] = (m.read(ORACLE.SCREEN, 4000), m.read(DS + MARK, 6))
+    else:
+        _, _, state, columns, what = case
+        for slot, column in columns.items():
+            m.poke(DS + REC + 25 * slot, record_of({'slot': slot, 'position': (0, column), 'previous': (0, column),
+                                                    'toggle': 0}))
+        for slot, toggle in zip((1, 12), state['toggles']):
+            m.poke(DS + REC + 25 * slot + 6, bytes([toggle]))
+        for i, official in enumerate(state['officials']):
+            m.poke(DS + OFFICIALS + 7 * i, pos(official['position']) + pos(official['previous']) + bytes([0x21, 5, 0]))
+        m.poke(DS + 0xD0AE, word(state['left']))
+        m.poke(DS + 0xD09F, bytes([state['carrier']]))
+        m.poke(DS + 0xCF47, bytes([state['ball_column'] & 0xFF]))
+        m.poke(DS + 0xD0BC, bytes([state['flag']]))
+        # the flag's record `CF56`; its glyph word is `DS:CF5A`, which `1A18` sets to the flag's shape
+        m.poke(DS + MARK, pos(WAITING) * 2 + bytes(state['shape']) + b'\0')
+        if what == 'glyphs':
+            m.call('0AB9:033E', near=True)
+        elif what == 'lines':
+            m.call('0AB9:760C', near=True)
+        else:
+            for i in (1, 0):
+                m.call('0AB9:759A', [i, 0x1234], near=True)
+        records = m.read(DS + OFFICIALS, 21)
+        out['after'] = (m.read(ORACLE.SCREEN, 4000), [records[7 * i:7 * i + 6] for i in range(3 if what == 'glyphs' else 2)],
+                        [m.read(DS + REC + 25 * slot + 6, 1)[0] for slot in (1, 12)])
+    return out
+
+
+def pitch_rule(case, seen, model):
+    kind = case[0]
+    screen, background = bytearray(seen['before']), seen['background']
+    first, second = STATES.COLOURS[STATES.OPPONENT], STATES.COLOURS[STATES.CLUB]
+    outfield, keeper = model.shirts(first, second)
+    if kind == 'turn':
+        _, _, style, player, game = case
+        player, ball = dict(player), dict(game['ball'])
+        state = {'first_half': game['left'] > game['half'], 'carrier': game['carrier'], 'loose': game['loose'], 'ball': ball}
+        model.player_draw(screen, background, DATA, style, player, state, outfield, keeper)
+        return (bytes(screen), pos(player['previous']), player['toggle'], pos(ball['position']), pos(ball['previous']))
+    if kind == 'ball':
+        ball = dict(case[2])
+        model.ball_draw(screen, background, ball, DATA)
+        return (bytes(screen), pos(ball['previous']))
+    if kind == 'mark':
+        _, _, what, mark, shape, beside, _ = case
+        mark = dict(mark)
+        if what == 'draw':
+            model.official_draw(screen, background, mark)
+        elif what == 'away':
+            model.put_away(screen, background, mark)
+        else:
+            model.mark_beside(screen, background, DATA, mark, beside, shape)
+        return (bytes(screen), pos(mark['position']) + pos(mark['previous']) + bytes(mark['glyph']))
+    _, _, state, columns, what = case
+    officials = [dict(o, glyph=(0x21, 5)) for o in state['officials']]
+    keepers = {slot: {'slot': slot, 'toggle': toggle} for slot, toggle in zip((1, 12), state['toggles'])}
+    side = int(state['carrier'] < 12)
+    first_half = state['left'] > 45
+    if what == 'glyphs':
+        model.official_glyphs(DATA, officials, keepers[1 if side else 12], first_half)
+    elif what == 'lines':
+        flag = {'position': WAITING, 'previous': WAITING, 'glyph': (0, 0)}
+        for i, official in enumerate(officials[:2]):            # linesman i watches side i's defence
+            slots = range(2, 12) if i else range(13, 23)
+            way = model.direction(DATA, 1 if i else 12, first_half)
+            column = model.offside_column(way, [columns[s] for s in slots])
+            official['position'] = (official['position'][0], column)
+            model.official_draw(screen, background, official)
+            if state['flag'] and column and (column > 0) == (state['ball_column'] > 0):
+                model.mark_beside(screen, background, DATA, flag, official['position'], state['shape'])
+    else:
+        for i, official in enumerate(officials[:2]):
+            way = model.direction(DATA, 1 if i else 12, first_half)
+            official['position'] = official['previous'] = (model.linesman_row(way), 0)
+    records = [pos(o['position']) + pos(o['previous']) + bytes(o['glyph']) for o in officials]
+    return (bytes(screen), records[:3 if what == 'glyphs' else 2], [keepers[s]['toggle'] for s in (1, 12)])
 
 
 def player_of(side, place):
@@ -316,6 +629,9 @@ def observe(case):
         return CACHE[key]
     m = machine()
     rng = random.Random(f'{kind} {case[1]}')
+    if kind in ('turn', 'ball', 'mark', 'officials'):
+        CACHE[key] = pitch_observe(case, m, rng)
+        return CACHE[key]
     before = noise(rng)
     names = case[2] if kind == 'talk' else STATES.NAMES
     world = case[2] if kind == 'board' else {'names': names, 'style': 4}
@@ -394,6 +710,8 @@ def observe(case):
 def rule(case, seen, model):
     """The same from the model."""
     kind = case[0]
+    if kind in ('turn', 'ball', 'mark', 'officials'):
+        return pitch_rule(case, seen, model)
     screen, saved = bytearray(seen['before']), bytearray(seen['before'])
     first, second = STATES.COLOURS[STATES.OPPONENT], STATES.COLOURS[STATES.CLUB]
     outfield, keeper = model.shirts(first, second)
@@ -478,11 +796,12 @@ def problems():
 
 PART_JOBS = 4
 MODEL_PARTS = {'board': lambda: board_cases() + score_cases() + clock_cases(),
-               'talk': lambda: step_cases() + talk_cases() + speed_cases() + hang_cases()}
+               'talk': lambda: step_cases() + talk_cases() + speed_cases() + hang_cases(),
+               'pitch': pitch_cases}
 
 
 def parts():
-    return [f'model:{name}' for name in MODEL_PARTS] + ['records', 'leaks']
+    return [f'model:{name}' for name in ('pitch', 'talk', 'board')] + ['records', 'leaks']
 
 
 def part_problems(part):

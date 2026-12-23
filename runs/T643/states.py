@@ -97,4 +97,29 @@ TALK = {
 LINE = {f'number {n}': ({'speed': n}, [('speed', n)]) for n in (0, 1, 30, 31)}
 LINE['hang on'] = ({'speed': 5}, [('speed', 5), ('hang', None)])
 
-SCREENS = {'board': BOARD, 'score': SCORE, 'clock': CLOCK, 'talk': TALK, 'line': LINE}
+# ---- the pitch: a made-up formation; positions are (row offset, column offset) from the centre spot ------------------
+# the order `7A02` moves the 22 in is read from `DS:0B17`; here each is drawn once
+FORMATION = {1: (0, 36), 2: (-6, 26), 3: (-2, 27), 4: (2, 27), 5: (6, 26), 6: (-5, 15), 7: (0, 16), 8: (5, 15),
+             9: (-4, 4), 10: (0, 6), 11: (4, 4)}
+FORMATION.update({slot + 11: (row, -column) for slot, (row, column) in list(FORMATION.items())})
+FORMATION[21], FORMATION[20] = (0, -2), (-7, -3)
+ROLES = {slot: (0 if slot in (1, 12) else 1 + slot % 13) for slot in FORMATION}
+KICK_OFF = [('teams', None), ('start', None), ('officials', None), ('ball', (0, 0))]
+PITCH = {f'the 22, style {style}': ({'style': style}, KICK_OFF) for style in range(5)}
+PITCH.update({
+    'the second half: the arrows turn round': ({'style': 2, 'left': 40}, KICK_OFF),
+    'the ball at a player\'s feet, then carried up, down, left and right': ({}, KICK_OFF + [
+        ('carry', (10, 0)), ('move', (10, (0, 6), 5)), ('move', (10, (-1, 6), 1)), ('move', (10, (0, 6), 2)),
+        ('move', (10, (0, 5), 3)), ('move', (10, (0, 6), 4))]),
+    'the goalkeeper with the ball, in his area and out of it': ({}, KICK_OFF + [
+        ('carry', (1, 0)), ('move', (1, (0, 36), 5)), ('move', (1, (0, 24), 3))]),
+    'a loose ball passes a player': ({}, KICK_OFF + [('carry', (21, 1)), ('ball', (0, -1)), ('ball', (0, -2)),
+                                                     ('ball', (0, -3))]),
+    'two on one cell, one leaves': ({}, KICK_OFF + [('move', (9, (0, -2), 5)), ('move', (9, (1, -2), 2))]),
+    'a yellow card, put away, a red card': ({}, KICK_OFF + [('card', (0xFE, 0x0E)), ('away', None),
+                                                            ('card', (0xFE, 0x0C)), ('away', None)]),
+    'the linesmen move, a flag': ({}, KICK_OFF + [('carry', (21, 1)), ('lines', (0, (0xAF, 0x0E), 0)),
+                                                  ('lines', (20, (0xAE, 0x0E), 1))]),
+})
+
+SCREENS = {'pitch': PITCH, 'board': BOARD, 'score': SCORE, 'clock': CLOCK, 'talk': TALK, 'line': LINE}

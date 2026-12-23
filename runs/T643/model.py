@@ -178,3 +178,173 @@ def hang_on(screen, state):
         text(screen, *HANG_AT, 'HANG ON ', SPEED_ATTRIBUTE)
     state['D1CC'] = 1
     return False
+
+
+# ---------------------------------------------------------------- the pitch
+# A position is (row offset, column offset) from the centre spot, two signed bytes of a record.
+CENTRE_ROW, CENTRE_COLUMN = 15, 40
+OFF = (11, 0)                          # `DS:0D2E`: not on the pitch, nothing is drawn
+WAITING = (-9, 0)                      # `DS:0D32`: where an official or a marker is put away
+KEEPERS = (1, 12)
+DIRECTIONS, FIGURE_BASE, SIDE_LETTERS, ARROWS = 0xA338, 0x096A, 0x096C, 0x096E
+POSITION_LETTERS = 0x8716
+FIGURE_STEP, FIGURE_UP = 6, 2
+KEEPER_CHAR, DIGITS_FROM, BALL_ATTRIBUTE, BALL_CHARS, OFFICIAL_ATTRIBUTE = 1, 0x2F, 0x0F, 0x0D70, 5
+YELLOW_CARD, RED_CARD, FLAG_RIGHT, FLAG_LEFT = (0xFE, 0x0E), (0xFE, 0x0C), (0xAF, 0x0E), (0xAE, 0x0E)
+MARKS = (YELLOW_CARD, RED_CARD, FLAG_RIGHT, FLAG_LEFT)
+LINES, BOX_COLUMN, BOX_ROW = 8, 25, 5
+
+
+def cell(position):
+    """The screen row and column of a position."""
+    return CENTRE_ROW + position[0], CENTRE_COLUMN + position[1]
+
+
+def index(position):
+    row, column = cell(position)
+    return 160 * (row - 1) + 2 * (column - 1)
+
+
+def restore(screen, background, position):
+    at = index(position)
+    screen[at:at + 2] = background[at:at + 2]
+
+
+def signed(value):
+    return value - 0x100 if value >= 0x80 else value
+
+
+def direction(ds, slot, first_half):
+    """`1ECC`: the way the player's side attacks, +1 to the right. `first_half`: the clock is above the half's mark."""
+    return signed(ds[DIRECTIONS + ((slot < 12) != first_half)])
+
+
+def figure(ds, way, position, previous, toggle):
+    """`0143`: the character of a running figure, and the toggle after it. `way` is the direction (+1 or -1)."""
+    left = way == -1
+    if previous[1] != position[1]:
+        base = ds[FIGURE_BASE + ((position[1] * way > previous[1] * way) == left)]
+    elif previous[0] != position[0]:
+        base = ds[FIGURE_BASE + 1] + FIGURE_UP
+    else:
+        base = ds[FIGURE_BASE + left]
+    char = base + FIGURE_STEP + toggle
+    if position != previous:
+        toggle = 0 if toggle else 1
+    return char, toggle
+
+
+def glyph(ds, style, player, first_half, outfield, keeper):
+    """`02D7`/`0207`: (character, attribute) of a player: `player` = {'slot', 'position', 'previous', 'toggle', 'role'}.
+    Changes the toggle in the running-figure style."""
+    slot = player['slot']
+    side = int(slot < 12)
+    if slot in KEEPERS:
+        return KEEPER_CHAR, keeper[side]
+    if style == 0:
+        way = direction(ds, slot, first_half)
+        char, player['toggle'] = figure(ds, way, player['position'], player['previous'], player['toggle'])
+    elif style == 1:
+        char = ds[POSITION_LETTERS + player['role']]
+    elif style == 2:
+        char = ds[ARROWS + ((slot < 12) != first_half)]
+    elif style == 3:
+        char = ds[SIDE_LETTERS + side]
+    else:
+        char = DIGITS_FROM + (slot - 1) % 11
+    return char, outfield[side]
+
+
+def ball_draw(screen, background, ball, ds):
+    """`0A16`: `ball` = {'position', 'previous', 'airborne', 'speed'}. The ball is drawn only on a free cell."""
+    if ball['previous'] != OFF and ball['previous'] != ball['position']:
+        if screen[index(ball['previous'])] in (ds[BALL_CHARS], ds[BALL_CHARS + 1]):
+            restore(screen, background, ball['previous'])
+    ball['previous'] = ball['position']
+    high = bool(ball['airborne'] and ball['speed'] > 2)
+    if ball['position'] != OFF:
+        at = index(ball['position'])
+        if screen[at:at + 2] == background[at:at + 2]:
+            screen[at:at + 2] = bytes([ds[BALL_CHARS + high], BALL_ATTRIBUTE])
+
+
+def in_own_box(position, way):
+    """`20F5`/`20C5`: in the penalty area of the end the side defends."""
+    return way * position[1] < 0 and abs(position[1]) >= BOX_COLUMN and abs(position[0]) <= BOX_ROW
+
+
+def carried(position, way, heading):
+    """Where the ball goes beside its carrier: `heading` 1 up, 2 down, 3 left, 4 right, 5 standing."""
+    row, column = position
+    column += {3: -1, 4: 1}.get(heading, way)
+    if column == 38:
+        column = 36
+    if column == -38:
+        column = -36
+    return row, column
+
+
+def player_draw(screen, background, ds, style, player, game, outfield, keeper):
+    """`6E28`: erase the player's old cell, draw him on the new one; with the ball at his feet, draw it too.
+    `game` = {'first_half', 'carrier', 'loose', 'ball'}."""
+    code, attribute = glyph(ds, style, player, game['first_half'], outfield, keeper)
+    if player['previous'] != OFF and player['previous'] != player['position']:
+        restore(screen, background, player['previous'])
+    player['previous'] = player['position']
+    if player['position'] != OFF:
+        if code == KEEPER_CHAR and game['carrier'] == player['slot']:
+            code += 1
+        at = index(player['position'])
+        screen[at:at + 2] = bytes([code, attribute])
+    if game['carrier'] == player['slot'] and not game['loose']:
+        ball, way = game['ball'], direction(ds, player['slot'], game['first_half'])
+        ball['position'] = player['position']
+        if not (player['slot'] in KEEPERS and in_own_box(player['position'], way)):
+            ball['position'] = carried(player['position'], way, player['heading'])
+        ball_draw(screen, background, ball, ds)
+
+
+def official_draw(screen, background, mark):
+    """`087B`: `mark` = {'position', 'previous', 'glyph'} (an official, or a card or flag). The old cell is restored only
+    while it still shows an official or a mark."""
+    if mark['previous'] != mark['position']:
+        at = index(mark['previous'])
+        if screen[at + 1] == OFFICIAL_ATTRIBUTE or (screen[at], screen[at + 1]) in MARKS:
+            restore(screen, background, mark['previous'])
+    mark['previous'] = mark['position']
+    at = index(mark['position'])
+    screen[at:at + 2] = bytes(mark['glyph'])
+
+
+def put_away(screen, background, mark):
+    """`093F`: the official or mark leaves the pitch."""
+    mark['position'] = WAITING
+    official_draw(screen, background, mark)
+    restore(screen, background, WAITING)
+
+
+def mark_beside(screen, background, ds, mark, position, shape):
+    """`09A3`: a card or a linesman's flag beside `position`: a column to the right, the left flag to the left."""
+    mark['glyph'] = shape
+    mark['position'] = (position[0], position[1] + signed(ds[DIRECTIONS + (shape != FLAG_LEFT)]))
+    official_draw(screen, background, mark)
+
+
+def official_glyphs(ds, officials, keeper, first_half):
+    """`033E`: the two linesmen and the referee as running figures, attribute 5; `keeper` is the goalkeeper record of
+    the side on the ball, whose direction and toggle they use."""
+    way = direction(ds, keeper['slot'], first_half)
+    for official in officials:
+        char, keeper['toggle'] = figure(ds, way, official['position'], official['previous'], keeper['toggle'])
+        official['glyph'] = (char, OFFICIAL_ATTRIBUTE)
+
+
+def offside_column(way, columns):
+    """`760C`: the column of a side's linesman: level with the side's outfield player furthest back (`way` is the side's
+    direction), never past the halfway line."""
+    return way * min([0] + [way * column for column in columns])
+
+
+def linesman_row(way):
+    """`759A`: the linesmen stand on the touch lines."""
+    return LINES * way
