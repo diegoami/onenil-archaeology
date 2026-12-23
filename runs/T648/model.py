@@ -19,6 +19,8 @@ NUMBERS = tuple((name, row, LEFT_END, FIRST_COLUMN) for name, row in
     tuple((name, row, RIGHT_END, SECOND_COLUMN) for name, row in
           (('salaries', 4), ('bonuses', 6), ('staff', 8), ('ground', 10), ('bought', 12), ('contracts', 14), ('interest', 16), ('sundries', 18), ('total_out', 20)))
 MESSAGE_ROW = 25
+# the fields of a finance record the screens read or write; one that a made-up record does not name is 0
+FIELDS = tuple(name for name, *_ in NUMBERS) + ('funds', 'work', 'seats', 'sold_new', 'bought_new', 'contracts_new')
 FILL, SIDE = b'\xfe', b' '
 PRINTED_BYTES = 2 + 24 * (80 + 2) + 1
 NOTICE_MARK, NOTICE_NAME = 1, 3                              # the columns of the manager's initial and name on the notice
@@ -51,8 +53,7 @@ def overdraft(world):
     """`1B55:364E`: twice ten thousand times half (towards zero) of the club's standing figure."""
     youth = world['youth'] or world['default_youth']
     total = 0xB1 - world['standing'] + 0x10 - youth + world['staff_byte']
-    half = abs(total) // 2
-    return (half if total >= 0 else -half) * 20000
+    return int(total / 2) * 20000
 
 
 def stored(at, first=1, last=ROWS_OF_SCREEN):
@@ -65,9 +66,9 @@ def statement(world, fields):
     put(out, NAME_ROW, NAME_COLUMN, b'-' * DASHES, BARE)
     put(out, NAME_ROW, NAME_COLUMN, world['name'].encode('cp437'), OWN)     # the club is a manager's own: never the league's colour
     for name, row, end, attribute in NUMBERS:
-        number(out, fields.get(name, 0), row, end, attribute)
+        number(out, fields[name], row, end, attribute)
     number(out, overdraft(world), PENNY, RIGHT_END, BOTTOM)
-    number(out, fields.get('funds', 0), PENNY, LEFT_END, BOTTOM)
+    number(out, fields['funds'], PENNY, LEFT_END, BOTTOM)
     return out
 
 
@@ -137,7 +138,7 @@ class Screen:
 
 def cash(fields):
     """`1B55:3673`: the funds with the week's purchases and contracts taken off and its sales added."""
-    return signed32(fields.get('funds', 0) - fields.get('bought_new', 0) - fields.get('contracts_new', 0) + fields.get('sold_new', 0))
+    return signed32(fields['funds'] - fields['bought_new'] - fields['contracts_new'] + fields['sold_new'])
 
 
 def turned(count, key, most):
@@ -172,9 +173,9 @@ def purchase(screen, world, fields, capacity):
             screen.message('bought')
             cost = count * UNIT_COST
             fields['seats'] = count
-            fields['funds'] = signed32(fields.get('funds', 0) - cost)
-            fields['ground'] = signed32(fields.get('ground', 0) + cost)
-            fields['total_out'] = signed32(fields.get('total_out', 0) + cost)
+            fields['funds'] = signed32(fields['funds'] - cost)
+            fields['ground'] = signed32(fields['ground'] + cost)
+            fields['total_out'] = signed32(fields['total_out'] + cost)
             fields['work'] = WEEKS
             return
 
@@ -185,7 +186,7 @@ def stadium(screen, world, fields, key):
     m = world['manager']
     capacity = world['capacity']
     screen.saved = message_row(screen.shown)
-    if fields.get('work', 0):
+    if fields['work']:
         fields['work'] -= 1
         if not fields['work']:
             row = stored(NOTICE, MESSAGE_ROW, MESSAGE_ROW)
@@ -195,7 +196,7 @@ def stadium(screen, world, fields, key):
             screen.shown = {**screen.shown, **row}
             while screen.read() != ESC:
                 pass
-            capacity = (capacity + fields.get('seats', 0)) % 256
+            capacity = (capacity + fields['seats']) % 256
             fields['seats'] = 0
         elif key == INSERT:
             screen.message('ready', str(fields['work']).encode() + screen.texts['weeks'])
@@ -214,7 +215,7 @@ def session(world, keys, texts):
     """What is seen at each key read and what is left: `(screens, final screen, finance fields, capacity, bytes printed,
     returned)`. `texts` are the program's own strings and the managers' initials and names."""
     m = world['manager']
-    fields = dict(world['fields'][m])
+    fields = {**dict.fromkeys(FIELDS, 0), **world['fields'][m]}
     screen = Screen(keys, texts)
     capacity = world['capacity']
     try:

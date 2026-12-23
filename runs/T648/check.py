@@ -356,7 +356,80 @@ def number_problems(model=MODEL):
     return out
 
 
-PROBLEMS = {'records': lambda: pin_problems() + differences(latest(), draw()),
+# ---- the two ways in -------------------------------------------------------------------------------------------------
+# `1B55:38EF` has two calls in the listings: the weekly finance pass `06E8:067E` (at 0891, for every human manager) and the main menu `0006:1B52` (at 1E78, row 18). Each is run whole as machine code with `38EF` real
+CALLS = ('0006:1E78', '06E8:0891')
+TO_ROW_18 = [STATES.DOWN] * 17 + [STATES.RETURN]            # the menu opens on row 1: seventeen times Down, then Return
+
+
+def call_sites():
+    """Every instruction of the listings that calls `1B55:38EF`, far or near."""
+    out = []
+    for path in sorted((ORACLE.LISTING.CODE).glob('seg_*.asm')):
+        seg = path.name.split('_')[1]
+        for line in path.read_text().splitlines():
+            if 'call far 1B55:38EF' in line or (seg == '1B55' and line.rstrip().endswith('call 0x38ef')):
+                out.append(f'{seg}:{line.split()[0]}')
+    return sorted(out)
+
+
+def _week(keys, **spec):
+    return ('06E8:067E', spec, list(keys))
+
+
+def _menu(after, **spec):
+    return ('0006:1B52', spec, TO_ROW_18 + list(after))
+
+
+W, END_, ESC_, RET, INS = STATES.WORKING, STATES.ENDING, STATES.ESC, STATES.RETURN, STATES.INSERT
+CALLER_CASES = {
+    **{f'week, one manager, {name}': _week(keys, fields=W) for name, keys in (('Return', [RET]), ('Esc', [ESC_]), ('a letter', [120]), ('Insert', [INS, 120]))},
+    'week, two managers, both with work': _week([RET, RET], second=5, fields=W, other=W),
+    'week, two managers, the second without a club': _week([RET], fields=W, other=W),
+    'week, the last week of work': _week([RET, ESC_], fields=END_),
+    'week, no work, Insert': _week([INS, ESC_]),
+    **{f'menu row 18, {name}': _menu(keys + [ESC_], fields=W) for name, keys in (('Return', [RET]), ('Esc', [ESC_]), ('a letter', [120]), ('Insert', [INS, 120]))},
+    'menu row 18, opened three times': _menu([RET, RET, RET, RET, RET, ESC_], fields=W),
+    'menu row 18, the last week of work': _menu([RET, ESC_, ESC_], fields=END_),
+    'menu row 18, no work, Insert': _menu([INS, ESC_, ESC_]),
+    'menu row 18, without a club': _menu([RET, ESC_], club=0, fields=W),
+}
+
+
+def run_caller(entry, spec, keys):
+    """One way in run to the last key. `statement_keys` are the keys read while the statement (`DS:7CC4`) is on the screen."""
+    w = STATES.world(**spec)
+    ds, regions = STATES.memory(ORACLE, w)
+    game = bytearray(regions['game'])
+    game[3] = 2 if w['clubs_of'][2] else 1                  # the number of human managers, which the weekly pass goes through
+    result = machine().run(entry, [], ds, {**regions, 'game': bytes(game)}, list(keys), max_steps=5_000_000)
+    seen = []
+    for shot in result['shots']:
+        used = ORACLE.split(shot['screen'], shot['origin'])['screens'].values()
+        if MODEL.STATEMENT in used:
+            seen.append(shot['key'])
+    word = lambda m: int.from_bytes(result['finance'][STATES.RECORD * (m - 1) + 2:STATES.RECORD * (m - 1) + 4], 'little')
+    club = w['clubs_of'][w['manager']]
+    return {'entry': entry, 'world': spec, 'keys': list(keys), 'statement_keys': seen,
+            'work_before': {str(m): w['fields'][m].get('work', 0) for m in (1, 2)}, 'work_after': {str(m): word(m) for m in (1, 2)},
+            'capacity': result['ds'][0xD9E5 + club] if club else None}
+
+
+def callers():
+    return {'task': 'T648', 'edition': '96', 'call_sites': call_sites(), 'cases': {name: run_caller(*case) for name, case in CALLER_CASES.items()}}
+
+
+def callers_path():
+    return sorted(HERE.glob('callers-r*.json'))[-1]
+
+
+def caller_problems():
+    record, fresh = json.loads(callers_path().read_text()), json.loads(json.dumps(callers()))
+    out = [] if record == fresh else ['the callers record differs']
+    return out + ([] if fresh['call_sites'] == list(CALLS) else ['the call sites differ'])
+
+
+PROBLEMS = {'records': lambda: pin_problems() + differences(latest(), draw()) + caller_problems(),
             'leak': lambda: leak_problems(latest()),
             'model': comparison_problems,
             'numbers': number_problems}
@@ -392,12 +465,22 @@ def main():
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--part', choices=PARTS)
     parser.add_argument('--record', type=int)
+    parser.add_argument('--record-callers', type=int)
     args = parser.parse_args()
     if args.record:
         path = HERE / f'screens-r{args.record:04d}.json'
         if path.exists():
             raise SystemExit(f'{path} exists: a record is never overwritten')
         path.write_text(text(draw()))
+        print(path)
+        return 0
+    if args.record_callers:
+        path = HERE / f'callers-r{args.record_callers:04d}.json'
+        if path.exists():
+            raise SystemExit(f'{path} exists: a record is never overwritten')
+        made = callers()
+        cases_ = ',\n'.join(f'{json.dumps(n)}:{json.dumps(c, separators=(",", ":"))}' for n, c in made['cases'].items())
+        path.write_text(json.dumps({k: made[k] for k in ('task', 'edition', 'call_sites')})[:-1] + ', "cases": {\n' + cases_ + '\n}}\n')
         print(path)
         return 0
     if args.part:
