@@ -178,6 +178,10 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir, table=None, after=AFTER_TIC
                                               ).hexdigest()
         child['draw_callers'] = dict(collections.Counter(e['callers'][0] for e in after).most_common(12))
         child['state_at_end'] = read_state(g)
+        # of the 22 on-pitch records (25 bytes each from DS:CCEF), how many draw a character in the set DS:0D36
+        blocking = g.mem(g.DS * 16 + 0xD36, 32)
+        glyphs = [g.mem(g.DS * 16 + 0xCCEF + 25 * i + 4, 1)[0] for i in range(1, 23)]
+        child['markers_in_the_set'] = sum(blocking[c >> 3] >> (c & 7) & 1 for c in glyphs)
         dump(child['key'], 'later')
         # every draw with its callers, for a look in the scratch directory
         (out_dir / f"{child['key']}.draws").write_text(json.dumps([[e['n'], e['callers'][:6]] for e in after]))
@@ -300,6 +304,13 @@ SUBSTITUTION = {'none': [], 'substitute': _PLAYERS + [2] + _OUT + [2, 0x20] + _S
 SUBSTITUTION_TICKS = 250
 
 
+# Down once, Down twice (two keys, read at two polls) ...: the four other views, by the number of presses
+VIEWS = {'none': [], 'view1': [6], 'view4': [5]}
+VIEWS_TICKS = 40
+PAUSE = {'none': [], 'r': [0x72]}
+PAUSE_TICKS = 250
+
+
 def screens_record(scratch, table, after, snapshot='clock-running'):
     """The same as `keys_record`, one snapshot, over the scripted screens."""
     _, tick_at, player_at, d0b8 = next(s for s in SNAPSHOTS if s[0] == snapshot)
@@ -318,6 +329,7 @@ def read_runs(out, names):
     """The children's files of one snapshot, each dump replaced by how it differs from the no-key child's."""
     where = json.loads((out / 'where.json').read_text())
     where.pop('save_sha256')
+    plain = json.loads((out / 'none.draws').read_text())
     base = {s: (out / f'none.{s}').read_bytes() for s in ('step', 'later')}
     runs = {}
     for key in names:
@@ -327,6 +339,10 @@ def read_runs(out, names):
             path = out / f'{key}.{suffix}'
             if path.exists():
                 child[f'differs_{suffix}'] = classify(differing(dumped, path.read_bytes()), where)
+        own = json.loads((out / f'{key}.draws').read_text())
+        first = next((i for i, (x, y) in enumerate(zip(plain, own)) if x != y), None)
+        child['first_differing_draw'] = first if first is None else {'index': first, 'none': plain[first],
+                                                                    'this': own[first]}
         runs[key] = child
     return {'where': where, 'runs': runs}
 
@@ -354,6 +370,8 @@ def main():
     parser.add_argument('--keys', help='a scratch directory for the dumps: fork a run per key, write keys-rNNNN.json')
     parser.add_argument('--screens', help='a scratch directory: part 3, write screens-rNNNN.json')
     parser.add_argument('--substitution', help='a scratch directory: the whole substitution, write sub-rNNNN.json')
+    parser.add_argument('--views', help='a scratch directory: the views over a longer run, write views-rNNNN.json')
+    parser.add_argument('--pause', help='a scratch directory: R with the clock stopped, write pause-rNNNN.json')
     args = parser.parse_args()
     lock = open(ROOT / '.cache/capture.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
@@ -371,12 +389,14 @@ def main():
             json.dump(record, out, separators=(',', ':'))
             out.write('\n')
     for scratch, stem, table, after in ((args.screens, 'screens', SCREENS, AFTER_TICKS),
-                                        (args.substitution, 'sub', SUBSTITUTION, SUBSTITUTION_TICKS)):
+                                        (args.substitution, 'sub', SUBSTITUTION, SUBSTITUTION_TICKS),
+                                        (args.views, 'views', VIEWS, VIEWS_TICKS),
+                                        (args.pause, 'pause', PAUSE, PAUSE_TICKS)):
         if scratch:
             n = 1
             while (HERE / f'{stem}-r{n:04d}.json').exists():
                 n += 1
-            record = screens_record(scratch, table, after)
+            record = screens_record(scratch, table, after, 'clock-stopped' if stem == 'pause' else 'clock-running')
             with open(HERE / f'{stem}-r{n:04d}.json', 'x') as out:
                 json.dump(record, out, separators=(',', ':'))
                 out.write('\n')
