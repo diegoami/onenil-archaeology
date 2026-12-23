@@ -550,3 +550,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T482 The Pascal Real routines of segment 26C9, `0FB1` ... `1330` (F477): add, subtract, multiply, divide, longint to real, real to integer and the comparisons, run as machine code from the committed listings' bytes](T482.md) (#886).
 - [T477 The start-up install check (1B55:7BDE) run as machine code (F472); 1B55:7B63 is already read in F193](T477.md)
 - [T619 The oracle lets the timed delays run out: weeks 1-56 and the season's end again (F614)](T619.md)
+- [T496 The squad screen 1B55:5A60, the free-id scan 1B55:5B3C and the new-player generator 1B55:5E79 as machine code (F491)](T496.md) (#889)
+- [T503 The Pascal runtime's routines `26C9:00B1` … `074E` (sixteen): processor probe, console digits, GetMem/FreeMem/MaxAvail, text-file Assign/Reset/Rewrite and buffer routines, as machine code (F498)](T503.md)
+- [T507 The Pascal runtime's routines `26C9:07A5` … `0A03` (fifteen): Readln/Writeln/Write string, ParamStr, GetDir, ChDir/MkDir/RmDir and the flush calls, as machine code (F502)](T507.md)
+- [T511 The Pascal runtime's routines `26C9:139F` … `1955` (ten): Sqrt, Ln, Exp, ArcTan, Randomize, Val, as machine code (F506)](T511.md)
+- [T485 Four routines of the helper unit 232A (011D, 07F6, 0869, 0F16) run as machine code (F480)](T485.md)

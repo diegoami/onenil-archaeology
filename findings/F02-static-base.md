@@ -146,3 +146,4 @@
   contests (the next reading of 0AB9, O-M3a).
 - The fields of the record at `[DS:D7D2]` beyond byte 0, and what `1B55:5516` / `1B55:56E7` seed.
 - Item 6 and item 13 need a run.
+- Pointer (F506, T511): **confirmed** — `26C9:181A` is `Randomize`: DOS function 2Ch, `CX` to `DS:A51C`, `DX` to `DS:A51E`, read whole as machine code (F506).

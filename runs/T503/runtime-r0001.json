@@ -1,0 +1,1695 @@
+{
+ "schema": "runtime-26c9/1",
+ "code_commit": "75820d1350a20c62853ef2332109712b1e78062d",
+ "routines": [
+  "26C9:00B1",
+  "26C9:01F0",
+  "26C9:01FE",
+  "26C9:020A",
+  "26C9:022A",
+  "26C9:028A",
+  "26C9:029F",
+  "26C9:0303",
+  "26C9:041E",
+  "26C9:047D",
+  "26C9:04EE",
+  "26C9:056C",
+  "26C9:0571",
+  "26C9:06A1",
+  "26C9:06FF",
+  "26C9:074E"
+ ],
+ "pins": {
+  "00B1": [
+   35,
+   "67cb451bc9feb53c393e80797e92f65442500a4f22734a6c8ddc0801334abb4d"
+  ],
+  "01F0": [
+   9,
+   "4769417ed63a3be63efdfb1191154d96e09924acd3a6ed7a0bb97ab38b96edc5"
+  ],
+  "01FE": [
+   6,
+   "8599cf66544c7504b6287f53fc1da5416adfcda408138f9374b76d088bd9d908"
+  ],
+  "020A": [
+   10,
+   "b80ed0e3861b28b3c62f208599794058112120924dd1c22e33ce81f9aa0cc431"
+  ],
+  "022A": [
+   5,
+   "a843f56f358b6255ff1fcdd299a979982cc3f585acd053b08a7abd2350bda161"
+  ],
+  "028A": [
+   11,
+   "55ed82d44fc690f58641465724248e410dd828807c9d30cb1fe99abc3f64ad31"
+  ],
+  "029F": [
+   19,
+   "c445db222983e7205bdfc19ef6dc05ec24b20d18719fdf777af618296e087864"
+  ],
+  "0303": [
+   25,
+   "4dda8ede7edc406bd5fb783a755e0883ab31781d473c8e68755238ee2bb5acc6"
+  ],
+  "041E": [
+   49,
+   "631ebf00bde7f185fc5ec089b47f5bfcb5bdbbf7c535c4985bebc4f75c845fcb"
+  ],
+  "047D": [
+   48,
+   "f093c17f17af73bf45291b656df6ba9295f7bb9dd7fdd8cf17a631917fabbf6a"
+  ],
+  "04EE": [
+   51,
+   "4943af1d2a9653b1b006e62289e02b442f83a50c7c4a6f0a2a750719f7cd6210"
+  ],
+  "056C": [
+   3,
+   "19ac1c90498ed0d61519c640830d6f0f9d651d81b42066431f2be8ee8185c1d1"
+  ],
+  "0571": [
+   39,
+   "0b2f89ae3c4da520073af732faaaec0ac6a2bc9fcc708bed98c3baeaa12c2e90"
+  ],
+  "06A1": [
+   51,
+   "0c380f3e66ccbd6cd5916185d637a95269e6062cc12e9bd67f922f16d1e7e79a"
+  ],
+  "06FF": [
+   40,
+   "3b45cb6c5e5232ace00697d2269262171dd068730f99f1210a889810e080db27"
+  ],
+  "074E": [
+   48,
+   "a2164fad7c150b020037456545f88f14445abf3012d022e4603f6e7c3db2b120"
+  ]
+ },
+ "cited": [
+  [
+   "00B1:00B1",
+   "xor ax, ax"
+  ],
+  [
+   "00B1:00B3",
+   "pushf"
+  ],
+  [
+   "00B1:00B4",
+   "pop bx"
+  ],
+  [
+   "00B1:00B5",
+   "and bh, 0xf"
+  ],
+  [
+   "00B1:00B8",
+   "push bx"
+  ],
+  [
+   "00B1:00B9",
+   "popf"
+  ],
+  [
+   "00B1:00BA",
+   "pushf"
+  ],
+  [
+   "00B1:00BB",
+   "pop cx"
+  ],
+  [
+   "00B1:00BC",
+   "and ch, 0xf0"
+  ],
+  [
+   "00B1:00BF",
+   "cmp ch, 0xf0"
+  ],
+  [
+   "00B1:00C2",
+   "je 0xd2"
+  ],
+  [
+   "00B1:00C4",
+   "inc ax"
+  ],
+  [
+   "00B1:00C5",
+   "or bh, 0xf0"
+  ],
+  [
+   "00B1:00C8",
+   "push bx"
+  ],
+  [
+   "00B1:00C9",
+   "popf"
+  ],
+  [
+   "00B1:00CA",
+   "pushf"
+  ],
+  [
+   "00B1:00CB",
+   "pop cx"
+  ],
+  [
+   "00B1:00CC",
+   "and ch, 0xf0"
+  ],
+  [
+   "00B1:00CF",
+   "je 0xd2"
+  ],
+  [
+   "00B1:00D1",
+   "inc ax"
+  ],
+  [
+   "00B1:00D2",
+   "mov byte ptr [0xa52a], al"
+  ],
+  [
+   "00B1:00D5",
+   "ret"
+  ],
+  [
+   "00B1:010F",
+   "pop cx"
+  ],
+  [
+   "00B1:0110",
+   "pop bx"
+  ],
+  [
+   "00B1:0111",
+   "jmp 0x11a"
+  ],
+  [
+   "01F0:01F0",
+   "mov al, byte ptr cs:[bx]"
+  ],
+  [
+   "01F0:01F3",
+   "or al, al"
+  ],
+  [
+   "01F0:01F5",
+   "je 0x1fd"
+  ],
+  [
+   "01F0:01F7",
+   "call 0x232"
+  ],
+  [
+   "01F0:01FA",
+   "inc bx"
+  ],
+  [
+   "01F0:01FB",
+   "jmp 0x1f0"
+  ],
+  [
+   "01F0:01FD",
+   "ret"
+  ],
+  [
+   "01FE:01FE",
+   "mov cl, 0x64"
+  ],
+  [
+   "01FE:0200",
+   "call 0x20a"
+  ],
+  [
+   "01FE:0203",
+   "mov cl, 0xa"
+  ],
+  [
+   "01FE:0205",
+   "call 0x20a"
+  ],
+  [
+   "01FE:0208",
+   "jmp 0x20e"
+  ],
+  [
+   "020A:020A",
+   "xor ah, ah"
+  ],
+  [
+   "020A:020C",
+   "div cl"
+  ],
+  [
+   "020A:020E",
+   "add al, 0x30"
+  ],
+  [
+   "020A:0210",
+   "push ax"
+  ],
+  [
+   "020A:0211",
+   "call 0x232"
+  ],
+  [
+   "020A:0214",
+   "pop ax"
+  ],
+  [
+   "020A:0215",
+   "mov al, ah"
+  ],
+  [
+   "020A:0217",
+   "ret"
+  ],
+  [
+   "022A:022A",
+   "add al, 0x30"
+  ],
+  [
+   "022A:022C",
+   "cmp al, 0x3a"
+  ],
+  [
+   "022A:022E",
+   "jb 0x232"
+  ],
+  [
+   "022A:0230",
+   "add al, 7"
+  ],
+  [
+   "028A:028A",
+   "push bp"
+  ],
+  [
+   "028A:028B",
+   "mov bp, sp"
+  ],
+  [
+   "028A:028D",
+   "mov ax, word ptr [bp + 6]"
+  ],
+  [
+   "028A:0290",
+   "call 0x353"
+  ],
+  [
+   "028A:0293",
+   "pop bp"
+  ],
+  [
+   "028A:0294",
+   "jb 0x299"
+  ],
+  [
+   "028A:0296",
+   "retf 2"
+  ],
+  [
+   "028A:0299",
+   "mov ax, 0xcb"
+  ],
+  [
+   "028A:029C",
+   "jmp 0x10f"
+  ],
+  [
+   "029F:029F",
+   "push bp"
+  ],
+  [
+   "029F:02A0",
+   "mov bp, sp"
+  ],
+  [
+   "029F:02A2",
+   "mov ax, word ptr [bp + 6]"
+  ],
+  [
+   "029F:02A5",
+   "les cx, ptr [bp + 8]"
+  ],
+  [
+   "029F:02A8",
+   "mov bx, es"
+  ],
+  [
+   "029F:02AA",
+   "call 0x41e"
+  ],
+  [
+   "029F:02AD",
+   "pop bp"
+  ],
+  [
+   "029F:02AE",
+   "jb 0x2b3"
+  ],
+  [
+   "029F:02B0",
+   "retf 6"
+  ],
+  [
+   "029F:02B3",
+   "mov ax, 0xcc"
+  ],
+  [
+   "029F:02B6",
+   "jmp 0x10f"
+  ],
+  [
+   "0303:0303",
+   "mov bx, 0x31c"
+  ],
+  [
+   "0303:0306",
+   "jmp 0x323"
+  ],
+  [
+   "0303:0323",
+   "mov ax, word ptr [0xa4fc]"
+  ],
+  [
+   "0303:0326",
+   "mov dx, word ptr [0xa4fe]"
+  ],
+  [
+   "0303:032A",
+   "sub ax, word ptr [0xa4f8]"
+  ],
+  [
+   "0303:032E",
+   "sbb dx, word ptr [0xa4fa]"
+  ],
+  [
+   "0303:0332",
+   "and ax, 0xf"
+  ],
+  [
+   "0303:0335",
+   "push ds"
+  ],
+  [
+   "0303:0336",
+   "mov di, word ptr [0xa4fa]"
+  ],
+  [
+   "0303:033A",
+   "lds si, ptr [0xa500]"
+  ],
+  [
+   "0303:033E",
+   "call bx"
+  ],
+  [
+   "0303:0340",
+   "pop ds"
+  ],
+  [
+   "0303:0341",
+   "mov cl, 4"
+  ],
+  [
+   "0303:0343",
+   "rol dx, cl"
+  ],
+  [
+   "0303:0345",
+   "mov cx, dx"
+  ],
+  [
+   "0303:0347",
+   "and cl, 0xf0"
+  ],
+  [
+   "0303:034A",
+   "and dx, 0xf"
+  ],
+  [
+   "0303:034D",
+   "add ax, cx"
+  ],
+  [
+   "0303:034F",
+   "adc dx, 0"
+  ],
+  [
+   "0303:0352",
+   "retf"
+  ],
+  [
+   "041E:041E",
+   "or ax, ax"
+  ],
+  [
+   "041E:0420",
+   "je 0x47c"
+  ],
+  [
+   "041E:0422",
+   "test cx, 0xfff7"
+  ],
+  [
+   "041E:0426",
+   "jne 0x47b"
+  ],
+  [
+   "041E:0428",
+   "cmp bx, word ptr [0xa4f6]"
+  ],
+  [
+   "041E:042C",
+   "ja 0x436"
+  ],
+  [
+   "041E:042E",
+   "jb 0x47b"
+  ],
+  [
+   "041E:0430",
+   "cmp cx, word ptr [0xa4f4]"
+  ],
+  [
+   "041E:0434",
+   "jb 0x47b"
+  ],
+  [
+   "041E:0436",
+   "cmp bx, word ptr [0xa4fa]"
+  ],
+  [
+   "041E:043A",
+   "jb 0x444"
+  ],
+  [
+   "041E:043C",
+   "ja 0x47b"
+  ],
+  [
+   "041E:043E",
+   "cmp cx, word ptr [0xa4f8]"
+  ],
+  [
+   "041E:0442",
+   "jae 0x47b"
+  ],
+  [
+   "041E:0444",
+   "call 0x4dc"
+  ],
+  [
+   "041E:0447",
+   "mov di, cx"
+  ],
+  [
+   "041E:0449",
+   "mov es, bx"
+  ],
+  [
+   "041E:044B",
+   "mov word ptr es:[di + 4], ax"
+  ],
+  [
+   "041E:044F",
+   "mov word ptr es:[di + 6], dx"
+  ],
+  [
+   "041E:0453",
+   "mov di, 0xa500"
+  ],
+  [
+   "041E:0456",
+   "mov ax, ds"
+  ],
+  [
+   "041E:0458",
+   "mov es, ax"
+  ],
+  [
+   "041E:045A",
+   "mov ax, di"
+  ],
+  [
+   "041E:045C",
+   "mov dx, es"
+  ],
+  [
+   "041E:045E",
+   "les di, ptr es:[di]"
+  ],
+  [
+   "041E:0461",
+   "mov si, es"
+  ],
+  [
+   "041E:0463",
+   "cmp bx, si"
+  ],
+  [
+   "041E:0465",
+   "ja 0x45a"
+  ],
+  [
+   "041E:0467",
+   "jb 0x46f"
+  ],
+  [
+   "041E:0469",
+   "cmp cx, di"
+  ],
+  [
+   "041E:046B",
+   "ja 0x45a"
+  ],
+  [
+   "041E:046D",
+   "je 0x47b"
+  ],
+  [
+   "041E:046F",
+   "push dx"
+  ],
+  [
+   "041E:0470",
+   "push ax"
+  ],
+  [
+   "041E:0471",
+   "call 0x47d"
+  ],
+  [
+   "041E:0474",
+   "pop cx"
+  ],
+  [
+   "041E:0475",
+   "pop bx"
+  ],
+  [
+   "041E:0476",
+   "call 0x47d"
+  ],
+  [
+   "041E:0479",
+   "clc"
+  ],
+  [
+   "041E:047A",
+   "ret"
+  ],
+  [
+   "041E:047B",
+   "stc"
+  ],
+  [
+   "041E:047C",
+   "ret"
+  ],
+  [
+   "047D:047D",
+   "mov ax, di"
+  ],
+  [
+   "047D:047F",
+   "mov dx, es"
+  ],
+  [
+   "047D:0481",
+   "mov di, cx"
+  ],
+  [
+   "047D:0483",
+   "mov es, bx"
+  ],
+  [
+   "047D:0485",
+   "add cx, word ptr es:[di + 4]"
+  ],
+  [
+   "047D:0489",
+   "add bx, word ptr es:[di + 6]"
+  ],
+  [
+   "047D:048D",
+   "add cl, 0xf0"
+  ],
+  [
+   "047D:0490",
+   "adc bx, 0"
+  ],
+  [
+   "047D:0493",
+   "and cl, 0xf"
+  ],
+  [
+   "047D:0496",
+   "cmp bx, dx"
+  ],
+  [
+   "047D:0498",
+   "jne 0x4d4"
+  ],
+  [
+   "047D:049A",
+   "cmp cx, ax"
+  ],
+  [
+   "047D:049C",
+   "jne 0x4d4"
+  ],
+  [
+   "047D:049E",
+   "cmp dx, word ptr [0xa4fa]"
+  ],
+  [
+   "047D:04A2",
+   "jne 0x4b3"
+  ],
+  [
+   "047D:04A4",
+   "cmp ax, word ptr [0xa4f8]"
+  ],
+  [
+   "047D:04A8",
+   "jne 0x4b3"
+  ],
+  [
+   "047D:04AA",
+   "mov word ptr [0xa4f8], di"
+  ],
+  [
+   "047D:04AE",
+   "mov word ptr [0xa4fa], es"
+  ],
+  [
+   "047D:04B2",
+   "ret"
+  ],
+  [
+   "047D:04B3",
+   "push ds"
+  ],
+  [
+   "047D:04B4",
+   "push di"
+  ],
+  [
+   "047D:04B5",
+   "mov si, ax"
+  ],
+  [
+   "047D:04B7",
+   "mov ds, dx"
+  ],
+  [
+   "047D:04B9",
+   "cld"
+  ],
+  [
+   "047D:04BA",
+   "movsw word ptr es:[di], word ptr [si]"
+  ],
+  [
+   "047D:04BB",
+   "movsw word ptr es:[di], word ptr [si]"
+  ],
+  [
+   "047D:04BC",
+   "lodsw ax, word ptr [si]"
+  ],
+  [
+   "047D:04BD",
+   "xchg dx, ax"
+  ],
+  [
+   "047D:04BE",
+   "lodsw ax, word ptr [si]"
+  ],
+  [
+   "047D:04BF",
+   "xchg dx, ax"
+  ],
+  [
+   "047D:04C0",
+   "add ax, word ptr es:[di]"
+  ],
+  [
+   "047D:04C3",
+   "add dx, word ptr es:[di + 2]"
+  ],
+  [
+   "047D:04C7",
+   "add al, 0xf0"
+  ],
+  [
+   "047D:04C9",
+   "adc dx, 0"
+  ],
+  [
+   "047D:04CC",
+   "and al, 0xf"
+  ],
+  [
+   "047D:04CE",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "047D:04CF",
+   "xchg dx, ax"
+  ],
+  [
+   "047D:04D0",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "047D:04D1",
+   "pop di"
+  ],
+  [
+   "047D:04D2",
+   "pop ds"
+  ],
+  [
+   "047D:04D3",
+   "ret"
+  ],
+  [
+   "047D:04D4",
+   "mov word ptr es:[di], ax"
+  ],
+  [
+   "047D:04D7",
+   "mov word ptr es:[di + 2], dx"
+  ],
+  [
+   "047D:04DB",
+   "ret"
+  ],
+  [
+   "04EE:04EE",
+   "xor dx, dx"
+  ],
+  [
+   "04EE:04F0",
+   "mov bx, sp"
+  ],
+  [
+   "04EE:04F2",
+   "push ds"
+  ],
+  [
+   "04EE:04F3",
+   "les di, ptr ss:[bx + 8]"
+  ],
+  [
+   "04EE:04F7",
+   "lds si, ptr ss:[bx + 4]"
+  ],
+  [
+   "04EE:04FB",
+   "cld"
+  ],
+  [
+   "04EE:04FC",
+   "xor ax, ax"
+  ],
+  [
+   "04EE:04FE",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:04FF",
+   "mov ax, 0xd7b0"
+  ],
+  [
+   "04EE:0502",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:0503",
+   "mov ax, 0x80"
+  ],
+  [
+   "04EE:0506",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:0507",
+   "xor ax, ax"
+  ],
+  [
+   "04EE:0509",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:050A",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:050B",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:050C",
+   "lea ax, [di + 0x74]"
+  ],
+  [
+   "04EE:050F",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:0510",
+   "mov ax, es"
+  ],
+  [
+   "04EE:0512",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:0513",
+   "mov ax, 0xeca"
+  ],
+  [
+   "04EE:0516",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:0517",
+   "mov ax, 0x26c9   ; relocated segment word 26C9"
+  ],
+  [
+   "04EE:051A",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:051B",
+   "xor ax, ax"
+  ],
+  [
+   "04EE:051D",
+   "mov cx, 0xe"
+  ],
+  [
+   "04EE:0520",
+   "rep stosw word ptr es:[di], ax"
+  ],
+  [
+   "04EE:0522",
+   "mov cx, 0x4f"
+  ],
+  [
+   "04EE:0525",
+   "or dx, dx"
+  ],
+  [
+   "04EE:0527",
+   "jne 0x532"
+  ],
+  [
+   "04EE:0529",
+   "lodsb al, byte ptr [si]"
+  ],
+  [
+   "04EE:052A",
+   "cmp cl, al"
+  ],
+  [
+   "04EE:052C",
+   "jbe 0x532"
+  ],
+  [
+   "04EE:052E",
+   "mov cl, al"
+  ],
+  [
+   "04EE:0530",
+   "jcxz 0x53a"
+  ],
+  [
+   "04EE:0532",
+   "lodsb al, byte ptr [si]"
+  ],
+  [
+   "04EE:0533",
+   "or al, al"
+  ],
+  [
+   "04EE:0535",
+   "je 0x53a"
+  ],
+  [
+   "04EE:0537",
+   "stosb byte ptr es:[di], al"
+  ],
+  [
+   "04EE:0538",
+   "loop 0x532"
+  ],
+  [
+   "04EE:053A",
+   "xor al, al"
+  ],
+  [
+   "04EE:053C",
+   "stosb byte ptr es:[di], al"
+  ],
+  [
+   "04EE:053D",
+   "pop ds"
+  ],
+  [
+   "04EE:053E",
+   "retf 8"
+  ],
+  [
+   "056C:056C",
+   "mov dx, 0xd7b1"
+  ],
+  [
+   "056C:056F",
+   "jmp 0x579"
+  ],
+  [
+   "0571:0571",
+   "mov dx, 0xd7b2"
+  ],
+  [
+   "0571:0574",
+   "jmp 0x579"
+  ],
+  [
+   "0571:0579",
+   "push bp"
+  ],
+  [
+   "0571:057A",
+   "mov bp, sp"
+  ],
+  [
+   "0571:057C",
+   "les di, ptr [bp + 6]"
+  ],
+  [
+   "0571:057F",
+   "mov ax, word ptr es:[di + 2]"
+  ],
+  [
+   "0571:0583",
+   "cmp ax, 0xd7b1"
+  ],
+  [
+   "0571:0586",
+   "je 0x59a"
+  ],
+  [
+   "0571:0588",
+   "cmp ax, 0xd7b2"
+  ],
+  [
+   "0571:058B",
+   "je 0x59a"
+  ],
+  [
+   "0571:058D",
+   "cmp ax, 0xd7b0"
+  ],
+  [
+   "0571:0590",
+   "je 0x5a2"
+  ],
+  [
+   "0571:0592",
+   "mov word ptr [0xa51a], 0x66"
+  ],
+  [
+   "0571:0598",
+   "jmp 0x5be"
+  ],
+  [
+   "0571:059A",
+   "push dx"
+  ],
+  [
+   "0571:059B",
+   "push es"
+  ],
+  [
+   "0571:059C",
+   "push di"
+  ],
+  [
+   "0571:059D",
+   "push cs"
+  ],
+  [
+   "0571:059E",
+   "call 0x5c6"
+  ],
+  [
+   "0571:05A1",
+   "pop dx"
+  ],
+  [
+   "0571:05A2",
+   "xor ax, ax"
+  ],
+  [
+   "0571:05A4",
+   "mov word ptr es:[di + 2], dx"
+  ],
+  [
+   "0571:05A8",
+   "mov word ptr es:[di + 8], ax"
+  ],
+  [
+   "0571:05AC",
+   "mov word ptr es:[di + 0xa], ax"
+  ],
+  [
+   "0571:05B0",
+   "mov bx, 0x10"
+  ],
+  [
+   "0571:05B3",
+   "call 0x602"
+  ],
+  [
+   "0571:05B6",
+   "je 0x5be"
+  ],
+  [
+   "0571:05B8",
+   "mov word ptr es:[di + 2], 0xd7b0"
+  ],
+  [
+   "0571:05BE",
+   "pop bp"
+  ],
+  [
+   "0571:05BF",
+   "retf 4"
+  ],
+  [
+   "06A1:06A1",
+   "cmp word ptr [0xa51a], 0"
+  ],
+  [
+   "06A1:06A6",
+   "jne 0x6dd"
+  ],
+  [
+   "06A1:06A8",
+   "cmp word ptr es:[bx + 2], 0xd7b1"
+  ],
+  [
+   "06A1:06AE",
+   "jne 0x6de"
+  ],
+  [
+   "06A1:06B0",
+   "mov si, word ptr es:[bx + 8]"
+  ],
+  [
+   "06A1:06B4",
+   "cmp si, word ptr es:[bx + 0xa]"
+  ],
+  [
+   "06A1:06B8",
+   "je 0x6e5"
+  ],
+  [
+   "06A1:06BA",
+   "push ds"
+  ],
+  [
+   "06A1:06BB",
+   "push es"
+  ],
+  [
+   "06A1:06BC",
+   "push bx"
+  ],
+  [
+   "06A1:06BD",
+   "push dx"
+  ],
+  [
+   "06A1:06BE",
+   "lds dx, ptr es:[bx + 0xc]"
+  ],
+  [
+   "06A1:06C2",
+   "mov bx, word ptr es:[bx + 0xa]"
+  ],
+  [
+   "06A1:06C6",
+   "pop es"
+  ],
+  [
+   "06A1:06C7",
+   "add bx, dx"
+  ],
+  [
+   "06A1:06C9",
+   "add si, dx"
+  ],
+  [
+   "06A1:06CB",
+   "cld"
+  ],
+  [
+   "06A1:06CC",
+   "call ax"
+  ],
+  [
+   "06A1:06CE",
+   "sub si, dx"
+  ],
+  [
+   "06A1:06D0",
+   "mov dx, es"
+  ],
+  [
+   "06A1:06D2",
+   "pop bx"
+  ],
+  [
+   "06A1:06D3",
+   "pop es"
+  ],
+  [
+   "06A1:06D4",
+   "pop ds"
+  ],
+  [
+   "06A1:06D5",
+   "mov word ptr es:[bx + 8], si"
+  ],
+  [
+   "06A1:06D9",
+   "or ax, ax"
+  ],
+  [
+   "06A1:06DB",
+   "jne 0x6e5"
+  ],
+  [
+   "06A1:06DD",
+   "ret"
+  ],
+  [
+   "06A1:06DE",
+   "mov word ptr [0xa51a], 0x68"
+  ],
+  [
+   "06A1:06E4",
+   "ret"
+  ],
+  [
+   "06A1:06E5",
+   "push ax"
+  ],
+  [
+   "06A1:06E6",
+   "push cx"
+  ],
+  [
+   "06A1:06E7",
+   "push dx"
+  ],
+  [
+   "06A1:06E8",
+   "push di"
+  ],
+  [
+   "06A1:06E9",
+   "push es"
+  ],
+  [
+   "06A1:06EA",
+   "push bx"
+  ],
+  [
+   "06A1:06EB",
+   "call 0x821"
+  ],
+  [
+   "06A1:06EE",
+   "pop bx"
+  ],
+  [
+   "06A1:06EF",
+   "pop es"
+  ],
+  [
+   "06A1:06F0",
+   "pop di"
+  ],
+  [
+   "06A1:06F1",
+   "pop dx"
+  ],
+  [
+   "06A1:06F2",
+   "pop cx"
+  ],
+  [
+   "06A1:06F3",
+   "pop ax"
+  ],
+  [
+   "06A1:06F4",
+   "mov si, word ptr es:[bx + 8]"
+  ],
+  [
+   "06A1:06F8",
+   "cmp si, word ptr es:[bx + 0xa]"
+  ],
+  [
+   "06A1:06FC",
+   "jne 0x6ba"
+  ],
+  [
+   "06A1:06FE",
+   "ret"
+  ],
+  [
+   "06FF:06FF",
+   "cmp word ptr [0xa51a], 0"
+  ],
+  [
+   "06FF:0704",
+   "jne 0x746"
+  ],
+  [
+   "06FF:0706",
+   "cmp word ptr es:[bx + 2], 0xd7b2"
+  ],
+  [
+   "06FF:070C",
+   "jne 0x747"
+  ],
+  [
+   "06FF:070E",
+   "mov cx, word ptr es:[bx + 4]"
+  ],
+  [
+   "06FF:0712",
+   "mov di, word ptr es:[bx + 8]"
+  ],
+  [
+   "06FF:0716",
+   "sub cx, di"
+  ],
+  [
+   "06FF:0718",
+   "sub dx, cx"
+  ],
+  [
+   "06FF:071A",
+   "jae 0x720"
+  ],
+  [
+   "06FF:071C",
+   "add cx, dx"
+  ],
+  [
+   "06FF:071E",
+   "xor dx, dx"
+  ],
+  [
+   "06FF:0720",
+   "push es"
+  ],
+  [
+   "06FF:0721",
+   "les si, ptr es:[bx + 0xc]"
+  ],
+  [
+   "06FF:0725",
+   "add di, si"
+  ],
+  [
+   "06FF:0727",
+   "mov al, 0x20"
+  ],
+  [
+   "06FF:0729",
+   "cld"
+  ],
+  [
+   "06FF:072A",
+   "rep stosb byte ptr es:[di], al"
+  ],
+  [
+   "06FF:072C",
+   "sub di, si"
+  ],
+  [
+   "06FF:072E",
+   "pop es"
+  ],
+  [
+   "06FF:072F",
+   "mov word ptr es:[bx + 8], di"
+  ],
+  [
+   "06FF:0733",
+   "cmp di, word ptr es:[bx + 4]"
+  ],
+  [
+   "06FF:0737",
+   "jne 0x742"
+  ],
+  [
+   "06FF:0739",
+   "push dx"
+  ],
+  [
+   "06FF:073A",
+   "push es"
+  ],
+  [
+   "06FF:073B",
+   "push bx"
+  ],
+  [
+   "06FF:073C",
+   "call 0x821"
+  ],
+  [
+   "06FF:073F",
+   "pop bx"
+  ],
+  [
+   "06FF:0740",
+   "pop es"
+  ],
+  [
+   "06FF:0741",
+   "pop dx"
+  ],
+  [
+   "06FF:0742",
+   "or dx, dx"
+  ],
+  [
+   "06FF:0744",
+   "jne 0x70e"
+  ],
+  [
+   "06FF:0746",
+   "ret"
+  ],
+  [
+   "06FF:0747",
+   "mov word ptr [0xa51a], 0x69"
+  ],
+  [
+   "06FF:074D",
+   "ret"
+  ],
+  [
+   "074E:074E",
+   "cmp word ptr [0xa51a], 0"
+  ],
+  [
+   "074E:0753",
+   "jne 0x79d"
+  ],
+  [
+   "074E:0755",
+   "cmp word ptr es:[bx + 2], 0xd7b2"
+  ],
+  [
+   "074E:075B",
+   "jne 0x79e"
+  ],
+  [
+   "074E:075D",
+   "mov cx, word ptr es:[bx + 4]"
+  ],
+  [
+   "074E:0761",
+   "mov di, word ptr es:[bx + 8]"
+  ],
+  [
+   "074E:0765",
+   "sub cx, di"
+  ],
+  [
+   "074E:0767",
+   "sub ax, cx"
+  ],
+  [
+   "074E:0769",
+   "jae 0x76f"
+  ],
+  [
+   "074E:076B",
+   "add cx, ax"
+  ],
+  [
+   "074E:076D",
+   "xor ax, ax"
+  ],
+  [
+   "074E:076F",
+   "push ds"
+  ],
+  [
+   "074E:0770",
+   "push es"
+  ],
+  [
+   "074E:0771",
+   "push bx"
+  ],
+  [
+   "074E:0772",
+   "mov ds, dx"
+  ],
+  [
+   "074E:0774",
+   "les bx, ptr es:[bx + 0xc]"
+  ],
+  [
+   "074E:0778",
+   "add di, bx"
+  ],
+  [
+   "074E:077A",
+   "cld"
+  ],
+  [
+   "074E:077B",
+   "rep movsb byte ptr es:[di], byte ptr [si]"
+  ],
+  [
+   "074E:077D",
+   "sub di, bx"
+  ],
+  [
+   "074E:077F",
+   "pop bx"
+  ],
+  [
+   "074E:0780",
+   "pop es"
+  ],
+  [
+   "074E:0781",
+   "pop ds"
+  ],
+  [
+   "074E:0782",
+   "mov word ptr es:[bx + 8], di"
+  ],
+  [
+   "074E:0786",
+   "cmp di, word ptr es:[bx + 4]"
+  ],
+  [
+   "074E:078A",
+   "jne 0x799"
+  ],
+  [
+   "074E:078C",
+   "push ax"
+  ],
+  [
+   "074E:078D",
+   "push dx"
+  ],
+  [
+   "074E:078E",
+   "push si"
+  ],
+  [
+   "074E:078F",
+   "push es"
+  ],
+  [
+   "074E:0790",
+   "push bx"
+  ],
+  [
+   "074E:0791",
+   "call 0x821"
+  ],
+  [
+   "074E:0794",
+   "pop bx"
+  ],
+  [
+   "074E:0795",
+   "pop es"
+  ],
+  [
+   "074E:0796",
+   "pop si"
+  ],
+  [
+   "074E:0797",
+   "pop dx"
+  ],
+  [
+   "074E:0798",
+   "pop ax"
+  ],
+  [
+   "074E:0799",
+   "or ax, ax"
+  ],
+  [
+   "074E:079B",
+   "jne 0x75d"
+  ],
+  [
+   "074E:079D",
+   "ret"
+  ],
+  [
+   "074E:079E",
+   "mov word ptr [0xa51a], 0x69"
+  ],
+  [
+   "074E:07A4",
+   "ret"
+  ]
+ ],
+ "call_sites": {
+  "00B1": [
+   "seg_26C9_01.asm 000E in 26C9:0000"
+  ],
+  "01F0": [
+   "seg_26C9_01.asm 01C3 in 26C9:0116",
+   "seg_26C9_01.asm 01CF in 26C9:0116",
+   "seg_26C9_01.asm 01E6 in 26C9:0116",
+   "seg_26C9_01.asm 01FB in 26C9:01F0"
+  ],
+  "01FE": [
+   "seg_26C9_01.asm 01C9 in 26C9:0116"
+  ],
+  "020A": [
+   "seg_26C9_01.asm 0200 in 26C9:01FE",
+   "seg_26C9_01.asm 0205 in 26C9:01FE"
+  ],
+  "022A": [
+   "seg_26C9_01.asm 0224 in 26C9:021F"
+  ],
+  "028A": [
+   "seg_24BC_03.asm 14BE in 24BC:1485"
+  ],
+  "029F": [],
+  "0303": [
+   "seg_24BC_03.asm 1488 in 24BC:1485"
+  ],
+  "041E": [
+   "seg_26C9_01.asm 02AA in 26C9:029F"
+  ],
+  "047D": [
+   "seg_26C9_01.asm 0471 in 26C9:041E",
+   "seg_26C9_01.asm 0476 in 26C9:041E"
+  ],
+  "04EE": [
+   "seg_26C9_01.asm 0095 in 26C9:0000",
+   "seg_26C9_01.asm 00A9 in 26C9:0000"
+  ],
+  "056C": [
+   "seg_245A_01.asm 0021 in 245A:000D",
+   "seg_26C9_01.asm 0099 in 26C9:0000"
+  ],
+  "0571": [
+   "seg_245A_01.asm 0034 in 245A:000D",
+   "seg_26C9_01.asm 00AD in 26C9:0000"
+  ],
+  "06A1": [
+   "seg_26C9_01.asm 07B0 in 26C9:07A5",
+   "seg_26C9_01.asm 0850 in 26C9:083D"
+  ],
+  "06FF": [
+   "seg_26C9_01.asm 088E in 26C9:0878"
+  ],
+  "074E": [
+   "seg_26C9_01.asm 07F3 in 26C9:07E5",
+   "seg_26C9_01.asm 089D in 26C9:0878"
+  ]
+ },
+ "cases": {
+  "per kind": 200,
+  "kinds": [
+   "cpu8086",
+   "cpu286",
+   "cpu386",
+   "asciiz",
+   "div",
+   "three",
+   "hex",
+   "get_mem",
+   "free",
+   "free_far",
+   "max",
+   "merge",
+   "assign",
+   "reset",
+   "rewrite",
+   "read",
+   "spaces",
+   "bytes"
+  ],
+  "seed": 1
+ },
+ "reached": {
+  "bytes: not an output file, error 0x69": 45,
+  "bytes: the buffer full, flushed": 403,
+  "free: already free": 56,
+  "free: at or above the heap top": 46,
+  "free: below the heap origin": 6,
+  "free: inserted": 186,
+  "free: misaligned offset": 34,
+  "free: size 0": 72,
+  "free_far: carry, run-time error 204": 71,
+  "get_mem: carry, run-time error 203": 76,
+  "max: blocks walked": 171,
+  "max: empty free list": 29,
+  "merge: adjacent to the heap top, the top moves down": 68,
+  "merge: adjacent, absorbed": 66,
+  "merge: not adjacent, linked": 438,
+  "open: an open file is closed first": 108,
+  "open: not assigned, error 0x66": 118,
+  "open: opened": 164,
+  "open: the handler failed, the file stays closed": 118,
+  "read: not an input file, error 0x68": 74,
+  "read: refilled": 76,
+  "read: the scan asked for more": 59,
+  "read: the scan ended": 75,
+  "spaces: not an output file, error 0x69": 35,
+  "spaces: the buffer full, flushed": 450
+ }
+}
