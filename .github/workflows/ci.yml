@@ -469,3 +469,4 @@ jobs:
           python3 runs/T523/check.py --check
           python3 runs/T535/check.py --check
           python3 runs/T531/census.py --check
+          python3 -B runs/T645/check.py --check

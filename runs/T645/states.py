@@ -25,9 +25,13 @@ RETURN, ESC, INS, SPACE, UP, DOWN, TOP, BOTTOM, PRINT = 2, 1, 13, 0x20, 5, 6, 9,
 
 def world(oracle, *, holder=4, injured=(), skills=(), auto=0, playing=1, marks=(), **other):
     """`holder` is the place (1 to 11; 0: nobody; 12 to 16: a reserve) of the player who holds each duty of the
-    manager's side; `injured` places have no fitness; `skills` are (place, byte +3 of the 8-byte record: the leadership is read from it); `auto` is the setting
+    manager's side; `injured` places have no fitness; `skills` are (place, leadership value 0 to 7); `auto` is the setting
     *Auto player select* (`+F6` of the game record); `playing` is `DS:0D18`."""
-    marks = list(marks) + [('p15', place, 8, 0) for place in injured] + [('p8', place, 3, v) for place, v in skills]
+    # `T629`'s squad leaves byte `+5` of the 8-byte record at 0, which gives a hardness of 255 (F212) and a bar over the
+    # whole row; here `+5` is 10 and `+3` is 13 (leadership 3), and a `skills` value `v` sets `+3` to 10 + v
+    ids = [pid for side in (0, RIVALS) for pid in range(side + 1, side + 17)]
+    marks = [('p8', pid, offset, value) for pid in ids for offset, value in ((3, 13), (5, 10))] + list(marks) + [
+        ('p15', place, 8, 0) for place in injured] + [('p8', place, 3, 10 + v) for place, v in skills]
     ds, regions = T629.world(oracle, squad=16, marks=marks, **other)
     ds = bytearray(ds)
     ds[0x0D18] = playing

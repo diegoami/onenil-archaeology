@@ -562,3 +562,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T523 The last unread runtime routines of `26C9`: the heap allocator, the hex printers and the string copy, assign, append and compare, as machine code (F518)](T523.md)
 - [T535 The random generator and the runtime set helpers run as machine code (F530)](T535.md)
 - [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)
+- [T645 The captain and set-piece-taker screens: what is drawn, keys, cursor and the timed delay (F640)](T645.md) (#1005)
