@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from fast_mutants import first_difference
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
@@ -146,7 +147,7 @@ def test_a_wrong_rule_is_found(old, new):
     signal.signal(signal.SIGALRM, _timeout)
     signal.alarm(120)                       # a wrong reading of the quicksort's scans may never end: that too is a rule found wrong
     try:
-        found = check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
+        found = first_difference(check, mutated_model(old, new), SMALL) != []
     except MutantTimeout:
         found = True
     finally:

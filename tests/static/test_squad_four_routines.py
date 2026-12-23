@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from fast_mutants import first_difference
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
@@ -516,7 +517,7 @@ def test_a_wrong_rule_is_found(old, new):
     resource.setrlimit(resource.RLIMIT_AS, (_mutant_cap(old_limit), old_limit[1]))      # a looping mutant fails with MemoryError, not an OOM kill
     signal.alarm(20)                        # a wrong reading may loop for ever (and grow the list of calls): that too is a rule found wrong, found by the alarm well before the memory cap
     try:
-        found = check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
+        found = first_difference(check, mutated_model(old, new), SMALL) != []
     except (MutantTimeout, MemoryError):    # a runaway mutant: the rule is found wrong (the real rule stays far below the cap)
         found = True
     finally:
