@@ -75,3 +75,5 @@
 - The exact compiler version (item 3); the condition of the registration stop (item 9).
 - The file times are the Drive copy's; the PIFs and saves date from 2001, and `ENGL-95.DAT`
   (1996-08-06) postdates `1-095.EXE`, so whether 95 reads it is a run question.
+
+- [T543, F538] `26C9:0000` and `1999` are now run as machine code (its file-variable and `00B1` callees stubbed).

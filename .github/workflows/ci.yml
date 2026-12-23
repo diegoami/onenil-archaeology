@@ -354,11 +354,6 @@ jobs:
           python3 runs/T428/run.py --check
           python3 runs/T396/check.py --check
           python3 runs/T420/run.py --check
-          python3 runs/T420/run.py --check
-          python3 runs/T408/run.py --check
-          python3 runs/T424/run.py --check
-          python3 runs/T420/run.py --check
-          python3 runs/T408/run.py --check
           python3 runs/T424/run.py --check
           python3 runs/T444/census.py --check
           python3 runs/T336/check.py --check
@@ -396,6 +391,7 @@ jobs:
           python3 runs/T512/check.py --check
           python3 runs/T365/check.py --check
           python3 runs/T368/check.py --check
+          python3 runs/T531/census.py --check
           python3 runs/T372/check.py --check
           python3 runs/T520/check.py --check
           python3 runs/T376/check.py --check
@@ -473,4 +469,14 @@ jobs:
           python3 runs/T508/check.py --check
           python3 runs/T523/check.py --check
           python3 runs/T535/check.py --check
+          python3 runs/T649/check.py --check
           python3 runs/T531/census.py --check
+          python3 runs/T640/check.py --check
+          python3 runs/T643/check.py --check
+          python3 runs/T576/check.py --check
+          python3 runs/T539/check.py --check
+          python3 runs/T543/check.py --check
+          python3 runs/T644/check.py --check
+          python3 -B runs/T645/check.py --check
+          python3 -B runs/T647/check.py --check
+          python3 runs/T648/check.py --check
