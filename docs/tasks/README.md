@@ -543,3 +543,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T480 Three competition routines as machine code: the league order 01EF:4305 and 4450 (with the quicksort 4227 and the swap 24BC:0203 run for real) and the weekly cup handler 01EF:4ACD: the dispatch on the class table, the managers' screens, the cups' pages (F475), run from the committed listing's bytes with the handler's callees stubbed](T480.md) (#873).
 - [T469 Two unread routines run as machine code: 0006:1E82 (empty) and 01EF:49EE (the club browser's left list) (F464)](T469.md) (#865)
 - [T470 The routines `0AB9:ED8F`, `1B55:0055` and `1B55:0EA2` (F465): the boot's screen pointers, the file-load failure message and a club's shade, run as machine code from the committed listings' bytes](T470.md) (#870).
+- [T611 The oracle's key at the under-18 wage screen (F606): Escape, the player is released](T611.md)
