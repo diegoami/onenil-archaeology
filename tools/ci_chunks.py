@@ -5,11 +5,11 @@
     python3 tools/ci_chunks.py N --report   the load of each chunk (seconds) and its files
     python3 tools/ci_chunks.py N --check    every test file is in exactly one chunk (exit 1 if not)
 
-The CI runs the test suite as N parallel jobs (`.github/workflows/ci.yml`). The files are dealt out by weight: the seconds each took on a
-2026-12-16 run in `tools/ci_weights.json` (the sum of pytest's `--durations=0` lines of that file), heaviest first, each to the lightest chunk
-so far (ties: the lower chunk). A test file the table does not know (a new task's) weighs DEFAULT seconds: new files are usually heavy mutation
-suites. The deal is deterministic for a given set of files, so every job computes the same chunks. Refresh the table when the heavy files change:
-run `pytest --durations=0 --durations-min=0` over chunks of files and sum the lines per file.
+The CI runs the test suite as N parallel jobs (`.github/workflows/ci.yml`). The files are dealt out by weight: the seconds each file took in
+`tools/ci_weights.json` (measured 2026-12-23, one pytest process per file, without the original files, as CI runs them), heaviest first, each to
+the lightest chunk so far (ties: the lower chunk). A test file the table does not know (a new task's) weighs DEFAULT seconds: new files are usually
+heavy mutation suites. The deal is deterministic for a given set of files, so every job computes the same chunks. Refresh the table when the heavy
+files change: time `python3 -B -m pytest -q <file>` for each file in a checkout with no `.cache`, and write the rounded seconds.
 """
 import heapq
 import json
