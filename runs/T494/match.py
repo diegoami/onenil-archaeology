@@ -27,6 +27,10 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--lock-held', action='store_true')
     a = ap.parse_args()
+    # a file `.cache/oracle/T494/hold-<out>` holds a queued match back: the running parent's queue cannot be changed, its children read this file anew
+    if (ROOT / '.cache/oracle/T494' / f'hold-{a.out or a.save}').exists():
+        print(a.out or a.save, 'held: not run', flush=True)
+        return
     import oracle
     import configuration as cfg
     import shots
