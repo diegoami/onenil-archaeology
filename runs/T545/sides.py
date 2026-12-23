@@ -23,7 +23,8 @@ STARTS = {'runs/T494/match-league8-r0001.json': ('saves/league8', None),
           'runs/T494/match-league12-cup-qf-r0001.json': ('saves/league12-cup-qf', None),
           'runs/T478/watched-shots-r0005.json': ('One-Nil96', 4),
           'runs/T494/match-interrupted-week-file-r0001.json': ('saves/interrupted-week-file', None),
-          'runs/T478/watched-shots-r0006.json': ('One-Nil96', 5)}
+          'runs/T478/watched-shots-r0006.json': ('One-Nil96', 5),
+          'runs/T494/match-cup-winner-r0001.json': ('saves/cup-winner', None)}
 
 
 def block(raw, name):
