@@ -27,6 +27,7 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--lock-held', action='store_true')
     a = ap.parse_args()
+    out = ROOT / '.cache/oracle/T494' / (a.out or a.save)
     # a file `.cache/oracle/T494/hold-<out>` holds a queued match back: the running parent's queue cannot be changed, its children read this file anew
     if (ROOT / '.cache/oracle/T494' / f'hold-{a.out or a.save}').exists():
         print(a.out or a.save, 'held: not run', flush=True)
@@ -42,7 +43,6 @@ def main():
     if not a.lock_held:
         lock = open(ROOT / '.cache/capture.lock', 'w')
         fcntl.flock(lock, fcntl.LOCK_EX)
-    out = ROOT / '.cache/oracle/T494' / (a.out or a.save)
     out.mkdir(parents=True, exist_ok=True)
     raw = (ROOT / '.cache/saves' / a.save / 'SAVE1.1-0').read_bytes()
     club = scorers.block(raw, 'DS:DCBA')[0]
@@ -50,8 +50,8 @@ def main():
     calendar = list(scorers.block(raw, '[DS:D7CA]')[174 * (club - 1) + 3 * week:174 * (club - 1) + 3 * week + 3])
     o = oracle.Oracle(raw, team_policy=POLICY)
     setting = cfg.set_watch(o, 1)
-    ranges = {}
-    rows = shots.install(o.w, ranges)
+    ranges, state = {}, {}
+    rows = shots.install(o.w, ranges, state)
 
     # F325 item 5: the game's own goal list, counts at DS:D128+side and 3-byte entries (word id, byte x, +0x80 flag)
     # at DS:D0E3+0x21*side; cleared at the next match start (0AB9:87D4). Observe-only.
@@ -86,13 +86,21 @@ def main():
 
     o.w.g.code_hook('0AB9:87D4', before_clear)
     o.w.g.code_hook('0AB9:7A02', at_tick)
-    start, draws_at_start, t = len(o.w.events), o.w.draws, time.time()
-    img, info = o.week()
+    # with `.cache/oracle/T494/snapshots-on`: a snapshot every 15 minutes, and a match cut by a restart goes on from the last one (runs/T478/snapshot.py)
+    if (ROOT / '.cache/oracle/T494/snapshots-on').exists():
+        import snapshot
+        img, info, meta = snapshot.run_week(o, out / 'snapshot.pkl.gz', ranges, state, extra={'goal_lists': goal_lists, 'last_tick': last_tick}, source=hashlib.sha256(raw).hexdigest())
+    else:
+        meta = {'start': len(o.w.events), 'draws_at_start': o.w.draws, 'resumed_at': [], 'seconds': 0}
+        t = time.monotonic()
+        img, info = o.week()
+        meta['seconds'] = round(time.monotonic() - t)
+    start, draws_at_start = meta['start'], meta['draws_at_start']
     goal_lists.extend(last_tick)
     goal_list(o.w.g, 'week-end')
-    for snapshot in goal_lists:
-        snapshot['draw'] -= draws_at_start
-        for side in snapshot['sides']:
+    for reading in goal_lists:
+        reading['draw'] -= draws_at_start
+        for side in reading['sides']:
             for entry in side['entries']:
                 if 0 < entry['id'] * 8 + 8 <= len(scorers.block(img, '[DS:D7BA]')):
                     entry.update(scorers.player(img, entry['id']))
@@ -109,7 +117,9 @@ def main():
     doc = {'save': a.save, 'save_sha256': hashlib.sha256(raw).hexdigest(), 'club': club, 'week_before': week, 'week_after': info['week'], 'calendar_entry': calendar,
            'eleven': eleven, 'draws': len(draws), 'chains': [list(c) for c in chains], 'draw_chain_n': draws, 'result_byte': score, 'goals_for': score & 0xF, 'goals_against': score >> 4,
            'image_sha256': info['image_sha256'], 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'], 'screens': screens, 'delays': delays, 'goal_lists': goal_lists, 'harness': harness, 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')},
-           'policy': POLICY, 'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows], 'range_215D': ranges, 'seconds': round(time.time() - t)}
+           'policy': POLICY, 'rows': [dict(r, draw=r['draw'] - draws_at_start) for r in rows], 'range_215D': ranges, 'seconds': meta['seconds']}
+    if meta['resumed_at']:
+        doc['resumed_at'] = meta['resumed_at']
     (out / 'image.1-0').write_bytes(img)
     with gzip.open(out / 'match.json.gz', 'wt') as f:
         json.dump(doc, f)

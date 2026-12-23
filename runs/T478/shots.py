@@ -31,9 +31,11 @@ SITES = {'0AB9:54E2': 'shot', '0AB9:55EF': 'kick55EF', '0AB9:537C': 'not-goal', 
 ACTOR_WRITES = ('189A', '18C8', '2640', '4759', '4788', '4E7D', '4E98', '4FE3', '57EA', '6E1D', '6F78', '7D99', '7E65', '7EB6', '7EE8', 'DCF8', 'DEEA')
 
 
-def install(week, ranges=None):
+def install(week, ranges=None, state=None):
     """Hook `week` (a match.Week); returns the list the hooks append to. `draw` is the week's draw counter from the Week's start. `ranges` (a dict) collects the 215D counts."""
-    rows = []
+    # `state` carries the lists over a snapshot (runs/T478/snapshot.py): the rows, the mark being followed and the pending yes row are one object graph
+    state = {} if state is None else state
+    rows = state.setdefault('rows', [])
 
     def player(g, slot):
         ident = g.word_at(g.DS * 16 + 0xCCEF + 0x19 * slot + 0xE)
@@ -41,7 +43,7 @@ def install(week, ranges=None):
         p8 = g.mem(g.far(0xD7BA) + 8 * ident, 8)
         return {'slot': slot, 'side': side, 'club': g.rd(0xD6E4 + 2 * side), 'id': ident, 'p8_5': p8[5], 'p8_6': p8[6], 'p8_7': p8[7]}
 
-    follow = []     # the mark row (mark_al 1) whose changes of the actor DS:D09F are being logged, until 54E2, 537C, 53D7, the next 2CCD or 20 changes
+    follow = state.setdefault('follow', [])     # the mark row (mark_al 1) whose changes of the actor DS:D09F are being logged, until 54E2, 537C, 53D7, the next 2CCD or 20 changes
 
     def stop_following(reason):
         if follow:
@@ -72,7 +74,7 @@ def install(week, ranges=None):
             rows.append(row)
         return fn
 
-    pending = []    # the yes row whose caller 3EC0 has not yet reached its 3EF9 draw (T545)
+    pending = state.setdefault('pending', [])    # the yes row whose caller 3EC0 has not yet reached its 3EF9 draw (T545)
 
     def in_range(g):
         pending.clear()
@@ -215,7 +217,7 @@ def prefix_check(limit, lock_held=False):
         print(f"side {r['side']} id {r['id']} slots {r['slots']} p8_6 {r['p8_6']} calls {r['calls']} yes {r['yes']} |b0| {stat('all', 'abs_b0')} |b1| {stat('all', 'abs_b1')} b0B {stat('all', 'b0B')} b0D {stat('all', 'b0D')}")
     print(f"prefix {limit}: {len(got)} draws, {'identical' if same else 'DIFFERENT'} to week-01, {len(rows)} hook rows ({sum(r['kind'] == 'shot' for r in rows)} shots, {sum(r['kind'] == 'goal' for r in rows)} goals), {round(time.time() - t)} s")
     for r in rows[:12]:
-        print(' ', r['kind'], r['draw'], r.get('d09f') or r['shooter'], r['clock'])
+        print(' ', r['kind'], r['draw'], r.get('d09f') or r.get('shooter'), r.get('clock'))
     return 0 if same else 1
 
 

@@ -59,6 +59,8 @@ def week_record(doc, digest):
         c['window'] = None
         c['no_human_match'] = True
     c.update(capture_sha256=digest, image_sha256=doc['image_sha256'], oracle_draws=doc['info_draws'], key_waits=doc['key_waits'], policy=doc['policy'], setting=doc['setting'])
+    if doc.get('resumed_at'):       # the week went on from a snapshot (runs/T478/snapshot.py) at these draws
+        c['resumed_at'] = doc['resumed_at']
     c['team_selections'] = [{'club': t['club'], 'manager': t['manager'], 'rule': t['rule'], 'choices': [{k: ch[k] for k in ('number', 'outgoing_slot', 'incoming_slot', 'outgoing_player', 'incoming_player')} for ch in t['choices']]}
                             for t in doc['team_selections']]
     return c

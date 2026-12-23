@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / '.cache/oracle/T494'
 KEEP = ('save', 'save_sha256', 'club', 'week_before', 'week_after', 'calendar_entry', 'eleven', 'draws', 'result_byte', 'goals_for', 'goals_against', 'image_sha256',
-        'team_selections', 'key_waits', 'actions', 'screens', 'delays', 'goal_lists', 'harness', 'setting', 'policy', 'rows', 'range_215D', 'seconds')
+        'team_selections', 'key_waits', 'actions', 'screens', 'delays', 'goal_lists', 'harness', 'setting', 'policy', 'rows', 'range_215D', 'seconds', 'resumed_at')
 
 
 def digest(value):

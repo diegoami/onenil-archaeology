@@ -35,6 +35,7 @@ def main():
     ap.add_argument('--first-week', type=int, default=1)
     ap.add_argument('--resume-from', help='the image of this capture the week before --first-week: the run goes on from it')
     ap.add_argument('--shots', action='store_true', help='also log every shot (runs/T478/shots.py, observe-only hooks) into week-NN-shots.json.gz')
+    ap.add_argument('--snapshot', action='store_true', help='write a snapshot inside each week every 15 minutes, and go on from one that is there (runs/T478/snapshot.py)')
     ap.add_argument('--lock-held', action='store_true', help='the parent (runs/T494/parent.py) holds .cache/capture.lock for this child')
     a = ap.parse_args()
     import oracle
@@ -53,20 +54,25 @@ def main():
     with open(OUT / 'progress.log', 'a') as f:
         f.write(f"start at week {a.first_week} from image {hashlib.sha256(raw).hexdigest()}, match.py {harness['runtime/emul/match.py']['sha256'][:8]}\n")
     setting = cfg.set_watch(o, 1)
-    rows = None
+    rows, ranges, state = None, {}, {}
+    sys.path.insert(0, str(HERE))
     if a.shots:
-        sys.path.insert(0, str(HERE))
         import shots
-        ranges = {}
-        rows = shots.install(o.w, ranges)
+        rows = shots.install(o.w, ranges, state)
     for week in range(a.first_week, a.weeks + 1):
         t = time.time()
         start = len(o.w.events)
         first_row, draws_at_start = len(rows or []), o.w.draws
         if rows is not None:
             ranges.clear()
+        meta = None
         try:
-            img, info = o.week()
+            if a.snapshot:
+                import snapshot
+                img, info, meta = snapshot.run_week(o, OUT / f'snapshot-week-{week:02d}.pkl.gz', ranges, state, source=hashlib.sha256(raw).hexdigest() + f':{week}')
+                start, first_row, draws_at_start = meta['start'], meta['first_row'], meta['draws_at_start']
+            else:
+                img, info = o.week()
         except Exception as error:
             with open(OUT / 'progress.log', 'a') as f:
                 f.write(f'week {week}: STOPPED {type(error).__name__}: {str(error)[:200]}\n')
@@ -81,7 +87,9 @@ def main():
                 marks.append([len(draws), e['kind'], {kk: str(v)[:60] for kk, v in e.items() if kk not in ('kind', 'callers')}])
         doc = {'week': info['week'], 'draws': len(draws), 'info_draws': info['draws'], 'chains': [list(c) for c in chains], 'draw_chain_n': draws, 'marks': marks,
                'image_sha256': info['image_sha256'], 'image_size': len(img), 'team_selections': info['team_selections'], 'key_waits': info['key_waits'], 'actions': info['actions'],
-               'save_sha256': hashlib.sha256(raw).hexdigest(), 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')}, 'policy': POLICY, 'harness': harness, 'seconds': round(time.time() - t)}
+               'save_sha256': hashlib.sha256(raw).hexdigest(), 'setting': {k: setting[k] for k in ('setting', 'want', 'before', 'before_sha256')}, 'policy': POLICY, 'harness': harness, 'seconds': meta['seconds'] if meta else round(time.time() - t)}
+        if meta and meta['resumed_at']:
+            doc['resumed_at'] = meta['resumed_at']
         (IMAGES / f'week-{week:02d}-{img[144042]:02d}.1-0').write_bytes(img)
         with gzip.open(OUT / f'week-{week:02d}.json.gz', 'wt') as f:
             json.dump(doc, f)

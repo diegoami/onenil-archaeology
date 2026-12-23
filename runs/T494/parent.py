@@ -57,7 +57,7 @@ def main():
         (OUT / name).mkdir(exist_ok=True)
         return subprocess.Popen([sys.executable, '-B', *args, '--lock-held'], stdout=open(OUT / name / 'out.log', 'a'), stderr=subprocess.STDOUT, cwd=ROOT)
 
-    t478 = start('t478', [str(ROOT / 'runs/T478/capture.py'), '--first-week', str(a.first_week), '--weeks', '9', '--shots', '--resume-from', a.resume_from])
+    t478 = start('t478', [str(ROOT / 'runs/T478/capture.py'), '--first-week', str(a.first_week), '--weeks', '9', '--shots', '--snapshot', '--resume-from', a.resume_from])
     # the hooks as they are now (with 2CCD and 2D4B) against week 1 first, then the matches, then one repeat of the first save (no save has a Watch-on reference run)
     jobs = [('prefix', [str(ROOT / 'runs/T478/shots.py'), '--prefix-check', '--draws', '25000'])]
     jobs += [(s, [str(ROOT / 'runs/T494/match.py'), '--save', s]) for s in SAVES]
