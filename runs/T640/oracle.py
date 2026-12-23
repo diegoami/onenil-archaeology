@@ -34,7 +34,7 @@ REGIONS = BASE.REGIONS
 ALIASES = {0xD08A: 'screen', 0xD09A: 'screen', 0xD08E: 'back', 0xD096: 'saved'}
 DELAY = 0x24BC * 16 + 0x19A6
 DELAY_LOOP = 0x24BC * 16 + 0x19CA
-LEAVES = {0x0AB9 * 16 + 0xD1D9: 'list', 0x0AB9 * 16 + 0x8252: 'order'}        # where a routine leaves its frame
+LEAVES = {0x0AB9 * 16 + 0xD1D9: 'list', 0x0AB9 * 16 + 0x8252: 'order', 0x0AB9 * 16 + 0xD900: 'menu'}        # where a routine leaves its frame
 # routines whose frame holds a cursor: (the address after `enter`, name)
 BASE.FRAMES.update({0x0AB9 * 16 + 0xCBF4: 'list', 0x0AB9 * 16 + 0x7EF4: 'order'})
 
@@ -45,11 +45,16 @@ def local(uc, frames, name, off, n=1):
 
 class Machine(BASE.Machine):
     presses = []                  # keys given while a timed delay waits, one a delay (none: it runs out)
+    pokes = {}                    # linear address of an entry -> [(address, bytes)] written there (a nested routine's frame)
+    stops = ()                    # linear addresses where the run is ended (a routine entered in its middle)
+    printer = 0x90                # the printer's status byte as `INT 17h` answers it (not busy and selected)
 
     def __init__(self):
         super().__init__()
         uc = self.uc
         import unicorn
+        self.hooked, self.stopped = set(), False
+        uc.hook_add(unicorn.UC_HOOK_INTR, self.interrupt)
         uc.hook_add(unicorn.UC_HOOK_CODE, self.delay_wait, None, DELAY, DELAY)
         uc.hook_add(unicorn.UC_HOOK_CODE, self.delay_loop, None, DELAY_LOOP, DELAY_LOOP)
         for address, name in LEAVES.items():
@@ -67,6 +72,12 @@ class Machine(BASE.Machine):
         if 'menu' in self.frames:
             out['item'] = local(uc, self.frames, 'menu', -5)
             out['side'] = local(uc, self.frames, 'menu', -2)
+        if 'order' in self.frames:
+            side = local(uc, self.frames, 'order', 4, 2)          # the link argument
+            byte = lambda off: uc.mem_read(SS_SEG * 16 + ((side + off) & 0xFFFF), 1)[0]
+            out['selection'] = local(uc, self.frames, 'order', -5)
+            string = -0x1A + 12 * byte(-0x1F)
+            out['picked'] = [byte(string + 1 + k) for k in range(byte(string))]
         if 'list' in self.frames:
             out['picked'] = local(uc, self.frames, 'list', -0x0A)
             out['first'] = local(uc, self.frames, 'list', -0x0C)
@@ -77,13 +88,46 @@ class Machine(BASE.Machine):
         if self.waiting:
             uc.mem_write(REGIONS['ticks'][1] * 16, (0x10000000).to_bytes(4, 'little'))
 
+    decoded = None                # every stored screen the block decoder has written from (for the leak check)
+
+    def write(self, uc, access, address, size, value, data):
+        if self.decoded is None:
+            self.decoded = set()
+        if BASE.DECODER[0] <= uc.reg_read(X.UC_X86_REG_CS) * 16 + uc.reg_read(X.UC_X86_REG_IP) <= BASE.DECODER[1]:
+            self.decoded.add(self.block)
+        super().write(uc, access, address, size, value, data)
+
+    def watch(self, addresses):
+        """A hook at each of these addresses (once), for `pokes` and `stops`."""
+        import unicorn
+        for address in addresses:
+            if address not in self.hooked:
+                self.hooked.add(address)
+                self.uc.hook_add(unicorn.UC_HOOK_CODE, self.entry, None, address, address)
+
+    def entry(self, uc, address, size, _):
+        for at, data in self.pokes.get(address, ()):
+            uc.mem_write(at, bytes(data))
+        if address in self.stops:
+            self.stopped = True
+            uc.emu_stop()
+
+    def interrupt(self, uc, number, _):
+        """`INT 17h` (the printer's status) answers `printer`; `INT 10h` and `INT 33h` (screen mode, mouse) do nothing."""
+        if number == 0x17:
+            uc.reg_write(X.UC_X86_REG_AX, self.printer << 8)
+        elif number not in (0x10, 0x33):
+            raise RuntimeError(f'interrupt {number:02X}')
+
     def take(self, uc, key):
         base = REGIONS['screen'][1] * 16
         self.shots.append({'screen': bytes(uc.mem_read(base, 4000)), 'cursor': self.cursor(uc),
                            'origin': [self.origin.get(base + k) for k in range(4000)], 'key': key,
-                           'subs': list(uc.mem_read(DS_SEG * 16 + 0xD6E0, 2))})
+                           'n': uc.mem_read(REGIONS['game'][1] * 16 + 2, 1)[0]})
 
     def key_read(self, uc, address, size, _):
+        if int.from_bytes(uc.mem_read(DS_SEG * 16 + 0xDE8E, 2), 'little'):      # a key already waits: it is read, no wait
+            return
         caller = uc.mem_read(SS_SEG * 16 + uc.reg_read(X.UC_X86_REG_SP), 4)
         self.take(uc, None)
         self.shots[-1]['caller'] = f'{int.from_bytes(caller[2:], "little"):04X}:{int.from_bytes(caller[:2], "little"):04X}'

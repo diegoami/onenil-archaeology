@@ -27,7 +27,7 @@ STARTERS = 11
 
 
 def world(oracle, *, squad=16, marks=(), playing=1, over=0, mode=0, subs=9, used=0, requested=0, offered=0,
-          captain=9, **other):
+          captain=9, ai_subs=None, poke=(), records=(), **other):
     """The world of a match day: `playing` is `DS:0D18`, `over` `DS:DD56`, `mode` `DS:D6DD`, `subs`/`used` the two
     sides' `DS:D6E0`/`D6DE`, `requested` `DS:D6E2`, `offered` `DS:D0BA`."""
     ds, regions = T629.world(oracle, squad=squad, marks=marks, **other)
@@ -41,6 +41,8 @@ def world(oracle, *, squad=16, marks=(), playing=1, over=0, mode=0, subs=9, used
     ds[0xD6DD] = mode
     ds[0xD6E0] = ds[0xD6E1] = subs
     ds[0xD6DE] = ds[0xD6DF] = used
+    if ai_subs is not None:
+        ds[0xD6E0] = ai_subs                             # the computer side's (side 0) alone
     ds[0xD6E2] = requested
     ds[0xD0BA] = offered
     # the line-ups: the 25-byte record `DS:CCEF + 0x19 (DS:0D56[side] + place)` holds the player's number at +0Eh
@@ -60,6 +62,12 @@ def world(oracle, *, squad=16, marks=(), playing=1, over=0, mode=0, subs=9, used
     for club, opponent, venue in ((HUMAN, OTHER, 1), (OTHER, HUMAN, 0x21)):
         cal[0xAE * club + 3 * WEEK - 0xB1:0xAE * club + 3 * WEEK - 0xAE] = bytes([0, opponent, venue])
     regions['cal'] = bytes(cal)
+    for at, data in poke:                               # further made-up bytes of the data segment
+        ds[at:at + len(data)] = bytes(data)
+    for region, offset, data in records:                # and of the records behind its far pointers
+        body = bytearray(regions[region])
+        body[offset:offset + len(data)] = bytes(data)
+        regions[region] = bytes(body)
     return bytes(ds), regions
 
 
@@ -119,13 +127,118 @@ SQUAD = {
     'refused: two goalkeepers': ({'offered': 1}, to_list(rows(1) + [RETURN] + rows(10) + [RETURN, ESC, ESC, ESC])),
     'refused: cannot play': ({'offered': 1, 'marks': [mark('injured', 13)]},
                              to_list(rows(1) + [RETURN] + rows(11) + [RETURN, ESC, ESC, ESC])),
+    # the team screen's opening sorts a sent-off player to the end of the eleven: row 11
     'refused: nice try': ({'offered': 1, 'marks': [mark('sent off', 3)]},
-                          to_list(rows(1) + [RETURN] + rows(11) + [RETURN, ESC, ESC, ESC])),
+                          to_list(rows(10) + [RETURN] + rows(2) + [RETURN, ESC, ESC, ESC])),
     'H, a youth player': ({}, to_list([KEY['H'], ESC, ESC, ESC])),
     'the player screen, an outfield player': ({}, to_list(rows(1) + [SPACE] + rows(3) + [ESC, ESC, ESC])),
     'the player screen, the goalkeeper': ({}, to_list([SPACE, ESC, ESC, ESC])),
 }
 
-SCREENS = {'team': ('0AB9:D5D6', [1], TEAM), 'squad': ('0AB9:D5D6', [1], SQUAD)}
-NEAR = {'0AB9:D5D6'}                                            # routines that return near
-PRESSES = {}                     # (screen, state) -> the keys given while its timed delays wait (none: they run out)
+
+def word(value):
+    return [value & 0xFF, value >> 8 & 0xFF]
+
+
+# ---- 3. the notice window `6A7A`, reached through the substitution pass `6B2F` -------------------------------------
+# `6B2F` asks a human side whose manager has requested a substitution (`DS:D6E2`); the computer side has none left, so
+# that it makes no substitution of its own. `DS:D0AE` is the clock the pass reads.
+PASS = {'requested': 1, 'ai_subs': 0, 'poke': [(0xD0AE, [20, 0])]}
+KEEPER_OFF = {**PASS, 'marks': [mark('injured', 1)]}
+NOTICE = {
+    'offered, the time runs out': (PASS, []),
+    'offered, Esc in the window': (PASS, [], {'presses': [ESC]}),
+    'offered, another key, then the team screen': (PASS, [ESC], {'presses': [RETURN]}),
+    'offered, the key, then the squad list': (PASS, [SPACE, ESC, ESC], {'presses': [SPACE]}),
+    'forced, the goalkeeper is injured, the time runs out': (KEEPER_OFF, [ESC, ESC]),
+    'forced, then the substitute goalkeeper comes on': (KEEPER_OFF, [SPACE] + rows(10) + [RETURN, DOWN, RETURN, ESC, ESC]),
+    'forced, a key': (KEEPER_OFF, [ESC], {'presses': [ESC]}),
+    'not requested': ({'ai_subs': 0, 'poke': [(0xD0AE, [20, 0])]}, []),
+}
+
+# ---- 6. the line of the match view `78B7` -------------------------------------------------------------------------
+# the number at game byte +2 (the speed: 30 - n is printed); no key waiting, or the key given
+def speed(n):
+    return {'records': [('game', 2, [n])]}
+
+
+LINE = {f'n = {n}': (speed(n), [], {'final': True}) for n in (0, 1, 2, 29, 30, 31, 255)}
+LINE.update({
+    'n = 5, key 7': (speed(5), [], {'final': True, 'queue': [7]}),
+    'n = 30, key 7': (speed(30), [], {'final': True, 'queue': [7]}),
+    'n = 1, key 8': (speed(1), [], {'final': True, 'queue': [8]}),
+    'n = 0, key 8': (speed(0), [], {'final': True, 'queue': [8]}),
+    'n = 5, key R': (dict(speed(5), poke=[(0xD0AE, [20, 0])]), [], {'final': True, 'queue': [ord('R')]}),
+})
+
+# ---- 5. the order screen of the shoot-out `7EF0` -----------------------------------------------------------------
+# `7EF0` is nested in `8434`: the frame it is given holds the side at -1Fh and the two strings of players picked
+LINK = 0x7000
+SS = 0x9000 * 16
+ORDER_ENTRY = 0x0AB9 * 16 + 0x7EF0
+NESTED = {'pokes': {ORDER_ENTRY: [(SS + LINK - 0x1F, [1])]}, 'final': True, 'words': [LINK]}
+PICK, UNDO = RETURN, ESC
+
+
+def pick(n):
+    """n picks down the list, one after another."""
+    return [PICK] + [DOWN, PICK] * (n - 1)
+
+
+ORDER = {
+    'empty, the cursor moves': ({}, [DOWN, DOWN, UP, UP, UP], NESTED),
+    'INS, the other page of the player': ({}, [INS, INS], NESTED),
+    'three picked': ({}, pick(3), NESTED),
+    'three picked, one undone, one more': ({}, pick(3) + [UNDO, DOWN, PICK], NESTED),
+    'undo with none picked': ({}, [UNDO, UNDO], NESTED),
+    'complete': ({}, pick(11), NESTED),
+    'one of the eleven ineligible: ten to pick': ({'marks': [mark('sent off', 5)]}, pick(10), NESTED),
+}
+
+# ---- 4. the end of the match -------------------------------------------------------------------------------------
+ENDING = 0x0AB9 * 16 + 0xE1AB            # `E008` from the result screen's `DD56 := 1`
+LEAVE = 0x0AB9 * 16 + 0xE1EE             # where it leaves
+PRINTING = 0x0AB9 * 16 + 0x05A6          # `0577` after its `Printing.....` box: the printout itself is not run
+AT_END = {'stops': [LEAVE], 'entry': '0AB9:E1AB'}
+PRINT = 0x50
+# the commentary's record, 6 bytes at `DS:A52A + 6 i` (template, player, a second player, a flag): the newest line at
+# `DS:0380` (36), older ones below it; FFh ends the history (record 0) and marks the place after the newest (37)
+TEMPLATES = (25, 17, 29, 8, 21, 11, 3)
+
+
+def said(i):
+    if i in (0, 37):
+        return [0xFF, 0, 0, 0, 0, 0]
+    return [TEMPLATES[i % 7]] + word(1 + i % 11) + word(RIVALS + 1 + i % 9) + [0]
+
+
+BOOK = [(0xA52A + 6 * i, said(i)) for i in range(38)]
+TALK = {'over': 1, 'poke': BOOK + [(0x0380, word(36))]}
+RESULT = {
+    'the result screen, another key leaves': ({'over': 1}, [ESC], AT_END),
+    'Return: the team screen, and back': ({'over': 1}, [RETURN, ESC, ESC], AT_END),
+    'P: the printer is ready, printing': (TALK, [PRINT], dict(AT_END, stops=[LEAVE, PRINTING], final=True)),
+    'P: the printer is not ready': ({'over': 1}, [PRINT, ESC, ord('N'), ESC], dict(AT_END, printer=0x00)),
+    'P: the printer is not ready, print all the same': (TALK, [PRINT, ESC, ord('Y')],
+                                                        dict(AT_END, printer=0x00, stops=[LEAVE, PRINTING], final=True)),
+    'Space: no commentary': ({'over': 1}, [SPACE, ESC], AT_END),
+    'Space: the commentary, scrolled': (TALK, [SPACE, UP, UP, DOWN, 11, 12, 9, 10, ESC, ESC], AT_END),
+}
+
+# the match statistics `1998:045C(wait, variant)`, as the interval (`7DD3`: 1, 0) and the match's end call it
+STATS = [(0xD0D2 + 10 * s + i, [3 * i + s]) for s in (0, 1) for i in range(9)]
+SCORERS = [(0xD0E3 + 0x21 * s + 3 * k, word(base + player) + [minute])
+           for s, base, goals in ((0, RIVALS, [(9, 12)]), (1, 0, [(10, 33), (11, 0x80 + 44)])) for k, (player, minute) in enumerate(goals, start=1)]
+MATCH = {'poke': STATS + SCORERS}
+TABLE = {
+    'interval, the statistics wait for a key': (MATCH, [ESC], {'words': [1, 0], 'final': True}),
+    'no goals': ({}, [ESC], {'words': [1, 0], 'final': True}),
+    'with a player of the match': ({'poke': STATS + SCORERS + [(0xD142, word(10))]}, [ESC], {'words': [1, 0], 'final': True}),
+    'at the end, no wait': (MATCH, [], {'words': [0, 0], 'final': True}),
+    'the skip to the result (variant 1, DS:D075)': ({'poke': STATS + SCORERS + [(0xD075, [1])]}, [], {'words': [0, 1], 'final': True}),
+}
+
+SCREENS = {'team': ('0AB9:D5D6', [1], TEAM), 'squad': ('0AB9:D5D6', [1], SQUAD),
+           'notice': ('0AB9:6B2F', [], NOTICE), 'line': ('0AB9:78B7', [], LINE), 'order': ('0AB9:7EF0', [], ORDER),
+           'result': ('0AB9:E1AB', [], RESULT), 'table': ('1998:045C', [], TABLE)}
+NEAR = {'0AB9:D5D6', '0AB9:6B2F', '0AB9:78B7', '0AB9:7EF0', '0AB9:E1AB'}     # routines that return near

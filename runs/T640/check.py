@@ -46,11 +46,26 @@ def stored_screen(at):
 
 def run_state(m, screen, name, patches=()):
     routine, words, table = STATES.SCREENS[screen]
-    world, keys = table[name]
+    world, keys, extra = (tuple(table[name]) + ({},))[:3]
     ds, regions = STATES.world(ORACLE, **world)
-    m.presses = list(STATES.PRESSES.get((screen, name), ()))
+    m.presses = list(extra.get('presses', ()))
+    m.pokes = extra.get('pokes', {})
+    m.stops = tuple(extra.get('stops', ()))
+    m.printer = extra.get('printer', 0x90)
+    m.watch(list(m.pokes) + list(m.stops))
+    words = extra.get('words', words)
+    keys = list(keys)
+    if 'queue' in extra:                        # a key already waiting when the routine asks for one
+        patches = tuple(patches) + ((ORACLE.DS_SEG * 16 + 0xDE8E, (1).to_bytes(2, 'little')),
+                                    (ORACLE.DS_SEG * 16 + 0xDE90, extra['queue'][0].to_bytes(2, 'little')))
+    m.stopped = False
     result = m.run(routine, words, ds, regions, keys, patches=patches, near=routine in STATES.NEAR)
-    return world, keys, result
+    result['returned'] = result['returned'] or m.stopped
+    if extra.get('final') and result['returned']:        # the screen as the routine leaves it
+        m.take(m.uc, None)
+        m.shots[-1]['caller'] = 'returned'
+        result['shots'] = m.shots
+    return world, keys, extra, result
 
 
 def draw(screen, states=None, patches=()):
@@ -60,14 +75,22 @@ def draw(screen, states=None, patches=()):
     routine, _, table = STATES.SCREENS[screen]
     out, used = [], set()
     for name in states or table:
-        world, keys, result = run_state(m, screen, name, patches)
+        world, keys, extra, result = run_state(m, screen, name, patches)
         shots, taken = result['shots'], []
         for at, shot in enumerate(shots):
-            entry = {'name': name, 'capture': at, 'inputs': {'world': world, 'keys_before': list(taken)},
+            inputs = {'world': world, 'keys_before': list(taken)}
+            inputs.update({k: v for k, v in extra.items() if k in ('presses', 'queue', 'words', 'printer')})
+            if extra.get('pokes'):
+                inputs['frame'] = [[a - ORACLE.SS_SEG * 16, d] for items in extra['pokes'].values() for a, d in items]
+            if 'entry' in extra:
+                inputs['entry'] = extra['entry']
+            entry = {'name': name, 'capture': at, 'inputs': inputs,
                      'caller': shot['caller'], 'cursor_before': shot['cursor'], 'key': shot['key'],
                      'cursor_after': shots[at + 1]['cursor'] if at + 1 < len(shots) else None}
             if shot['key'] is not None:
                 taken.append(shot['key'])
+            if 'n' in shot:
+                entry['n'] = shot['n']
             if at + 1 == len(shots):
                 entry['ends'] = {'returned': result['returned'], 'keys_left': len(m.keys)}
             entry.update(ORACLE.split(shot['screen'], shot['origin']))
@@ -118,12 +141,12 @@ def differences(record, fresh):
     return out
 
 
-def altered_stored_screens(record):
-    """Patches that change every character byte of the record's stored screens (to another printable character)."""
+def altered_stored_screens(blocks):
+    """Patches that change every character byte of these stored screens (to another printable character)."""
     ds = ORACLE.LISTING.data_bytes(0, 0x10000)
     patches = []
-    for screen in record['stored_screens']:
-        for at in ORACLE.walk_block(ds, screen['ds'])[1]:
+    for block in sorted(blocks):
+        for at in ORACLE.walk_block(ds, block)[1]:
             patches.append((ORACLE.DS_SEG * 16 + at, bytes([0x7E if ds[at] != 0x7E else 0x7D])))
     return patches
 
@@ -132,7 +155,11 @@ def leaks(screen):
     """The recorded cells that change when the stored screens' characters are changed: they came from a stored screen
     after all. None is allowed (rule 14)."""
     record = latest(screen)
-    fresh = json.loads(json.dumps(draw(screen, patches=altered_stored_screens(record))))
+    m = machine()
+    m.decoded = set()
+    draw(screen)                        # every stored screen the states decode, whether or not a cell of it is left
+    blocks = m.decoded | {s['ds'] for s in record['stored_screens']}
+    fresh = json.loads(json.dumps(draw(screen, patches=altered_stored_screens(blocks))))
     after = {(s['name'], s['capture']): {(c[0], c[1]): c[2] for c in s['cells']} for s in fresh['states']}
     out = []
     for state in record['states']:
