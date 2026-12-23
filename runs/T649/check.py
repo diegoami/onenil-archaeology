@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -24,7 +25,7 @@ def _load(name):
     return module
 
 
-ORACLE, STATES = _load('oracle'), _load('states')
+ORACLE, STATES, MODEL = _load('oracle'), _load('states'), _load('model')
 _MACHINE = []
 
 
@@ -157,6 +158,88 @@ def leak_problems(screens=None):
             for x in leaks(screen)[:5]]
 
 
+# ---------------------------------------------------------------- the model of the keys against the machine code
+
+CODES = [c for c in range(256) if c != 0xCD]           # the screen print's key is F639's
+WEEKS = (0, 5, 8, 12, 22, 23, 56)
+
+
+def to_page(page):
+    """Keys that lead to a page from anywhere, when every page is there."""
+    if page == 11:
+        return [10]
+    letter = 'LFUCE'[(page - 1) // 2]
+    return [ord(letter)] + ([6] if page % 2 == 0 else [])
+
+
+def key_cases():
+    """Every key code on every page (week 56), and on the pages reached from the start in each week; runs of arrows,
+    letters and other codes."""
+    out = []
+    for page in range(1, 12):
+        keys = list(to_page(page))
+        for code in CODES:
+            if code != 1:
+                keys += [code] + to_page(page)
+        out.append((56, tuple(keys + [1])))
+    rng = random.Random(649)
+    pool = [5, 6, 7, 8] * 4 + [2, 9, 10, 11, 12, 14, 15, 13, 32] + [ord(c) for c in 'LFUCElfuceXZ']
+    for week in WEEKS:
+        out.append((week, tuple(c for c in CODES if c != 1) + (1,)))
+        out.append((week, tuple(rng.choice(pool) for _ in range(150)) + (1,)))
+    return out
+
+
+def draw_cases():
+    return [(name, code) for name in STATES.PROMPTS for code in CODES]
+
+
+_KEYS = []
+
+
+def key_machine():
+    if not _KEYS:
+        _KEYS.append(ORACLE.KeyMachine())
+    return _KEYS[0]
+
+
+def observe_walk(week, keys):
+    m = key_machine()
+    ds, regions = STATES.world(ORACLE, week=week)
+    result = m.run(STATES.SCREEN, [], ds, regions, list(keys), max_steps=2_000_000_000)
+    return result['returned'], list(m.pages)
+
+
+def observe_draw(name, code):
+    routine, words, near, table = STATES.PROMPTS[name]
+    args, _ = next(iter(table.values()))
+    m = key_machine()
+    ds, regions = STATES.world(ORACLE, **args)
+    result = m.run(routine, words, ds, regions, [code], near=near)
+    return not result['returned']                   # the screen waits again: it was drawn again
+
+
+def comparison_problems(model=None, walks=None, draws=None):
+    model = model or MODEL
+    out = []
+    for week, keys in key_cases() if walks is None else walks:
+        returned, pages = observe_walk(week, keys)
+        want = model.walk(keys, week)
+        if not returned or pages != want:
+            at = next((i for i, (a, b) in enumerate(zip(pages, want)) if a != b), min(len(pages), len(want)))
+            out.append(f'week {week}: after key {at} of {keys[:at][-3:]} the machine code draws {pages[at:at + 3]}, '
+                       f'the model {want[at:at + 3]} (returned: {returned})')
+        if len(out) >= 5:
+            return out
+    for name, code in draw_cases() if draws is None else draws:
+        got, want = observe_draw(name, code), model.draws_again(STATES.PROMPTS[name][0], code)
+        if got != want:
+            out.append(f'{name} key {code}: draws again {got}, the model {want}')
+        if len(out) >= 5:
+            break
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
@@ -171,7 +254,7 @@ def main():
                     out.write(text(draw(screen)))
                 print(path.name, path.stat().st_size)
         return 0
-    found = record_problems() + leak_problems()
+    found = comparison_problems() + record_problems() + leak_problems()
     for line in found[:30]:
         print(line)
     print('T649 check:', 'FAILED' if found else 'ok')
