@@ -45,6 +45,22 @@ def test_with_the_speed_of_0b3f_nothing_differs():
     assert [(name, d) for name, w in WINDOWS.items() for d in CHECK.replay(w, PRODUCT)] == []
 
 
+def test_the_card_and_its_putting_away():
+    window = copy.deepcopy(WINDOWS['card yellow'])
+    assert CHECK.replay(window, MODEL) == []
+    assert [c['m']['shape'] for c in window['calls'] if c['f'] == '09A3'] == [[0xFE, 0x0E]]
+    first(window, '09A3')['m']['shape'] = [0xFE, 0x0C]                   # a red card where the yellow one was drawn
+    assert CHECK.replay(window, MODEL)
+
+
+@pytest.mark.parametrize('key', ['rows', 'screens'])
+def test_a_stopped_run_that_left_the_recorded_week_is_refused(key):
+    run = copy.deepcopy(SUMMARY['card_runs'][0])
+    assert CHECK.prefix_problems(run) == []
+    run[key].pop(1)
+    assert CHECK.prefix_problems(run)
+
+
 def test_the_two_speeds():
     ball = {'vx': 0, 'vy': -1, 't': 29}
     assert REPLAY.speed_f638(ball) == 0 and REPLAY.speed_product(ball) == 29

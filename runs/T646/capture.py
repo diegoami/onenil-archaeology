@@ -2,6 +2,9 @@
 """T646 (F641): watch week 1 of the shipped save in the oracle and compare the match view with F638's model.
 
     python3 runs/T646/capture.py [--out DIR] [--stop-ticks N]     holds .cache/capture.lock; about three hours
+    python3 runs/T646/capture.py --card NAME --run N --out DIR     a later save's week (runs/T494), stopped at the tick
+                                                                   after its first card (`--lock-held`: a parent holds
+                                                                   the lock)
 
 Observe only: the save's Watch match is on already, so nothing is set; the week's keys are those `match.Week` gives
 (the recorded week, `runs/T160/chain-r0001.jsonl`); no byte of the guest's memory is written. Hooks at the entry and
@@ -99,6 +102,7 @@ class Recorder:
         self.kept, self.triggers = {}, collections.Counter()
         self.goal_next = 0
         self.started = time.time()
+        self.only, self.stop_after = None, 0
         for base in self.bases.values():
             g.mu.hook_add(unicorn.UC_HOOK_MEM_WRITE, self.write, None, base, base + 3999)
         g.code_hook('232A:052F', self.load_block)
@@ -423,6 +427,13 @@ class Recorder:
         for kind, yes in found.items():
             if yes:
                 self.triggers[kind] += 1
+        if self.only:
+            out = [kind for kind in self.only if found[kind] and kind not in self.kept]
+            if self.stop_after and not out:
+                out.append('after-card')
+            elif out and not self.stop_after:
+                self.stop_after = self.tick + 1
+            return [k for k in out if k not in self.kept]
         out = [kind for kind, yes in found.items() if yes and kind not in self.kept]
         if self.goal_next and 'goal' not in out:
             out.append('after-goal')
@@ -473,7 +484,7 @@ class Recorder:
             print(f'tick {self.tick} draws {self.w.draws} clock {self.rd(0xD0AE, 2)}+{self.rd(0xD0B4, 2)} calls '
                   f'{sum(self.calls.values())} mismatches {dict(self.mismatch_count)} product {dict(self.product_count)} between {self.between_calls} '
                   f'{round(time.time() - self.started)} s', flush=True)
-        if self.stop_ticks and self.tick > self.stop_ticks:
+        if self.stop_ticks and self.tick > self.stop_ticks or self.stop_after and self.tick > self.stop_after + 1:
             raise Done
 
     def end_of_match(self):
@@ -488,7 +499,7 @@ class Recorder:
                 'first_mismatches': self.mismatches, 'calls_with_cells_changed_between': self.between_calls,
                 'cells_changed_between': self.between_cells, 'first_changes_between': self.between_first,
                 'screen_writers_outside_the_drawing_calls': dict(self.writers.most_common(40)),
-                'ticks_by_kind': dict(self.triggers), 'windows': self.kept,
+                'ticks_by_kind': dict(self.triggers), 'windows': {k: v for k, v in self.kept.items() if v},
                 'cells_left_out_by_the_guard': {str(k): v for k, v in sorted(self.guarded.items())},
                 'tables_equal_the_listing': all(live[a:a + n] == bytes(DATA[a:a + n]) for a, n in TABLES),
                 'view_screens': [CHECK.stored_screen(at) for at in REPLAY.VIEW],
@@ -502,19 +513,38 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=str(HERE))
     ap.add_argument('--stop-ticks', type=int, default=0, help='stop after this tick (a trial)')
+    ap.add_argument('--card', help='a save of .cache/saves whose week runs/T494 recorded')
+    ap.add_argument('--run', type=int, default=0)
+    ap.add_argument('--lock-held', action='store_true')
     args = ap.parse_args()
     out = Path(args.out)
-    lock = open(ROOT / '.cache/capture.lock', 'w')
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    out.mkdir(parents=True, exist_ok=True)
+    if not args.lock_held:
+        lock = open(ROOT / '.cache/capture.lock', 'w')
+        fcntl.flock(lock, fcntl.LOCK_EX)
     import oracle
-    raw = SAVE.read_bytes()
-    o = oracle.Oracle(raw)
-    watch = o.image()[_load('t646_cfg', ROOT / 'runtime/emul/configuration.py').WATCH]
-    assert watch == 1, 'the save has Watch match off'
-    run = 1
+    rows = None
+    if args.card:
+        sys.path.insert(0, str(ROOT / 'runs/T478'))
+        import configuration as cfg
+        import shots
+        raw = (ROOT / '.cache/saves' / args.card / 'SAVE1.1-0').read_bytes()
+        o = oracle.Oracle(raw, team_policy='first-eligible-remaining-v2')     # loaded as runs/T494/match.py loads it
+        cfg.set_watch(o, 1)
+        rows = shots.install(o.w, {}, {})
+        watch = 1
+    else:
+        raw = SAVE.read_bytes()
+        o = oracle.Oracle(raw)
+        watch = o.image()[_load('t646_cfg', ROOT / 'runtime/emul/configuration.py').WATCH]
+        assert watch == 1, 'the save has Watch match off'
+    run = args.run or 1
     while (out / f'summary-r{run:04d}.json').exists() or (out / f'window-kick-off-r{run:04d}.json').exists():
         run += 1
     recorder = Recorder(o, out, run, args.stop_ticks)
+    if args.card:
+        recorder.only, recorder.kept['kick-off'] = ('yellow', 'red'), None
+    events_at_start, draws_at_start = len(o.w.events), o.w.draws
     stopped, info = None, None
     try:
         _, info = o.week()
@@ -524,7 +554,7 @@ def main():
         stopped = f'{type(error).__name__}: {error}'
     if recorder.g.error is not None:
         stopped = f'{type(recorder.g.error).__name__}: {recorder.g.error}'
-    draws = [[e['n'], e['callers'][:4]] for e in o.w.events if e['kind'] == 'draw']
+    draws = [[e['n'], e['callers'][:4]] for e in o.w.events[events_at_start:] if e['kind'] == 'draw']
     summary = {'task': 'T646', 'edition': '96', 'run': run, 'save_sha256': hashlib.sha256(raw).hexdigest(),
                'watch_match': watch, 'week': 1, 'stopped': stopped, 'draws': len(draws),
                'draws_sha256': hashlib.sha256(json.dumps(draws, separators=(',', ':')).encode()).hexdigest(),
@@ -534,6 +564,15 @@ def main():
                        actions=info['actions'], unsupported=info['unsupported'],
                        equals_the_recorded_week=(info['draws'] == RECORDED['draws']
                                                  and info['image_sha256'] == RECORDED['image_sha256']))
+    if args.card:
+        screens, count = [], 0
+        for e in o.w.events[events_at_start:]:
+            if e['kind'] == 'draw':
+                count += 1
+            elif e['kind'] == 'screen':
+                screens.append([count, e.get('action'), e['digest']])
+        summary.update(save=args.card, week=None, recorded_week=f'runs/T494/match-{args.card}-r0001.json',
+                       rows=[dict(r, draw=r['draw'] - draws_at_start) for r in rows], screens=screens)
     summary.update(recorder.totals())
     with open(out / f'summary-r{run:04d}.json', 'x') as f:
         json.dump(summary, f, separators=(',', ':'))

@@ -47,12 +47,37 @@ def recorded_week():
     raise ValueError('the chain holds no week of the shipped save')
 
 
+def summaries():
+    return [json.loads(path.read_text()) for path in sorted(HERE.glob('summary-r*.json'))]
+
+
+def loaded(files):
+    """The windows of a summary's {kind: file}, one a file, under the file's own window name."""
+    records = [json.loads((HERE / file).read_text()) for file in sorted(set(files.values()))]
+    return {record['window']: record for record in records}
+
+
 def latest():
-    """(the summary, {window name: window}) of the latest run."""
-    path = sorted(HERE.glob('summary-r*.json'))[-1]
-    summary = json.loads(path.read_text())
-    windows = {name: json.loads((HERE / file).read_text()) for name, file in sorted(summary['windows'].items())}
+    """(the summary of the latest whole week of the shipped save, {window name: window}); a later run that stopped at
+    a card (another save) adds its windows as `card <name>`, with its summary under `card_runs`."""
+    all_ = summaries()
+    summary = [s for s in all_ if not s.get('save')][-1]
+    windows = loaded(summary['windows'])
+    summary['card_runs'] = [s for s in all_ if s.get('save')]
+    for run in summary['card_runs']:
+        windows.update({f'card {name}': w for name, w in loaded(run['windows']).items()})
     return summary, windows
+
+
+def prefix_problems(run):
+    """A run stopped before its week's end: its shot rows and its screens up to there are the recorded week's."""
+    record = json.loads((ROOT / run['recorded_week']).read_text())
+    out = []
+    for key in ('rows', 'screens'):
+        mine, theirs = run[key], [r for r in record[key] if (r['draw'] if key == 'rows' else r[0]) < run['draws']]
+        if not mine or mine[:len(theirs)] != theirs or len(mine) < len(theirs) or mine != record[key][:len(mine)]:
+            out.append(f'{run["save"]}: the {key} up to draw {run["draws"]} are not the recorded week\'s')
+    return out
 
 
 def replay(window, model=None):
@@ -174,6 +199,8 @@ def points(windows):
         and bool(moved),
         'a commentary line': has('commentary', lambda c: c['f'] == '0F94' and c['diff']),
     }
+    out['a card'] = any(c['f'] == '09A3' and tuple(c['m']['shape']) in ((0xFE, 0x0E), (0xFE, 0x0C))
+                        for w in windows.values() for c in w['calls'])
     for name, window in windows.items():
         for kind in window['kinds']:
             test = {'goal': lambda c: c['f'] == '02DF', 'yellow': lambda c: c['f'] == '09A3',
@@ -189,6 +216,8 @@ def problems(summary, windows):
     for key in ('draws', 'image_sha256'):
         if summary.get(key) != week[key]:
             out.append(f'the week\'s {key} is {summary.get(key)}, the recorded week\'s {week[key]}')
+    for run in summary['card_runs']:
+        out += prefix_problems(run)
     for stored in summary['view_screens']:
         if stored != T643.stored_screen(stored['ds']):
             out.append(f'stored screen {stored["ds"]:04X} differs from the listing')
