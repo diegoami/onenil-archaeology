@@ -367,7 +367,8 @@ def a_player(rng, slot):
 def a_ball(rng):
     position = OFF if rng.random() < 0.1 else place(rng)
     previous = OFF if rng.random() < 0.15 else position if rng.random() < 0.2 else place(rng)
-    return {'position': position, 'previous': previous, 'airborne': rng.randrange(2), 'speed': rng.choice([0, 1, 2, 3, 4, 9])}
+    return {'position': position, 'previous': previous, 'airborne': rng.randrange(2),
+            'vx': rng.choice([0, 1, 2, 3, 4, 9]), 'vy': 0, 'time': 1}
 
 
 def turn_cases():
@@ -387,7 +388,15 @@ def turn_cases():
 
 def ball_cases():
     rng = random.Random(6438)
-    return [('ball', i, a_ball(rng), rng.randrange(3)) for i in range(150)]
+    cases = [('ball', i, a_ball(rng), rng.randrange(3)) for i in range(150)]
+    # the ball in the air where the speed's rule matters: t above 1 (a quotient gives another character), and a
+    # product whose low word is 2 or less
+    for n, (vx, vy, time) in enumerate([(0, -1, 29), (0, 1, 3), (3, 4, 10), (0, 1, 2), (16384, 0, 4), (-32768, 2, 1),
+                                        (2, 1, 65535)]):
+        for k, column in enumerate((-20, 3, 25)):
+            cases.append(('ball', 150 + 3 * n + k, {'position': (-4, column), 'previous': (-4, column + 1),
+                                                    'airborne': 1, 'vx': vx, 'vy': vy, 'time': time}, k))
+    return cases
 
 
 def a_mark(rng):
@@ -464,7 +473,8 @@ def ball_of(ball):
     body = bytearray(15)
     body[0:4] = pos(ball['position']) + pos(ball['previous'])
     body[4:6] = bytes([7, 15])
-    body[7:9], body[11:13], body[14] = word(ball['speed']), word(1), ball['airborne']
+    body[7:9], body[9:11], body[11:13] = word(ball['vx']), word(ball['vy']), word(ball['time'])
+    body[14] = ball['airborne']
     return bytes(body)
 
 
@@ -577,11 +587,13 @@ def pitch_rule(case, seen, model):
     if kind == 'turn':
         _, _, style, player, game = case
         player, ball = dict(player), dict(game['ball'])
+        ball['speed'] = model.ball_speed(ball['vx'], ball['vy'], ball['time'])
         state = {'first_half': game['left'] > game['half'], 'carrier': game['carrier'], 'loose': game['loose'], 'ball': ball}
         model.player_draw(screen, background, DATA, style, player, state, outfield, keeper)
         return (bytes(screen), pos(player['previous']), player['toggle'], pos(ball['position']), pos(ball['previous']))
     if kind == 'ball':
         ball = dict(case[2])
+        ball['speed'] = model.ball_speed(ball['vx'], ball['vy'], ball['time'])
         model.ball_draw(screen, background, ball, DATA)
         return (bytes(screen), pos(ball['previous']))
     if kind == 'mark':

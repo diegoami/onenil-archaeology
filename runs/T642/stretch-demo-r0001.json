@@ -1,0 +1,160 @@
+{
+ "task": "T642",
+ "run": "demo",
+ "week_before": 23,
+ "code_commit": "83a8e70606a568159450d7da47b08c6897536d1b",
+ "image_start_sha256": "a9adb2a6e9021785ac7173f354524dacb6e63e55127903dd4d584410cdf211a8",
+ "stretch_draws": 4000,
+ "plain": false,
+ "draws": 4000,
+ "stopped_at_the_stretch": true,
+ "draw_sequence_sha256": "1fa14960fdfd5e3d948312cf4ad9ea83f66e36dfbe6851bf7a9e4e6ffef02a35",
+ "image_sha256": "07cbf65766cc57acac63b63c4788f7f81b2dcbdf749d20fc2d083648a11dda22",
+ "resumed_at": [],
+ "loop_keys": [
+  [
+   0,
+   "Down"
+  ],
+  [
+   0,
+   "Down"
+  ],
+  [
+   0,
+   "Return"
+  ],
+  [
+   259,
+   "Return"
+  ]
+ ],
+ "script": [
+  {
+   "at": {
+    "poll": 300
+   },
+   "key": "Esc"
+  },
+  {
+   "at": {
+    "screen": "team",
+    "n": 1
+   },
+   "key": "Return"
+  },
+  {
+   "at": {
+    "poll": 900
+   },
+   "key": "Down"
+  },
+  {
+   "at": {
+    "poll": 1000
+   },
+   "key": "Left"
+  }
+ ],
+ "keys": [
+  {
+   "entry": 0,
+   "at": {
+    "poll": 300
+   },
+   "key": "Esc",
+   "where": "poll",
+   "poll": 300,
+   "tick": 14,
+   "player": 14,
+   "minutes_left": 91,
+   "seconds_counter": 0,
+   "draws_before": 601,
+   "view_before": 0,
+   "D6E2_before": 0,
+   "taken": true,
+   "draws_after": 601,
+   "view_after": 0,
+   "D6E2_after": 0
+  },
+  {
+   "entry": 1,
+   "at": {
+    "screen": "team",
+    "n": 1
+   },
+   "key": "Return",
+   "where": "team",
+   "poll": 300,
+   "tick": 14,
+   "player": 14,
+   "minutes_left": 91,
+   "seconds_counter": 0,
+   "draws_before": 601,
+   "view_before": 0,
+   "D6E2_before": 0,
+   "taken": true,
+   "draws_after": 601,
+   "view_after": 0,
+   "D6E2_after": 0
+  },
+  {
+   "entry": 2,
+   "at": {
+    "poll": 900
+   },
+   "key": "Down",
+   "where": "poll",
+   "poll": 900,
+   "tick": 41,
+   "player": 20,
+   "minutes_left": 91,
+   "seconds_counter": 0,
+   "draws_before": 927,
+   "view_before": 0,
+   "D6E2_before": 0,
+   "taken": true,
+   "draws_after": 927,
+   "view_after": 1,
+   "D6E2_after": 0
+  },
+  {
+   "entry": 3,
+   "at": {
+    "poll": 1000
+   },
+   "key": "Left",
+   "where": "poll",
+   "poll": 1000,
+   "tick": 46,
+   "player": 10,
+   "minutes_left": 91,
+   "seconds_counter": 0,
+   "draws_before": 942,
+   "view_before": 1,
+   "D6E2_before": 0,
+   "taken": true,
+   "draws_after": 942,
+   "view_after": 1,
+   "D6E2_after": 0
+  }
+ ],
+ "polls": 2515,
+ "ticks": 115,
+ "goals": 0,
+ "notices": 0,
+ "screen_waits": {
+  "team": 1,
+  "order": 0
+ },
+ "view_changes": [
+  [
+   263,
+   0
+  ],
+  [
+   927,
+   1
+  ]
+ ]
+}

@@ -128,6 +128,12 @@ def test_the_keeper_with_the_ball():
     assert outside[15, 64][0] == 2 and outside[15, 63] == (7, 0x0F)
 
 
+def test_the_balls_speed_is_a_product():
+    speed = CHECK.MODEL.ball_speed
+    assert speed(0, -1, 29) == 29 and speed(3, 4, 10) == 70 and speed(-200, 200, 200) == 14464
+    assert speed(16384, 0, 4) == 0 and speed(0, 1, 2) == 2
+
+
 def test_the_ball_is_beside_its_carrier():
     state = 'the ball at a player\'s feet, then carried up, down, left and right'
     for step, row, column in ((5, 15, 45), (6, 14, 45), (7, 15, 45), (8, 15, 44), (9, 15, 47)):
@@ -160,6 +166,9 @@ WRONG = [
     ('if screen[at + 1] == OFFICIAL_ATTRIBUTE or', 'if True or'),
     ('return way * min([0] + [way * column for column in columns])', 'return way * min(way * column for column in columns)'),
     ('LINES, BOX_COLUMN, BOX_ROW = 8, 25, 5', 'LINES, BOX_COLUMN, BOX_ROW = 9, 25, 5'),
+    # the ball's speed: F638 first read a quotient (F261 item 4, F641)
+    ('return (abs(vx) + abs(vy)) * time & 0xFFFF', 'return (abs(vx) + abs(vy)) // time if time else 0'),
+    ('return (abs(vx) + abs(vy)) * time & 0xFFFF', 'return (abs(vx) + abs(vy)) * time'),
 ]
 
 
