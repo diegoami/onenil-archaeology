@@ -17,7 +17,10 @@ _ANSWERS = {}
 def first_difference(check, model, cases):
     """The first problem `check.comparison_problems` finds for `model` over `cases` in their order, as a list of one, or []."""
     machine = check.machine
-    answers = _ANSWERS.setdefault(check.__name__, {})
+    if check.__name__ not in _ANSWERS:                  # one file's answers at a time: a CI chunk is one process over many files
+        _ANSWERS.clear()
+        _ANSWERS[check.__name__] = {}
+    answers = _ANSWERS[check.__name__]
 
     def kept(*case):
         key = hashlib.sha256(pickle.dumps(case, pickle.HIGHEST_PROTOCOL)).digest()
