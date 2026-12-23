@@ -84,6 +84,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T59 Original midseason progression manual](T59.md)
 
 - [T649 The cup screens as drawn: the eleven pages, their keys and the screens at a draw (F644)](T649.md)
+- [T650 The season's end as drawn: the week-58 question, the list of past seasons, the viewer's notice (F645)](T650.md)
 - [T60 Original later-season progression manual](T60.md)
 
 - [T61 Original season finish and rollover manual](T61.md)
@@ -533,6 +534,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T548 Six routines of segment 0006 (the fixture list, the nationality prompt, the transfer log, the configuration box, the left panel, the season history) as machine code (F543)](T548.md) (#940)
 - [T560 Six routines of the season screens (the name prompt, the past-season viewer, the history page, the load by name) as machine code (F555)](T560.md) (#958)
 - [T628 The main menu without a club: what is drawn and what each key does (F623), run as machine code from the committed listing's bytes](T628.md) (#985)
+- [T639 What the human's keys do during a watched match (F634)](T639.md)
 - [T629 The three decision screens as drawn: every text, row, column and colour (F624)](T629.md)
 - [T630 The season-end and saving screens as drawn (F625)](T630.md)
 - [T564 Twelve transfer routines (the scout's rows, tests, filter and walk, the club-minimum refusal, the chairman's squad limit) as machine code (F559)](T564.md) (#965)
@@ -575,3 +577,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T645 The captain and set-piece-taker screens: what is drawn, keys, cursor and the timed delay (F640)](T645.md) (#1005)
 - [T647 The league table as drawn: the grid, the attributes and what each key redraws (F642)](T647.md)
 - [T648 The weekly statement (cash flow) as drawn: grid, numbers, keys, both ways in (F643)](T648.md)
+- [T638 Three watched weeks from T619's images: extra time and a shoot-out in week 41 (F633)](T638.md)
+- [T651 A new game as drawn: the season list, the number of players, the club browser's pages and the nationality list, with every key (F646)](T651.md) (#1011).
+- [T653 The week's boxes and questions for a human's club, as drawn (F648)](T653.md) (#1013)
