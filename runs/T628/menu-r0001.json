@@ -1,0 +1,567 @@
+{
+ "task": "T628",
+ "edition": "96",
+ "cases": 1258,
+ "digest": "e39d5dad97a562ccbc3235a8136f9415f5e4b14f4b6ab4b24e9825ba41fcdee3",
+ "keys": [
+  {
+   "key": "T",
+   "cursor_before": 1,
+   "with": {
+    "calls": [
+     [
+      "966F",
+      5
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   },
+   "without": {
+    "calls": [],
+    "cursor": 1,
+    "turn": 1
+   }
+  },
+  {
+   "key": "t",
+   "cursor_before": 1,
+   "with": {
+    "calls": [
+     [
+      "966F",
+      5
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   },
+   "without": {
+    "calls": [],
+    "cursor": 1,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Space",
+   "cursor_before": 1,
+   "with": {
+    "calls": [
+     [
+      "CBF0",
+      1
+     ]
+    ],
+    "cursor": 3,
+    "turn": 1
+   },
+   "without": {
+    "calls": [],
+    "cursor": 3,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Insert",
+   "cursor_before": 1,
+   "with": {
+    "calls": [
+     [
+      "3108"
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "3108"
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   }
+  },
+  {
+   "key": "F7",
+   "cursor_before": 1,
+   "with": {
+    "calls": [
+     [
+      "0DE2"
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "0DE2"
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   }
+  },
+  {
+   "key": "F10",
+   "cursor_before": 1,
+   "with": {
+    "calls": [
+     [
+      "0E40"
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "0E40"
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Escape",
+   "cursor_before": 1,
+   "with": {
+    "calls": [],
+    "cursor": 1,
+    "turn": 1
+   },
+   "without": {
+    "calls": [],
+    "cursor": 1,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 1",
+   "cursor_before": 1,
+   "with": {
+    "calls": [
+     [
+      "4D08"
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "4D08"
+     ]
+    ],
+    "cursor": 1,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 2",
+   "cursor_before": 2,
+   "with": {
+    "calls": [],
+    "cursor": 1,
+    "turn": 1
+   },
+   "without": {
+    "calls": [],
+    "cursor": 1,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 3",
+   "cursor_before": 3,
+   "with": {
+    "calls": [
+     [
+      "CBF0",
+      1
+     ]
+    ],
+    "cursor": 3,
+    "turn": 1
+   },
+   "without": {
+    "calls": [],
+    "cursor": 3,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 4",
+   "cursor_before": 4,
+   "with": {
+    "calls": [
+     [
+      "40DF",
+      5,
+      5
+     ],
+     [
+      "0098",
+      1,
+      "No game this week"
+     ],
+     [
+      "07A1",
+      4
+     ]
+    ],
+    "cursor": 4,
+    "turn": 1
+   },
+   "without": {
+    "calls": [],
+    "cursor": 4,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 5",
+   "cursor_before": 5,
+   "with": {
+    "calls": [
+     [
+      "0EA4"
+     ]
+    ],
+    "cursor": 5,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "0EA4"
+     ]
+    ],
+    "cursor": 5,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 6",
+   "cursor_before": 6,
+   "with": {
+    "calls": [
+     [
+      "1569"
+     ]
+    ],
+    "cursor": 6,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "1569"
+     ]
+    ],
+    "cursor": 6,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 7",
+   "cursor_before": 7,
+   "with": {
+    "calls": [
+     [
+      "3524"
+     ]
+    ],
+    "cursor": 7,
+    "turn": 1
+   },
+   "without": {
+    "calls": [],
+    "cursor": 7,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 8",
+   "cursor_before": 8,
+   "with": {
+    "calls": [
+     [
+      "4743",
+      1
+     ]
+    ],
+    "cursor": 8,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "4743",
+      1
+     ]
+    ],
+    "cursor": 8,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 9",
+   "cursor_before": 9,
+   "with": {
+    "calls": [
+     [
+      "3EE3",
+      4,
+      0
+     ]
+    ],
+    "cursor": 9,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "3EE3",
+      4,
+      0
+     ]
+    ],
+    "cursor": 9,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 10",
+   "cursor_before": 10,
+   "with": {
+    "calls": [
+     [
+      "48DB"
+     ]
+    ],
+    "cursor": 10,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "48DB"
+     ]
+    ],
+    "cursor": 10,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 11",
+   "cursor_before": 11,
+   "with": {
+    "calls": [
+     [
+      "42D7",
+      5
+     ]
+    ],
+    "cursor": 11,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "42D7",
+      5
+     ]
+    ],
+    "cursor": 11,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 12",
+   "cursor_before": 12,
+   "with": {
+    "calls": [
+     [
+      "07A1",
+      2
+     ]
+    ],
+    "cursor": 12,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "07A1",
+      2
+     ]
+    ],
+    "cursor": 12,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 13",
+   "cursor_before": 13,
+   "with": {
+    "calls": [
+     [
+      "1D7A"
+     ]
+    ],
+    "cursor": 13,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "1D7A"
+     ]
+    ],
+    "cursor": 13,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 14",
+   "cursor_before": 14,
+   "with": {
+    "calls": [
+     [
+      "0F7B"
+     ]
+    ],
+    "cursor": 14,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "0F7B"
+     ]
+    ],
+    "cursor": 14,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 15",
+   "cursor_before": 15,
+   "with": {
+    "calls": [
+     [
+      "1A67"
+     ]
+    ],
+    "cursor": 15,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "1A67"
+     ]
+    ],
+    "cursor": 15,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 16",
+   "cursor_before": 16,
+   "with": {
+    "calls": [
+     [
+      "07A1",
+      5
+     ]
+    ],
+    "cursor": 16,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "07A1",
+      5
+     ]
+    ],
+    "cursor": 16,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 17",
+   "cursor_before": 17,
+   "with": {
+    "calls": [
+     [
+      "10BF"
+     ]
+    ],
+    "cursor": 17,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "10BF"
+     ]
+    ],
+    "cursor": 17,
+    "turn": 1
+   }
+  },
+  {
+   "key": "Return on row 18",
+   "cursor_before": 18,
+   "with": {
+    "calls": [
+     [
+      "38EF"
+     ]
+    ],
+    "cursor": 18,
+    "turn": 1
+   },
+   "without": {
+    "calls": [
+     [
+      "38EF"
+     ]
+    ],
+    "cursor": 18,
+    "turn": 1
+   }
+  }
+ ],
+ "rows_own_test": {
+  "0EA4 club 0": [],
+  "0EA4 club 5": [
+   "0E7D"
+  ],
+  "1569 club 0": [],
+  "1569 club 5": [
+   "0098"
+  ],
+  "38EF club 0": [],
+  "38EF club 5": [
+   "052F"
+  ],
+  "4743 club 0 level 2": 1,
+  "4743 club 5 level 2": 3,
+  "3EE3 club 0 level 2": 1,
+  "3EE3 club 5 level 2": 3,
+  "1D7A club 0 level 2": 1,
+  "1D7A club 5 level 2": 3,
+  "0F98 club 0 chosen 9": 0,
+  "0F98 club 5 chosen 9": 2
+ }
+}
