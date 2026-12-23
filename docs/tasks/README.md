@@ -538,3 +538,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T487 The season's six-entry list routines 06E8:1BB4, 1BEE, 1C24, 1C86 and the week count 2593 as machine code (F482)](T487.md)
 - [T476 Three season routines 01EF:2AB4, 2CD1 and 2EFA as machine code: the human managers' step, the new-season head, the order of the staff list (F471)](T476.md) (#867).
 - [T524 Weeks 5-8 from the saves that are distinct states, Watch match off (F519)](T524.md)
+- [T491 The season's end-of-year list moves 06E8:27AA, 2836, 28E5, 2956, 29E7 and 2A76 as machine code (F486)](T491.md)
