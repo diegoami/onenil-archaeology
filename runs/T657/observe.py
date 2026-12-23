@@ -103,9 +103,12 @@ def shipped():
 def run(name, out):
     import oracle
     raw = shipped()
+    import configuration
     o = oracle.Oracle(raw, team_policy=POLICY)
     g = o.w.g
+    setting = configuration.set_watch(o, 0) if o.image()[WATCH] else None
     assert o.image()[WATCH] == 0, 'Watch match is on'
+    start, o.draws_before = o.w.draws, o.w.draws
     ds = g.DS * 16
     todo, keys = list(VISITS[name][0]), []
 
@@ -127,8 +130,8 @@ def run(name, out):
     assert not todo, f'keys left: {todo}'
     assert 'PLAY NEXT GAME' in text and 'SPACEBAR-Squad' in text, 'the visit does not end at the main menu'
     after = o.image()
-    result = {'keys': keys, 'draws': o.w.draws, 'end_screen_sha256': g.screen().digest(),
-              'image_sha256': sha(after), 'changes': differing(before, after), 'unsupported': len(g.unsupported)}
+    result = {'keys': [[k, d - start, s] for k, d, s in keys], 'draws': o.w.draws - start, 'end_screen_sha256': g.screen().digest(),
+              'start_image_sha256': sha(before), 'watch_set_off': bool(setting), 'image_sha256': sha(after), 'changes': differing(before, after), 'unsupported': len(g.unsupported)}
     (out / f'{name}.after').write_bytes(after)
     o.draws_before = o.w.draws
     try:
@@ -137,8 +140,8 @@ def run(name, out):
         result['week'] = {'error': f'{type(error).__name__}: {error}'}
     else:
         (out / f'{name}.week').write_bytes(week)
-        result['week'] = {k: info[k] for k in ('week', 'draws', 'key_waits', 'result', 'unsupported', 'image_sha256',
-                                               'team_selections')}
+        result['week'] = {k: info[k] for k in ('week', 'draws', 'key_waits', 'actions', 'result', 'unsupported',
+                                               'image_sha256', 'team_selections')}
     (out / f'{name}.json').write_text(json.dumps(result))
 
 
