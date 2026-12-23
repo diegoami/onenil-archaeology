@@ -443,6 +443,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
+- [T466 The routines `1998:00D6`, `015A` and `01E0` (F461), a wait, a note of the PC speaker and a jingle, run as machine code from the committed listing's bytes](T466.md) (#850).
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
 - [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
@@ -532,3 +533,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T629 The three decision screens as drawn: every text, row, column and colour (F624)](T629.md)
 - [T630 The season-end and saving screens as drawn (F625)](T630.md)
 - [T564 Twelve transfer routines (the scout's rows, tests, filter and walk, the club-minimum refusal, the chairman's squad limit) as machine code (F559)](T564.md) (#965)
+- [T634 What the dismissal's last step reads and changes (F629)](T634.md) (#987)
+- [T472 Three season-end routines 01EF:1EAA, 21F0 and 25BC as machine code: the levels and places and the level moves in the caller's frame, the recursive quicksort by byte +0x34, the saturating add (F467)](T472.md) (#864).
+- [T487 The season's six-entry list routines 06E8:1BB4, 1BEE, 1C24, 1C86 and the week count 2593 as machine code (F482)](T487.md)
+- [T476 Three season routines 01EF:2AB4, 2CD1 and 2EFA as machine code: the human managers' step, the new-season head, the order of the staff list (F471)](T476.md) (#867).
