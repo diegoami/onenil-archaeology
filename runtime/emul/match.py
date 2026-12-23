@@ -9,7 +9,7 @@ The start state is a savestate the T04 or T05 records name by sha256, found in .
 main menu the run does what runtime/driver/weeks.py does in DOSBox-X, closed-loop on the guest's own text
 page: select PLAY NEXT GAME, PLAY GAME on the pre-match screen, Space at a key wait on a match board or a
 "press any key" / "hit any key" / "any other key to continue" screen, Return through a PLAYER CONTRACT
-screen, N at a (Y/N) question, until the main menu is back. With Watch match on (T10), as
+screen, Escape at the under-18 wage screen (T611), N at a (Y/N) question, until the main menu is back. With Watch match on (T10), as
 runtime/driver/watched.py: no key while the watched pitch runs (a stop of the guest at polls from outside
 readkey's loop on a screen with "spacebar-commentary" and no key prompt is a "run-on" event, and the run
 goes on), n at the watched full-time screen ("any other key to exit"). Keys go in through the game's own keyboard
@@ -176,6 +176,11 @@ class Week:
                 keys = ["space"]
             elif "PLAYER CONTRACT" in text:
                 keys = ["Return"]
+            elif "TRIAL PERIOD IS NOW" in text:
+                # T611 [designed: owner, 2026-12-22] (O13): when no human is choosing, the week declines. Escape is "forget
+                # it" at the under-18 wage screen (06E8:3B6B, F479): the player is released. The stored box DS:2FA4 breaks
+                # the line after NOW ("OVER.YOU MUST DECIDE" is the next row). No recorded week shows the screen.
+                keys = ["Escape"]
             elif "(y/n)" in low:
                 keys = ["n"]
             elif "press esc" in low:
