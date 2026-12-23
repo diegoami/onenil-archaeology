@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-RECORDS = ('release', 'transfer', 'tactics', 'contract', 'staff', 'seed', 'draws')
+RECORDS = ('release', 'transfer', 'tactics', 'contract', 'staff', 'seed', 'draws', 'young')
 
 PINS = (
     # the Sell action's mark, the release's posting, the contract's posting
@@ -32,6 +32,10 @@ CLAIMS = {
         'release-17-no': ('release', 0, W, {}, set()),
         'release-17': ('release', 0, 22881, {'players8': 8, 'players15': 9, 'clubs': 3, 'best': 10, 'finance': 3},
                        {'players8', 'players15', 'clubs', 'D7CE', 'seed', 'best', 'finance'}),
+        # the declared copy of the image with the player of row 15 made 17 (from 29)
+        'young-release-no': ('young', 0, 22881, {}, set()),
+        'young-release': ('young', 0, 22881, {'players8': 8, 'players15': 9, 'clubs': 3, 'best': 10, 'finance': 3},
+                          {'players8', 'players15', 'clubs', 'D7CE', 'best', 'finance'}),
         'youth-hire': ('release', 11, 23018, {'players8': 6, 'players15': 7, 'clubs': 1, 'game': 2, 'seed': 2,
                                               '[DS:D7AA]': 1},
                        {'players8', 'players15', 'clubs', 'seed', 'best', 'finance', '[DS:D7AA]'}),
@@ -57,6 +61,8 @@ CLAIMS = {
         ('release', 'squad-look', 'players8', 0, 6): (0, 14),
         ('release', 'release-15', 'finance', 0, 58): (0, 71250),
         ('release', 'release-17', 'finance', 0, 58): (0, 331800),
+        ('young', 'young-release', 'finance', 0, 58): (0, 71250),
+        ('young', 'young-release', 'players8', 2595, 1): (17, 0),
         ('release', 'release-15', 'clubs', 129, 50): (18, 17),
         ('release', 'youth-hire', 'clubs', 129, 50): (18, 19),
         ('release', 'youth-hire', 'players15', 3532, 13): (0, 3),
@@ -79,6 +85,9 @@ CLAIMS = {
     },
     'youth_draws': 11,
     'week_first_seed': 59,
+    'young_change': {'player': 2595, 'offset': 1, 'from': 29, 'to': 17},
+    # the week after the release is one image whether the released player was 29 or 17
+    'young_week_equals': ('release', 'release-15'),
 }
 
 
@@ -170,14 +179,28 @@ def same_problems(records):
             key = (visit['start_image_sha256'], visit['image_sha256'], visit['week']['image_sha256'])
             if seen.setdefault(name, key) != key:
                 out.append(f'{record} {name}: another run of the same visit differs')
-    if len({key[0] for key in seen.values()}) != 1:
-        out.append('the visits do not start from one image')
+    young = {key[0] for name, key in seen.items() if name.startswith('young-')}
+    rest = {key[0] for name, key in seen.items() if not name.startswith('young-')}
+    if len(young) != 1 or len(rest) != 1 or young == rest:
+        out.append('the visits do not start from one image and its declared copy')
+    return out
+
+
+def young_problems(records, claims):
+    out = []
+    visits = records['young']['visits']
+    for name, visit in visits.items():
+        if {k: visit['image_change'][k] for k in claims['young_change']} != claims['young_change']:
+            out.append(f'{name}: the declared change is another')
+    record, name = claims['young_week_equals']
+    if visits['young-release']['week']['image_sha256'] != records[record]['visits'][name]['week']['image_sha256']:
+        out.append('the week after the young release is another')
     return out
 
 
 def problems(records, claims=CLAIMS):
     return (pin_problems() + visit_problems(records, claims) + value_problems(records, claims)
-            + draw_problems(records, claims) + same_problems(records))
+            + draw_problems(records, claims) + same_problems(records) + young_problems(records, claims))
 
 
 def main():

@@ -47,6 +47,9 @@ WRONG_CLAIMS = {
                                                              {'clubs': 1, 'staff': 3, 'finance': 2}, None)),
     'the contract draws only twice':
         lambda c: c['draw_callers'].__setitem__('contract-look', ['1B55:49F4', '1B55:49FC']),
+    'a youth costs no pay-off': value(('young', 'young-release', 'finance', 0, 58), (0, 0)),
+    'the youth keeps his age after the release': value(('young', 'young-release', 'players8', 2595, 1), (17, 17)),
+    'the young release leaves another week': lambda c: c.__setitem__('young_week_equals', ('release', 'release-17')),
     'the menu draws seed the week': lambda c: c.__setitem__('week_first_seed', 245),
 }
 
