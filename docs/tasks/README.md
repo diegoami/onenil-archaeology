@@ -583,3 +583,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T654 The staff message 01EF:36E5 as drawn (F649)](T654.md) (#1014)
 - [T652 Which of the human's choices during a watched match reach the engine (F647)](T652.md)
 - [T486 The qualification step, sorts, timer interrupt, card step and start-up allocations run as machine code (F481)](T486.md)
+- [T489 The Turbo Pascal screen unit 245A (14 routines) run as machine code (F484)](T489.md) (#911)
