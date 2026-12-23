@@ -130,10 +130,11 @@ def run(name, out):
     assert not todo, f'keys left: {todo}'
     assert 'PLAY NEXT GAME' in text and 'SPACEBAR-Squad' in text, 'the visit does not end at the main menu'
     after = o.image()
-    result = {'keys': [[k, d - start, s] for k, d, s in keys], 'draws': o.w.draws - start, 'end_screen_sha256': g.screen().digest(),
+    made = [[e['n'], e['callers'][:4]] for e in o.w.events if e['kind'] == 'draw' and e['i'] >= start]
+    result = {'draw_calls': made, 'keys': [[k, d - start, s] for k, d, s in keys], 'draws': o.w.draws - start, 'end_screen_sha256': g.screen().digest(),
               'start_image_sha256': sha(before), 'watch_set_off': bool(setting), 'image_sha256': sha(after), 'changes': differing(before, after), 'unsupported': len(g.unsupported)}
     (out / f'{name}.after').write_bytes(after)
-    o.draws_before = o.w.draws
+    o.draws_before, seen = o.w.draws, len(o.w.events)
     try:
         week, info = o.week()
     except Exception as error:  # noqa: BLE001 - recorded as it happened
@@ -142,6 +143,9 @@ def run(name, out):
         (out / f'{name}.week').write_bytes(week)
         result['week'] = {k: info[k] for k in ('week', 'draws', 'key_waits', 'actions', 'result', 'unsupported',
                                                'image_sha256', 'team_selections')}
+        first = next(e for e in o.w.events[seen:] if e['kind'] == 'draw')
+        result['week']['first_draw'] = {'seed_before': first['seed_before'], 'n': first['n'],
+                                        'callers': first['callers'][:4]}
     (out / f'{name}.json').write_text(json.dumps(result))
 
 
