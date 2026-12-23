@@ -544,3 +544,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T469 Two unread routines run as machine code: 0006:1E82 (empty) and 01EF:49EE (the club browser's left list) (F464)](T469.md) (#865)
 - [T470 The routines `0AB9:ED8F`, `1B55:0055` and `1B55:0EA2` (F465): the boot's screen pointers, the file-load failure message and a club's shade, run as machine code from the committed listings' bytes](T470.md) (#870).
 - [T611 The oracle's key at the under-18 wage screen (F606): Escape, the player is released](T611.md)
+- [T473 The player-name printer 1B55:1FF1 run as machine code (F468); 1B8E and 4A37 already read](T473.md) (#877)
