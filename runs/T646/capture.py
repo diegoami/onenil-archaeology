@@ -306,8 +306,10 @@ class Recorder:
         if self.start is None:
             if name != 'DA41':
                 return
-            self.start = {'screen': REPLAY.packed(now), 'background': REPLAY.packed(self.bg)}
+            # the screen before `DA41` is another screen (the team's), not kept: the window starts from `S` cells
+            self.start = {'screen': REPLAY.packed(REPLAY.empty()), 'background': REPLAY.packed(REPLAY.empty())}
             between = []
+            now = bytes(REPLAY.empty())
         if between:
             self.between_calls += 1
             self.between_cells += len(between)
@@ -334,8 +336,7 @@ class Recorder:
             left, expected = None, None
             wrong = REPLAY.differences(bytes(drawn), bytes(self.bg))
             entry['background'] = REPLAY.packed(self.bg)
-            if before != now:
-                entry['diff'] = REPLAY.differences(before, now)
+            now = before                  # `DA41` writes the view's buffers; the screen is copied after it
         else:
             drawn, expected = self.model.apply(name, clean, bytearray(before), bytearray(self.bg))
             left = self.after(name, mem)
