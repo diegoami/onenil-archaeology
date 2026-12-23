@@ -118,6 +118,14 @@ def read_state(g):
     out = {name: g.rd(off, n) for name, (off, n) in STATE.items()}
     out['speed'] = g.mem(g.far(0xD7D2) + 2, 1)[0]
     out['view'] = g.mem(g.far(0xD0C0), 1)[0]
+    # the shown club (DS:D6E6): its tactics byte (+0x39 of its 62-byte record), its twenty squad words (player
+    # numbers, in order) and each of those players' byte +0xA of the 15-byte record (the taker bits)
+    club = g.rd(0xD6E6, 1)
+    record = g.far(0xD7C2) + 62 * (club - 1)
+    out['club'] = club
+    out['tactics'] = g.mem(record + 0x39, 1)[0]
+    out['squad'] = [g.word_at(record + 2 * k) for k in range(20)]
+    out['taker_bits'] = [g.mem(g.far(0xD7BE) + 15 * player + 0xA, 1)[0] for player in out['squad']]
     return out
 
 
@@ -207,7 +215,8 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir, table=None, after=AFTER_TIC
                  'player': state['k'], 'draws_before': w.draws, 'save_sha256': save,
                  'pointers': {name: g.far(off) for name, off in (('speed', 0xD7D2), ('view', 0xD0C0), ('D08A', 0xD08A),
                                                                  ('D092', 0xD092), ('D096', 0xD096),
-                                                                 ('DD58', 0xDD58))},
+                                                                 ('DD58', 0xDD58), ('DD60', 0xDD60), ('D7BE', 0xD7BE),
+                                                                 ('D7C2', 0xD7C2))},
                  'state': read_state(g)}
         where['pointers']['speed'] += 2
         (out_dir / 'where.json').write_text(json.dumps(where))
