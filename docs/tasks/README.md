@@ -545,3 +545,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T470 The routines `0AB9:ED8F`, `1B55:0055` and `1B55:0EA2` (F465): the boot's screen pointers, the file-load failure message and a club's shade, run as machine code from the committed listings' bytes](T470.md) (#870).
 - [T611 The oracle's key at the under-18 wage screen (F606): Escape, the player is released](T611.md)
 - [T619 The oracle lets the timed delays run out: weeks 1-56 and the season's end again (F614)](T619.md)
+- [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
