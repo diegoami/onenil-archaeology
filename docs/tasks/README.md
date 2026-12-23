@@ -528,3 +528,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T572 The cup round lists with the second-leg line run: the rows of two-legged ties (F567)](T572.md)
 - [T548 Six routines of segment 0006 (the fixture list, the nationality prompt, the transfer log, the configuration box, the left panel, the season history) as machine code (F543)](T548.md) (#940)
 - [T560 Six routines of the season screens (the name prompt, the past-season viewer, the history page, the load by name) as machine code (F555)](T560.md) (#958)
+- [T628 The main menu without a club: what is drawn and what each key does (F623), run as machine code from the committed listing's bytes](T628.md) (#985)
