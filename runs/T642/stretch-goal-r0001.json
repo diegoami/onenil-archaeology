@@ -1,0 +1,122 @@
+{
+ "task": "T642",
+ "run": "goal",
+ "save": "league8",
+ "code_commit": "59073aaa40d93269946da9ee2a750eae8442699d",
+ "image_start_sha256": "d230502014be76245cf174f793672a94dafdef129364838dbe47a25ad5989f0d",
+ "stretch_draws": 42000,
+ "plain": false,
+ "draws": 42000,
+ "stopped_at_the_stretch": true,
+ "draw_sequence_sha256": "ea38338837a61d00fbed820b370714f037be84be8d121ee810574d64ed7c1f81",
+ "image_sha256": "75a14025ac1a89e36409575569a09af591543db437a579234269142a457f1112",
+ "resumed_at": [],
+ "loop_keys": [
+  [
+   0,
+   "Down"
+  ],
+  [
+   0,
+   "Down"
+  ],
+  [
+   0,
+   "Return"
+  ],
+  [
+   259,
+   "Return"
+  ]
+ ],
+ "script": [
+  {
+   "at": {
+    "after_goal": 1
+   },
+   "key": "Left"
+  }
+ ],
+ "keys": [
+  {
+   "entry": 0,
+   "at": {
+    "after_goal": 1
+   },
+   "key": "Left",
+   "where": "poll",
+   "poll": 15449,
+   "tick": 703,
+   "player": 5,
+   "minutes_left": 75,
+   "seconds_counter": 17,
+   "draws_before": 33769,
+   "view_before": 0,
+   "D6E2_before": 0,
+   "squad_before": [
+    2581,
+    2582,
+    2583,
+    2584,
+    2594,
+    2586,
+    2587,
+    2588,
+    2589,
+    2593,
+    2596,
+    2592,
+    2585,
+    2591,
+    2595,
+    0,
+    2597,
+    2598,
+    0,
+    0
+   ],
+   "tactics_before": 67,
+   "taken": true,
+   "draws_after": 33769,
+   "view_after": 0,
+   "D6E2_after": 0,
+   "squad_after": [
+    2581,
+    2582,
+    2583,
+    2584,
+    2594,
+    2586,
+    2587,
+    2588,
+    2589,
+    2593,
+    2596,
+    2592,
+    2585,
+    2591,
+    2595,
+    0,
+    2597,
+    2598,
+    0,
+    0
+   ],
+   "tactics_after": 67
+  }
+ ],
+ "polls": 19680,
+ "ticks": 895,
+ "goals": 1,
+ "notices": 0,
+ "screen_waits": {
+  "team": 0,
+  "order": 0
+ },
+ "view_changes": [
+  [
+   261,
+   0
+  ]
+ ]
+}
