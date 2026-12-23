@@ -332,6 +332,9 @@ def list_cases():
               pair({'marks': [('p15', 1, 8, 0)]}, 2, 12), pair({'mode': 1}, 1, 12), pair({'mode': 1, 'used': 1}, 1, 12),
               pair({'mode': 1}, 2, 13), pair({'mode': 1, 'subs': 0}, 12, 2), pair({'mode': 1, 'subs': 0}, 13, 2),
               pair({'subs': 1}, 1, 12)]
+    # the goalkeeper's place used, then a second pick of an outfield player: the count left in `D6E0` is what refuses
+    on_then_off = walk(1, 14) + [R] + [D] * 11 + [R] + [U] * 10 + [R, E, E]
+    cases.append(('list', {'offered': 1, 'mode': 1, 'subs': 1}, tuple(on_then_off)))
     for value in (0, 1, 127, 128, 255):
         cases.append(pair({'marks': [('p15', 13, 8, value)]}, 2, 13))
     for bit in (0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01):
