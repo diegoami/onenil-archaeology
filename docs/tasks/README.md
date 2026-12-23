@@ -571,3 +571,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T539 The squad browser drawing and the title-screen wrapper run as machine code (F534)](T539.md)
 - [T543 Library leftovers run as machine code (F538)](T543.md)
 - [T638 Three watched weeks from T619's images: extra time and a shoot-out in week 41 (F633)](T638.md)
+- [T642 A declared key script for a watched match (F637)](T642.md)
