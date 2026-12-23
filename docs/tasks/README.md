@@ -533,3 +533,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T630 The season-end and saving screens as drawn (F625)](T630.md)
 - [T564 Twelve transfer routines (the scout's rows, tests, filter and walk, the club-minimum refusal, the chairman's squad limit) as machine code (F559)](T564.md) (#965)
 - [T634 What the dismissal's last step reads and changes (F629)](T634.md) (#987)
+- [T472 Three season-end routines 01EF:1EAA, 21F0 and 25BC as machine code: the levels and places and the level moves in the caller's frame, the recursive quicksort by byte +0x34, the saturating add (F467)](T472.md) (#864).
