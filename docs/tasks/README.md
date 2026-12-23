@@ -558,3 +558,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T432 The clock beyond the seed: every reader of the DOS date and time and the date's effect on a new game (F427, Gate N A11)](T432.md)
 - [T500 The library routines 24BC:092B, 098F, 0D5F, 126D, 12CD, 1304, 1389, 13FA and 1485 (the mouse, the cursor, the printer and drive tests, file create/open, the allocator) as machine code (F495)](T500.md) (#902)
 - [T504 The library routines 24BC:18FF, 194F, 197C, 1991, 19A6, 19ED, 1A45, 1AB7, 1AD5, 1B08, 1B1C and 1B30 (the timer handler and its set-up, the wait, the text mode and palette set-up, the VGA graphics controller and screen fill) as machine code (F499)](T504.md) (#904)
+- [T508 The library routines 24BC:1C96, 1CEC, 1D87, 1DDA, 1E4F, 1E8A and 1EEE (the string draws, the video refresh switch, the processor and video test, the shut-down screen, the exit procedure and the initialisation with the seed rule) as machine code (F503)](T508.md) (#906)
