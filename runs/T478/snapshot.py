@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A snapshot inside a watched match, so that a restart of the container costs minutes. Private files only (they hold game bytes: rule 14).
 
-    python3 runs/T478/snapshot.py --test [--draws 4000 --at 2000]    an unbroken stretch of week 1, the same stretch stopped at a snapshot, and a new process going on from it: the draws with their
+    python3 runs/T478/snapshot.py --test [--draws 4000 --at 2000 --image <week image> --again N]    an unbroken stretch of week 1 (or from the image), the same stretch stopped at a snapshot, and a new process going on from it: the draws with their
                                                                      call chains, the shot rows, the 215D counts, the memory and the registers must be equal (takes no lock: the caller holds it)
 
 Taken between two Unicorn slices of a `g.run` that `Week.play` called: the whole guest memory, the CPU context, every attribute of the Guest and the Week (draw count, events, files, queued keys, timer), and the
@@ -157,70 +157,80 @@ class Enough(Exception):
     pass
 
 
-def stretch(mode, limit, at, folder):
+def stretch(mode, limit, at, folder, image=None, again=None):
+    """One leg: 'whole' (no snapshot), 'break' (a snapshot at `at` draws, then the process dies), 'again' (go on from it, take another at `again` draws and die), 'resume' (go on from the last one)."""
     import oracle
     import configuration as cfg
     import shots
-    o = oracle.Oracle((ROOT / '.cache/One-Nil96/SAVE1.1-0').read_bytes(), team_policy='first-eligible-remaining-v2')
+    import scorers
+    sys.path.insert(0, str(ROOT / 'runs/T494'))
+    import goallist
+    raw = (Path(image) if image else ROOT / '.cache/One-Nil96/SAVE1.1-0').read_bytes()
+    o = oracle.Oracle(raw, team_policy='first-eligible-remaining-v2')
     cfg.set_watch(o, 1)
-    ranges, state = {}, {}
+    ranges, state, goal_lists, last_tick = {}, {}, [], []
     shots.install(o.w, ranges, state)
+    goallist.hooks(o.w, scorers.block(raw, 'DS:DCBA')[0], goal_lists, last_tick)
 
     def stop(g):
         if o.w.draws - o.draws_before >= limit:
             raise Enough
     o.w.g.code_hook('24BC:0CFD', stop)
-    # the same `run_week` the drivers call: whole (no snapshot), break (a snapshot at `at` draws, then the process dies), resume (a new process goes on from it)
-    snapshot, meta = folder / ('test.pkl.gz' if mode != 'whole' else 'whole.pkl.gz'), {}
-    due = None
-    if mode == 'break':
-        due = lambda: o.w.draws - o.draws_before >= at
+    # the same `run_week` the drivers call
+    path, meta = folder / ('whole.pkl.gz' if mode == 'whole' else 'test.pkl.gz'), {}
+    target = {'break': at, 'again': again}.get(mode)
     try:
-        run_week(o, snapshot, ranges, state, every=10**9, source='test', due=due or (lambda: False),
-                 after=(lambda: os._exit(7)) if mode == 'break' else None, into=meta)
+        run_week(o, path, ranges, state, extra={'goal_lists': goal_lists, 'last_tick': last_tick}, every=10**9, source='test',
+                 due=lambda: target is not None and o.w.draws - o.draws_before >= target, after=lambda: os._exit(7), into=meta)
     except Enough:
         pass
-    start = meta['start']
-    events = o.w.events[start:]
-    digest = lambda v: hashlib.sha256(pickle.dumps(v) if isinstance(v, bytes) else repr(v).encode()).hexdigest()
+    events = o.w.events[meta['start']:]
+    digest = lambda v: hashlib.sha256(repr(v).encode()).hexdigest()
     out = {'draws': o.w.draws - o.draws_before, 'events': digest([(e['kind'], e.get('n'), e.get('callers'), e.get('value'), e.get('draws'), e.get('digest'), e.get('action')) for e in events]),
-           'rows': digest(state['rows']), 'row_count': len(state['rows']), 'ranges': digest(sorted(ranges.items())), 'ram': hashlib.sha256(o.g.mem(0, RAM)).hexdigest(),
-           'registers': {r: o.g.reg(r) for r in ('ax', 'bx', 'cx', 'dx', 'si', 'di', 'bp', 'sp', 'ip', 'cs', 'ds', 'es', 'ss', 'eflags')}, 'budget': o.g.budget}
+           'rows': digest(state['rows']), 'row_count': len(state['rows']), 'goals': sum(r['kind'] == 'goal' for r in state['rows']), 'ranges': digest(sorted(ranges.items())),
+           'goal_lists': digest(goal_lists), 'last_tick': digest(last_tick), 'repairs': sum(1 for r in o.g.keys_delivered if r[0] == 'Escape'),
+           'ram': hashlib.sha256(o.g.mem(0, RAM)).hexdigest(), 'registers': {r: o.g.reg(r) for r in ('ax', 'bx', 'cx', 'dx', 'si', 'di', 'bp', 'sp', 'ip', 'cs', 'ds', 'es', 'ss', 'eflags')}, 'budget': o.g.budget}
     with open(folder / f'{mode}.pkl', 'wb') as f:
         pickle.dump(out, f)
+    print(mode, 'resumed at', meta['resumed_at'], 'goals', out['goals'], 'repair Escapes', out['repairs'], 'goal lists', [(x['at'], [s['count'] for s in x['sides']]) for x in goal_lists + last_tick])
 
 
-def test(limit, at):
+def test(limit, at, image=None, again=None):
     folder = ROOT / '.cache/oracle/T478/snapshot-test'
     folder.mkdir(parents=True, exist_ok=True)
     took = {}
     for name in ('test.pkl.gz', 'whole.pkl.gz', 'test.tmp'):
         (folder / name).unlink(missing_ok=True)
-    for mode in ('whole', 'break', 'resume'):
+    legs = ('whole', 'break') + (('again',) if again else ()) + ('resume',)
+    for mode in legs:
         t = time.time()
-        status = subprocess.run([sys.executable, '-B', str(Path(__file__)), '--stretch', mode, '--draws', str(limit), '--at', str(at)]).returncode
+        command = [sys.executable, '-B', str(Path(__file__)), '--stretch', mode, '--draws', str(limit), '--at', str(at)]
+        command += (['--image', str(image)] if image else []) + (['--again', str(again)] if again else [])
+        status = subprocess.run(command).returncode
         took[mode] = round(time.time() - t)
         print(mode, 'status', status, took[mode], 's', flush=True)
-        if status != (7 if mode == 'break' else 0):
+        if status != (7 if mode in ('break', 'again') else 0):
             return 1
     whole, resumed = (pickle.load(open(folder / f'{m}.pkl', 'rb')) for m in ('whole', 'resume'))
     differs = [k for k in whole if whole[k] != resumed[k]]
-    print(f"draws {whole['draws']}, {whole['row_count']} shot rows, snapshot at {at}, {(folder / 'test.pkl.gz').stat().st_size:,} bytes: {'identical' if not differs else 'DIFFERENT in ' + str(differs)}")
+    print(f"draws {whole['draws']}, {whole['row_count']} shot rows, {whole['goals']} goals, snapshot at {at}{f' and {again}' if again else ''}, {(folder / 'test.pkl.gz').stat().st_size:,} bytes: {'identical' if not differs else 'DIFFERENT in ' + str(differs)}")
     return 1 if differs else 0
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--test', action='store_true')
-    ap.add_argument('--stretch', choices=('whole', 'break', 'resume'))
+    ap.add_argument('--stretch', choices=('whole', 'break', 'again', 'resume'))
+    ap.add_argument('--image', help='start from this week image instead of the shipped save')
+    ap.add_argument('--again', type=int, help='a second snapshot, taken by a resumed process, at this draw')
     ap.add_argument('--draws', type=int, default=4000)
     ap.add_argument('--at', type=int, default=2000)
     a = ap.parse_args()
     if a.stretch:
-        stretch(a.stretch, a.draws, a.at, ROOT / '.cache/oracle/T478/snapshot-test')
+        stretch(a.stretch, a.draws, a.at, ROOT / '.cache/oracle/T478/snapshot-test', a.image, a.again)
         return 0
     if a.test:
-        return test(a.draws, a.at)
+        return test(a.draws, a.at, a.image, a.again)
     ap.print_help()
     return 2
 

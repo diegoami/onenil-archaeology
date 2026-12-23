@@ -36,6 +36,7 @@ def main():
     import configuration as cfg
     import shots
     import scorers
+    import goallist
     # which key rule this match ran under: taken here, when the modules are loaded
     harness = {name: {'commit': subprocess.run(['git', 'log', '-1', '--format=%H', '--', name], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip(),
                       'sha256': hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
@@ -53,39 +54,8 @@ def main():
     ranges, state = {}, {}
     rows = shots.install(o.w, ranges, state)
 
-    # F325 item 5: the game's own goal list, counts at DS:D128+side and 3-byte entries (word id, byte x, +0x80 flag)
-    # at DS:D0E3+0x21*side; cleared at the next match start (0AB9:87D4). Observe-only.
-    goal_lists = []
-
-    def read_goal_list(g, at):
-        ds = g.DS * 16
-        sides = []
-        for side in (0, 1):
-            n = g.mem(ds + 0xD128 + side, 1)[0]
-            raw_list = g.mem(ds + 0xD0E3 + 0x21 * side, 0x21)
-            sides.append({'club': g.word_at(ds + 0xD6E4 + 2 * side), 'count': n,
-                          'entries': [{'id': raw_list[3 * k] + 256 * raw_list[3 * k + 1], 'x': raw_list[3 * k + 2] & 0x7F, 'flag': raw_list[3 * k + 2] >> 7}
-                                      for k in range(min(n, 11))]})
-        return {'at': at, 'draw': g_draws(), 'sides': sides}
-
-    def goal_list(g, at):
-        goal_lists.append(read_goal_list(g, at))
-
-    last_tick = []      # the list at the human match's latest tick: by the week's end D6E4 and the list may belong to a later fixture
-
-    def at_tick(g):
-        if club in (g.word_at(g.DS * 16 + 0xD6E4), g.word_at(g.DS * 16 + 0xD6E6)):
-            last_tick[:] = [read_goal_list(g, 'last-tick')]
-
-    def g_draws():
-        return o.w.draws
-
-    def before_clear(g):
-        if g.reg('di') == 0:
-            goal_list(g, '87D4')
-
-    o.w.g.code_hook('0AB9:87D4', before_clear)
-    o.w.g.code_hook('0AB9:7A02', at_tick)
+    goal_lists, last_tick = [], []     # F325 item 5, observe-only (runs/T494/goallist.py)
+    goal_list = goallist.hooks(o.w, club, goal_lists, last_tick)
     # with `.cache/oracle/T494/snapshots-on`: a snapshot every 15 minutes, and a match cut by a restart goes on from the last one (runs/T478/snapshot.py)
     if (ROOT / '.cache/oracle/T494/snapshots-on').exists():
         import snapshot
