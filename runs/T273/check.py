@@ -187,7 +187,10 @@ def diff_state(old, new):
     pairs = [('ds', old['ds'], new['ds']), ('lst', old['lst'], new['lst']), ('fill', old['fill'], new['fill']), ('frame', old['frame'], new['frame']), ('frame2', old['frame2'], new['frame2'])]
     pairs += [(k, old['regions'][k], new['regions'][k]) for k in REGION_KEYS]
     for key, a, b in pairs:
-        d = [(i, b[i]) for i in range(len(b)) if a[i] != b[i]]
+        if len(a) == len(b):
+            d = [(m.start(), b[m.start()]) for m in re.finditer(rb'[^\x00]', (int.from_bytes(a, 'little') ^ int.from_bytes(b, 'little')).to_bytes(len(a), 'little'))]      # the bytes that differ (the xor is zero elsewhere)
+        else:                                   # a rule that changed the length of a part
+            d = [(i, b[i]) for i in range(len(b)) if a[i] != b[i]]
         if d:
             out[key] = d
     return out

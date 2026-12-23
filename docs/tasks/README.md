@@ -581,6 +581,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T489 The Turbo Pascal screen unit 245A (14 routines) run as machine code (F484)](T489.md) (#911)
 - [T490 The current-directory routine `24BC:141F` and the DOS wrapper `26C9:092C` (F485), run as machine code from the committed listing's bytes](T490.md)
 - [T655 The balance of the CI test groups](T655.md)
+- [T659 Faster tests without losing a check](T659.md)
 - [T643 The match view as drawn: score, clock, commentary, row 25 and the pitch (F638)](T643.md) (#1001)
 - [T646 The match view checked against a run of the original (F641)](T646.md) (#1016)
 - [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)

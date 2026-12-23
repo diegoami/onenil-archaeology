@@ -92,9 +92,14 @@ def with_pointers(ds, offsets=None):
     return ds
 
 
+_JUNK = {}
+
+
 def junk_stack(seed):
     """The stack segment before anything is pushed: nonzero junk that depends on the seed (every byte a routine writes then differs from it, unless it writes the same byte)."""
-    return bytearray((a * 37 + seed * 101) % 251 + 1 for a in range(0x10000))
+    if seed not in _JUNK:                       # built once per seed (the generator takes milliseconds); every call gets its own copy
+        _JUNK[seed] = bytes((a * 37 + seed * 101) % 251 + 1 for a in range(0x10000))
+    return bytearray(_JUNK[seed])
 
 
 def place_args(ss, args):

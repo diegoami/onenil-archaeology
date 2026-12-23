@@ -69,7 +69,8 @@ class Rounds:
         for name, (seg, off, code) in STUBS.items():
             uc.mem_write(seg * 16 + off, code)
             self.at[seg * 16 + off] = name
-        uc.hook_add(unicorn.UC_HOOK_CODE, self._hook)
+        for address in self.at:                             # at the stubs' entries only (a hook on every instruction is slow)
+            uc.hook_add(unicorn.UC_HOOK_CODE, self._hook, begin=address, end=address)
         return uc
 
     def _w(self, uc, k):

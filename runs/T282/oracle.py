@@ -91,7 +91,8 @@ class Helpers:
             address = seg * 16 + off
             uc.mem_write(address, (b'\xca' if far else b'\xc2') + pops.to_bytes(2, 'little') if pops else (b'\xcb' if far else b'\xc3'))
             self.at[address] = (name, count, 4 if far else 2)
-        uc.hook_add(unicorn.UC_HOOK_CODE, self._hook)
+        for address in self.at:                             # at the stubs' entries only (a hook on every instruction is slow)
+            uc.hook_add(unicorn.UC_HOOK_CODE, self._hook, begin=address, end=address)
         return uc
 
     def _hook(self, uc, address, size, user):
