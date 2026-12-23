@@ -39,3 +39,7 @@ decompile only; their results were recorded, not recomputed.
 
 - Which club is side 0 (home, or the managed club), and what the flag `DS:0D29` is.
 - What the staff records and the player fields r8 +4, r15 +6, r15 +8 are, in the game's terms.
+
+> **Pointer (F500, T505, 2026-12-22):** `1B55:4A37` was run as machine code: 16 plus the two staff bytes shifted right by 5 and by 4. See [F500](F500.md).
+
+[T474, F469] `1B55:50EB` is read against its machine code by F469: the class table `DS:12BE` gives each player a group `t` (below 4: the rating `t`; otherwise the value halved into the ratings `t - 3` and `t - 2`), `4A37`'s bonus is added to a non-zero `4B4A` value, a non-zero flag adds each rating divided by `DS:12CC` (or `12CD`). This confirms item 1 above; `1B55:4F05` (the "mismatched player" flag of item 2) is read there too.

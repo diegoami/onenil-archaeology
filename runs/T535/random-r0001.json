@@ -1,0 +1,494 @@
+{
+ "schema": "random-routines/1",
+ "routines": [
+  "24BC:0CA0",
+  "24BC:0CDC",
+  "24BC:0D01",
+  "24BC:0D1C",
+  "26C9:0C81",
+  "26C9:0D94",
+  "26C9:0DAA"
+ ],
+ "pins": {
+  "24BC:0CA0": [
+   29,
+   "cb26747857829a442260a1fc0a594f9f5c66de4a69b68e70b4be90f9d5ce97ad"
+  ],
+  "24BC:0CDC": [
+   20,
+   "6b2a6e4c5ccfb453a10b4a0f0993472c7ed95915a6f8aae77e8f261c576968c5"
+  ],
+  "24BC:0D01": [
+   12,
+   "a10200bbec7668806e42f42fe6b6f5d0e9183bb4a5c45944102e105f2d307ff4"
+  ],
+  "24BC:0D1C": [
+   17,
+   "add3ed86280d56df977f834ded55a17fe27dd226b72f914f4d25616cd4becac8"
+  ],
+  "26C9:0C81": [
+   12,
+   "349cdfccfcc5b00dda924a9afa537d5ce3840a04471a9fbb45158ded778269b3"
+  ],
+  "26C9:0D94": [
+   10,
+   "b9ff80d7ce7b79f256fac5f095fc9aeddeb3b6232f38bd8f47fa562612a31608"
+  ],
+  "26C9:0DAA": [
+   14,
+   "d83a8b3e7923cc9775966cd45670f1fcc8047eb3a80e99c45fff5e672cd677be"
+  ]
+ },
+ "cited": [
+  [
+   "24BC:0CA0:0CA0",
+   "push bp"
+  ],
+  [
+   "24BC:0CA0:0CA1",
+   "mov bp, sp"
+  ],
+  [
+   "24BC:0CA0:0CA3",
+   "xor ax, ax"
+  ],
+  [
+   "24BC:0CA0:0CA5",
+   "mov word ptr [0xde8e], ax"
+  ],
+  [
+   "24BC:0CA0:0CA8",
+   "xor ax, ax"
+  ],
+  [
+   "24BC:0CA0:0CAA",
+   "mov word ptr [0xde8c], ax"
+  ],
+  [
+   "24BC:0CA0:0CAD",
+   "xor ax, ax"
+  ],
+  [
+   "24BC:0CA0:0CAF",
+   "mov word ptr [0xde88], ax"
+  ],
+  [
+   "24BC:0CA0:0CB2",
+   "mov di, 0xdea4"
+  ],
+  [
+   "24BC:0CA0:0CB5",
+   "push ds"
+  ],
+  [
+   "24BC:0CA0:0CB6",
+   "push di"
+  ],
+  [
+   "24BC:0CA0:0CB7",
+   "push 0x56"
+  ],
+  [
+   "24BC:0CA0:0CB9",
+   "push 0"
+  ],
+  [
+   "24BC:0CA0:0CBB",
+   "push cs"
+  ],
+  [
+   "24BC:0CA0:0CBC",
+   "call 0x222"
+  ],
+  [
+   "24BC:0CA0:0CBF",
+   "push 9"
+  ],
+  [
+   "24BC:0CA0:0CC1",
+   "mov di, 0xdefa"
+  ],
+  [
+   "24BC:0CA0:0CC4",
+   "push ds"
+  ],
+  [
+   "24BC:0CA0:0CC5",
+   "push di"
+  ],
+  [
+   "24BC:0CA0:0CC6",
+   "call far 26B8:007C"
+  ],
+  [
+   "24BC:0CA0:0CCB",
+   "push 9"
+  ],
+  [
+   "24BC:0CA0:0CCD",
+   "mov di, 0xad0"
+  ],
+  [
+   "24BC:0CA0:0CD0",
+   "mov ax, 0x24bc   ; relocated segment word 24BC"
+  ],
+  [
+   "24BC:0CA0:0CD3",
+   "push ax"
+  ],
+  [
+   "24BC:0CA0:0CD4",
+   "push di"
+  ],
+  [
+   "24BC:0CA0:0CD5",
+   "call far 26B8:0094"
+  ],
+  [
+   "24BC:0CA0:0CDA",
+   "leave"
+  ],
+  [
+   "24BC:0CA0:0CDB",
+   "ret"
+  ],
+  [
+   "24BC:0CDC:0CDC",
+   "enter 2, 0"
+  ],
+  [
+   "24BC:0CDC:0CE0",
+   "push ds"
+  ],
+  [
+   "24BC:0CDC:0CE1",
+   "lds si, ptr [bp + 8]"
+  ],
+  [
+   "24BC:0CDC:0CE4",
+   "push ds"
+  ],
+  [
+   "24BC:0CDC:0CE5",
+   "push si"
+  ],
+  [
+   "24BC:0CDC:0CE6",
+   "lodsw ax, word ptr [si]"
+  ],
+  [
+   "24BC:0CDC:0CE7",
+   "mov bx, 0x7abd"
+  ],
+  [
+   "24BC:0CDC:0CEA",
+   "mul bx"
+  ],
+  [
+   "24BC:0CDC:0CEC",
+   "add ax, 0x1b0f"
+  ],
+  [
+   "24BC:0CDC:0CEF",
+   "pop di"
+  ],
+  [
+   "24BC:0CDC:0CF0",
+   "pop es"
+  ],
+  [
+   "24BC:0CDC:0CF1",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "24BC:0CDC:0CF2",
+   "mul word ptr [bp + 6]"
+  ],
+  [
+   "24BC:0CDC:0CF5",
+   "pop ds"
+  ],
+  [
+   "24BC:0CDC:0CF6",
+   "inc dx"
+  ],
+  [
+   "24BC:0CDC:0CF7",
+   "mov word ptr [bp - 2], dx"
+  ],
+  [
+   "24BC:0CDC:0CFA",
+   "mov ax, word ptr [bp - 2]"
+  ],
+  [
+   "24BC:0CDC:0CFD",
+   "leave"
+  ],
+  [
+   "24BC:0CDC:0CFE",
+   "retf 6"
+  ],
+  [
+   "24BC:0D01:0D01",
+   "enter 2, 0"
+  ],
+  [
+   "24BC:0D01:0D05",
+   "les di, ptr [0xde84]"
+  ],
+  [
+   "24BC:0D01:0D09",
+   "push es"
+  ],
+  [
+   "24BC:0D01:0D0A",
+   "push di"
+  ],
+  [
+   "24BC:0D01:0D0B",
+   "push word ptr [bp + 6]"
+  ],
+  [
+   "24BC:0D01:0D0E",
+   "push cs"
+  ],
+  [
+   "24BC:0D01:0D0F",
+   "call 0xcdc"
+  ],
+  [
+   "24BC:0D01:0D12",
+   "mov word ptr [bp - 2], ax"
+  ],
+  [
+   "24BC:0D01:0D15",
+   "mov ax, word ptr [bp - 2]"
+  ],
+  [
+   "24BC:0D01:0D18",
+   "leave"
+  ],
+  [
+   "24BC:0D01:0D19",
+   "retf 2"
+  ],
+  [
+   "24BC:0D1C:0D1C",
+   "enter 2, 0"
+  ],
+  [
+   "24BC:0D1C:0D20",
+   "les di, ptr [0xde84]"
+  ],
+  [
+   "24BC:0D1C:0D24",
+   "push es"
+  ],
+  [
+   "24BC:0D1C:0D25",
+   "push di"
+  ],
+  [
+   "24BC:0D1C:0D26",
+   "push word ptr [bp + 6]"
+  ],
+  [
+   "24BC:0D1C:0D29",
+   "push cs"
+  ],
+  [
+   "24BC:0D1C:0D2A",
+   "call 0xcdc"
+  ],
+  [
+   "24BC:0D1C:0D2D",
+   "cmp ax, 1"
+  ],
+  [
+   "24BC:0D1C:0D30",
+   "mov al, 0"
+  ],
+  [
+   "24BC:0D1C:0D32",
+   "jne 0xd35"
+  ],
+  [
+   "24BC:0D1C:0D34",
+   "inc ax"
+  ],
+  [
+   "24BC:0D1C:0D35",
+   "mov byte ptr [bp - 1], al"
+  ],
+  [
+   "24BC:0D1C:0D38",
+   "mov al, byte ptr [bp - 1]"
+  ],
+  [
+   "24BC:0D1C:0D3B",
+   "leave"
+  ],
+  [
+   "24BC:0D1C:0D3C",
+   "retf 2"
+  ],
+  [
+   "26C9:0C81:0C81",
+   "cld"
+  ],
+  [
+   "26C9:0C81:0C82",
+   "mov bx, sp"
+  ],
+  [
+   "26C9:0C81:0C84",
+   "mov dx, ds"
+  ],
+  [
+   "26C9:0C81:0C86",
+   "les di, ptr ss:[bx + 0xa]"
+  ],
+  [
+   "26C9:0C81:0C8A",
+   "lds si, ptr ss:[bx + 6]"
+  ],
+  [
+   "26C9:0C81:0C8E",
+   "mov ax, word ptr ss:[bx + 4]"
+  ],
+  [
+   "26C9:0C81:0C92",
+   "stosb byte ptr es:[di], al"
+  ],
+  [
+   "26C9:0C81:0C93",
+   "mov cx, ax"
+  ],
+  [
+   "26C9:0C81:0C95",
+   "rep movsb byte ptr es:[di], byte ptr [si]"
+  ],
+  [
+   "26C9:0C81:0C97",
+   "mov ds, dx"
+  ],
+  [
+   "26C9:0C81:0C99",
+   "retf 6"
+  ],
+  [
+   "26C9:0D94:0D94",
+   "cld"
+  ],
+  [
+   "26C9:0D94:0D95",
+   "mov bx, sp"
+  ],
+  [
+   "26C9:0D94:0D97",
+   "les di, ptr ss:[bx + 6]"
+  ],
+  [
+   "26C9:0D94:0D9B",
+   "mov ax, word ptr ss:[bx + 4]"
+  ],
+  [
+   "26C9:0D94:0D9F",
+   "stosw word ptr es:[di], ax"
+  ],
+  [
+   "26C9:0D94:0DA0",
+   "mov cx, 0xf"
+  ],
+  [
+   "26C9:0D94:0DA3",
+   "xor ax, ax"
+  ],
+  [
+   "26C9:0D94:0DA5",
+   "rep stosw word ptr es:[di], ax"
+  ],
+  [
+   "26C9:0D94:0DA7",
+   "retf 2"
+  ],
+  [
+   "26C9:0DAA:0DAA",
+   "mov bx, sp"
+  ],
+  [
+   "26C9:0DAA:0DAC",
+   "les di, ptr ss:[bx + 6]"
+  ],
+  [
+   "26C9:0DAA:0DB0",
+   "mov al, byte ptr ss:[bx + 4]"
+  ],
+  [
+   "26C9:0DAA:0DB4",
+   "mov bl, al"
+  ],
+  [
+   "26C9:0DAA:0DB6",
+   "xor bh, bh"
+  ],
+  [
+   "26C9:0DAA:0DB8",
+   "mov cl, 3"
+  ],
+  [
+   "26C9:0DAA:0DBA",
+   "shr bx, cl"
+  ],
+  [
+   "26C9:0DAA:0DBC",
+   "mov cl, al"
+  ],
+  [
+   "26C9:0DAA:0DBE",
+   "and cl, 7"
+  ],
+  [
+   "26C9:0DAA:0DC1",
+   "mov al, 1"
+  ],
+  [
+   "26C9:0DAA:0DC3",
+   "shl al, cl"
+  ],
+  [
+   "26C9:0DAA:0DC5",
+   "or byte ptr es:[bx + di], al"
+  ],
+  [
+   "26C9:0DAA:0DC8",
+   "retf 2"
+  ]
+ ],
+ "call_sites": {
+  "24BC:0CA0": 1,
+  "24BC:0CDC": 3,
+  "24BC:0D01": 1,
+  "24BC:0D1C": 31,
+  "26C9:0C81": 4,
+  "26C9:0D94": 8,
+  "26C9:0DAA": 8
+ },
+ "after_0d1c": {
+  "or al, al": 30,
+  "mov byte ptr [bp - 1], al": 1
+ },
+ "cases": {
+  "count": 200,
+  "seed": 1,
+  "kinds": [
+   "cdc",
+   "rand",
+   "chance",
+   "init",
+   "string",
+   "empty",
+   "include"
+  ]
+ }
+}

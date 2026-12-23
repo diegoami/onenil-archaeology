@@ -1,0 +1,403 @@
+{
+ "schema": "draw-routines/1",
+ "routines": [
+  "0AB9:AC87",
+  "232A:0085"
+ ],
+ "pins": {
+  "0AB9:AC87": [
+   87,
+   "5f5533d43c2967311e3f19da8d0e97209ccd42676e0028633f247c697d9544f2"
+  ],
+  "232A:0085": [
+   13,
+   "b05ec15f7698b83b6ae605acb1bc3614a22f26fe893a44c94e5358b108e9cc88"
+  ]
+ },
+ "cited": [
+  [
+   "0AB9:AC87:AC87",
+   "enter 4, 0"
+  ],
+  [
+   "0AB9:AC87:AC8B",
+   "les di, ptr [bp + 8]"
+  ],
+  [
+   "0AB9:AC87:AC8E",
+   "push es"
+  ],
+  [
+   "0AB9:AC87:AC8F",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:AC90",
+   "push cs"
+  ],
+  [
+   "0AB9:AC87:AC91",
+   "call 0x9fd0"
+  ],
+  [
+   "0AB9:AC87:AC94",
+   "mov di, 0x22ac"
+  ],
+  [
+   "0AB9:AC87:AC97",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:AC98",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:AC99",
+   "mov di, 0xdd5c"
+  ],
+  [
+   "0AB9:AC87:AC9C",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:AC9D",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:AC9E",
+   "call far 232A:052F"
+  ],
+  [
+   "0AB9:AC87:ACA3",
+   "mov al, byte ptr [0x37e]"
+  ],
+  [
+   "0AB9:AC87:ACA6",
+   "xor ah, ah"
+  ],
+  [
+   "0AB9:AC87:ACA8",
+   "shl ax, 1"
+  ],
+  [
+   "0AB9:AC87:ACAA",
+   "les di, ptr [bp + 8]"
+  ],
+  [
+   "0AB9:AC87:ACAD",
+   "add di, ax"
+  ],
+  [
+   "0AB9:AC87:ACAF",
+   "push word ptr es:[di - 2]"
+  ],
+  [
+   "0AB9:AC87:ACB3",
+   "push cs"
+  ],
+  [
+   "0AB9:AC87:ACB4",
+   "call 0x95b3"
+  ],
+  [
+   "0AB9:AC87:ACB7",
+   "cmp byte ptr [bp + 6], 0"
+  ],
+  [
+   "0AB9:AC87:ACBB",
+   "jne 0xacce"
+  ],
+  [
+   "0AB9:AC87:ACBD",
+   "mov di, 0x6322"
+  ],
+  [
+   "0AB9:AC87:ACC0",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:ACC1",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:ACC2",
+   "mov di, 0xdd5c"
+  ],
+  [
+   "0AB9:AC87:ACC5",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:ACC6",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:ACC7",
+   "call far 232A:052F"
+  ],
+  [
+   "0AB9:AC87:ACCC",
+   "jmp 0xad09"
+  ],
+  [
+   "0AB9:AC87:ACCE",
+   "cmp byte ptr [bp + 6], 1"
+  ],
+  [
+   "0AB9:AC87:ACD2",
+   "jne 0xace5"
+  ],
+  [
+   "0AB9:AC87:ACD4",
+   "mov di, 0x4924"
+  ],
+  [
+   "0AB9:AC87:ACD7",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:ACD8",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:ACD9",
+   "mov di, 0xdd5c"
+  ],
+  [
+   "0AB9:AC87:ACDC",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:ACDD",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:ACDE",
+   "call far 232A:052F"
+  ],
+  [
+   "0AB9:AC87:ACE3",
+   "jmp 0xad09"
+  ],
+  [
+   "0AB9:AC87:ACE5",
+   "cmp byte ptr [bp + 6], 2"
+  ],
+  [
+   "0AB9:AC87:ACE9",
+   "jne 0xad09"
+  ],
+  [
+   "0AB9:AC87:ACEB",
+   "mov di, 0x6322"
+  ],
+  [
+   "0AB9:AC87:ACEE",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:ACEF",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:ACF0",
+   "mov di, 0xdd5c"
+  ],
+  [
+   "0AB9:AC87:ACF3",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:ACF4",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:ACF5",
+   "call far 232A:052F"
+  ],
+  [
+   "0AB9:AC87:ACFA",
+   "mov di, 0x250a"
+  ],
+  [
+   "0AB9:AC87:ACFD",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:ACFE",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:ACFF",
+   "mov di, 0xdd5c"
+  ],
+  [
+   "0AB9:AC87:AD02",
+   "push ds"
+  ],
+  [
+   "0AB9:AC87:AD03",
+   "push di"
+  ],
+  [
+   "0AB9:AC87:AD04",
+   "call far 232A:052F"
+  ],
+  [
+   "0AB9:AC87:AD09",
+   "cmp byte ptr [0x37e], 0xe"
+  ],
+  [
+   "0AB9:AC87:AD0E",
+   "mov al, 0"
+  ],
+  [
+   "0AB9:AC87:AD10",
+   "jbe 0xad13"
+  ],
+  [
+   "0AB9:AC87:AD12",
+   "inc ax"
+  ],
+  [
+   "0AB9:AC87:AD13",
+   "xor ah, ah"
+  ],
+  [
+   "0AB9:AC87:AD15",
+   "mov cx, ax"
+  ],
+  [
+   "0AB9:AC87:AD17",
+   "cmp byte ptr [0x37e], 0xb"
+  ],
+  [
+   "0AB9:AC87:AD1C",
+   "mov al, 0"
+  ],
+  [
+   "0AB9:AC87:AD1E",
+   "jbe 0xad21"
+  ],
+  [
+   "0AB9:AC87:AD20",
+   "inc ax"
+  ],
+  [
+   "0AB9:AC87:AD21",
+   "xor ah, ah"
+  ],
+  [
+   "0AB9:AC87:AD23",
+   "mov dx, ax"
+  ],
+  [
+   "0AB9:AC87:AD25",
+   "mov al, byte ptr [0x37e]"
+  ],
+  [
+   "0AB9:AC87:AD28",
+   "xor ah, ah"
+  ],
+  [
+   "0AB9:AC87:AD2A",
+   "inc ax"
+  ],
+  [
+   "0AB9:AC87:AD2B",
+   "add ax, dx"
+  ],
+  [
+   "0AB9:AC87:AD2D",
+   "add ax, cx"
+  ],
+  [
+   "0AB9:AC87:AD2F",
+   "mov word ptr [bp - 4], ax"
+  ],
+  [
+   "0AB9:AC87:AD32",
+   "push word ptr [bp - 4]"
+  ],
+  [
+   "0AB9:AC87:AD35",
+   "push 0x3b"
+  ],
+  [
+   "0AB9:AC87:AD37",
+   "push 0xe"
+  ],
+  [
+   "0AB9:AC87:AD39",
+   "call far 232A:0203"
+  ],
+  [
+   "0AB9:AC87:AD3E",
+   "leave"
+  ],
+  [
+   "0AB9:AC87:AD3F",
+   "retf 6"
+  ],
+  [
+   "232A:0085:0085",
+   "push bp"
+  ],
+  [
+   "232A:0085:0086",
+   "mov bp, sp"
+  ],
+  [
+   "232A:0085:0088",
+   "mov di, 0xa2ee"
+  ],
+  [
+   "232A:0085:008B",
+   "push ds"
+  ],
+  [
+   "232A:0085:008C",
+   "push di"
+  ],
+  [
+   "232A:0085:008D",
+   "mov di, 0xdd58"
+  ],
+  [
+   "232A:0085:0090",
+   "push ds"
+  ],
+  [
+   "232A:0085:0091",
+   "push di"
+  ],
+  [
+   "232A:0085:0092",
+   "push cs"
+  ],
+  [
+   "232A:0085:0093",
+   "call 0x52f"
+  ],
+  [
+   "232A:0085:0096",
+   "leave"
+  ],
+  [
+   "232A:0085:0097",
+   "retf"
+  ]
+ ],
+ "call_sites": {
+  "0AB9:AC87": 2,
+  "232A:0085": 5
+ },
+ "cases": {
+  "count": 200,
+  "seed": 1,
+  "kinds": [
+   "title",
+   "draw"
+  ]
+ }
+}

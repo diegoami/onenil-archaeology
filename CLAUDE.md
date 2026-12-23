@@ -25,6 +25,10 @@ rclone remote `onenildrive` ([docs/artifacts.md](docs/artifacts.md)). They never
    never force-push, never rewrite `main`.
 3. One task, one PR, merged with a merge commit (research history is kept) once its Done-when
    lines pass and CI is green: `gh pr merge <pr> --merge --match-head-commit <sha>`.
+   [designed: owner, 2026-12-22] Finished routine readings may go in groups of up to five per PR,
+   to shorten the merge queue: each task keeps its own merge commit, finding and checker; every
+   task's checker and tests are re-run on the group's last head; a task that fails is taken out of
+   the group. Everything else (`tools/`, `runtime/` and CI changes, milestones) stays one per PR.
 4. [designed: owner, 2026-10-29, as in malpaco] Only milestones mandate a review. No session starts
    a review: the main session writes the prompt and the owner runs it on a model of their choice.
    Relay review findings in full.
@@ -111,6 +115,12 @@ rclone remote `onenildrive` ([docs/artifacts.md](docs/artifacts.md)). They never
     original's behaviour, the bug included, is what is read and reproduced. This repository
     reads all three rules first (the bug as a finding: confirmed, with its cause) so each
     departure is made against a confirmed reading.
+    [designed: owner, 2026-12-23, "Drop the forward fix"] **Departure (2) is dropped**: no bug was
+    found (F492, F496, F536, F540 and onenil's matches with identical line-ups). A shot of the
+    human's side goes in as often as the computer's; a human's forwards get fewer good shots
+    when nobody changes the tactics during the match, because a computer side sets its strategy
+    again after a goal (`0AB9:A4F2`, F338) and makes its own replacements. Departures (1) and
+    (3) stay, with their numbers.
 
 [designed: owner, 2026-11-05, explicit manual-workflow clarification] Readable decoded UI
 text may coincide with literal executable menu strings. The original-byte scanner may exclude

@@ -78,3 +78,7 @@ anchored instructions from the committed listing, requires both weeks'
 displayed positions, and prints `T110 league table display order: ready`.
 F41 stays proposed until this check has run independently of the session that
 wrote it.
+
+[Confirmed, F470, T475: `01EF:4227` read whole as machine code: a quicksort on the points byte only; the goal-difference pass is `4305`.]
+
+> **Pointer (F475, T480, 2026-12-21):** `4305` was run as machine code: it is a complete bubble sort (`i = lo+1..hi`, `j = hi..i`), not one pass, touching only `lo..hi`; the comparator is the one above, equal keys never swap, and goal differences a multiple of 256 apart tie on the 8-bit difference and fall to goals for. `4305` does not call `4227` (the quicksort `4450` calls); it calls the swap `24BC:0203`. See [F475](F475.md).
