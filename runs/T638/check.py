@@ -69,6 +69,10 @@ def problems(read=j):
             cal = read(HERE / 'calendar-A-r0001.json')
             need(cal['image_sha256'] == r['image_sha256'] and cal['clubs']['112']['calendar_before'] == [4, 130, 0x11] and cal['clubs']['112']['calendar_after'] == [4, 130, 0x81], 'A: the winner\'s flag')
             need(cal['clubs']['130']['calendar_before'] == r['calendar_entry'] and cal['clubs']['130']['calendar_after'] == [4, 112, 0x40], 'A: the loser\'s entry')
+        if run == 'A':
+            cut = read(HERE / 'draws-A-r0001.json')
+            need(cut['draw_sequence_sha256'] == r['draw_sequence_sha256'] and cut['draws_in_run'] == r['draws'], 'A: the draw slice is not of this run')
+            need([d[0] for d in cut['draws']] == list(range(cut['from'], cut['to'] + 1)) and all(0 <= d[2] < len(cut['chains']) for d in cut['draws']), 'A: the draw slice')
         if run == 'B':
             need(r['calendar_entry'] == [3, 0, 0] and r['result_byte'] == 0, 'B: club 130 plays after all')
         if run == 'C':
