@@ -548,3 +548,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T473 The player-name printer 1B55:1FF1 run as machine code (F468); 1B8E and 4A37 already read](T473.md) (#877)
 - [T488 Four squad routines as machine code: 0AB9:8D6F (the player details panel), 1998:15FA, 1B55:20B1 and 1B55:223F (F483)](T488.md) (#880)
 - [T482 The Pascal Real routines of segment 26C9, `0FB1` ... `1330` (F477): add, subtract, multiply, divide, longint to real, real to integer and the comparisons, run as machine code from the committed listings' bytes](T482.md) (#886).
+- [T477 The start-up install check (1B55:7BDE) run as machine code (F472); 1B55:7B63 is already read in F193](T477.md)
