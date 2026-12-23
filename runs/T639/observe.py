@@ -105,11 +105,13 @@ SNAPSHOTS = (('clock-running', 60, 11, 1), ('clock-stopped', 60, 11, 0))
 AFTER_TICKS = 20
 # the routines a key's action may enter, noted when a child enters them
 ROUTINES = ('0AB9:0B53', '0AB9:03BB', '0AB9:D5D6', '0AB9:DB68', '232A:0256', '1998:00AB', '26C9:0116', '0AB9:CBF0',
-            '0AB9:966F', '0AB9:C3C6', '0AB9:AEB8', '0AB9:6B2F', '1998:045C')
+            '0AB9:966F', '0AB9:C3C6', '0AB9:AEB8', '0AB9:6B2F', '1998:045C',
+            '0AB9:C866', '0AB9:6A7A', '0AB9:B271', '0AB9:AC52', '0AB9:D1DD', '0AB9:164F', '232A:0144')
 # state bytes and words read in each child at the key step's return and at the end (name: DS offset, size)
 STATE = {'D074': (0xD074, 1), 'D075': (0xD075, 1), 'D1CC': (0xD1CC, 1), 'D0B8': (0xD0B8, 1), 'D0AE': (0xD0AE, 2),
          'D0B0': (0xD0B0, 2), 'D0C4': (0xD0C4, 2), 'A2EC': (0xA2EC, 1), '0380': (0x0380, 1), '0D18': (0x0D18, 1),
-         '0D91': (0x0D91, 1)}
+         '0D91': (0x0D91, 1), 'D0BA': (0xD0BA, 1), 'D6E2': (0xD6E2, 1), 'D6DD': (0xD6DD, 1), 'D6DE': (0xD6DE, 2),
+         'D6E0': (0xD6E0, 2), '037E': (0x037E, 1)}
 
 
 def read_state(g):
@@ -153,14 +155,15 @@ def classify(runs, where):
     return out
 
 
-def snapshot_runs(tick_at, player_at, d0b8, out_dir):
+def snapshot_runs(tick_at, player_at, d0b8, out_dir, table=None, after=AFTER_TICKS):
     """Run to the first poll of player `player_at` at or after tick `tick_at` where DS:D0B8 is non-zero (`d0b8` = 1) or
     zero, then fork once per key. Each child puts its key in the program's queue before the poll, dumps conventional
     memory when `78B7` returns and again AFTER_TICKS ticks later, and writes what it saw. A screen that then waits is
     given Return."""
     o, save = machine()
     w, g = o.w, o.w.g
-    state = {'tick': 0, 'k': 0, 'child': None, 'phase': 0, 'from': 0, 'ticks': 0}
+    state = {'tick': 0, 'k': 0, 'child': None, 'phase': 0, 'from': 0, 'ticks': 0, 'script': [], 'last': ''}
+    table = table if table is not None else {k: ([] if v is None else [v]) for k, v in KEYS.items()}
 
     def dump(name, suffix):
         (out_dir / f'{name}.{suffix}').write_bytes(bytes(g.mem(0, MEMORY)))
@@ -176,6 +179,8 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir):
         child['draw_callers'] = dict(collections.Counter(e['callers'][0] for e in after).most_common(12))
         child['state_at_end'] = read_state(g)
         dump(child['key'], 'later')
+        # every draw with its callers, for a look in the scratch directory
+        (out_dir / f"{child['key']}.draws").write_text(json.dumps([[e['n'], e['callers'][:6]] for e in after]))
         (out_dir / f"{child['key']}.json").write_text(json.dumps(child))
         sys.stdout.flush()
         os._exit(0)
@@ -184,7 +189,7 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir):
         state['tick'] += 1
         state['k'] = 0
         if state['child']:
-            if state['ticks'] >= AFTER_TICKS:
+            if state['ticks'] >= after:
                 finish('ran on')
             state['ticks'] += 1
 
@@ -202,13 +207,15 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir):
                  'state': read_state(g)}
         where['pointers']['speed'] += 2
         (out_dir / 'where.json').write_text(json.dumps(where))
-        for name in KEYS:
+        for name, codes in table.items():
             pid = os.fork()
             if pid == 0:
-                state['child'] = {'key': name, 'events_from': len(w.events), 'routines': [], 'screens_waited': 0}
+                state['child'] = {'key': name, 'events_from': len(w.events), 'routines': [], 'screens_waited': 0,
+                                  'trail': []}
                 state['from'] = w.draws
-                if KEYS[name] is not None:
-                    give(KEYS[name])
+                state['script'] = list(codes[1:])
+                if codes:
+                    give(codes[0])
                 return
             os.waitpid(pid, 0)
         os._exit(0)
@@ -233,10 +240,19 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir):
     def waits(g):
         child = state['child']
         if child and not g.word_at(g.DS * 16 + QUEUE_COUNT):
-            child['screens_waited'] += 1
-            if child['screens_waited'] > 4:
-                finish('waits for a key')
-            give(2)
+            # the screen as it waits stays in the scratch directory (it is the original's text: never in a record)
+            (out_dir / f"{child['key']}.screen{len(child['trail']):02d}").write_bytes(
+                bytes(g.mem(g.far(0xDD58), 4000)))
+            if state['script']:
+                code = state['script'].pop(0)
+            else:
+                child['screens_waited'] += 1
+                if child['screens_waited'] > 4:
+                    finish('waits for a key')
+                code = 2
+            child['trail'].append([state['ticks'], state['last'], code, g.rd(0x037E, 1), g.rd(0xD0BA, 1),
+                                   g.rd(0xD6E2, 1)])
+            give(code)
 
     def halt(g):
         if state['child']:
@@ -245,6 +261,7 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir):
 
     def entered(g, address):
         child = state['child']
+        state['last'] = address
         if child and address not in child['routines']:
             child['routines'].append(address)
 
@@ -260,6 +277,60 @@ def snapshot_runs(tick_at, player_at, d0b8, out_dir):
         finish('the week ended')
 
 
+# part 3: the team screen opened by Esc during play, then the keys given each time a screen waits. Codes: Esc 1,
+# Return 2, Up 5, Down 6, Home 9, Space 0x20, t 0x74. The team screen's cursor starts on its third row (PLAY GAME).
+_PLAYERS = [1, 0x20]                                  # Esc at the poll, then Space: the Players list, cursor on 1
+_OUT = [1, 2]                                         # leave the list (Esc), then Return on PLAY GAME
+_SWAP = [6] * 10 + [2, 6, 2]                          # Return on place 11, down one, Return on place 12
+SCREENS = {
+    'none': [], 'none2': [],
+    'leave': [1, 2],
+    'other-side': [1, 5, 5, 2, 6, 6, 2],
+    'match-stats': [1, 5, 2, 2, 6, 2],
+    'tactics-toggle': [1, 6, 2, 9, 2, 1, 5, 2],
+    'tactics-twice': [1, 6, 2, 9, 2, 2, 1, 5, 2],
+    'players-look': _PLAYERS + _OUT,
+    'taker': _PLAYERS + [6] * 10 + [0x74, 9, 2, 1] + _OUT,
+    'captain': _PLAYERS + [6] * 9 + [0x63] + _OUT,
+    'ask-substitution': _PLAYERS + [2] + _OUT,
+    'ask-twice': _PLAYERS + [2, 2] + _OUT,
+}
+# the request and, at the stoppage that follows, its notice (Return), the team screen (Space) and the swap
+SUBSTITUTION = {'none': [], 'substitute': _PLAYERS + [2] + _OUT + [2, 0x20] + _SWAP + _OUT}
+SUBSTITUTION_TICKS = 250
+
+
+def screens_record(scratch, table, after, snapshot='clock-running'):
+    """The same as `keys_record`, one snapshot, over the scripted screens."""
+    _, tick_at, player_at, d0b8 = next(s for s in SNAPSHOTS if s[0] == snapshot)
+    out = Path(scratch)
+    out.mkdir(parents=True, exist_ok=True)
+    pid = os.fork()
+    if pid == 0:
+        snapshot_runs(tick_at, player_at, d0b8, out, table, after)
+        os._exit(1)
+    os.waitpid(pid, 0)
+    return {'schema': 'onenil-arch/t639-screens/1', 'save': SAVE, 'policy': POLICY, 'after_ticks': after,
+            'scripts': table, 'snapshot': read_runs(out, table)}
+
+
+def read_runs(out, names):
+    """The children's files of one snapshot, each dump replaced by how it differs from the no-key child's."""
+    where = json.loads((out / 'where.json').read_text())
+    where.pop('save_sha256')
+    base = {s: (out / f'none.{s}').read_bytes() for s in ('step', 'later')}
+    runs = {}
+    for key in names:
+        child = json.loads((out / f'{key}.json').read_text())
+        del child['key']
+        for suffix, dumped in base.items():
+            path = out / f'{key}.{suffix}'
+            if path.exists():
+                child[f'differs_{suffix}'] = classify(differing(dumped, path.read_bytes()), where)
+        runs[key] = child
+    return {'where': where, 'runs': runs}
+
+
 def keys_record(scratch):
     """One snapshot per child process of this one (the emulator is not reusable after a run)."""
     record = {'schema': 'onenil-arch/t639-keys/1', 'save': SAVE, 'policy': POLICY, 'after_ticks': AFTER_TICKS,
@@ -272,19 +343,8 @@ def keys_record(scratch):
             snapshot_runs(tick_at, player_at, d0b8, out)
             os._exit(1)
         os.waitpid(pid, 0)
-        where = json.loads((out / 'where.json').read_text())
-        record['save_sha256'] = where.pop('save_sha256')
-        base = {s: (out / f'none.{s}').read_bytes() for s in ('step', 'later')}
-        runs = {}
-        for key in KEYS:
-            child = json.loads((out / f'{key}.json').read_text())
-            del child['key']
-            for suffix, dumped in base.items():
-                path = out / f'{key}.{suffix}'
-                if path.exists():
-                    child[f'differs_{suffix}'] = classify(differing(dumped, path.read_bytes()), where)
-            runs[key] = child
-        record['snapshots'][name] = {'where': where, 'runs': runs}
+        record['save_sha256'] = json.loads((out / 'where.json').read_text())['save_sha256']
+        record['snapshots'][name] = read_runs(out, KEYS)
     return record
 
 
@@ -292,6 +352,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--polls', type=int)
     parser.add_argument('--keys', help='a scratch directory for the dumps: fork a run per key, write keys-rNNNN.json')
+    parser.add_argument('--screens', help='a scratch directory: part 3, write screens-rNNNN.json')
+    parser.add_argument('--substitution', help='a scratch directory: the whole substitution, write sub-rNNNN.json')
     args = parser.parse_args()
     lock = open(ROOT / '.cache/capture.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
@@ -308,6 +370,16 @@ def main():
         with open(HERE / f'keys-r{n:04d}.json', 'x') as out:
             json.dump(record, out, separators=(',', ':'))
             out.write('\n')
+    for scratch, stem, table, after in ((args.screens, 'screens', SCREENS, AFTER_TICKS),
+                                        (args.substitution, 'sub', SUBSTITUTION, SUBSTITUTION_TICKS)):
+        if scratch:
+            n = 1
+            while (HERE / f'{stem}-r{n:04d}.json').exists():
+                n += 1
+            record = screens_record(scratch, table, after)
+            with open(HERE / f'{stem}-r{n:04d}.json', 'x') as out:
+                json.dump(record, out, separators=(',', ':'))
+                out.write('\n')
     return 0
 
 
