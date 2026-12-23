@@ -58,6 +58,40 @@ def test_the_two_end_screens():
     assert len(message('rounds used up')) == 3
 
 
+LIST, MENU = CHECK.latest('list'), CHECK.latest('menu')
+
+
+def line25(record, state):
+    return [CHECK.grid_of(record, n)['text'][24].strip('■ ') for _, _, n in record['states'][state]['shots']]
+
+
+@pytest.mark.parametrize('record, state, text', [
+    (LIST, 'S, sell: yes', 'PLAYER A has been placed on the transfer market : hit any key'),
+    (LIST, 'F, a trialist', "You can't sack trialists : hit any key"),
+    (LIST, 'F, fire: yes', 'It will cost you 4720. Ok? (Y/N)'),
+    (LIST, 'U, a listed player, the chairman refuses', "Your chairman won't let you : hit any key"),
+    (LIST, 'N, a player under 18', 'PLAYER A is not 18 yet : hit any key'),
+    (LIST, 'r, the details', 'Goalkeepers cannot be repositioned : hit any key'),
+    (MENU, 'play, ten players', 'MADE UP TOWN has insufficient players : hit any key'),
+    (MENU, 'play, no goalkeeper', 'MADE UP TOWN has no goalkeeper : hit any key'),
+    (MENU, 'play, an injured player in the eleven',
+     'MADE UP TOWN has an ineligible player in the first team : hit any key'),
+])
+def test_team_messages(record, state, text):
+    assert text in line25(record, state)
+
+
+@pytest.mark.parametrize('state, marks', [
+    ('the player screen, its eight items', 'x√√x√√√√'), ('the player screen, an outfield player', '√√√x√√√√'),
+    ('the player screen, listed', 'x√x√√√√√'), ('the player screen, on trial', 'x√√x√√x√'),
+    ('the player screen, under 18', 'xxxx√x√√'), ('the player screen, injured', 'x√√x√√√√'),
+])
+def test_item_marks(state, marks):
+    screens = [CHECK.grid_of(LIST, n)['text'] for _, _, n in LIST['states'][state]['shots']]
+    text = next(t for t in screens if 'Continue' in t[19])
+    assert ''.join(text[r][76] for r in (5, 7, 9, 11, 13, 15, 17, 19)) == marks
+
+
 def test_a_changed_screen_is_found():
     record = copy.deepcopy(CONTRACT)
     number = record['states']['steps']['shots'][0][2]

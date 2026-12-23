@@ -6,10 +6,14 @@ import struct
 
 HUMAN, OTHER, MANAGER, PID = 3, 5, 1, 7
 PLAYER = b'BOB TESTER'
+CLUBS = {HUMAN: b'MADE UP TOWN', OTHER: b'NOWHERE CITY'}
+# the squads of the team screens: the current position of each place
+POSITIONS = (0, 3, 2, 2, 4, 7, 6, 6, 8, 12, 13, 0, 2, 6, 10, 12)
+RIVALS = 20                  # the opponent's players are RIVALS + 1 ...
 
 
 def world(oracle, *, owner=OTHER, age=25, skill=100, second=0, position=6, weeks=20, code=100, clause=0,
-          funds=50_000_000, confidence=14, standing=0):
+          funds=50_000_000, confidence=14, standing=0, squad=0, marks=()):
     ds = bytearray(oracle.LISTING.data_bytes(0, 0x10000))
     for _, (at, seg) in oracle.REGIONS.items():
         ds[at:at + 4] = struct.pack('<HH', 0, seg)
@@ -29,6 +33,32 @@ def world(oracle, *, owner=OTHER, age=25, skill=100, second=0, position=6, weeks
     reg['names'][0:len(PLAYER)] = PLAYER
     reg['clubs'][62 * (HUMAN - 1) + 0x33] = standing      # 0xB1: a weak club, which a good player wants to leave
     reg['offsets'][2 * PID:2 * PID + 4] = struct.pack('<HH', 0, len(PLAYER))
+    for club, name in CLUBS.items():
+        reg['clubnames'][16 * (club - 1):16 * (club - 1) + len(name) + 1] = bytes([len(name)]) + name
+    ds[0xD6E6:0xD6E8] = struct.pack('<H', HUMAN)
+    ds[0xD6E4:0xD6E6] = struct.pack('<H', OTHER)
+    if squad:
+        ds[0xDCBA] = HUMAN
+        ds[0x037E] = 1                                      # the list's cursor as the caller leaves it
+        pool, at = bytearray(), 0
+        for club, base, tag in ((HUMAN, 0, 'PLAYER'), (OTHER, RIVALS, 'RIVAL')):
+            record = 62 * (club - 1)
+            for place in range(1, squad + 1):
+                pid = base + place
+                label = f'{tag} {chr(64 + place)}'.encode()
+                reg['offsets'][2 * pid:2 * pid + 4] = struct.pack('<HH', at, at + len(label))
+                reg['names'][at:at + len(label)] = label
+                at += len(label)
+                reg['p8'][8 * pid:8 * pid + 8] = bytes([club, 19 + place % 10, 30, 5, 100 + place, 0, POSITIONS[place - 1], POSITIONS[place - 1]])
+                row = bytearray(15)
+                row[6], row[7], row[8], row[9], row[0x0C] = confidence, 20, 20, 100, 20
+                reg['p15'][15 * pid:15 * pid + 15] = row
+                reg['clubs'][record + 2 * (place - 1):record + 2 * place] = struct.pack('<H', pid)
+            reg['clubs'][record + 0x32] = squad
+    # changed bytes of the players' rows: (table 'p8' or 'p15', player, byte, value)
+    for table, pid, offset, value in marks:
+        width = 8 if table == 'p8' else 15
+        reg[table][width * pid + offset] = value
     money = 0x5E * (MANAGER - 1)
     reg['money'][money + 0x52:money + 0x56] = struct.pack('<i', funds)
     return bytes(ds), {name: bytes(data) for name, data in reg.items()}
@@ -55,5 +85,64 @@ CONTRACT = {
 }
 
 
+# ---- team selection -----------------------------------------------------------------------------------------------
+RETURN, SPACE, INS, DOWN_ROW, UP_ROW = 2, 0x20, 13, 6, 5
+# one status on each of the places 2 to 11: (table, player, byte, value)
+STATUS = {'injured': ('p15', 8, 0), 'suspended': ('p15', 0x0B, 0x80), 'sent off': ('p15', 0x0B, 0x20),
+          'booked': ('p15', 0x0B, 0x10), 'previous y/c': ('p15', 0x0B, 0x08), 'substituted': ('p15', 0x0B, 0x04),
+          'bit 1 of byte 11': ('p15', 0x0B, 0x02), 'no contract status': ('p15', 0x0D, 1), 'listed': ('p15', 0x0D, 2),
+          'on trial': ('p15', 0x0D, 3), 'under 18': ('p8', 1, 17)}
+
+
+def mark(name, pid):
+    table, offset, value = STATUS[name]
+    return (table, pid, offset, value)
+
+
+MARKED = {'squad': 16, 'marks': [mark(name, pid) for pid, name in enumerate(STATUS, start=2)]}
+SQUAD = {'squad': 16}
+KEY = {letter: ord(letter) for letter in 'RrCTHFSUNY'}
+LIST = {
+    'the marks and the cursor': (MARKED, [DOWN_ROW] * 3 + [UP_ROW, INS, INS, BACK]),
+    'pick and place': (SQUAD, [RETURN] + [DOWN_ROW] * 11 + [RETURN, BACK]),
+    'the player screen, its eight items': (SQUAD, [SPACE] + [DOWN_ROW] * 8 + [BACK, BACK]),
+    **{f'the player screen, {name}': ({'squad': 16, 'marks': [mark(name, 1)]}, [SPACE, BACK, BACK]) for name in STATUS},
+    'the player screen, an outfield player': (SQUAD, [DOWN_ROW, SPACE, BACK, BACK]),
+    'r, an outfield player': (SQUAD, [DOWN_ROW, KEY['r'], BACK, BACK]),
+    'U, a listed player': ({'squad': 16, 'marks': [mark('listed', 1)]}, [KEY['U'], BACK, BACK]),
+    'U, a listed player, the chairman refuses': ({'squad': 16, 'marks': [mark('listed', 1)], 'funds': -5_000_000},
+                                                 [KEY['U'], BACK, BACK]),
+    'N, a player under 18': ({'squad': 16, 'marks': [mark('under 18', 1)]}, [KEY['N'], BACK, BACK]),
+    'r, the details': (SQUAD, [KEY['r'], BACK, BACK]),
+    'R, the details': (SQUAD, [KEY['R'], BACK, BACK]),
+    'C': (SQUAD, [KEY['C'], RETURN, BACK, BACK]),
+    'T, tactics': (SQUAD, [KEY['T'], RETURN, BACK, BACK]),
+    'H, hire a youth player': (SQUAD, [KEY['H'], RETURN, BACK, BACK, BACK]),
+    'F, fire: no': (SQUAD, [KEY['F'], ord('N'), BACK]),
+    'F, fire: yes': (SQUAD, [KEY['F'], KEY['Y'], KEY['Y'], BACK, BACK]),
+    'F, a trialist': ({'squad': 16, 'marks': [mark('on trial', 1)]}, [KEY['F'], BACK, BACK]),
+    'S, sell: no': (SQUAD, [KEY['S'], ord('N'), BACK]),
+    'S, sell: yes': (SQUAD, [KEY['S'], KEY['Y'], BACK, BACK]),
+    'U': (SQUAD, [KEY['U'], BACK, BACK]),
+    'N, a new contract': (SQUAD, [KEY['N'], BACK, BACK, BACK]),
+}
+# the menu's cursor starts on its third item, `PLAY GAME`
+MENU = {
+    'the items': (SQUAD, [DOWN_ROW] * 4 + [BACK]),
+    'change to the other side': (SQUAD, [DOWN_ROW, DOWN_ROW, RETURN, RETURN, BACK]),
+    'match stats': (SQUAD, [UP_ROW, RETURN, BACK, BACK]),
+    'change tactics': (SQUAD, [DOWN_ROW, RETURN, BACK, BACK, BACK]),
+    'T, change tactics': (SQUAD, [KEY['T'], BACK, BACK, BACK]),
+    'INS': (SQUAD, [INS, INS, BACK]),
+    'space, the squad': (SQUAD, [SPACE, BACK, BACK]),
+    'play, an injured player in the eleven': ({'squad': 16, 'marks': [mark('injured', 2)]}, [RETURN, BACK, BACK]),
+    'play, a suspended player in the eleven': ({'squad': 16, 'marks': [mark('suspended', 2)]}, [RETURN, BACK, BACK]),
+    'play, a sent-off player in the eleven': ({'squad': 16, 'marks': [mark('sent off', 2)]}, [RETURN, BACK, BACK]),
+    'play, bit 1 of byte 11 in the eleven': ({'squad': 16, 'marks': [mark('bit 1 of byte 11', 2)]}, [RETURN, BACK, BACK]),
+    'play, ten players': ({'squad': 10}, [RETURN, BACK, BACK]),
+    'play, no goalkeeper': ({'squad': 16, 'marks': [('p8', 1, 6, 3)]}, [RETURN, BACK, BACK]),
+}
+
 # screen -> (routine, the words pushed, its states)
-SCREENS = {'contract': ('0AB9:C0A3', [PID, 0, 0], CONTRACT)}
+SCREENS = {'contract': ('0AB9:C0A3', [PID, 0, 0], CONTRACT), 'list': ('0AB9:CBF0', [1], LIST),
+           'menu': ('0AB9:D5D6', [1], MENU)}
