@@ -253,6 +253,12 @@ def glyph(ds, style, player, first_half, outfield, keeper):
     return char, outfield[side]
 
 
+def ball_speed(vx, vy, time):
+    """`1998:0B3F`: (|vx| + |vy|) times the word +0Bh, the low 16 bits of the product (`26C9:0A2A` multiplies;
+    F261 item 4)."""
+    return (abs(vx) + abs(vy)) * time & 0xFFFF
+
+
 def ball_draw(screen, background, ball, ds):
     """`0A16`: `ball` = {'position', 'previous', 'airborne', 'speed'}. The ball is drawn only on a free cell."""
     if ball['previous'] != OFF and ball['previous'] != ball['position']:
