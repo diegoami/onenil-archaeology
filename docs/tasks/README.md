@@ -587,3 +587,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T490 The current-directory routine `24BC:141F` and the DOS wrapper `26C9:092C` (F485), run as machine code from the committed listing's bytes](T490.md)
 - [T655 The balance of the CI test groups](T655.md)
 - [T657 What the player's own actions at the main menu do (F652)](T657.md)
+- [T662 The cases F652 names as not run (F657)](T662.md)
