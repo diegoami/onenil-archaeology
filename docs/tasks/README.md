@@ -83,6 +83,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 
 - [T59 Original midseason progression manual](T59.md)
 
+- [T649 The cup screens as drawn: the eleven pages, their keys and the screens at a draw (F644)](T649.md)
 - [T60 Original later-season progression manual](T60.md)
 
 - [T61 Original season finish and rollover manual](T61.md)
@@ -570,3 +571,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T576 The reading census again, from what the checkers execute: 913 of 940 routines run, the rest bucketed for the owner (F571)](T576.md) (#973)
 - [T539 The squad browser drawing and the title-screen wrapper run as machine code (F534)](T539.md)
 - [T543 Library leftovers run as machine code (F538)](T543.md)
+- [T644 The tactics screen as drawn: its keys, its callers before a match and in play, the screen print (F639)](T644.md) (#1002)
+- [T645 The captain and set-piece-taker screens: what is drawn, keys, cursor and the timed delay (F640)](T645.md) (#1005)
+- [T647 The league table as drawn: the grid, the attributes and what each key redraws (F642)](T647.md)
+- [T648 The weekly statement (cash flow) as drawn: grid, numbers, keys, both ways in (F643)](T648.md)
