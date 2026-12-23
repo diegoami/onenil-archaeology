@@ -27,7 +27,7 @@ def ds_part(changes):
 
 def variant(doc):
     out = {'keys': doc['keys'], 'waits': [{'draws': m['draws'], 'key': m['key'], 'D6E0': m['D6E0'], 'screen_sha256': m['screen']} for m in doc['menus']]}
-    for key in ('error', 'order', 'kicks', 'shootout'):
+    for key in ('error', 'order', 'kicks', 'shootout', 'per_kick'):
         if key in doc:
             out[key] = doc[key]
     at = doc.get('at_return')
