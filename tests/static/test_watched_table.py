@@ -39,6 +39,16 @@ def test_fourth_match_counts():
                                 'human': {'goals': 2, 'marked': 17, 'reached': 3}}
 
 
+def test_human_on_side_0():
+    five = json.loads((ROOT / 'runs/T545/watched-r0006.json').read_text())
+    assert [m['data'].get('human_side', 1) for m in five['matches']] == [1, 1, 1, 1, 0]
+    assert five['arrivals'] == {'computer': {'goals': 6, 'marked': 10, 'reached': 6},
+                                'human': {'goals': 5, 'marked': 25, 'reached': 6}}
+    assert CHECK.TABLE.asked_and_held({}) == {}
+    ticks = {'ticks': {'7C76:0:0:0': 3, '7C76:1:0:1': 4, '7D76:0:0:0': 9}}
+    assert CHECK.TABLE.asked_and_held(ticks) == {'ticks': {'all': 7, 'held': 3}}
+
+
 def test_wrong_tables_are_found():
     for change in (lambda r: r['arrivals']['human'].update(reached=2),
                    lambda r: r['by_position']['human:12'].update(goals=1),
