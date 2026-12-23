@@ -7,7 +7,7 @@ A script is a JSON list of entries `{"at": point, "key": name}`. A point is some
     {"after_goal": n}            the first such poll after the n-th entry of the goal routine `0AB9:5083`
     {"minute": m}                the first such poll with `DS:D0AE` (minutes left of 90) at most 90 - m
     {"screen": "team", "n": k}   the k-th wait for a key (`24BC:0C17` with an empty queue) on the team screen `0AB9:D5D6` after the first poll (the pre-match screen is not counted)
-    {"screen": "order", "n": k}  the k-th such wait in `0AB9:7EF0` (the shoot-out's squad and order screens)
+    {"screen": "order", "n": k}  the k-th such wait in `0AB9:7EF0` (the shoot-out's order screen)
     {"notice": n}                the n-th timed notice of `0AB9:6A7A` (its delay `24BC:19A6`, returning to `6AFE`): a key counts only inside it
 
 No point uses the wall clock or a screen's text. The key is put into the program's own queue (`DS:DE8E` count, `DE90` words), as `runs/T639/observe.py` does. Each key's row also holds the human club's squad words and tactics byte before and after. A key the loop's poll is given is taken or left there: `taken` says whether the

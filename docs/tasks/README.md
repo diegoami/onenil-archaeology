@@ -590,3 +590,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T641 The stops a watched match makes for the human: the substitution notice, the interval, the kick order, the result screen (F636)](T641.md)
 - [T657 What the player's own actions at the main menu do (F652)](T657.md)
 - [T658 Menu actions run in the original: stadium work, market and scout, watch mark, job application (F653)](T658.md)
+- [T666 Is there a squad screen before the kick order](T666.md)
