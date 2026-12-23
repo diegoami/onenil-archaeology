@@ -83,6 +83,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 
 - [T59 Original midseason progression manual](T59.md)
 
+- [T649 The cup screens as drawn: the eleven pages, their keys and the screens at a draw (F644)](T649.md)
+- [T650 The season's end as drawn: the week-58 question, the list of past seasons, the viewer's notice (F645)](T650.md)
 - [T60 Original later-season progression manual](T60.md)
 
 - [T61 Original season finish and rollover manual](T61.md)
@@ -440,13 +442,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T396 The slot choice `0AB9:9882`, the kind `1B55:4E81` and the match tick `0AB9:7A02` with `7B19` (F391), run as machine code from the committed listing's bytes](T396.md)
 - [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
 - [T462 The routines `0AB9:E479`, `00D6`, `09BD`, `D29E` and `EAB6` (F457), run as machine code from the committed listings' bytes with the Pascal string library run for real](T462.md) (#844).
-- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
-- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
 - [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
 - [T466 The routines `1998:00D6`, `015A` and `01E0` (F461), a wait, a note of the PC speaker and a jingle, run as machine code from the committed listing's bytes](T466.md) (#850).
-- [T420 The new game's build: which routine writes which array and makes which draws, from the players box to week 0 (F415, Gate N A11)](T420.md)
-- [T408 Who writes the DS regions of the boot and the load: a cold start of the original in the Unicorn machine (F403, A20)](T408.md)
-- [T424 The boot and save-load diff: the routine behind every byte of the data segment and the heap, for 16 saves (F419, A20)](T424.md)
 - [T444 What the stubbed callees really do: a census of the real callees of the stub-based models, run in place (F439, Gates A and B A12)](T444.md)
 - [T336 The manager's squad set-up 1B55:68EB (with the call of 7777 the plan calls 6B5A) (F331), run as machine code from the committed listing's bytes with six callees stubbed](T336.md) (#726).
 - [T364 The seasonal value 1B55:4E0C, the long maximum 24BC:04C0 and the squad step 1998:16B1 (F359), run as machine code from the committed listing's bytes with the fitness, decay, card and random routines stubbed](T364.md) (#775).
@@ -532,6 +529,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T548 Six routines of segment 0006 (the fixture list, the nationality prompt, the transfer log, the configuration box, the left panel, the season history) as machine code (F543)](T548.md) (#940)
 - [T560 Six routines of the season screens (the name prompt, the past-season viewer, the history page, the load by name) as machine code (F555)](T560.md) (#958)
 - [T628 The main menu without a club: what is drawn and what each key does (F623), run as machine code from the committed listing's bytes](T628.md) (#985)
+- [T639 What the human's keys do during a watched match (F634)](T639.md)
 - [T629 The three decision screens as drawn: every text, row, column and colour (F624)](T629.md)
 - [T630 The season-end and saving screens as drawn (F625)](T630.md)
 - [T564 Twelve transfer routines (the scout's rows, tests, filter and walk, the club-minimum refusal, the chairman's squad limit) as machine code (F559)](T564.md) (#965)
@@ -570,5 +568,26 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T576 The reading census again, from what the checkers execute: 913 of 940 routines run, the rest bucketed for the owner (F571)](T576.md) (#973)
 - [T539 The squad browser drawing and the title-screen wrapper run as machine code (F534)](T539.md)
 - [T543 Library leftovers run as machine code (F538)](T543.md)
+- [T644 The tactics screen as drawn: its keys, its callers before a match and in play, the screen print (F639)](T644.md) (#1002)
+- [T645 The captain and set-piece-taker screens: what is drawn, keys, cursor and the timed delay (F640)](T645.md) (#1005)
+- [T647 The league table as drawn: the grid, the attributes and what each key redraws (F642)](T647.md)
+- [T648 The weekly statement (cash flow) as drawn: grid, numbers, keys, both ways in (F643)](T648.md)
 - [T638 Three watched weeks from T619's images: extra time and a shoot-out in week 41 (F633)](T638.md)
+- [T651 A new game as drawn: the season list, the number of players, the club browser's pages and the nationality list, with every key (F646)](T651.md) (#1011).
+- [T653 The week's boxes and questions for a human's club, as drawn (F648)](T653.md) (#1013)
+- [T654 The staff message 01EF:36E5 as drawn (F649)](T654.md) (#1014)
+- [T652 Which of the human's choices during a watched match reach the engine (F647)](T652.md)
+- [T486 The qualification step, sorts, timer interrupt, card step and start-up allocations run as machine code (F481)](T486.md)
+- [T489 The Turbo Pascal screen unit 245A (14 routines) run as machine code (F484)](T489.md) (#911)
+- [T490 The current-directory routine `24BC:141F` and the DOS wrapper `26C9:092C` (F485), run as machine code from the committed listing's bytes](T490.md)
+- [T655 The balance of the CI test groups](T655.md)
+- [T643 The match view as drawn: score, clock, commentary, row 25 and the pitch (F638)](T643.md) (#1001)
+- [T646 The match view checked against a run of the original (F641)](T646.md) (#1016)
+- [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)
+- [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
+- [T494 One watched week from each of six later saves (F489)](T494.md)
+- [T642 A declared key script for a watched match (F637)](T642.md)
+- [T641 The stops a watched match makes for the human: the substitution notice, the interval, the kick order, the result screen (F636)](T641.md)
+- [T657 What the player's own actions at the main menu do (F652)](T657.md)
+- [T658 Menu actions run in the original: stadium work, market and scout, watch mark, job application (F653)](T658.md)
 - [T656 A second watched shoot-out: week 18, eight kicks (F651)](T656.md)
