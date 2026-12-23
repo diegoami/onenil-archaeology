@@ -59,6 +59,11 @@ def problems(read=j):
     need(dismissed == [{'week': 58, 'slot': 1, 'person': 130, 'address': 'DS:DD3B', 'byte': 76, 'draws': 9962, 'entry': 76, 'byte2_before': 127, 'byte2_after': 64}], 'the dismissal')
     need(read(HERE / 'dismissals-r0002.json')['dismissals'] == [], 'a second dismissal')
 
+    d = dismissed[0]
+    need(d['address'] == f"DS:{0xDCB9 + d['person']:04X}" and d['entry'] == d['byte'] and d['byte2_after'] == d['byte2_before'] // 2 + 1, 'the dismissal\'s arithmetic (F629)')
+    second = read(HERE / 'offer-r0002.json')
+    need((second['slot'], second['person'], second['offer_byte'], second['offer_byte_after_call_4']) == (d['slot'], d['person'], 121, 0), 'the offer')
+    need(second['image_sha256'] == calls[2]['image_sha256'] and [(s['call'], s['key']) for s in second['screens']] == [(3, 'Escape'), (4, 'n')], 'the offer\'s image and keys')
     offer = read(HERE / 'offer-r0001.json')['calls']
     need([(c['call'], c['key'], len(c['at']), c['equals_call_record']) for c in offer] == [(3, 'Escape', 1, True), (4, 'n', 1, True)], 'the offer\'s keys')
     need([c['at'][0]['words'] for c in offer] == [['wants you to manage', 'Press ESC'], ['Do you want to join', '(Y/N)']], 'the offer\'s words')
