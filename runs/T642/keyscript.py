@@ -10,7 +10,7 @@ A script is a JSON list of entries `{"at": point, "key": name}`. A point is some
     {"screen": "order", "n": k}  the k-th such wait in `0AB9:7EF0` (the shoot-out's squad and order screens)
     {"notice": n}                the n-th timed notice of `0AB9:6A7A` (its delay `24BC:19A6`, returning to `6AFE`): a key counts only inside it
 
-No point uses the wall clock or a screen's text. The key is put into the program's own queue (`DS:DE8E` count, `DE90` words), as `runs/T639/observe.py` does. A key the loop's poll is given is taken or left there: `taken` says whether the
+No point uses the wall clock or a screen's text. The key is put into the program's own queue (`DS:DE8E` count, `DE90` words), as `runs/T639/observe.py` does. Each key's row also holds the human club's squad words and tactics byte before and after. A key the loop's poll is given is taken or left there: `taken` says whether the
 queue was empty when the key step returned. Every entry must be reached, in any order; `finish()` raises `Unreached` naming the ones that were not. With no entry the hooks read and count and write nothing.
 """
 
@@ -54,6 +54,12 @@ class KeyScript:
     def _view(self, g):
         return g.mem(g.far(0xD0C0), 1)[0]
 
+    def _club(self, g):
+        """The human club's twenty squad words and its tactics byte (+39h of its 62-byte record)."""
+        club = g.rd(0xDCBA, 1)
+        record = g.far(0xD7C2) + 62 * (club - 1)
+        return {'squad': [g.word_at(record + 2 * k) for k in range(20)], 'tactics': g.mem(record + 0x39, 1)[0]}
+
     def _note_view(self, g):
         view = self._view(g)
         if not self.s['views'] or self.s['views'][-1][1] != view:
@@ -62,7 +68,8 @@ class KeyScript:
     def _give(self, g, index, where):
         entry = self.script[index]
         row = {'entry': index, 'at': entry['at'], 'key': entry['key'], 'where': where, 'poll': self.s['poll'], 'tick': self.s['tick'], 'player': self.s['player'],
-               'minutes_left': g.rd(0xD0AE), 'seconds_counter': g.rd(0xD0B0), 'draws_before': self.draws(), 'view_before': self._view(g), 'D6E2_before': g.rd(0xD6E2, 1)}
+               'minutes_left': g.rd(0xD0AE), 'seconds_counter': g.rd(0xD0B0), 'draws_before': self.draws(), 'view_before': self._view(g), 'D6E2_before': g.rd(0xD6E2, 1),
+               **{f'{k}_before': v for k, v in self._club(g).items()}}
         g.put(g.DS * 16 + QUEUE_COUNT, (1).to_bytes(2, 'little'))
         g.put(g.DS * 16 + QUEUE, CODES[entry['key']].to_bytes(2, 'little'))
         self.s['given'][str(index)] = row
@@ -77,7 +84,7 @@ class KeyScript:
     def _close(self, g):
         """Fill what a given key did, once the step or the wait that could read it is over."""
         for index in self.s['open']:
-            self.s['given'][str(index)].update(taken=self._queued(g) == 0, draws_after=self.draws(), view_after=self._view(g), D6E2_after=g.rd(0xD6E2, 1))
+            self.s['given'][str(index)].update(taken=self._queued(g) == 0, draws_after=self.draws(), view_after=self._view(g), D6E2_after=g.rd(0xD6E2, 1), **{f'{k}_after': v for k, v in self._club(g).items()})
         self.s['open'] = []
 
     def on_tick(self, g):
