@@ -1,0 +1,39 @@
+{
+ "schema": "finance/1",
+ "code_commit": "2e2b96c3bbd63b2fb426826a27ba7f1a5983d7b4",
+ "routines": [
+  "1B55:38EF",
+  "1B55:2DB9",
+  "1B55:2B43",
+  "26C9:0A2A"
+ ],
+ "fuzz": [
+  [
+   1,
+   300
+  ]
+ ],
+ "reached": {
+  "cases": {
+   "cash_flow": 300,
+   "work": 300,
+   "stadium": 300
+  },
+  "purchases made": 154,
+  "works that finished": 215,
+  "works that asked": 41,
+  "works that opened the stadium screen": 29
+ },
+ "call_sites": {
+  "38EF": [
+   "seg_0006_03.asm 1E78",
+   "seg_06E8_01.asm 0891"
+  ],
+  "2DB9": [
+   "seg_1B55_06.asm 3AFD"
+  ],
+  "2B43": [
+   "seg_1B55_05.asm 2EEC"
+  ]
+ }
+}
