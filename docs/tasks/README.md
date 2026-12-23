@@ -84,6 +84,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T59 Original midseason progression manual](T59.md)
 
 - [T649 The cup screens as drawn: the eleven pages, their keys and the screens at a draw (F644)](T649.md)
+- [T650 The season's end as drawn: the week-58 question, the list of past seasons, the viewer's notice (F645)](T650.md)
 - [T60 Original later-season progression manual](T60.md)
 
 - [T61 Original season finish and rollover manual](T61.md)
