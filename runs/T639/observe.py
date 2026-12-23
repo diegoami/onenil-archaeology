@@ -12,6 +12,7 @@ import collections
 import fcntl
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -94,15 +95,217 @@ def polls(first, last):
             'other_polls_by_return_address': dict(sorted(others.items()))}
 
 
+MEMORY = 0xA0000          # conventional memory: the program, its data segment, its stack and its heap
+# the program's key codes (the handler's table at DS:A33F turns the scancode into them) by the key pressed
+KEYS = {'none': None, 'none2': None, 'space': 0x20, 'Esc': 1, 'Return': 2, 'Up': 5, 'Down': 6, 'Left': 7,
+        'Right': 8, 'F9': 0xD1, 'r': 0x72, 'F10': 0xD2}
+QUEUE_COUNT, QUEUE = 0xDE8E, 0xDE90
+# the two snapshots: (name, tick from which, player, the byte D0B8 wanted)
+SNAPSHOTS = (('clock-running', 60, 11, 1), ('clock-stopped', 60, 11, 0))
+AFTER_TICKS = 20
+# the routines a key's action may enter, noted when a child enters them
+ROUTINES = ('0AB9:0B53', '0AB9:03BB', '0AB9:D5D6', '0AB9:DB68', '232A:0256', '1998:00AB', '26C9:0116', '0AB9:CBF0',
+            '0AB9:966F', '0AB9:C3C6', '0AB9:AEB8', '0AB9:6B2F', '1998:045C')
+# state bytes and words read in each child at the key step's return and at the end (name: DS offset, size)
+STATE = {'D074': (0xD074, 1), 'D075': (0xD075, 1), 'D1CC': (0xD1CC, 1), 'D0B8': (0xD0B8, 1), 'D0AE': (0xD0AE, 2),
+         'D0B0': (0xD0B0, 2), 'D0C4': (0xD0C4, 2), 'A2EC': (0xA2EC, 1), '0380': (0x0380, 1), '0D18': (0x0D18, 1),
+         '0D91': (0x0D91, 1)}
+
+
+def read_state(g):
+    out = {name: g.rd(off, n) for name, (off, n) in STATE.items()}
+    out['speed'] = g.mem(g.far(0xD7D2) + 2, 1)[0]
+    out['view'] = g.mem(g.far(0xD0C0), 1)[0]
+    return out
+
+
+def differing(a, b):
+    """The runs of bytes that differ between two dumps, as [start, length]."""
+    out, i, n = [], 0, len(a)
+    while i < n:
+        if a[i:i + 256] == b[i:i + 256]:
+            i += 256
+        elif a[i] == b[i]:
+            i += 1
+        else:
+            j = i + 1
+            while j < n and a[j:j + 4] != b[j:j + 4]:
+                j += 1
+            while a[j - 1] == b[j - 1]:
+                j -= 1
+            out.append([i, j - i])
+            i = j
+    return out
+
+
+def classify(runs, where):
+    """Split the differing runs by region: the data segment (as DS offsets), the stack below the pointer, and the
+    rest (linear addresses)."""
+    out = {'ds': [], 'stack': 0, 'other': []}
+    ds, stack_low, stack_high = where['ds'], where['ss'], where['ss'] + where['sp']
+    for start, length in runs:
+        if stack_low <= start < stack_high:
+            out['stack'] += length
+        elif ds <= start < ds + 0x10000:
+            out['ds'].append([start - ds, length])
+        else:
+            out['other'].append([start, length])
+    return out
+
+
+def snapshot_runs(tick_at, player_at, d0b8, out_dir):
+    """Run to the first poll of player `player_at` at or after tick `tick_at` where DS:D0B8 is non-zero (`d0b8` = 1) or
+    zero, then fork once per key. Each child puts its key in the program's queue before the poll, dumps conventional
+    memory when `78B7` returns and again AFTER_TICKS ticks later, and writes what it saw. A screen that then waits is
+    given Return."""
+    o, save = machine()
+    w, g = o.w, o.w.g
+    state = {'tick': 0, 'k': 0, 'child': None, 'phase': 0, 'from': 0, 'ticks': 0}
+
+    def dump(name, suffix):
+        (out_dir / f'{name}.{suffix}').write_bytes(bytes(g.mem(0, MEMORY)))
+
+    def finish(why):
+        child = state['child']
+        child['end'] = why
+        child['ticks_after'] = state['ticks']
+        child['draws_after'] = w.draws - state['from']
+        after = [e for e in w.events[child.pop('events_from'):] if e['kind'] == 'draw']
+        child['draw_digest'] = hashlib.sha256(json.dumps([[e['n'], e['callers'][:4]] for e in after]).encode()
+                                              ).hexdigest()
+        child['draw_callers'] = dict(collections.Counter(e['callers'][0] for e in after).most_common(12))
+        child['state_at_end'] = read_state(g)
+        dump(child['key'], 'later')
+        (out_dir / f"{child['key']}.json").write_text(json.dumps(child))
+        sys.stdout.flush()
+        os._exit(0)
+
+    def tick(g):
+        state['tick'] += 1
+        state['k'] = 0
+        if state['child']:
+            if state['ticks'] >= AFTER_TICKS:
+                finish('ran on')
+            state['ticks'] += 1
+
+    def give(code):
+        ds = g.DS * 16
+        g.put(ds + QUEUE_COUNT, (1).to_bytes(2, 'little'))
+        g.put(ds + QUEUE, code.to_bytes(2, 'little'))
+
+    def fork_here():
+        where = {'ds': g.DS * 16, 'ss': g.reg('ss') * 16, 'sp': g.reg('sp'), 'tick': state['tick'],
+                 'player': state['k'], 'draws_before': w.draws, 'save_sha256': save,
+                 'pointers': {name: g.far(off) for name, off in (('speed', 0xD7D2), ('view', 0xD0C0), ('D08A', 0xD08A),
+                                                                 ('D092', 0xD092), ('D096', 0xD096),
+                                                                 ('DD58', 0xDD58))},
+                 'state': read_state(g)}
+        where['pointers']['speed'] += 2
+        (out_dir / 'where.json').write_text(json.dumps(where))
+        for name in KEYS:
+            pid = os.fork()
+            if pid == 0:
+                state['child'] = {'key': name, 'events_from': len(w.events), 'routines': [], 'screens_waited': 0}
+                state['from'] = w.draws
+                if KEYS[name] is not None:
+                    give(KEYS[name])
+                return
+            os.waitpid(pid, 0)
+        os._exit(0)
+
+    def poll(g):
+        if g.image_address(g.stack_word(2), g.stack_word(0)) != '0AB9:791B':
+            return
+        state['k'] += 1
+        if (state['child'] is None and state['tick'] >= tick_at and state['k'] == player_at
+                and (g.rd(0xD0B8, 1) != 0) == bool(d0b8)):
+            fork_here()
+
+    def returned(g):
+        child = state['child']
+        if child and state['phase'] == 0:
+            state['phase'] = 1
+            child['draws_in_step'] = w.draws - state['from']
+            child['state_at_return'] = read_state(g)
+            child['routines_in_step'] = list(child['routines'])
+            dump(child['key'], 'step')
+
+    def waits(g):
+        child = state['child']
+        if child and not g.word_at(g.DS * 16 + QUEUE_COUNT):
+            child['screens_waited'] += 1
+            if child['screens_waited'] > 4:
+                finish('waits for a key')
+            give(2)
+
+    def halt(g):
+        if state['child']:
+            state['child']['state_at_return'] = state['child'].get('state_at_return')
+            finish('ends the program')
+
+    def entered(g, address):
+        child = state['child']
+        if child and address not in child['routines']:
+            child['routines'].append(address)
+
+    g.code_hook('0AB9:7A02', tick)
+    g.code_hook('24BC:0C58', poll)
+    g.code_hook('0AB9:79EC', returned)
+    g.code_hook('24BC:0C17', waits)
+    g.code_hook('26C9:0116', halt)
+    for address in ROUTINES:
+        g.code_hook(address, lambda g, a=address: entered(g, a))
+    o.week()
+    if state['child']:
+        finish('the week ended')
+
+
+def keys_record(scratch):
+    """One snapshot per child process of this one (the emulator is not reusable after a run)."""
+    record = {'schema': 'onenil-arch/t639-keys/1', 'save': SAVE, 'policy': POLICY, 'after_ticks': AFTER_TICKS,
+              'keys': KEYS, 'snapshots': {}}
+    for name, tick_at, player_at, d0b8 in SNAPSHOTS:
+        out = Path(scratch) / name
+        out.mkdir(parents=True, exist_ok=True)
+        pid = os.fork()
+        if pid == 0:
+            snapshot_runs(tick_at, player_at, d0b8, out)
+            os._exit(1)
+        os.waitpid(pid, 0)
+        where = json.loads((out / 'where.json').read_text())
+        record['save_sha256'] = where.pop('save_sha256')
+        base = {s: (out / f'none.{s}').read_bytes() for s in ('step', 'later')}
+        runs = {}
+        for key in KEYS:
+            child = json.loads((out / f'{key}.json').read_text())
+            del child['key']
+            for suffix, dumped in base.items():
+                path = out / f'{key}.{suffix}'
+                if path.exists():
+                    child[f'differs_{suffix}'] = classify(differing(dumped, path.read_bytes()), where)
+            runs[key] = child
+        record['snapshots'][name] = {'where': where, 'runs': runs}
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--polls', type=int)
+    parser.add_argument('--keys', help='a scratch directory for the dumps: fork a run per key, write keys-rNNNN.json')
     args = parser.parse_args()
     lock = open(ROOT / '.cache/capture.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
     if args.polls:
         record = polls(10, 130)
         with open(HERE / f'polls-r{args.polls:04d}.json', 'x') as out:
+            json.dump(record, out, separators=(',', ':'))
+            out.write('\n')
+    if args.keys:
+        n = 1
+        while (HERE / f'keys-r{n:04d}.json').exists():
+            n += 1
+        record = keys_record(args.keys)
+        with open(HERE / f'keys-r{n:04d}.json', 'x') as out:
             json.dump(record, out, separators=(',', ':'))
             out.write('\n')
     return 0
