@@ -11,7 +11,9 @@ import hashlib
 import importlib.util
 import json
 import random
+import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -109,8 +111,12 @@ def text(record):
     return json.dumps(head)[:-1] + ', "states": [\n' + lines + '\n]}\n'
 
 
+def latest_path(screen):
+    return sorted(HERE.glob(f'{screen}-r*.json'))[-1]
+
+
 def latest(screen):
-    return json.loads(sorted(HERE.glob(f'{screen}-r*.json'))[-1].read_text())
+    return json.loads(latest_path(screen).read_text())
 
 
 def captures(record, state):
@@ -172,11 +178,20 @@ def leaks(screen):
     return out
 
 
+def drawing_problems(screen):
+    """The screen's newest record against a fresh drawing of it."""
+    return [f'{screen}: {x}' for x in differences(latest(screen), json.loads(json.dumps(draw(screen))))]
+
+
+def leak_problems(screen):
+    return [f'{screen}: a stored screen\'s cell is written out: {x}' for x in leaks(screen)[:5]]
+
+
 def record_problems(screens=None):
     out = []
     for screen in screens or STATES.SCREENS:
-        out += [f'{screen}: {x}' for x in differences(latest(screen), json.loads(json.dumps(draw(screen))))]
-        out += [f'{screen}: a stored screen\'s cell is written out: {x}' for x in leaks(screen)[:5]]
+        out += drawing_problems(screen)
+        out += leak_problems(screen)
     return out
 
 
@@ -418,10 +433,45 @@ def problems():
     return comparison_problems() + record_problems()
 
 
+# ---------------------------------------------------------------- the parts of `--check`, run side by side
+
+PART_JOBS = 4
+
+
+def parts():
+    """The independent parts of `problems()`: the model, and for every screen its drawing and its leak check (the slow screens first)."""
+    screens = sorted(STATES.SCREENS, key=lambda screen: -latest_path(screen).stat().st_size)
+    return ['model'] + [f'{kind}:{screen}' for screen in screens for kind in ('leaks', 'drawing')]
+
+
+def part_problems(part):
+    if part == 'model':
+        return comparison_problems()
+    kind, screen = part.split(':')
+    return {'drawing': drawing_problems, 'leaks': leak_problems}[kind](screen)
+
+
+def run_part(part, script):
+    """One part in a process of its own: its problem lines; a part that does not end with its own `done` line is a problem too."""
+    got = subprocess.run([sys.executable, '-B', str(script), '--part', part], capture_output=True, text=True)
+    lines = got.stdout.splitlines()
+    if got.returncode == 0 and lines == [f'done {part}']:
+        return []
+    found = [line for line in lines if line != f'done {part}']
+    return found or [f'{part}: the part did not finish (exit {got.returncode}): {got.stderr.strip()[-300:]}']
+
+
+def side_by_side(script=None):
+    """What `problems()` finds, from at most PART_JOBS processes at once."""
+    with ThreadPoolExecutor(PART_JOBS) as pool:
+        return [line for lines in pool.map(lambda part: run_part(part, script or HERE / 'check.py'), parts()) for line in lines]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--record', type=int)
+    parser.add_argument('--part')
     parser.add_argument('screens', nargs='*')
     args = parser.parse_args()
     if args.record:
@@ -432,7 +482,13 @@ def main():
                     out.write(text(draw(screen)))
                 print(path.name, path.stat().st_size)
         return 0
-    found = problems()
+    if args.part:
+        found = part_problems(args.part)
+        for line in found:
+            print(line)
+        print('done', args.part)
+        return 1 if found else 0
+    found = side_by_side()
     for line in found[:30]:
         print(line)
     print('T640 check:', 'FAILED' if found else 'ok')
