@@ -568,3 +568,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T640 The screens during a watched match, as drawn (F635)](T640.md)
 - [T643 The match view as drawn: score, clock, commentary, row 25 and the pitch (F638)](T643.md) (#1001)
 - [T576 The reading census again, from what the checkers execute: 913 of 940 routines run, the rest bucketed for the owner (F571)](T576.md) (#973)
+- [T539 The squad browser drawing and the title-screen wrapper run as machine code (F534)](T539.md)
