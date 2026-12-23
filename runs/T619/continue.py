@@ -3,7 +3,7 @@
 
     python3 runs/T619/continue.py --from .cache/oracle/T619/images/week-56-56.1-0
 
-One `Week.week()` a call; each call writes a tracked record `runs/T619/season/call-NN-r0001.json` and commits and pushes it, resuming from the last
+One `Week.week()` a call; each call writes a tracked record `runs/T619/season/call-NN-rRRRR.json` (a stopped call is played again from the same image into the next `r`) and commits and pushes it, resuming from the last
 call's private image; a stopped call is played again from the same image into the next `r` file. It records the timed-delay stops and the openings of `0AB9:D5D6`,
 writes the dismissals at the end of `01EF:29CE` (hooks at 2A94 and 2AAC, reads only) to a file of its own, `runs/T619/dismissals-r0001.json`, and, when a call stops on a screen the loop does not know, the screen's text; no key is chosen. Takes `.cache/capture.lock`.
 """
