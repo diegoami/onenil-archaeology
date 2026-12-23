@@ -415,6 +415,9 @@ def walk(model, case, seen, division):
         for k in range(len(keys) + 1):
             if not check(k, 'nationality', cursor, model.nation_cells(cursor, NAMES), AREAS['nation']):
                 return out
+            lit = tuple(shots[k][2][160 * 20 + 2 * column - 1] == 0x0E for column in (58, 59))
+            if lit != model.nation_arrows(cursor):
+                return out + [f'wait {k}: the arrows are lit {lit}']
             if k == len(keys):
                 return out
             cursor, opens = model.nation_key(cursor, keys[k])

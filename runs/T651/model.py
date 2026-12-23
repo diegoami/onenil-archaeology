@@ -22,7 +22,7 @@ def season_key(cursor, key, n):
     if key == PGUP:
         if top <= 1:
             return (1, top), None
-        return (bar, 1 if top < SHOWN + 1 else top - SHOWN), None
+        return (bar, max(1, top - SHOWN)), None
     if key == PGDN:
         if top + SHOWN - 1 >= n:
             return (min(n, SHOWN), top), None
@@ -37,24 +37,28 @@ def season_key(cursor, key, n):
 
 
 def season_text(year):
-    return f'{(year - 1) % 65536}/{year % 100:02d}'
+    return f'{year - 1}/{year % 100:02d}'
 
 
 def season_cells(cursor, files, names):
     """`files` are `(country, year)`; `names[country]` the country's name. The nine rows from row 15: the name from
-    column 28 (1Fh), the season from column 37 (17h); the bar (70h) over 18 cells from column 27."""
+    column 28 (1Fh), the season from column 37 (17h, over the end of a long name); the other cells of the box are blank; the
+    bar (70h) over 18 cells from column 27."""
     bar, top = cursor
     cells = {}
     for k in range(SHOWN):
-        if top - 1 + k >= len(files):
-            break
-        country, year = files[top - 1 + k]
-        for i, char in enumerate(names[country]):
-            cells[15 + k, 28 + i] = (ord(char), 0x1F)
-        for i, char in enumerate(season_text(year)):
-            cells[15 + k, 37 + i] = (ord(char), 0x17)
+        line = [(' ', None)] * 18                               # columns 27 ... 44
+        if top - 1 + k < len(files):
+            country, year = files[top - 1 + k]
+            for i, char in enumerate(names[country]):
+                line[1 + i] = (char, 0x1F)
+            for i, char in enumerate(season_text(year)):
+                line[10 + i] = (char, 0x17)
+        for i, (char, attribute) in enumerate(line):
+            cells[15 + k, 27 + i] = (ord(char), attribute)
     for column in range(27, 45):
-        cells[bar + 14, column] = (cells.get((bar + 14, column), (None, None))[0], 0x70)
+        code, _ = cells.get((bar + 14, column), (None, None))
+        cells[bar + 14, column] = (code, 0x70)
     return cells
 
 
@@ -100,7 +104,7 @@ def browser_club(state):
     return state[0] + state[1] - 1
 
 
-def browser_key(state, key, manager=1, other=0):
+def browser_key(state, key, manager, other):
     """`manager` is the manager asked (1 or 2), `other` the first manager's club."""
     page, cursor, view, win = state
     if key == ESC:
@@ -135,7 +139,7 @@ def browser_key(state, key, manager=1, other=0):
     return state, None
 
 
-def browser_cells(state, clubs, division_of, divisions, manager=1):
+def browser_cells(state, clubs, division_of, divisions, manager):
     """The left list (the division of the page's first club on row 3, sixteen clubs from row 5, column 3), the bar
     (70h over 17 cells from column 2), the club under the bar in the middle box, and the manager's number."""
     page, cursor, view, _ = state
@@ -147,7 +151,8 @@ def browser_cells(state, clubs, division_of, divisions, manager=1):
         for i, char in enumerate(name + '-' * (15 - len(name))):
             cells[5 + k, 3 + i] = (ord(char), None)
     for column in range(2, 19):
-        cells[cursor + 4, column] = (cells.get((cursor + 4, column), (None, None))[0], 0x70)
+        code, _ = cells.get((cursor + 4, column), (None, None))
+        cells[cursor + 4, column] = (code, 0x70)
     name = clubs[browser_club(state) - 1]
     dashed = name + '-' * (15 - len(name))
     if view == 3:                                               # the team: the name on the box's top border
@@ -179,13 +184,13 @@ def nation_key(cursor, key):
     if key in (UP, LEFT):
         if row > 1:
             return (start, row - 1), None
-        return ((start - NAMES_SHOWN, NAMES_SHOWN) if start > NAMES_SHOWN else cursor), None
+        return ((start - NAMES_SHOWN, NAMES_SHOWN) if start != 1 else cursor), None
     if key in (DOWN, RIGHT):
         if row < NAMES_SHOWN:
             return (start, row + 1), None
         return ((start + NAMES_SHOWN, 1) if start < LAST_START else cursor), None
     if key == PGUP:
-        return ((start - NAMES_SHOWN, row) if start > NAMES_SHOWN else cursor), None
+        return ((start - NAMES_SHOWN, row) if start != 1 else cursor), None
     if key == PGDN:
         return ((start + NAMES_SHOWN, row) if start < LAST_START else cursor), None
     if key == HOME:
@@ -202,8 +207,16 @@ def nation_cells(cursor, names):
     start, row = cursor
     cells = {}
     for k in range(NAMES_SHOWN):
-        for i, char in enumerate(names[start + k]):
+        for i, char in enumerate(names[start + k].ljust(16)):
             cells[4 + k, 58 + i] = (ord(char), None)
     for column in range(57, 74):
-        cells[row + 3, column] = (cells.get((row + 3, column), (None, None))[0], 0x70)
+        code, _ = cells.get((row + 3, column), (None, None))
+        cells[row + 3, column] = (code, 0x70)
     return cells
+
+
+def nation_arrows(cursor):
+    """Whether the up and the down arrow of row 21 (columns 58 and 59) are lit (0Eh): down is lit at every name (the
+    routine puts it out from name 132 on, and the last is 128)."""
+    number = cursor[0] + cursor[1] - 1
+    return (number > 1, True)

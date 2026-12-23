@@ -564,3 +564,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T531 The whole-program reading census: every routine classed by how it was read, over main and the queued branches (F526)](T531.md)
 - [T478 Weeks 1-9 of the shipped save with Watch match ON: onenil's Gate G oracle (F473)](T478.md)
 - [T494 One watched week from each of six later saves (F489)](T494.md)
+- [T651 A new game as drawn: the season list, the number of players, the club browser's pages and the nationality list, with every key (F646)](T651.md) (#1011).
