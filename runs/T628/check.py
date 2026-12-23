@@ -257,6 +257,7 @@ def claim_problems(grids=None):
           'the middle box without a club is not the two stored screens')
     claim({source(with_club, r, c) for r in range(1, 24) for c in (22, 55)} - {None} >= {0x23D8, 0x2522}, 'the club\'s view is not drawn over its two stored screens')
     claim(printed(viewer_with, range(1, 11), left) == printed(with_club, range(1, 11), left), 'the viewer\'s club box differs from the menu\'s')
+    claim(printed(viewer_bare, range(1, 11), left) == printed(bare, range(1, 11), left), 'the viewer without a club prints another left panel than the menu')
     claim(all(source(viewer_with, 25, c) == 0x4C4A for c in range(1, 24)) and all(source(viewer_bare, 25, c) == 0x4C4A for c in range(1, 24)), 'the viewer\'s bottom line')
     claim(all(c[2] in (0, 32) for c in printed(viewer_bare, range(11, 24), left)) and len(printed(viewer_bare, range(11, 24), left)) == 13 * 19, 'the viewer does not blank the next-opponent box')
     return problems
