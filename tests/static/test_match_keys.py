@@ -39,6 +39,18 @@ WRONG_CLAIMS = {
     'every marker of view 1 blocks': lambda c: c['markers'].__setitem__('view1', 22),
     'the shirt numbers block no one': lambda c: c['markers'].__setitem__('view4', 2),
     'the view does not change play': lambda c: c['view_changes_draws'].__setitem__('view1', False),
+    'leaving the team screen changes play':
+        lambda c: c['screens'].__setitem__('leave', (False, ())),
+    'a tactic does not change play': lambda c: c['screens'].__setitem__('tactics-toggle', (True, ('tactics',))),
+    'Return on the first tactic flips the second bit': lambda c: c.__setitem__('tactics_bit_of_row_1', 2),
+    'the taker is written to the club': lambda c: c['screens'].__setitem__('taker', (False, ('tactics',))),
+    'the first taker row is bit 0': lambda c: c.__setitem__('taker_byte', 1),
+    'Return swaps at once in open play':
+        lambda c: c['screens'].__setitem__('ask-substitution', (False, ('squad',))),
+    'the request lapses with the notice':
+        lambda c: c['substitution'].__setitem__('notice-let-pass', (True, 0)),
+    'the swap leaves the match as it was': lambda c: c['substitution'].__setitem__('substitute', (True, 0)),
+    'places 10 and 12 were swapped': lambda c: c.__setitem__('places_swapped', (10, 12)),
 }
 
 
