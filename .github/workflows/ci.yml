@@ -380,6 +380,7 @@ jobs:
           python3 runs/T529/check.py --check
           python3 runs/T509/check.py --check
           python3 runs/T485/check.py --check
+          python3 runs/T489/check.py --check
           python3 runs/T361/check.py --check
           python3 runs/T499/netwrites.py --check
           python3 runs/T369/check.py --check
@@ -444,6 +445,7 @@ jobs:
           python3 runs/T560/check.py --check
           python3 runs/T628/check.py --check
           python3 runs/T639/check.py --check
+          python3 runs/T652/check.py --check
           python3 runs/T629/check.py --check
           python3 runs/T630/check.py --check
           python3 runs/T564/check.py --check
@@ -483,3 +485,6 @@ jobs:
           python3 runs/T648/check.py --check
           python3 runs/T651/check.py --check
           python3 runs/T653/check.py --check
+          python3 runs/T654/check.py --check
+          python3 runs/T486/check.py --check
+          python3 runs/T490/check.py --check

@@ -580,3 +580,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T638 Three watched weeks from T619's images: extra time and a shoot-out in week 41 (F633)](T638.md)
 - [T651 A new game as drawn: the season list, the number of players, the club browser's pages and the nationality list, with every key (F646)](T651.md) (#1011).
 - [T653 The week's boxes and questions for a human's club, as drawn (F648)](T653.md) (#1013)
+- [T654 The staff message 01EF:36E5 as drawn (F649)](T654.md) (#1014)
+- [T652 Which of the human's choices during a watched match reach the engine (F647)](T652.md)
+- [T486 The qualification step, sorts, timer interrupt, card step and start-up allocations run as machine code (F481)](T486.md)
+- [T489 The Turbo Pascal screen unit 245A (14 routines) run as machine code (F484)](T489.md) (#911)
+- [T490 The current-directory routine `24BC:141F` and the DOS wrapper `26C9:092C` (F485), run as machine code from the committed listing's bytes](T490.md)
