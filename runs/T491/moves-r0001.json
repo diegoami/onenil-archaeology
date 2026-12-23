@@ -1,0 +1,60 @@
+{
+ "schema": "moves/1",
+ "code_commit": "2e2b96c3bbd63b2fb426826a27ba7f1a5983d7b4",
+ "routines": [
+  "06E8:27AA",
+  "06E8:2836",
+  "06E8:28E5",
+  "06E8:2956",
+  "06E8:29E7",
+  "06E8:2A76",
+  "1B55:1B8E",
+  "24BC:0203",
+  "24BC:01C2"
+ ],
+ "fuzz": [
+  [
+   1,
+   300
+  ]
+ ],
+ "reached": {
+  "cases": {
+   "pair": 300,
+   "promote": 300,
+   "tail_first": 300,
+   "head_fill": 300,
+   "tail_fill": 300,
+   "season": 300
+  },
+  "cases that changed the list": {
+   "pair": 0,
+   "promote": 0,
+   "tail_first": 217,
+   "head_fill": 300,
+   "tail_fill": 300,
+   "season": 300
+  },
+  "pair moved an entry": 11
+ },
+ "call_sites": {
+  "27AA": [
+   "seg_06E8_04.asm 28D2"
+  ],
+  "2836": [
+   "seg_06E8_04.asm 2B1A"
+  ],
+  "28E5": [
+   "seg_06E8_04.asm 2AEC"
+  ],
+  "2956": [
+   "seg_06E8_04.asm 2AF3"
+  ],
+  "29E7": [
+   "seg_06E8_04.asm 2AFA"
+  ],
+  "2A76": [
+   "seg_06E8_04.asm 2B1E"
+  ]
+ }
+}

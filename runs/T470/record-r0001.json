@@ -1,0 +1,207 @@
+{
+ "task": "T470",
+ "what": "the effects of the routines 1998:00D6, 015A and 01E0 run as machine code from the listing bytes (the answer, the calls to the stubbed routines with the words they see, digests of the memory after)",
+ "cases": [
+  {
+   "claim": "ED8F: the far pointers DS:DD58 (twice: D09A and D08A), DD5C (D08E) and DD60 (D096) are copied, 24BC:1485(DS:D092, 0xFA0) is called between, and the word DE26 points at goes to D0D0",
+   "routine": "ED8F",
+   "value": 0,
+   "calls": [
+    [
+     "24BC:1485",
+     10340,
+     53394,
+     4000
+    ]
+   ],
+   "regions": {
+    "D08A": "7c287c68f587da79",
+    "D0D0": "e37b7f85dc7b3975",
+    "DCBA": "96a296d224f285c6",
+    "A1BC": "44b8aa4d28701168",
+    "A330": "66687aadf862bd77"
+   },
+   "tables": {
+    "3E00": "9f1dcbc35c350d60",
+    "4B00": "0c9df32c3041e053",
+    "4D00": "9f1dcbc35c350d60"
+   },
+   "frame": "e3b0c44298fc1c14",
+   "balanced": true
+  },
+  {
+   "claim": "1B55:0055: the name is kept to 20 characters; 232A:052F(DS:0E8A, DS:DD58) then 232A:1250 is shown it; a non-zero answer (low byte) ends",
+   "routine": "0055",
+   "value": 0,
+   "calls": [
+    [
+     "232A:052F",
+     10340,
+     3722,
+     10340,
+     56664
+    ],
+    [
+     "232A:1250",
+     36864,
+     65490,
+     "147878787878787878787878787878787878787878"
+    ]
+   ],
+   "regions": {
+    "D08A": "de47c9b27eb8d300",
+    "D0D0": "96a296d224f285c6",
+    "DCBA": "96a296d224f285c6",
+    "A1BC": "44b8aa4d28701168",
+    "A330": "66687aadf862bd77"
+   },
+   "tables": {
+    "3E00": "9f1dcbc35c350d60",
+    "4B00": "9f1dcbc35c350d60",
+    "4D00": "9f6225cfc8b360cd"
+   },
+   "frame": "e86d42daed79e627",
+   "balanced": true
+  },
+  {
+   "claim": "1B55:0055: an answer of 0 shows 'Cannot load file \"', the name and '\" - program terminated - ' to 232A:07F6",
+   "routine": "0055",
+   "value": 0,
+   "calls": [
+    [
+     "232A:052F",
+     10340,
+     3722,
+     10340,
+     56664
+    ],
+    [
+     "232A:1250",
+     36864,
+     65490,
+     "074142432e444154"
+    ],
+    [
+     "232A:07F6",
+     36864,
+     65234,
+     "3243616e6e6f74206c6f61642066696c6520224142432e44415422202d2070726f6772616d207465726d696e61746564202d20"
+    ]
+   ],
+   "regions": {
+    "D08A": "de47c9b27eb8d300",
+    "D0D0": "96a296d224f285c6",
+    "DCBA": "96a296d224f285c6",
+    "A1BC": "44b8aa4d28701168",
+    "A330": "66687aadf862bd77"
+   },
+   "tables": {
+    "3E00": "9f1dcbc35c350d60",
+    "4B00": "9f1dcbc35c350d60",
+    "4D00": "8d35c78e0af73bd8"
+   },
+   "frame": "55fea01ad3bc9af7",
+   "balanced": true
+  },
+  {
+   "claim": "1B55:0055: a name of 20 characters or less is kept whole",
+   "routine": "0055",
+   "value": 0,
+   "calls": [
+    [
+     "232A:052F",
+     10340,
+     3722,
+     10340,
+     56664
+    ],
+    [
+     "232A:1250",
+     36864,
+     65490,
+     "147979797979797979797979797979797979797979"
+    ],
+    [
+     "232A:07F6",
+     36864,
+     65234,
+     "3f43616e6e6f74206c6f61642066696c652022797979797979797979797979797979797979797922202d2070726f6772616d207465726d696e61746564202d20"
+    ]
+   ],
+   "regions": {
+    "D08A": "de47c9b27eb8d300",
+    "D0D0": "96a296d224f285c6",
+    "DCBA": "96a296d224f285c6",
+    "A1BC": "44b8aa4d28701168",
+    "A330": "66687aadf862bd77"
+   },
+   "tables": {
+    "3E00": "9f1dcbc35c350d60",
+    "4B00": "9f1dcbc35c350d60",
+    "4D00": "95278318bea12335"
+   },
+   "frame": "1bb6c7dd08a839f1",
+   "balanced": true
+  },
+  {
+   "claim": "1B55:0EA2: a club that 0E7A names (DS:DCBA or DCBB) gives 0xF",
+   "routine": "0EA2",
+   "value": 15,
+   "calls": [],
+   "regions": {
+    "D08A": "de47c9b27eb8d300",
+    "D0D0": "96a296d224f285c6",
+    "DCBA": "2ecd8a6b7d284554",
+    "A1BC": "44b8aa4d28701168",
+    "A330": "66687aadf862bd77"
+   },
+   "tables": {
+    "3E00": "9f1dcbc35c350d60",
+    "4B00": "9f1dcbc35c350d60",
+    "4D00": "9f1dcbc35c350d60"
+   },
+   "frame": "dd8799d6e6764840",
+   "balanced": true
+  },
+  {
+   "claim": "1B55:0EA2: another club gives the byte DS:A23C + the signed byte +0x37 of its 62-byte record",
+   "routine": "0EA2",
+   "value": 85,
+   "calls": [],
+   "regions": {
+    "D08A": "de47c9b27eb8d300",
+    "D0D0": "96a296d224f285c6",
+    "DCBA": "a12871fee210fb86",
+    "A1BC": "ed78634f05b689a4",
+    "A330": "66687aadf862bd77"
+   },
+   "tables": {
+    "3E00": "4f63c62c0701583e",
+    "4B00": "9f1dcbc35c350d60",
+    "4D00": "9f1dcbc35c350d60"
+   },
+   "frame": "48136bd91e6c9763",
+   "balanced": true
+  },
+  {
+   "claim": "1B55:0EA2: the byte +0x37 is signed (0xFE reads DS:A23C - 2)",
+   "routine": "0EA2",
+   "value": 102,
+   "calls": [],
+   "regions": {
+    "D08A": "de47c9b27eb8d300",
+    "D0D0": "96a296d224f285c6",
+    "DCBA": "96a296d224f285c6",
+    "A1BC": "1e09abc88e7401cd",
+    "A330": "b965baeeae1bf227"
+   },
+   "tables": {
+    "3E00": "c632c0bbc7abe99d",
+    "4B00": "9f1dcbc35c350d60",
+    "4D00": "9f1dcbc35c350d60"
+   },
+   "frame": "5adf2d018bcf9de6",
+   "balanced": true
+  }
+ ]
+}

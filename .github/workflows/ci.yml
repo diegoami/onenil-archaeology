@@ -279,6 +279,8 @@ jobs:
           python3 runs/T329/check.py --check
           python3 runs/T330/check.py --check
           python3 runs/T324/check.py --check
+          python3 runs/T466/check.py --check
+          python3 runs/T470/check.py --check
           python3 runs/T398/check.py --check
           python3 runs/T462/check.py --check
           python3 runs/T402/check.py --check
@@ -367,7 +369,16 @@ jobs:
           python3 runs/T471/check.py --check
           python3 runs/T357/check.py --check
           python3 runs/T411/check.py --check
+          python3 runs/T501/check.py --check
+          python3 runs/T501/play.py --check
           python3 runs/T497/check.py --check
+          python3 runs/T541/check.py --check
+          python3 runs/T549/check.py --check
+          python3 runs/T549/callers.py --check
+          python3 runs/T493/check.py --check
+          python3 runs/T505/check.py --check
+          python3 runs/T529/check.py --check
+          python3 runs/T509/check.py --check
           python3 runs/T361/check.py --check
           python3 runs/T499/netwrites.py --check
           python3 runs/T369/check.py --check
@@ -400,8 +411,43 @@ jobs:
           python3 runs/T551/check.py --check
           python3 runs/T555/check.py --check
           python3 runs/T563/check.py --check
+          python3 runs/T545/check.py --check
           python3 runs/T521/check.py --check
           python3 runs/T525/check.py --check
           python3 runs/T571/check.py --check
           python3 runs/T575/check.py --check
           python3 runs/T579/check.py --check
+          python3 runs/T583/check.py --check
+          python3 runs/T587/check.py --check
+          python3 runs/T552/check.py --check
+          python3 runs/T517/check.py --check
+          python3 runs/T591/check.py --check
+          python3 runs/T595/check.py --check
+          python3 runs/T624/check.py --check
+          python3 runs/T556/check.py --check
+          python3 runs/T599/check.py --check
+          python3 runs/T603/check.py --check
+          python3 runs/T607/check.py --check
+          python3 runs/T533/check.py --check
+          python3 runs/T615/check.py --check
+          python3 runs/T537/check.py --check
+          python3 runs/T568/check.py --check
+          python3 runs/T620/check.py --check
+          python3 runs/T540/check.py --check
+          python3 runs/T544/check.py --check
+          python3 runs/T572/check.py --check
+          python3 runs/T548/check.py --check
+          python3 runs/T560/check.py --check
+          python3 runs/T628/check.py --check
+          python3 runs/T629/check.py --check
+          python3 runs/T630/check.py --check
+          python3 runs/T564/check.py --check
+          python3 runs/T634/check.py --check
+          python3 runs/T472/check.py --check
+          python3 runs/T487/check.py --check
+          python3 runs/T476/check.py --check
+          python3 runs/T524/check.py --check
+          python3 runs/T491/check.py --check
+          python3 runs/T495/check.py --check
+          python3 runs/T480/check.py --check
+          python3 runs/T469/check.py --check

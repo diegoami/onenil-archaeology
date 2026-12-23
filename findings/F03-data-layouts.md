@@ -125,3 +125,15 @@
   not: colours 6 and 8..15 use DAC 20 and 56..63), which decides what the palette changes on screen.
 
 > **Correction (F411, T416):** this table's offsets are `ENGL-94.DAT`'s. R12 is `N + 1` bytes, N the file's own R04, so from R13 on every offset moves by `(N + 1) - 26,043`: R20 is at 59,084 (ENGL-94), **59,114 (ENGL-95), 60,632 (ITAL-94), 59,136 (SCOT-94)**. See `findings/F411.md` for all four files.
+
+> **The open point on the text colours is settled (2026-12-23, from a question of onenil's lane E):
+> text colour `n` is palette file entry `n + 1`.** [confirmed: `static/1-0-exe/code/seg_24BC_03.asm`
+> 1A45-1AB6, called unconditionally by the start `24BC:1EEE` at 1FA4; `data/ds_2864_05.hex` A4CE-A4DE]
+> `1A45` calls `Intr($10)` with AX=1002h and ES:DX = `DS:A4CE`, whose 17 bytes are 0, 1, ..., 15 and
+> the border 0: the attribute controller maps colour `n` onto DAC `n`, the BIOS default (20, 56-63)
+> is gone. It then turns off the BIOS's own palette at a mode set (AX=1201h, BL=31h), selects colour
+> page 0 (AX=1013h, BL=1, BH=0) and loads a built-in palette of 16 colours (`DS:A47C`) by `1AD5`;
+> `232A:005E` later puts the file's entries 1-16 over it (R22). [confirmed: F246's colours measured on
+> the original's screens: 5, 6 and 15 are not the BIOS's] No `Intr($10)` in the listings has AX=1003h
+> and none writes the ports 3C0h or 3C8h-3C9h, so the attribute's top bit keeps the BIOS default of a
+> text mode: [derived] it **blinks**, and a background has only the colours 0-7.
