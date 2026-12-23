@@ -556,3 +556,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T511 The Pascal runtime's routines `26C9:139F` … `1955` (ten): Sqrt, Ln, Exp, ArcTan, Randomize, Val, as machine code (F506)](T511.md)
 - [T485 Four routines of the helper unit 232A (011D, 07F6, 0869, 0F16) run as machine code (F480)](T485.md)
 - [T432 The clock beyond the seed: every reader of the DOS date and time and the date's effect on a new game (F427, Gate N A11)](T432.md)
+- [T500 The library routines 24BC:092B, 098F, 0D5F, 126D, 12CD, 1304, 1389, 13FA and 1485 (the mouse, the cursor, the printer and drive tests, file create/open, the allocator) as machine code (F495)](T500.md) (#902)
