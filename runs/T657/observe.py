@@ -59,7 +59,7 @@ VISITS = {
     'own-row1': (at(15) + [T, RETURN, ESC, ESC], 'own-look'),
     # 5. a new contract
     'contract-look': (at(15) + [N, ESC, ESC], 'squad-look'),
-    'contract-15': (at(15) + [N] + [RETURN] * 5 + [SPACE, ESC], 'contract-look'),
+    'contract-15': (at(15) + [N] + [RETURN] * 5 + [SPACE, ESC, ESC], 'contract-look'),
     # 2. staff (the assistants)
     'staff-look': (staff(0) + [ESC], 'none'),
     'hire-refused': (staff(0) + [RETURN, SPACE, ESC], 'staff-look'),
