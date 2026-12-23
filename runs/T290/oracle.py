@@ -75,7 +75,8 @@ class Scene:
         for name, (s, o, far, kinds, regs) in STUBS.items():
             n = 2 * len(kinds)
             uc.mem_write(linear(s, o), (b'\xca' if far else b'\xc2') + n.to_bytes(2, 'little') if n else (b'\xcb' if far else b'\xc3'))
-        uc.hook_add(unicorn.UC_HOOK_CODE, self._hook)
+        for address in self.at:                             # at the stubs' entries only (a hook on every instruction is slow)
+            uc.hook_add(unicorn.UC_HOOK_CODE, self._hook, begin=address, end=address)
         return uc
 
     def _hook(self, uc, address, size, user):
