@@ -1,0 +1,712 @@
+{
+ "task": "T572",
+ "what": "the match lines and the second-leg lines of T262's and T263's named pages with 167D and 18BB run; the rows that changed; the committed screens",
+ "cases": [
+  {
+   "claim": "a:the League Cup's first page lists the home ties of the week 8",
+   "rows": [
+    [
+     "line",
+     5,
+     8,
+     6,
+     19
+    ],
+    [
+     "line",
+     9,
+     8,
+     7,
+     19
+    ],
+    [
+     "line",
+     20,
+     8,
+     8,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "a:the order of the table decides the order of the ties",
+   "rows": [
+    [
+     "line",
+     20,
+     8,
+     6,
+     19
+    ],
+    [
+     "line",
+     9,
+     8,
+     7,
+     19
+    ],
+    [
+     "line",
+     5,
+     8,
+     8,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "a:a tie of another kind, with no opponent, or away is not listed",
+   "rows": [
+    [
+     "line",
+     5,
+     8,
+     6,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "a:past the 16th tie the list goes on from the row 6 in the column 59",
+   "rows": [
+    [
+     "line",
+     1,
+     8,
+     6,
+     19
+    ],
+    [
+     "line",
+     2,
+     8,
+     7,
+     19
+    ],
+    [
+     "line",
+     3,
+     8,
+     8,
+     19
+    ],
+    [
+     "line",
+     4,
+     8,
+     9,
+     19
+    ],
+    [
+     "line",
+     5,
+     8,
+     10,
+     19
+    ],
+    [
+     "line",
+     6,
+     8,
+     11,
+     19
+    ],
+    [
+     "line",
+     7,
+     8,
+     12,
+     19
+    ],
+    [
+     "line",
+     8,
+     8,
+     13,
+     19
+    ],
+    [
+     "line",
+     9,
+     8,
+     14,
+     19
+    ],
+    [
+     "line",
+     10,
+     8,
+     15,
+     19
+    ],
+    [
+     "line",
+     11,
+     8,
+     16,
+     19
+    ],
+    [
+     "line",
+     12,
+     8,
+     17,
+     19
+    ],
+    [
+     "line",
+     13,
+     8,
+     18,
+     19
+    ],
+    [
+     "line",
+     14,
+     8,
+     19,
+     19
+    ],
+    [
+     "line",
+     15,
+     8,
+     20,
+     19
+    ],
+    [
+     "line",
+     16,
+     8,
+     21,
+     19
+    ],
+    [
+     "line",
+     17,
+     8,
+     6,
+     59
+    ],
+    [
+     "line",
+     18,
+     8,
+     7,
+     59
+    ],
+    [
+     "line",
+     19,
+     8,
+     8,
+     59
+    ],
+    [
+     "line",
+     20,
+     8,
+     9,
+     59
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "a:the European cups' first page lists the week 10 with the second leg of the week 12",
+   "rows": [
+    [
+     "line",
+     5,
+     10,
+     6,
+     19
+    ],
+    [
+     "second",
+     5,
+     10,
+     12,
+     6,
+     19
+    ],
+    [
+     "line",
+     9,
+     10,
+     8,
+     19
+    ],
+    [
+     "second",
+     9,
+     10,
+     12,
+     8,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": [
+    7,
+    9
+   ]
+  },
+  {
+   "claim": "a:with the flag the stored screen is decoded first and a key ends the page",
+   "rows": [
+    [
+     "line",
+     5,
+     8,
+     6,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "a:with the flag Insert draws the page again",
+   "rows": [
+    [
+     "line",
+     5,
+     10,
+     6,
+     19
+    ],
+    [
+     "second",
+     5,
+     10,
+     12,
+     6,
+     19
+    ],
+    [
+     "line",
+     5,
+     10,
+     6,
+     19
+    ],
+    [
+     "second",
+     5,
+     10,
+     12,
+     6,
+     19
+    ],
+    [
+     "line",
+     5,
+     10,
+     6,
+     19
+    ],
+    [
+     "second",
+     5,
+     10,
+     12,
+     6,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": [
+    7,
+    7,
+    7
+   ]
+  },
+  {
+   "claim": "b:the League Cup page lists the first round from the week 14",
+   "rows": [
+    [
+     "line",
+     5,
+     14,
+     3,
+     19
+    ],
+    [
+     "line",
+     20,
+     14,
+     4,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:a round is shown when the round before has been played",
+   "rows": [
+    [
+     "line",
+     5,
+     14,
+     3,
+     19
+    ],
+    [
+     "line",
+     30,
+     18,
+     3,
+     59
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the round after is shown from the week of the round before",
+   "rows": [
+    [
+     "line",
+     5,
+     14,
+     3,
+     19
+    ],
+    [
+     "line",
+     30,
+     18,
+     3,
+     59
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the FA Cup page uses its own weeks",
+   "rows": [
+    [
+     "line",
+     5,
+     29,
+     3,
+     19
+    ],
+    [
+     "line",
+     30,
+     35,
+     3,
+     59
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:a neutral tie is listed once and the calendar is as it was",
+   "rows": [
+    [
+     "line",
+     5,
+     37,
+     22,
+     59
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the UEFA Cup page: the first round from the week 12 with the second leg of the week 22",
+   "rows": [
+    [
+     "line",
+     5,
+     20,
+     3,
+     19
+    ],
+    [
+     "second",
+     5,
+     20,
+     22,
+     3,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": [
+    4
+   ]
+  },
+  {
+   "claim": "b:the Cup Winners' Cup final has no second leg",
+   "rows": [
+    [
+     "line",
+     5,
+     48,
+     22,
+     59
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page: the first round, the groups, the final from the week 53",
+   "rows": [
+    [
+     "line",
+     5,
+     20,
+     3,
+     19
+    ],
+    [
+     "second",
+     5,
+     20,
+     22,
+     3,
+     19
+    ],
+    [
+     "line",
+     1,
+     27,
+     1,
+     59
+    ],
+    [
+     "line",
+     2,
+     27,
+     2,
+     59
+    ],
+    [
+     "line",
+     3,
+     27,
+     3,
+     59
+    ],
+    [
+     "line",
+     4,
+     27,
+     4,
+     59
+    ],
+    [
+     "line",
+     11,
+     57,
+     24,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": [
+    4
+   ]
+  },
+  {
+   "claim": "b:with the flag the stored screen is decoded and Insert draws the page again",
+   "rows": [
+    [
+     "line",
+     5,
+     20,
+     3,
+     19
+    ],
+    [
+     "second",
+     5,
+     20,
+     22,
+     3,
+     19
+    ],
+    [
+     "line",
+     5,
+     20,
+     3,
+     19
+    ],
+    [
+     "second",
+     5,
+     20,
+     22,
+     3,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": [
+    4,
+    4
+   ]
+  },
+  {
+   "claim": "b:a round is shown in the week of the round before it, with its ties",
+   "rows": [
+    [
+     "line",
+     5,
+     14,
+     3,
+     19
+    ],
+    [
+     "line",
+     30,
+     18,
+     3,
+     59
+    ],
+    [
+     "line",
+     40,
+     25,
+     14,
+     59
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:a neutral tie with a venue whose bit 3 is set and a high nibble with bit 7",
+   "rows": [
+    [
+     "line",
+     5,
+     14,
+     3,
+     19
+    ],
+    [
+     "line",
+     9,
+     14,
+     4,
+     19
+    ]
+   ],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 26: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 27: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 28: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 32: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 33: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 34: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 38: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 39: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 40: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 42: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 43: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 44: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 47: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 48: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 49: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 52: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 53: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  },
+  {
+   "claim": "b:the European Cup page in the week 54: the draw screen only in a due week",
+   "rows": [],
+   "second-leg lines drawn on": []
+  }
+ ],
+ "changed against the records of T262 and T263": {
+  "a:the European cups' first page lists the week 10 with the second leg of the week 12": {
+   "ties": 2,
+   "moved": [
+    [
+     9,
+     10,
+     7,
+     8
+    ]
+   ],
+   "other than the row differs": false
+  }
+ },
+ "screens": {
+  "screens": 63,
+  "two-legged": 41,
+  "ties": 1053,
+  "two-legged ties": 469,
+  "two-legged ties T262/T263 place elsewhere": 397,
+  "full two-legged round lists": 6
+ },
+ "screens not drawn": []
+}
