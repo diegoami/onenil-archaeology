@@ -181,15 +181,15 @@ PICK, UNDO = RETURN, ESC
 
 
 def pick(n):
-    """n picks down the list, one after another."""
-    return [PICK] + [DOWN, PICK] * (n - 1)
+    """n picks down the list: after a pick the original puts a `down` of its own in the key queue (`232A:0783(6)`)."""
+    return [PICK] * n
 
 
 ORDER = {
     'empty, the cursor moves': ({}, [DOWN, DOWN, UP, UP, UP], NESTED),
     'INS, the other page of the player': ({}, [INS, INS], NESTED),
     'three picked': ({}, pick(3), NESTED),
-    'three picked, one undone, one more': ({}, pick(3) + [UNDO, DOWN, PICK], NESTED),
+    'three picked, one undone, one more': ({}, pick(3) + [UNDO, UP, PICK], NESTED),
     'undo with none picked': ({}, [UNDO, UNDO], NESTED),
     'complete': ({}, pick(11), NESTED),
     'one of the eleven ineligible: ten to pick': ({'marks': [mark('sent off', 5)]}, pick(10), NESTED),

@@ -49,7 +49,9 @@ class Machine(BASE.Machine):
     stops = ()                    # linear addresses where the run is ended (a routine entered in its middle)
     printer = 0x90                # the printer's status byte as `INT 17h` answers it (not busy and selected)
 
-    def __init__(self):
+    def __init__(self, track_stack=True):
+        """`track_stack`: carry the cells' origin through copies on the stack too (the records need it; the model's
+        comparison reads only the message line and does without, three times faster)."""
         super().__init__()
         uc = self.uc
         import unicorn
@@ -60,7 +62,7 @@ class Machine(BASE.Machine):
         for address, name in LEAVES.items():
             uc.hook_add(unicorn.UC_HOOK_CODE, lambda uc, a, n, which: self.frames.pop(which, None), name, address, address)
         # the stack too: `6A7A` and the message box save rows of the screen there and put them back
-        for base in [REGIONS[name][1] * 16 for name in ('saved', 'base')] + [SS_SEG * 16]:
+        for base in [REGIONS[name][1] * 16 for name in ('saved', 'base')] + [SS_SEG * 16] * track_stack:
             self.tracked.append((base, SIZE if base != SS_SEG * 16 else 0x10000))
             uc.hook_add(unicorn.UC_HOOK_MEM_WRITE, self.write, None, base, base + self.tracked[-1][1] - 1)
 

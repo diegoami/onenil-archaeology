@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -25,8 +26,9 @@ def _load(name):
     return module
 
 
-ORACLE, STATES = _load('oracle'), _load('states')
+ORACLE, STATES, MODEL = _load('oracle'), _load('states'), _load('model')
 _MACHINE = []
+CACHE = {}
 
 
 def machine():
@@ -178,8 +180,239 @@ def record_problems(screens=None):
     return out
 
 
+# ---------------------------------------------------------------- the model of the keys against the machine code
+
+U, D, R, E, H = 5, 6, 2, 1, ord('H')
+SQUAD = 16
+CLUB = 'MADE UP TOWN'
+ORDER_LINK = 0x7000
+
+
+def position_names():
+    ds = ORACLE.LISTING.data_bytes(0, 0x10000)
+    return [bytes(ds[a + 1:a + 1 + ds[a]]).decode('cp437') for a in range(0x8724, 0x8724 + 14 * 0x13, 0x13)]
+
+
+def players(marks, squad=SQUAD):
+    """The made-up squad as the model reads it: place -> player (places from 1; player `place` of the human club)."""
+    out = {}
+    for place in range(1, squad + 1):
+        position = STATES.T629.POSITIONS[(place - 1) % 16]
+        out[place] = {'pos': position, 'natural': position, 'fitness': 20, 'status': 0}
+    field = {('p8', 6): 'pos', ('p8', 7): 'natural', ('p15', 8): 'fitness', ('p15', 0x0B): 'status'}
+    for table, place, offset, value in marks:
+        out[place][field[table, offset]] = value
+    return out
+
+
+def names(squad=SQUAD):
+    return {place: f'PLAYER {chr(64 + place)}' for place in range(1, squad + 1)}
+
+
+def row25(shot):
+    """The printed cells of row 25 of a shot."""
+    line = [' '] * 80
+    for column in range(80):
+        at = 160 * 24 + 2 * column
+        if shot['origin'][at] == 'P':
+            line[column] = bytes([shot['screen'][at] or 32]).decode('cp437')
+    return ''.join(line)
+
+
+def observe(case):
+    """What the machine code shows for one case (cached: the model is not asked)."""
+    key = repr(case)
+    if key in CACHE:
+        return CACHE[key]
+    kind = case[0]
+    if len(_MACHINE) < 2:
+        _MACHINE[:] = [machine(), ORACLE.Machine(track_stack=False)]
+    m = _MACHINE[1]
+    m.presses, m.pokes, m.stops, m.printer = [], {}, (), 0x90
+    if kind == 'list':
+        _, world, keys = case
+        ds, regions = STATES.world(ORACLE, **world)
+        result = m.run('0AB9:CBF0', [1], ds, regions, list(keys))
+        out = []
+        for shot in result['shots']:
+            cursor = shot['cursor']
+            full, picked = row25(shot).strip(), cursor['picked']
+            text = full if 'hit any key' in full else (None if picked else row25(shot)[:23].strip())
+            out.append((cursor['DS:037E'], picked, cursor['first'] if picked else None, text))
+    elif kind == 'menu':
+        _, keys = case
+        ds, regions = STATES.world(ORACLE, **case_world(case))
+        result = m.run('0AB9:D5D6', [1], ds, regions, list(keys), near=True)
+        out = [(s['cursor']['item'], s['cursor']['side'], 'hit any key' in row25(s)) for s in result['shots']]
+    elif kind == 'verdict':
+        _, world = case
+        ds, regions = STATES.world(ORACLE, **world)
+        m.pokes = {0x0AB9 * 16 + 0xD29E: [(STATES.SS + ORDER_LINK - 4, [STATES.OTHER])]}
+        m.watch(list(m.pokes))
+        result = m.run('0AB9:D29E', [ORDER_LINK], ds, regions, [E], near=True)
+        assert result['returned']
+        message = [row25(s).strip() for s in result['shots']]
+        out = (bool(result['al']), message[0] if message else None)
+    elif kind == 'order':
+        _, marks, keys = case
+        ds, regions = STATES.world(ORACLE, squad=SQUAD, marks=marks)
+        m.pokes = {STATES.ORDER_ENTRY: [(STATES.SS + ORDER_LINK - 0x1F, [1])]}
+        m.watch(list(m.pokes))
+        result = m.run('0AB9:7EF0', [ORDER_LINK], ds, regions, list(keys), near=True)
+        out = [(s['cursor']['selection'], s['cursor']['picked']) for s in result['shots']]
+    else:
+        _, number, pressed = case
+        ds, regions = STATES.world(ORACLE, records=[('game', 2, [number])])
+        patches = () if pressed is None else ((ORACLE.DS_SEG * 16 + 0xDE8E, (1).to_bytes(2, 'little')),
+                                              (ORACLE.DS_SEG * 16 + 0xDE90, pressed.to_bytes(2, 'little')))
+        result = m.run('0AB9:78B7', [], ds, regions, [], patches=patches, near=True)
+        assert result['returned']
+        m.take(m.uc, None)
+        shot = m.shots[-1]
+        shown = ''.join(chr(shot['screen'][160 * 24 + 2 * c]) for c in range(80) if shot['origin'][160 * 24 + 2 * c] == 'P')
+        out = (shown.strip(), shot['n'])
+    CACHE[key] = out
+    return out
+
+
+def case_world(case):
+    """The menu's cases run in the plain match day."""
+    return {}
+
+
+def rule(case, model):
+    kind = case[0]
+    if kind == 'list':
+        _, world, keys = case
+        state = {'over': world.get('over', 0), 'mode': world.get('mode', 0), 'subs': world.get('subs', 9),
+                 'used': world.get('used', 0), 'requested': world.get('requested', 0), 'offered': world.get('offered', 0)}
+        return model.squad_list(state, players(world.get('marks', ())), names(), keys)
+    if kind == 'menu':
+        got = model.menu(case[1], model.verdict(list(players(()).values()), position_names()))
+        return got
+    if kind == 'verdict':
+        squad = players(case[1].get('marks', ()), case[1].get('squad', SQUAD))
+        suffix = model.verdict([squad.get(p) for p in range(1, 12)], position_names())
+        return (suffix is None, None if suffix is None else f'{CLUB}{suffix} : hit any key')
+    if kind == 'order':
+        _, marks, keys = case
+        squad = players(marks)
+        unfit = {place for place in range(1, 12) if model.unavailable(squad[place])}
+        return model.order(unfit, keys)
+    shown, number = model.line(case[1], case[2])
+    return (f'{shown}', number)
+
+
+def walk(row, last):
+    """The keys that take the list's cursor from row 1 to `row`, down or up."""
+    return [D] * (row - 1) if row - 1 <= last - row + 1 else [U] * (last - row + 1)
+
+
+def list_cases():
+    last = {0: 20, 1: 14}
+
+    def pair(world, first, second):
+        a = walk(first, last[world.get('mode', 0)])
+        rows = last[world.get('mode', 0)]
+        step = (second - first) % rows
+        b = [D] * step if step <= rows - step else [U] * (rows - step)
+        return ('list', dict(world, offered=1), tuple(a + [R] + b + [R, E, E, E]))
+
+    cases = [('list', {}, (D, D, U, U, U, D, R, R, R, H, E, E)),
+             ('list', {'mode': 1}, (U, D, D, U, E)),
+             ('list', {'over': 1}, (R, E)), ('list', {'subs': 0}, (R, R, E)), ('list', {'subs': 1, 'used': 1}, (R, E)),
+             ('list', {'subs': 0, 'offered': 1}, (R, E)), ('list', {'requested': 1}, (R, E)),
+             ('list', {'offered': 1}, (R, E, E, E))]
+    cases += [pair({}, 2, 12), pair({}, 12, 2), pair({}, 2, 3), pair({}, 13, 14), pair({}, 11, 12), pair({}, 12, 11),
+              pair({}, 2, 11), pair({}, 11, 13), pair({}, 1, 13), pair({}, 19, 2), pair({}, 2, 19)]
+    # the keeper coming on for an outfield player; for the keeper; with the keeper at another place of the eleven
+    cases += [pair({}, 11, 12), pair({}, 1, 12), pair({'marks': [('p8', 1, 6, 3), ('p8', 1, 7, 3), ('p8', 11, 7, 0)]}, 2, 12),
+              pair({'marks': [('p8', 1, 7, 3), ('p8', 11, 7, 0)]}, 11, 12),
+              pair({'marks': [('p8', 1, 7, 3), ('p8', 11, 7, 0), ('p15', 11, 8, 0)]}, 2, 12),
+              pair({'marks': [('p15', 1, 8, 0)]}, 2, 12), pair({'mode': 1}, 1, 12), pair({'mode': 1, 'used': 1}, 1, 12),
+              pair({'mode': 1}, 2, 13), pair({'mode': 1, 'subs': 0}, 12, 2), pair({'mode': 1, 'subs': 0}, 13, 2),
+              pair({'subs': 1}, 1, 12)]
+    for value in (0, 1, 127, 128, 255):
+        cases.append(pair({'marks': [('p15', 13, 8, value)]}, 2, 13))
+    for bit in (0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01):
+        cases.append(pair({'marks': [('p15', 13, 0x0B, bit)]}, 2, 13))
+    for bit in (0x20, 0x10, 0x80):
+        cases.append(pair({'marks': [('p15', 2, 0x0B, bit)]}, 2, 13))
+    cases.append(pair({'marks': [('p8', 2, 7, 0)]}, 2, 13))
+    return cases
+
+
+def verdict_cases():
+    base = [('verdict', {}), ('verdict', {'squad': 10}), ('verdict', {'squad': 1})]
+    for place, position in ((2, 0), (11, 0), (12, 0), (1, 3)):
+        base.append(('verdict', {'marks': [('p8', place, 6, position)]}))
+    for position in (1, 2, 12, 13):
+        for count in (3, 4):
+            base.append(('verdict', {'marks': [('p8', place, 6, position if place < 2 + count else 5)
+                                              for place in range(2, 12)]}))
+    base.append(('verdict', {'marks': [('p8', 2, 6, 0), ('p15', 1, 8, 0)]}))
+    base.append(('verdict', {'marks': [('p8', 2, 6, 0), ('p15', 2, 0x0B, 0x20)]}))
+    base.append(('verdict', {'marks': [('p8', 2, 6, 0), ('p15', 2, 8, 128)]}))
+    return base
+
+
+def menu_cases():
+    return [('menu', (D, D, D, D, U, U, U, U, U, E)), ('menu', (U, U, R, R, R)), ('menu', (R,))]
+
+
+def order_cases():
+    cases = [('order', (), (D, D, U, U, U, 7, 8, 8, E, R, E, E, E)), ('order', (), (R,) * 11),
+             ('order', (), (R, R, R, E, U, R, 8, 8, R)), ('order', (), (R, R, U, U, R, 7, 8, R, E, D, U)),
+             ('order', (('p15', 5, 0x0B, 0x20),), (R,) * 10), ('order', (('p15', 11, 8, 0),), (U, D, R, D, D)),
+             ('order', (('p15', 2, 8, 0), ('p15', 3, 8, 0)), (D, U, R, R, E, 7, 8)),
+             ('order', (('p15', 1, 8, 0),), (R, U, D, R))]
+    rng = random.Random(640)
+    for _ in range(3):
+        unfit = rng.sample(range(2, 12), rng.choice([0, 1, 2]))
+        cases.append(('order', tuple(('p15', p, 8, 0) for p in unfit),
+                      tuple(rng.choice([R, R, R, E, U, D, 7, 8]) for _ in range(12))))
+    return cases
+
+
+def line_cases():
+    return [('line', n, k) for n in (0, 1, 29, 30, 31) for k in (None, 7, 8)]
+
+
+def random_list_cases(count=10):
+    rng = random.Random(641)
+    cases = []
+    for _ in range(count):
+        world = {'offered': rng.choice([0, 1, 1]), 'subs': rng.choice([0, 1, 9]), 'mode': rng.choice([0, 1]),
+                 'used': rng.choice([0, 0, 1]), 'requested': rng.choice([0, 1])}
+        if world['mode'] and world['used'] > world['subs']:
+            world['used'] = 0                           # the count is a word that would wrap below zero
+        keys = tuple(rng.choice([D, D, D, U, R, R, E]) for _ in range(20))
+        cases.append(('list', world, keys))
+    return cases
+
+
+def all_cases():
+    return verdict_cases() + line_cases() + menu_cases() + order_cases() + list_cases() + random_list_cases()
+
+
+def comparison_problems(model=MODEL, cases=None):
+    """The model against the machine code."""
+    problems = []
+    for case in all_cases() if cases is None else cases:
+        want = observe(case)
+        try:
+            got = rule(case, model)
+        except Exception as e:            # a model that fails is a problem found
+            got = f'fails with {e!r}'
+        if got != want:
+            problems.append(f'{case}: the machine code shows {want}, the model {got}')
+            if len(problems) >= 5:
+                break
+    return problems
+
+
 def problems():
-    return record_problems()
+    return comparison_problems() + record_problems()
 
 
 def main():
