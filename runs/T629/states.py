@@ -13,7 +13,7 @@ RIVALS = 20                  # the opponent's players are RIVALS + 1 ...
 
 
 def world(oracle, *, owner=OTHER, age=25, skill=100, second=0, position=6, weeks=20, code=100, clause=0,
-          funds=50_000_000, confidence=14, standing=0, squad=0, marks=()):
+          funds=50_000_000, confidence=14, standing=0, squad=0, marks=(), seller=None, own_list=0, rival_human=False):
     ds = bytearray(oracle.LISTING.data_bytes(0, 0x10000))
     for _, (at, seg) in oracle.REGIONS.items():
         ds[at:at + 4] = struct.pack('<HH', 0, seg)
@@ -49,12 +49,26 @@ def world(oracle, *, owner=OTHER, age=25, skill=100, second=0, position=6, weeks
                 reg['offsets'][2 * pid:2 * pid + 4] = struct.pack('<HH', at, at + len(label))
                 reg['names'][at:at + len(label)] = label
                 at += len(label)
-                reg['p8'][8 * pid:8 * pid + 8] = bytes([club, 19 + place % 10, 30, 5, 100 + place, 0, POSITIONS[place - 1], POSITIONS[place - 1]])
+                reg['p8'][8 * pid:8 * pid + 8] = bytes([club, 19 + place % 10, 30, 5, 100 + place, 0, POSITIONS[(place - 1) % 16], POSITIONS[(place - 1) % 16]])
                 row = bytearray(15)
                 row[6], row[7], row[8], row[9], row[0x0C] = confidence, 20, 20, 100, 20
                 reg['p15'][15 * pid:15 * pid + 15] = row
                 reg['clubs'][record + 2 * (place - 1):record + 2 * place] = struct.pack('<H', pid)
             reg['clubs'][record + 0x32] = squad
+    if seller is not None:
+        reg['clubs'][62 * (OTHER - 1) + 0x32] = seller          # the size of the other club's squad
+    for place in range(own_list):                               # the manager's own list, after the club's squad
+        pid = 2 * RIVALS + 1 + place
+        reg['game'][40 * MANAGER + 0x30 + 2 * place:40 * MANAGER + 0x30 + 2 * place + 2] = struct.pack('<H', pid)
+        reg['p8'][8 * pid:8 * pid + 3] = bytes([HUMAN, 20, 30])
+        reg['p15'][15 * pid + 0x0C] = 20
+    if rival_human:                                          # the other club has a manager at the same keyboard
+        other = ds[0x011F + MANAGER]
+        ds[0xDCB9 + other] = OTHER
+        ds[0xDCBB] = OTHER
+        name = b'SAM SAMPLE'
+        reg['game'][3 + 2 * other] = 1
+        reg['managers'][11 * 1:11 * 1 + len(name) + 1] = bytes([len(name)]) + name
     # changed bytes of the players' rows: (table 'p8' or 'p15', player, byte, value)
     for table, pid, offset, value in marks:
         width = 8 if table == 'p8' else 15
@@ -143,6 +157,26 @@ MENU = {
     'play, no goalkeeper': ({'squad': 16, 'marks': [('p8', 1, 6, 3)]}, [RETURN, BACK, BACK]),
 }
 
+# ---- the bid --------------------------------------------------------------------------------------------------------
+TARGET = RIVALS + 3                                             # the other club's third player
+ADD_1000, TAKE_1000, ADD_100000, TAKE_100000, ADD_10000, TAKE_10000 = 5, 6, 9, 10, 11, 12
+BID_ON = {'squad': 14, 'seller': 20}
+BID = {
+    'the offer and its keys': (BID_ON, [ADD_1000, ADD_10000, TAKE_1000, TAKE_10000, ADD_100000, TAKE_100000, INS, INS,
+                                        BACK]),
+    'an offer refused': (BID_ON, [TAKE_100000, RETURN, BACK, BACK]),
+    'an offer accepted, then the contract': (BID_ON, [ADD_100000] * 9 + [RETURN] + [NEXT] * 5 + [NEXT] * 3),
+    'an offer accepted, the contract given up': (BID_ON, [ADD_100000] * 9 + [RETURN, BACK, BACK, BACK]),
+    'the money is not there': ({**BID_ON, 'funds': -5_000_000}, [ADD_100000] * 5 + [RETURN, BACK, BACK]),
+    'the player does not want to join': ({'squad': 14}, [BACK, BACK]),
+    'a full squad': ({'squad': 20, 'own_list': 20, 'seller': 20}, [BACK, BACK]),
+    'enough players': ({'squad': 20, 'own_list': 12, 'seller': 20}, [BACK, BACK]),
+    'from another manager: no': ({**BID_ON, 'rival_human': True}, [ADD_100000] * 3 + [RETURN, ord('N'), BACK, BACK]),
+    'from another manager: yes': ({**BID_ON, 'rival_human': True},
+                                  [ADD_100000] * 3 + [RETURN, ord('Y'), BACK, BACK, BACK]),
+}
+
 # screen -> (routine, the words pushed, its states)
 SCREENS = {'contract': ('0AB9:C0A3', [PID, 0, 0], CONTRACT), 'list': ('0AB9:CBF0', [1], LIST),
-           'menu': ('0AB9:D5D6', [1], MENU)}
+           'menu': ('0AB9:D5D6', [1], MENU), 'bid': ('01EF:0D49', [TARGET], BID)}
+NEAR = {'01EF:0D49'}                                            # routines that return near

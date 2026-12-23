@@ -44,7 +44,7 @@ def draw(screen, states=None, patches=()):
     for name in states or table:
         world, keys = table[name]
         ds, regions = STATES.world(ORACLE, **world)
-        result = m.run(routine, words, ds, regions, keys, patches=patches)
+        result = m.run(routine, words, ds, regions, keys, patches=patches, near=routine in STATES.NEAR)
         shots = []
         for shot in result['shots']:
             grid = ORACLE.grid(shot['screen'])

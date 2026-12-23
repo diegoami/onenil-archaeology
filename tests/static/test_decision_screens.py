@@ -58,7 +58,7 @@ def test_the_two_end_screens():
     assert len(message('rounds used up')) == 3
 
 
-LIST, MENU = CHECK.latest('list'), CHECK.latest('menu')
+LIST, MENU, BID = CHECK.latest('list'), CHECK.latest('menu'), CHECK.latest('bid')
 
 
 def line25(record, state):
@@ -90,6 +90,25 @@ def test_item_marks(state, marks):
     screens = [CHECK.grid_of(LIST, n)['text'] for _, _, n in LIST['states'][state]['shots']]
     text = next(t for t in screens if 'Continue' in t[19])
     assert ''.join(text[r][76] for r in (5, 7, 9, 11, 13, 15, 17, 19)) == marks
+
+
+@pytest.mark.parametrize('state, text', [
+    ('a full squad', 'You have a full squad : hit any key'),
+    ('enough players', 'Your chairman thinks you have enough players : hit any key'),
+    ('the player does not want to join', "RIVAL C doesn't want to join you : hit any key"),
+    ('the money is not there', "Your chairman won't release the money : hit any key"),
+    ('from another manager: yes', 'Do you accept, SAM SAMPLE? (Y/N)'),
+])
+def test_bid_messages(state, text):
+    assert text in line25(BID, state)
+
+
+def test_the_bid_screen():
+    shots = BID['states']['the offer and its keys']['shots']
+    text = CHECK.grid_of(BID, shots[0][2])['text']
+    assert [text[r][55:80].strip() for r in (5, 6, 20, 24)] == ['MAKE YOUR', 'OFFER', '\x11┘-make offer', 'ESC-GIVE UP']
+    assert ''.join(text[11][c] for c in (65, 67, 69, 70, 71, 73, 75)) == '130,000'
+    assert any(t.startswith('BID REFUSED : try again') for t in line25(BID, 'an offer refused'))
 
 
 def test_a_changed_screen_is_found():
