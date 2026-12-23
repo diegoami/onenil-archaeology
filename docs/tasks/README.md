@@ -531,3 +531,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T628 The main menu without a club: what is drawn and what each key does (F623), run as machine code from the committed listing's bytes](T628.md) (#985)
 - [T629 The three decision screens as drawn: every text, row, column and colour (F624)](T629.md)
 - [T630 The season-end and saving screens as drawn (F625)](T630.md)
+- [T564 Twelve transfer routines (the scout's rows, tests, filter and walk, the club-minimum refusal, the chairman's squad limit) as machine code (F559)](T564.md) (#965)
