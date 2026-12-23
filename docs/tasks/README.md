@@ -584,3 +584,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T652 Which of the human's choices during a watched match reach the engine (F647)](T652.md)
 - [T486 The qualification step, sorts, timer interrupt, card step and start-up allocations run as machine code (F481)](T486.md)
 - [T489 The Turbo Pascal screen unit 245A (14 routines) run as machine code (F484)](T489.md) (#911)
+- [T490 The current-directory routine `24BC:141F` and the DOS wrapper `26C9:092C` (F485), run as machine code from the committed listing's bytes](T490.md)
