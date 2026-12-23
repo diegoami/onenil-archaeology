@@ -58,5 +58,5 @@ Rule 17: never track `.cache` (and name every path in `git add`, never `git add 
 ## Decisions that are the owner's
 
 - When to run the milestone reviews (#550 to #553, #591, #628).
-- The three departures of rule 18, only after the faithful game: more substitutions, the centre forward fix, players on international duty tired and not absent.
+- The three departures of rule 18, only after the faithful game: more substitutions, the centre forward fix (dropped by the owner on 2026-12-23, rule 21), players on international duty tired and not absent.
 - Iteration 2's data source, once iteration 1 is complete.

@@ -103,4 +103,4 @@ screens. Iteration 2 drops the original files; its data source is decided at tha
 [designed: owner, 2026-12-02] The rebuild implements the original's general rules for every state,
 checked by the differential oracle, and no longer refuses states no capture witnessed (CLAUDE.md
 rule 21). Three departures follow the faithful game: more substitutions, the centre forward bug
-fixed, and international duty as tiredness instead of absence. Each is read here first.
+fixed (dropped by the owner on 2026-12-23, rule 21), and international duty as tiredness instead of absence. Each is read here first.

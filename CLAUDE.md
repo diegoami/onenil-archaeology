@@ -115,6 +115,12 @@ rclone remote `onenildrive` ([docs/artifacts.md](docs/artifacts.md)). They never
     original's behaviour, the bug included, is what is read and reproduced. This repository
     reads all three rules first (the bug as a finding: confirmed, with its cause) so each
     departure is made against a confirmed reading.
+    [designed: owner, 2026-12-23, "Drop the forward fix"] **Departure (2) is dropped**: no bug was
+    found (F492, F496, F536, F540 and onenil's matches with identical line-ups). A shot of the
+    human's side goes in as often as the computer's; a human's forwards get fewer good shots
+    when nobody changes the tactics during the match, because a computer side sets its strategy
+    again after a goal (`0AB9:A4F2`, F338) and makes its own replacements. Departures (1) and
+    (3) stay, with their numbers.
 
 [designed: owner, 2026-11-05, explicit manual-workflow clarification] Readable decoded UI
 text may coincide with literal executable menu strings. The original-byte scanner may exclude
