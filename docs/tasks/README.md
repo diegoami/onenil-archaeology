@@ -588,3 +588,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T494 One watched week from each of six later saves (F489)](T494.md)
 - [T642 A declared key script for a watched match (F637)](T642.md)
 - [T641 The stops a watched match makes for the human: the substitution notice, the interval, the kick order, the result screen (F636)](T641.md)
+- [T657 What the player's own actions at the main menu do (F652)](T657.md)
