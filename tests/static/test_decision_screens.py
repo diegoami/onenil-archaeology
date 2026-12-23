@@ -47,6 +47,17 @@ def test_the_panel():
     assert CONTRACT['states']['steps']['al'] == 0
 
 
+def test_the_two_end_screens():
+    def panel(state):
+        shots = CONTRACT['states'][state]['shots']
+        grid = CHECK.grid_of(CONTRACT, shots[-1][2])
+        return [grid['text'][r][57:79].strip() for r in (17, 18, 19)] + [grid['text'][24].strip()]
+
+    assert panel('accepted') == ['CONTRACT DISCUSSIONS', 'HAVE ENDED IN', 'AGREEMENT....', 'press any key']
+    assert panel('rounds used up') == ['CONTRACT DISCUSSIONS', 'HAVE ENDED IN', 'DISAGREEMENT.', 'press any key']
+    assert len(message('rounds used up')) == 3
+
+
 def test_a_changed_screen_is_found():
     record = copy.deepcopy(CONTRACT)
     number = record['states']['steps']['shots'][0][2]

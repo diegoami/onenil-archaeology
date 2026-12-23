@@ -47,6 +47,8 @@ CONTRACT = {
     'refused, not enough money': ({}, [NEXT] + [SIX] * 60 + [NEXT] * 2 + [SIX] * 60 + [NEXT] * 4 + [BACK]),
     'refused, internationals demanded': ({'skill': 200, 'code': 200, 'weeks': 5}, [NEXT] + [FIVE] * 40 + [NEXT] * 4 + [NEXT] * 2 + [BACK]),
     'refused, the money is not there': ({'funds': -5_000_000}, [NEXT] * 5 + [NEXT] * 2 + [BACK]),
+    # every offer refused until the player gives up
+    'rounds used up': ({'skill': 200, 'code': 200, 'weeks': 5}, ([NEXT] * 6) * 6),
     'under 18': ({'age': 17}, [NEXT, NEXT]),
     'own player': ({'owner': HUMAN}, [NEXT] * 5 + [NEXT] * 3 + [BACK]),
     'own player who wants to leave': ({'owner': HUMAN, 'skill': 170, 'standing': 0xB1}, [NEXT] * 5 + [NEXT] * 3 + [BACK]),
