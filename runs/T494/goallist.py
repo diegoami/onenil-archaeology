@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T494: the game's own goal list (F325 item 5), read by observe-only hooks. Counts at DS:D128+side and 3-byte entries (word id, byte x, +0x80 flag) at DS:D0E3+0x21*side; cleared at the next match start (0AB9:87D4)."""
+"""T494: the game's own goal list (F325 item 5), read by observe-only hooks. Counts at DS:D128+side and 3-byte entries (word id, byte x, +0x80 flag) at DS:D0E3+0x21*side+3*k, k from 1 to the count; cleared at the next match start (0AB9:87D4)."""
 
 
 def hooks(week, club, goal_lists, last_tick):
@@ -10,10 +10,10 @@ def hooks(week, club, goal_lists, last_tick):
         sides = []
         for side in (0, 1):
             n = g.mem(ds + 0xD128 + side, 1)[0]
-            raw_list = g.mem(ds + 0xD0E3 + 0x21 * side, 0x21)
+            raw_list = g.mem(ds + 0xD0E3 + 0x21 * side, 0x24)     # F325: the count rises before the entry is written at 3 * count, so slot 0 is not used
             sides.append({'club': g.word_at(ds + 0xD6E4 + 2 * side), 'count': n,
-                          'entries': [{'id': raw_list[3 * k] + 256 * raw_list[3 * k + 1], 'x': raw_list[3 * k + 2] & 0x7F, 'flag': raw_list[3 * k + 2] >> 7}
-                                      for k in range(min(n, 11))]})
+                          'first_slot': 1, 'entries': [{'id': raw_list[3 * k] + 256 * raw_list[3 * k + 1], 'x': raw_list[3 * k + 2] & 0x7F, 'flag': raw_list[3 * k + 2] >> 7}
+                                                       for k in range(1, min(n, 11) + 1)]})
         return {'at': at, 'draw': week.draws, 'sides': sides}
 
     def goal_list(g, at):
