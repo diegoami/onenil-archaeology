@@ -69,6 +69,14 @@ VISITS = {
     'sack-then-hire': (staff(37) + [RETURN, Y, DOWN, RETURN, Y, ESC], 'sack'),
 }
 
+# A player under 18 under contract: no save or image at hand has one, so it is made by a declared change to a copy of
+# the shipped save - the age byte (+1 of the 8-byte row) of the player in row 15, 29 to 17 - and the release is run on
+# that copy with its own controls.
+YOUNG = {'player': 2595, 'offset': 1, 'from': 29, 'to': 17}
+VISITS.update({'young-none': ([], None), 'young-look': ([SPACE, ESC], 'young-none'),
+               'young-release-no': (at(15) + [F, NO, ESC], 'young-look'),
+               'young-release': (at(15) + [F, Y, Y, ESC], 'young-release-no')})
+
 # the save's blocks as tables: destination -> (name, bytes a row)
 TABLES = {'[DS:D7BA]': ('players8', 8), '[DS:D7BE]': ('players15', 15), '[DS:D7C2]': ('clubs', 62),
           '[DS:D7C6]': ('D7C6', 12), '[DS:D7CA]': ('D7CA', 174), '[DS:D7CE]': ('D7CE', 58), '[DS:D7D2]': ('game', 0),
@@ -98,6 +106,21 @@ def shipped():
     import match
     import oracle
     return match.Week(match.find_state(oracle.START)[1]).g.files['SAVE1.1-0']
+
+
+def image(name):
+    """The save the visit starts from: the shipped one, or for `young-` visits the copy with the declared change."""
+    raw = shipped()
+    if not name.startswith('young-'):
+        return raw
+    at_byte = 0
+    for destination, size in save.BLOCKS:
+        if destination == '[DS:D7BA]':
+            break
+        at_byte += size
+    at_byte += 8 * YOUNG['player'] + YOUNG['offset']
+    assert raw[at_byte] == YOUNG['from']
+    return raw[:at_byte] + bytes([YOUNG['to']]) + raw[at_byte + 1:]
 
 
 def run(name, out):
@@ -185,6 +208,8 @@ def main():
                         tables[table] = tables.get(table, 0) + 1
                     visit[label] = tables
         visit['declared_keys'] = VISITS[name][0]
+        if name.startswith('young-'):
+            visit['image_change'] = dict(YOUNG, save_sha256=sha(image(name)))
         record['visits'][name] = visit
     n = 1
     while (HERE / f'{stem}-r{n:04d}.json').exists():
