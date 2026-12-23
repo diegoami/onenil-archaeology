@@ -570,3 +570,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T576 The reading census again, from what the checkers execute: 913 of 940 routines run, the rest bucketed for the owner (F571)](T576.md) (#973)
 - [T539 The squad browser drawing and the title-screen wrapper run as machine code (F534)](T539.md)
 - [T543 Library leftovers run as machine code (F538)](T543.md)
+- [T653 The week's boxes and questions for a human's club, as drawn (F648)](T653.md) (#1013)
