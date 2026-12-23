@@ -538,3 +538,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T487 The season's six-entry list routines 06E8:1BB4, 1BEE, 1C24, 1C86 and the week count 2593 as machine code (F482)](T487.md)
 - [T476 Three season routines 01EF:2AB4, 2CD1 and 2EFA as machine code: the human managers' step, the new-season head, the order of the staff list (F471)](T476.md) (#867).
 - [T524 Weeks 5-8 from the saves that are distinct states, Watch match off (F519)](T524.md)
+- [T491 The season's end-of-year list moves 06E8:27AA, 2836, 28E5, 2956, 29E7 and 2A76 as machine code (F486)](T491.md)
+- [T495 The finance screens 1B55:38EF, 2DB9 and 2B43 as machine code (F490)](T495.md)
+- [T480 Three competition routines as machine code: the league order 01EF:4305 and 4450 (with the quicksort 4227 and the swap 24BC:0203 run for real) and the weekly cup handler 01EF:4ACD: the dispatch on the class table, the managers' screens, the cups' pages (F475), run from the committed listing's bytes with the handler's callees stubbed](T480.md) (#873).
+- [T469 Two unread routines run as machine code: 0006:1E82 (empty) and 01EF:49EE (the club browser's left list) (F464)](T469.md) (#865)
+- [T470 The routines `0AB9:ED8F`, `1B55:0055` and `1B55:0EA2` (F465): the boot's screen pointers, the file-load failure message and a club's shade, run as machine code from the committed listings' bytes](T470.md) (#870).
