@@ -578,3 +578,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T647 The league table as drawn: the grid, the attributes and what each key redraws (F642)](T647.md)
 - [T648 The weekly statement (cash flow) as drawn: grid, numbers, keys, both ways in (F643)](T648.md)
 - [T638 Three watched weeks from T619's images: extra time and a shoot-out in week 41 (F633)](T638.md)
+- [T651 A new game as drawn: the season list, the number of players, the club browser's pages and the nationality list, with every key (F646)](T651.md) (#1011).
