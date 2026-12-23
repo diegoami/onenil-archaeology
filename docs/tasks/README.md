@@ -519,3 +519,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T607 Five list and drawing routines of segment 06E8 (F602), run as machine code from the committed listing's bytes](T607.md)
 - [T533 Five routines of segment 1B55 (F528), run as machine code from the committed listing's bytes](T533.md)
 - [T509 Five routines of segment 1B55 (F504)](T509.md) (#968)
+- [T615 The country list and the manager of the month (F610), run as machine code from the committed listing's bytes](T615.md)
+- [T537 Ten routines of segment 1B55: staff, club and team panels and the chairman's money (F532), run as machine code from the committed listing's bytes](T537.md)
+- [T568 Eleven staff and career routines (the bonus, the panel, the hire, the sack, the browser frame, the exchange, the results and table screens) as machine code (F563)](T568.md) (#971)
+- [T620 The store of a league result (F615), run as machine code from the committed listing's bytes](T620.md)
