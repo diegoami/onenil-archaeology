@@ -570,3 +570,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T576 The reading census again, from what the checkers execute: 913 of 940 routines run, the rest bucketed for the owner (F571)](T576.md) (#973)
 - [T539 The squad browser drawing and the title-screen wrapper run as machine code (F534)](T539.md)
 - [T543 Library leftovers run as machine code (F538)](T543.md)
+- [T644 The tactics screen as drawn: its keys, its callers before a match and in play, the screen print (F639)](T644.md) (#1002)
