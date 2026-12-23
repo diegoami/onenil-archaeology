@@ -561,3 +561,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T508 The library routines 24BC:1C96, 1CEC, 1D87, 1DDA, 1E4F, 1E8A and 1EEE (the string draws, the video refresh switch, the processor and video test, the shut-down screen, the exit procedure and the initialisation with the seed rule) as machine code (F503)](T508.md) (#906)
 - [T523 The last unread runtime routines of `26C9`: the heap allocator, the hex printers and the string copy, assign, append and compare, as machine code (F518)](T523.md)
 - [T535 The random generator and the runtime set helpers run as machine code (F530)](T535.md)
+- [T643 The match view as drawn: score, clock, commentary, row 25 and the pitch (F638)](T643.md) (#1001)

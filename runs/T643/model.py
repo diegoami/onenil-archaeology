@@ -107,12 +107,12 @@ def clock_step(state):
         if state['left']:
             state['left'] -= 1
         else:
-            state['added'] = (state['added'] - 1) % 0x10000
+            state['added'] -= 1                              # above 0 here
         if state['elapsed'] < 0x80:
             state['elapsed'] += 1
     state['wait'] = state['reload']
-    half = state['half'] - 0x100 if state['half'] >= 0x80 else state['half']      # a signed byte
-    code = FULL_TIME if over else HALF_TIME if state['left'] == half else None
+    mark = state['half'] if state['half'] < 0x80 else None                        # a signed byte: below 0, never met
+    code = FULL_TIME if over else HALF_TIME if state['left'] == mark else None
     return state['left'], code
 
 
@@ -154,7 +154,7 @@ def say(screen, ds, ring, index, entry, name, outfield):
     if taken:
         for back in range(3):
             at = index - back
-            if at > 0 and ring.get(at) is not None:
+            if ring.get(at) is not None:                      # the ring's places are 1 ... 1700
                 code, first, second, side = ring[at]
                 text(screen, BOTTOM_ROW - back, LINE_COLUMN, sentence(ds, code, name(first), name(second)),
                      outfield[side])
@@ -206,24 +206,22 @@ def index(position):
 
 
 def restore(screen, background, position):
+    """The background's cell back; `OFF` is beyond the 4000 bytes, so nothing changes there."""
     at = index(position)
     screen[at:at + 2] = background[at:at + 2]
 
 
-def signed(value):
-    return value - 0x100 if value >= 0x80 else value
-
-
 def direction(ds, slot, first_half):
     """`1ECC`: the way the player's side attacks, +1 to the right. `first_half`: the clock is above the half's mark."""
-    return signed(ds[DIRECTIONS + ((slot < 12) != first_half)])
+    return 1 if ds[DIRECTIONS + ((slot < 12) != first_half)] == 1 else -1
 
 
 def figure(ds, way, position, previous, toggle):
     """`0143`: the character of a running figure, and the toggle after it. `way` is the direction (+1 or -1)."""
     left = way == -1
     if previous[1] != position[1]:
-        base = ds[FIGURE_BASE + ((position[1] * way > previous[1] * way) == left)]
+        forward = max(position[1] * way, previous[1] * way) == position[1] * way
+        base = ds[FIGURE_BASE + (forward == left)]
     elif previous[0] != position[0]:
         base = ds[FIGURE_BASE + 1] + FIGURE_UP
     else:
@@ -247,7 +245,7 @@ def glyph(ds, style, player, first_half, outfield, keeper):
     elif style == 1:
         char = ds[POSITION_LETTERS + player['role']]
     elif style == 2:
-        char = ds[ARROWS + ((slot < 12) != first_half)]
+        char = ds[ARROWS + (side != first_half)]
     elif style == 3:
         char = ds[SIDE_LETTERS + side]
     else:
@@ -270,7 +268,7 @@ def ball_draw(screen, background, ball, ds):
 
 def in_own_box(position, way):
     """`20F5`/`20C5`: in the penalty area of the end the side defends."""
-    return way * position[1] < 0 and abs(position[1]) >= BOX_COLUMN and abs(position[0]) <= BOX_ROW
+    return way * position[1] <= -BOX_COLUMN and abs(position[0]) <= BOX_ROW
 
 
 def carried(position, way, heading):
@@ -288,7 +286,7 @@ def player_draw(screen, background, ds, style, player, game, outfield, keeper):
     """`6E28`: erase the player's old cell, draw him on the new one; with the ball at his feet, draw it too.
     `game` = {'first_half', 'carrier', 'loose', 'ball'}."""
     code, attribute = glyph(ds, style, player, game['first_half'], outfield, keeper)
-    if player['previous'] != OFF and player['previous'] != player['position']:
+    if player['previous'] != player['position']:
         restore(screen, background, player['previous'])
     player['previous'] = player['position']
     if player['position'] != OFF:
@@ -326,7 +324,7 @@ def put_away(screen, background, mark):
 def mark_beside(screen, background, ds, mark, position, shape):
     """`09A3`: a card or a linesman's flag beside `position`: a column to the right, the left flag to the left."""
     mark['glyph'] = shape
-    mark['position'] = (position[0], position[1] + signed(ds[DIRECTIONS + (shape != FLAG_LEFT)]))
+    mark['position'] = (position[0], position[1] + (-1 if shape == FLAG_LEFT else 1))
     official_draw(screen, background, mark)
 
 

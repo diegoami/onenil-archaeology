@@ -416,9 +416,11 @@ def officials_cases():
                  'toggles': (rng.randrange(2), rng.randrange(2)), 'ball_column': rng.choice([-20, -1, 0, 1, 20]),
                  'flag': rng.randrange(2), 'shape': rng.choice([(0xAF, 0x0E), (0xAE, 0x0E)])}
         columns = {}
-        for slot in range(1, 23):
-            low, high = rng.choice([(-39, 39), (1, 39), (-39, -1), (0, 0)])
-            columns[slot] = rng.randint(low, high)
+        for side in (range(1, 12), range(12, 23)):
+            whole = rng.choice([None, None, (1, 39), (-39, -1)])         # sometimes a side all in one half
+            for slot in side:
+                low, high = whole or rng.choice([(-39, 39), (1, 39), (-39, -1), (0, 0)])
+                columns[slot] = rng.randint(low, high)
         cases.append(('officials', i, state, columns, rng.choice(['glyphs', 'lines', 'start'])))
     return cases
 
@@ -445,7 +447,7 @@ def pos(position):
 
 
 def unpos(data):
-    return tuple(MODEL.signed(b) for b in data)
+    return tuple(b - 256 if b > 127 else b for b in data)
 
 
 def record_of(player, number=0):
