@@ -46,7 +46,7 @@ def pstr(d, at, text):
 
 def base_data():
     """The data segment as the listing has it, with what the program's start sets: the screen's width, the message row's cell, the rows of the screen (`24BC:1A25`, `1A31`), and the game's name."""
-    ds = ORACLE.initial_data()
+    ds = bytearray(ORACLE.initial_data())
     put(ds, 0xE0DC, 80, 2)
     put(ds, 0xDE82, 0x0781, 2)
     put(ds, 0xF872, 25, 2)

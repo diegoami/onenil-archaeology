@@ -30,6 +30,7 @@ STOP_OFF = 0xFFF0
 SP0, BP0 = 0xFF00, 0x8000
 MAX_STEPS, MAX_WAITS, MAX_DOS = 3000000, 40, 400
 _IMAGE = {}
+_DATA = []
 
 
 def image():
@@ -40,7 +41,9 @@ def image():
 
 
 def initial_data():
-    return bytearray(LISTING.data_bytes(0, 0x10000))
+    if not _DATA:
+        _DATA.append(bytes(LISTING.data_bytes(0, 0x10000)))
+    return bytearray(_DATA[0])
 
 
 class Disk:
@@ -179,7 +182,8 @@ class Machine:
             self.ret(4)
         else:
             name, popped, near = self.skip[address]
-            self.record(name)
+            first = SS_SEG * 16 + uc.reg_read(X.UC_X86_REG_SP) + (2 if near else 4)
+            self.record(name, *[self.word(first + 2 * k) for k in reversed(range(popped // 2))])            # the words pushed, in their order
             self.ret(popped, near)
 
     def _msdos(self, uc):
