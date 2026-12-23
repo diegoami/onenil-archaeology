@@ -4,7 +4,7 @@
     python3 runs/T619/continue.py --from .cache/oracle/T619/images/week-56-56.1-0
 
 One `Week.week()` a call; each call writes a tracked record `runs/T619/season/call-NN-r0001.json` and commits and pushes it, resuming from the last
-call's private image. It records the timed-delay stops and the openings of `0AB9:D5D6`,
+call's private image; a stopped call is played again from the same image into the next `r` file. It records the timed-delay stops and the openings of `0AB9:D5D6`,
 writes the dismissals at the end of `01EF:29CE` (hooks at 2A94 and 2AAC, reads only) to a file of its own, `runs/T619/dismissals-r0001.json`, and, when a call stops on a screen the loop does not know, the screen's text; no key is chosen. Takes `.cache/capture.lock`.
 """
 import argparse
@@ -32,9 +32,13 @@ def main():
     TRACKED.mkdir(parents=True, exist_ok=True)
     lock = open(base.ROOT / '.cache/capture.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
-    done = sorted(TRACKED.glob('call-??-r0001.json'))
-    k = len(done) + 1
-    raw = (OUT / 'images' / f'call-{k - 1:02d}.1-0' if done else Path(a.start)).read_bytes()
+    records = lambda k: sorted(TRACKED.glob(f'call-{k:02d}-r????.json'))
+    k = 1
+    while records(k) and not json.loads(records(k)[-1].read_text())['stopped']:    # a stopped call is played again, as the next r
+        k += 1
+    raw = (OUT / 'images' / f'call-{k - 1:02d}.1-0' if k > 1 else Path(a.start)).read_bytes()
+    if k > 1:
+        assert hashlib.sha256(raw).hexdigest() == json.loads(records(k - 1)[-1].read_text())['image_sha256'], 'not the last call\'s image'
     o = oracle.Oracle(raw, team_policy=base.POLICY)
     openings, dismissals = [], []
     g = o.w.g
@@ -58,6 +62,7 @@ def main():
         t = time.time()
         start, opened, fired = len(o.w.events), len(openings), len(dismissals)
         first = first or k
+        r = len(records(k)) + 1
         week_before = o.image()[oracle.WEEK]
         try:
             img, info = o.week()
@@ -67,7 +72,7 @@ def main():
             stopped = {'type': type(error).__name__, 'message': str(error)[:400], 'screen': g.screen().text()}
         events = o.w.events[start:]
         kinds = [e['kind'] for e in events]
-        with gzip.open(OUT / f'call-{k:02d}.json.gz', 'wt') as f:
+        with gzip.open(OUT / (f'call-{k:02d}.json.gz' if r == 1 else f'call-{k:02d}-r{r}.json.gz'), 'wt') as f:
             json.dump({'events': [{kk: (v if kk == 'callers' else str(v)[:80]) for kk, v in e.items()} for e in events]}, f)
         (OUT / 'images' / f'call-{k:02d}.1-0').write_bytes(img)
         record = {'call': k, 'week_before': week_before, 'week_after': img[oracle.WEEK], 'start_image_sha256': base.hashlib.sha256(raw).hexdigest(),
@@ -81,7 +86,7 @@ def main():
         with open(OUT / 'progress.log', 'a') as f:
             f.write(line + '\n')
         print(line, flush=True)
-        base.publish(TRACKED / f'call-{k:02d}-r0001.json', f'57+ call {k}', record)
+        base.publish(TRACKED / f'call-{k:02d}-r{r:04d}.json', f'57+ call {k}', record)
         if stopped or (record['week_after'] == 4 and week_before < 10):
             break
         raw = img

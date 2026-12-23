@@ -176,7 +176,9 @@ class Week:
                     self.events.append(ev)
                     self.finished = True
                     return sc
-                keys = ["Return"] if any(t.startswith("PLAY NEXT GAME") for t in hi) else ["Down"]
+                # T619: "in", not startswith: a dismissed manager's boxes (01EF:29CE) carry the highlight attribute left of the menu,
+                # so the highlighted run of the menu's row starts with the box's text
+                keys = ["Return"] if any("PLAY NEXT GAME" in t for t in hi) else ["Down"]
                 self.started = keys == ["Return"]
             elif "commentary" in text and "any other key to exit" in low:
                 # T10: the watched match's full-time screen (Space views the commentary, P prints it,
