@@ -523,3 +523,8 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T537 Ten routines of segment 1B55: staff, club and team panels and the chairman's money (F532), run as machine code from the committed listing's bytes](T537.md)
 - [T568 Eleven staff and career routines (the bonus, the panel, the hire, the sack, the browser frame, the exchange, the results and table screens) as machine code (F563)](T568.md) (#971)
 - [T620 The store of a league result (F615), run as machine code from the committed listing's bytes](T620.md)
+- [T540 The library helpers 24BC:034B, 0568, 0598, 0702, 0C58 and 1054 (the attribute painter, the save and restore of the 25th row, the message with a key wait, the keypress test and the file close) as machine code (F535)](T540.md) (#934)
+- [T544 Nine routines of segment 1B55 (amounts, the match and second-leg lines, the cup prize, the chairman's test, the free slot, the best-player records) as machine code (F539)](T544.md)
+- [T572 The cup round lists with the second-leg line run: the rows of two-legged ties (F567)](T572.md)
+- [T548 Six routines of segment 0006 (the fixture list, the nationality prompt, the transfer log, the configuration box, the left panel, the season history) as machine code (F543)](T548.md) (#940)
+- [T560 Six routines of the season screens (the name prompt, the past-season viewer, the history page, the load by name) as machine code (F555)](T560.md) (#958)
