@@ -595,3 +595,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T656 A second watched shoot-out: week 18, eight kicks (F651)](T656.md)
 - [T663 The transfer market's other endings run in the original: refused bids, money, contract terms, full squad, sale (F658)](T663.md)
 - [T666 Is there a squad screen before the kick order](T666.md)
+- [T670 The squad screen's actions and the team's tactics from the main menu (F665)](T670.md)
