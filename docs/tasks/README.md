@@ -616,4 +616,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T687 The staff browser, other teams and Game configuration, as drawn (F682)](T687.md)
 - [T688 The squad behind Space in the club browser, as drawn (F683)](T688.md)
 - [T689 The manager's own list: Return, codes 7 and 8, the squad's keys (F680)](T689.md)
+- [T695 How the screens mark a player who cannot play (F690)](T695.md)
 - [T693 The computer's goalkeeper goes out (F688)](T693.md)
