@@ -110,7 +110,7 @@ class Probe:
     def on_draw(self, g):
         if self.limit and self.draw() - self.from_draw >= self.limit:
             raise Enough
-        if self.name.startswith('keeper') and self.forked and self.draw() - self.key_draw >= AFTER_NOTICE:
+        if not os.environ.get('T694_FULL') and self.name.startswith('keeper') and self.forked and self.draw() - self.key_draw >= AFTER_NOTICE:
             raise Enough
 
     def on_poll(self, g):
@@ -255,7 +255,7 @@ class Probe:
                    marks=self.marks, unknown_screens=self.screens_seen, state_at_end=self.state(), squad_at_end=ks._club(self.o.g)['squad'], injured_at_end=self.injured(), ticks_after_key=self.ticks_after,
                    image_sha256=sha(img), info=info, result_keys=getattr(self, 'result_keys', None), trace=self.trace, result_pressed=self.result_pressed)
         OUT.mkdir(parents=True, exist_ok=True)
-        stem = f'{self.name}-{self.variant}' + ('-smoke' if self.limit else '')
+        stem = f'{self.name}-{self.variant}' + ('-full' if os.environ.get('T694_FULL') else '') + ('-smoke' if self.limit else '')
         (OUT / f'{stem}.1-0').write_bytes(img)
         with gzip.open(OUT / f'{stem}.json.gz', 'wt') as f:
             json.dump(doc, f)
