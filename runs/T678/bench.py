@@ -103,7 +103,7 @@ def edited(image, name, edits):
 def screen_facts(m):
     """The substitutions the screen says are left, and the menu's substitution item, when shown."""
     text = m.g.screen().text()
-    left = re.search(r'Remaining subs\s*(\d+)', text)
+    left = re.search(r'Remaining subs?\s*(\d+)', text)
     item = re.search(r'(NO MORE SUBS|MAKE SUBSTITUTION|REQUEST SUBSTITION|CANCEL SUB REQUESTED)', text)
     return {'shown_left': int(left.group(1)) if left else None, 'item': item.group(1) if item else None}
 
