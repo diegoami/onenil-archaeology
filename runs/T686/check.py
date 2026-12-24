@@ -11,6 +11,7 @@ import importlib.util
 import json
 import multiprocessing
 import sys
+import types
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -25,8 +26,18 @@ def _load(name, path):
     return module
 
 
+def _private(name, path):
+    """A copy of another checker for this one alone: `tests/conftest.py` (T559) hands every checker that loads a checker the same module object, and this one sets the
+    copy's globals, so a shared copy would draw with whichever task set them last. Executing the source in a module of our own goes round that loader."""
+    module = types.ModuleType(name)
+    module.__file__ = str(path)
+    sys.modules[name] = module
+    exec(compile(path.read_text(), str(path), 'exec'), module.__dict__)
+    return module
+
+
 ORACLE, STATES = _load('t686_oracle', HERE / 'oracle.py'), _load('t686_states', HERE / 'states.py')
-FORM = _load('t686_t649_check', HERE.parent / 'T649/check.py')          # its draw, text, latest, differences and leaks, on the objects below
+FORM = _private('t686_t649_check', HERE.parent / 'T649/check.py')          # its draw, text, latest, differences and leaks, on the objects below
 FORM.ORACLE, FORM.STATES, FORM.HERE, FORM._MACHINE = ORACLE, STATES, HERE, []
 
 # the screens whose keys are tried one by one: (screen, state, the keys that lead there)
