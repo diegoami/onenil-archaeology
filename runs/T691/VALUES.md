@@ -17,3 +17,19 @@
 | `D0C4`, `D0C5` at the end | 2, 2 | 2, 2 | 3, 1 |
 | polls | 3089 | 3089 | 42800 |
 | entries never reached | none | 1 | none |
+
+## Week 1 of a and b: after R
+
+137 ticks, none after the press. The statistics are drawn at draws 4732 (the press), 5706, 6137, 7199, 7253, 9075 and 10020.
+
+## Week 2 (no key)
+
+| | a and b |
+| --- | --- |
+| draws | 180882 |
+| draw sequence sha256 | `9182e719b0058ce926ac930e71e4769af4b0bb907fd348e3bab4795b16e1ef3b` |
+| image sha256 | `1747d0baf0ecd27167bdde4bc7e8e1d3d536380e5101ce3fac5f05d8f23cdb65` |
+| result byte (for, against) | 17 (1, 1) |
+| at the first tick (draw 258) | `D0B8`, `D074`, `D075`, `D1CC` all 0, minutes left 91 |
+| ticks | 3751 |
+| statistics drawn at draws (minutes left) | 82809 (45), 163765 (0) |
