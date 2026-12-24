@@ -80,8 +80,8 @@ W18 = [week()]
 SCENARIOS = {}
 
 
-def scenario(name, start, *steps):
-    SCENARIOS[name] = {'start': start, 'steps': list(steps)}
+def scenario(name, start, *steps, skip_delays=False):
+    SCENARIOS[name] = {'start': start, 'steps': list(steps), 'skip_delays': skip_delays}
 
 
 # 1. the whole case: weeks 18 ... 26 from the natural week-17 image, nothing declared
@@ -131,6 +131,10 @@ scenario('rating-duty', 'week17', week(), field('p8', B, 4, 200), week())
 scenario('rating-free', 'week17', week(), field('p8', B, 4, 200), bit(B, 2, False), week())
 # 11. the season's end: a natural call-up after week 54, then a flag declared before week 57 (no match)
 scenario('season', 'week54', week(), week(), bit(A, 2, True), week(), week(), week(), week())
+# 1b, 11b, 12b. the long runs, their timed delays of length 0: a shown match otherwise costs minutes a delay
+scenario('long', 'week17', *[week() for _ in range(15)], skip_delays=True)
+scenario('season-long', 'week54', week(), week(), bit(A, 2, True), week(), week(), week(), week(), skip_delays=True)
+scenario('abroad-long', 'offer-week13', *[week() for _ in range(12)], skip_delays=True)
 # 12. a human at a club abroad: the week's job offer taken, then weeks 15 ... 21
 scenario('abroad', 'offer-week13', *[week() for _ in range(9)])
 
@@ -338,6 +342,12 @@ def run(name, out):
     g.code_hook('1B55:6DA0', drawn)
     g.code_hook('1998:154E', rating_in)
     g.code_hook('1998:15F6', rating_out)
+
+    if s.get('skip_delays'):                    # declared (as T675, F670): each timed delay's length word is 0 as
+        def no_delay(g):                        # 24BC:19A6 starts; a delay runs out with no key either way (F614)
+            g.put(g.reg('ss') * 16 + ((g.reg('sp') + 4) & 0xFFFF), b'\0\0')
+        g.code_hook('24BC:19A6', no_delay)
+        result['declared_all'] = 'timed delays of length 0 (24BC:19A6)'
 
     def give(code):
         if code == INS:
