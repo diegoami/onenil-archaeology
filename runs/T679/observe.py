@@ -113,6 +113,8 @@ scenario('own-match', 'week17', visit(*HIRE), ('declare', 'bit-own', 2, True), w
 scenario('own-no-match', 'week17', visit(*HIRE), ('declare', 'bit-own', 2, True), cal(18, 1, 0), week())
 # 5b. called again while still flagged: the call-up week without a match, so nothing clears first (declared)
 scenario('twice-no-match', 'week17', bit(A, 2, True), cal(18, 1, 0), week())
+# 5c. the same, the draw made certain (declared rating code 255: above 180 + every draw)
+scenario('twice-certain', 'week17', bit(A, 2, True), field('p8', A, 4, 255), field('p8', B, 4, 255), cal(18, 1, 0), week())
 # 9b. the same with a longer trial (the list's fourth period), so the youth is still there
 scenario('own4-match', 'week17', visit(*HIRE4), ('declare', 'bit-own', 2, True), week())
 scenario('own4-no-match', 'week17', visit(*HIRE4), ('declare', 'bit-own', 2, True), cal(18, 1, 0), week())
