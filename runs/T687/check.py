@@ -11,6 +11,7 @@ import hashlib
 import importlib.util
 import json
 import sys
+import types
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +27,18 @@ def _load(name, path):
 
 
 ORACLE, STATES = _load('t687_oracle', HERE / 'oracle.py'), _load('t687_states', HERE / 'states.py')
-FORM = _load('t687_t649_check', HERE.parent / 'T649/check.py')          # its draw, text, latest, differences and leaks, on the objects below
+
+
+def _private(name, path):
+    """The helper executed in a module of this checker's own. `tests/conftest.py` (T559) hands every checker that loads another checker one shared module object, and
+    this one sets `ORACLE`, `STATES`, `HERE` and `_MACHINE` on it: in one pytest process the last task imported would win."""
+    module = types.ModuleType(name)
+    module.__file__ = str(path)
+    exec(compile(path.read_text(), str(path), 'exec'), module.__dict__)
+    return module
+
+
+FORM = _private('t687_t649_check', HERE.parent / 'T649/check.py')          # its draw, text, latest, differences and leaks, on the objects below
 FORM.ORACLE, FORM.STATES, FORM.HERE, FORM._MACHINE = ORACLE, STATES, HERE, []
 CODES = [c for c in range(256) if c != 0xCD]           # the screen print's key is F639's
 # where every key code is tried: name -> (screen, state whose world it is, the keys before)
