@@ -84,11 +84,12 @@ def auto_select(rec, screens_per_week=1, ticks=10, mode=1):
 
 
 def stray_key(rec, offset=23, step=1):
-    """One arrow more than the screen takes reaches the match and steps the byte at [DS:DCC0] + 0x17 by one; nothing else in the save moves."""
+    """One arrow more than the screen takes reaches the match and steps the byte at [DS:DCC0] + 0x17 by one; nothing else in the save moves and the weeks draw as they did."""
     got = changes(rec, 'autoselect-off / autoselect-off-stray')
     want = [[('best', 0, offset, 0, step * week)] for week in (1, 2)]
     written = [e['value'] for e in events(rec['jobs']['autoselect-off-stray'], 'byte-17-written')]
-    return [] if got == want and written == [step, 2 * step] else [f'stray: {got} {written}']
+    drawn = [[w['draws'] for w in rec['jobs'][name]['weeks']] for name in ('autoselect-off', 'autoselect-off-stray')]
+    return [] if got == want and written == [step, 2 * step] and drawn[0] == drawn[1] else [f'stray: {got} {written} {drawn}']
 
 
 def no_names(rec):
