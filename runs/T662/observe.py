@@ -36,7 +36,7 @@ FUNDS = {'table': 'finance', 'row': 0, 'offset': 0x52, 'from': 452000, 'to': -10
 # a round of the contract screen with the offer as it stands: from the length field, four Returns to `OFFER CONTRACT`,
 # Return, and a key at the answer
 ROUND = [RETURN] * 5 + [SPACE]
-# the length to 4 years and the wage down 30 steps, then the offer
+# the length stepped three times (from 1 year: 2, F666) and the wage down 30 steps, then the offer
 LOW = [N, UP, UP, UP, RETURN] + [DOWN] * 30 + [RETURN] * 4 + [SPACE]
 
 
