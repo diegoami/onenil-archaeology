@@ -591,3 +591,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T657 What the player's own actions at the main menu do (F652)](T657.md)
 - [T658 Menu actions run in the original: stadium work, market and scout, watch mark, job application (F653)](T658.md)
 - [T656 A second watched shoot-out: week 18, eight kicks (F651)](T656.md)
+- [T661 A scripted watched match: week 8, a substitution after the first goal and two views (F656)](T661.md)
