@@ -45,6 +45,7 @@ STARTS = {
 CLUB = 130                    # the human club of these three starts (manager 1)
 A, B = 2583, 2585             # its two players the week-18 call-up takes; squad words 3 and 13 at week 17
 HIRE = [SPACE, H, RETURN, RETURN, ESC]
+HIRE4 = [SPACE, H, RETURN, DOWN, DOWN, DOWN, RETURN, ESC]
 
 
 def at(row):
@@ -110,6 +111,11 @@ scenario('no-match-place-100', 'week17', week(), cal(19, 1, 0), ('declare', 'pla
 # 9. a youth on trial (the manager's own list) flagged (declared), with and without a match
 scenario('own-match', 'week17', visit(*HIRE), ('declare', 'bit-own', 2, True), week())
 scenario('own-no-match', 'week17', visit(*HIRE), ('declare', 'bit-own', 2, True), cal(18, 1, 0), week())
+# 5b. called again while still flagged: the call-up week without a match, so nothing clears first (declared)
+scenario('twice-no-match', 'week17', bit(A, 2, True), cal(18, 1, 0), week())
+# 9b. the same with a longer trial (the list's fourth period), so the youth is still there
+scenario('own4-match', 'week17', visit(*HIRE4), ('declare', 'bit-own', 2, True), week())
+scenario('own4-no-match', 'week17', visit(*HIRE4), ('declare', 'bit-own', 2, True), cal(18, 1, 0), week())
 # 10. the rating: a flagged player who does not play, and the same player with the flag taken off (rating code 200)
 scenario('rating-duty', 'week17', week(), field('p8', B, 4, 200), week())
 scenario('rating-free', 'week17', week(), field('p8', B, 4, 200), bit(B, 2, False), week())
@@ -319,7 +325,7 @@ def run(name, out):
         g.put(ds + QUEUE, code.to_bytes(2, 'little'))
 
     def waits(g):
-        if not state['keys'] or g.word_at(ds + QUEUE_COUNT) or g.scancodes:
+        if not state['keys'] or g.word_at(ds + QUEUE_COUNT):
             return
         text = g.screen().text()
         state['log'].append([state['keys'][0], g.screen().digest(), lines(text), G.squad(G.human())])
