@@ -57,6 +57,7 @@ class Probe:
         self.ks = keyscript.KeyScript(json.loads((ROOT / script).read_text()))
         self.pids, self.plan, self.marks, self.screens_seen, self.forked, self.ticks_after = [], None, [], [], False, 0
         self.key_draw, self.pressed, self.trace = None, False, []
+        self.result_later, self.result_pressed = [], []
         # mine first: what a hook appends is there when the script's own hook runs
         g.code_hook('0AB9:7916', self.on_poll)
         g.code_hook('24BC:19A6', self.on_notice)
@@ -168,16 +169,34 @@ class Probe:
             return
         self.forked, self.key_draw = True, self.draw()
         self.head['result_screen'] = {'draw': self.draw(), 'state': self.state(), 'image_sha256': sha(self.o.image()), 'private_text': g.screen().text()}
-        for variant, keys in (('none', ['n']), ('return-playgame', ['Return']), ('return-escape', ['Return', 'Esc']), ('space', ['space', 'Esc'])):
+        only = os.environ.get('T677_VARIANTS', 'none return-continue return-escape space').split()
+        for variant, keys in (('none', ['n']), ('return-continue', ['Return', 'Return']), ('return-escape', ['Return', 'Escape']), ('space', ['space', 'Escape'])):
+            if variant not in only:
+                continue
             pid = os.fork()
             if pid:
                 print(variant, 'child status', os.waitpid(pid, 0)[1], flush=True)
                 continue
             self.variant, self.pids = variant, []
-            self.result_keys = keys
-            g.press(keys[0])                                # read by 232A:099B at this instruction
+            self.result_keys, self.result_later = keys, keys[1:]
+            self.second_key(g)
+            g.first_press(keys[0])                          # read by 232A:099B at this instruction
             return
         os._exit(0)
+
+    def second_key(self, g):
+        """The answer to the key wait after the first key is this run's second key, whatever match.py would press there."""
+        press = g.press
+
+        def replaced(*names):
+            if self.result_later:
+                key = self.result_later.pop(0)
+                self.result_pressed.append([self.draw(), key, list(names), g.screen().digest()])
+                press(key)
+            else:
+                press(*names)
+        g.press = replaced
+        g.first_press = press
 
     def unknown(self, sc, text, hi):
         self.screens_seen.append([self.draw(), 'unknown', text])
@@ -216,7 +235,7 @@ class Probe:
         rows = [ks.s['given'][k] for k in sorted(ks.s['given'], key=int) if k not in self.given_before]
         doc = dict(self.head, variant=self.variant, stopped=stopped, keys=rows, draws=self.draw(), sequence=self.sequence(self.first_event), screens=self.screens(self.first_event),
                    marks=self.marks, unknown_screens=self.screens_seen, state_at_end=self.state(), squad_at_end=ks._club(self.o.g)['squad'], injured_at_end=self.injured(), ticks_after_key=self.ticks_after,
-                   image_sha256=sha(img), info=info, result_keys=getattr(self, 'result_keys', None), trace=self.trace)
+                   image_sha256=sha(img), info=info, result_keys=getattr(self, 'result_keys', None), trace=self.trace, result_pressed=self.result_pressed)
         OUT.mkdir(parents=True, exist_ok=True)
         stem = f'{self.name}-{self.variant}' + ('-smoke' if self.limit else '')
         (OUT / f'{stem}.1-0').write_bytes(img)

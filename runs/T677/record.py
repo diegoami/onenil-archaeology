@@ -54,7 +54,7 @@ def build(path):
         last = row
     record = {k: d[k] for k in ('name', 'variant', 'capture', 'snapshot', 'snapshot_sha256', 'start_image_sha256', 'from_draw', 'state_at_snapshot', 'squad_at_snapshot', 'injured_at_snapshot', 'stopped', 'keys',
                                 'state_at_end', 'squad_at_end', 'injured_at_end', 'ticks_after_key', 'image_sha256', 'result_keys')}
-    for extra in ('state_at_key', 'swap'):
+    for extra in ('state_at_key', 'swap', 'result_pressed'):
         if extra in d:
             record[extra] = d[extra]
     for extra in ('notice', 'result_screen'):
@@ -72,10 +72,11 @@ def build(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('stems', nargs='*')
+    ap.add_argument('--rev', default='r0001')
     a = ap.parse_args()
     stems = a.stems or sorted(p.name[:-len('.json.gz')] for p in OUT.glob('*.json.gz') if not p.name.endswith('next-week.json.gz') and 'smoke' not in p.name)
     for stem in stems:
-        path = HERE / f'{stem}-r0001.json'
+        path = HERE / f'{stem}-{a.rev}.json'
         if path.exists():
             print(f'{path.name} exists: records are never overwritten (rule 13)')
             continue
