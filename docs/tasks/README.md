@@ -615,3 +615,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T686 The transfer market's list and the scout, as drawn (F681)](T686.md)
 - [T687 The staff browser, other teams and Game configuration, as drawn (F682)](T687.md)
 - [T688 The squad behind Space in the club browser, as drawn (F683)](T688.md)
+- [T689 The manager's own list: Return, codes 7 and 8, the squad's keys (F680)](T689.md)
