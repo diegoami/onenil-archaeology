@@ -1,0 +1,346 @@
+{
+ "task": "T660",
+ "snapshot_of": "T656 keep-8434",
+ "from_draw": 221354,
+ "first_kick_draw": 221354,
+ "waits": [
+  {
+   "draw": 221354,
+   "caller": "24BC:0774",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 0
+   },
+   "order_waits_so_far": 0,
+   "team_waits_so_far": 0,
+   "screen_sha256": "2c4f276faebc6a302b4d51e2b4121c57cb262585a1f66b11bbb47fe6ff03948f"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 1,
+   "team_waits_so_far": 0,
+   "screen_sha256": "e240ef4abe52b1da546c608f18db87040e84121504c72fe69a8a9f8d9a1262e9"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 1,
+   "team_waits_so_far": 0,
+   "screen_sha256": "e28519fe832735f00dfe87e81c2ab43bb36dff03bfbe9590f04034dbafcd84b4"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 2,
+   "team_waits_so_far": 0,
+   "screen_sha256": "73e263131ca676fd6ebab24d62a2f7d65e0c6817d6a8cd3f51e61aca3fbeeb01"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 2,
+   "team_waits_so_far": 0,
+   "screen_sha256": "1f0bae9178cb9f077c6bdacdb1a535860bb63ec48af9493f3e191eb08a8f423e"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 3,
+   "team_waits_so_far": 0,
+   "screen_sha256": "7d8e7ab2fb8106357ab4c13b14a3991cb86658f35bf0819926bdfbcca0e48854"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 3,
+   "team_waits_so_far": 0,
+   "screen_sha256": "0df7dc685ad05279335075fc5365bb5abb3b82c514f5e04b3549419363906fc3"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 4,
+   "team_waits_so_far": 0,
+   "screen_sha256": "7d84d63cee115df3aae860dfe53d912e46d4673efb6c7012f9746ef6fe0a0e44"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 4,
+   "team_waits_so_far": 0,
+   "screen_sha256": "5347d7a6c4694362f185a6ff00831578d72fe614445212a3a22fcc2cba1cbad2"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 5,
+   "team_waits_so_far": 0,
+   "screen_sha256": "7220f7aba8fde73794338262f15f380839a0d0b9e7be6b074c87268ec0364a46"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 5,
+   "team_waits_so_far": 0,
+   "screen_sha256": "804489ed334e2f84259f0c160922fb91627fc3dd15aa47b45ef6b43ca226f6ae"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 6,
+   "team_waits_so_far": 0,
+   "screen_sha256": "83c145d7c8d14e8c481f7f793eef3bb14168439c09a145f31dc417183e4bc3ff"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 6,
+   "team_waits_so_far": 0,
+   "screen_sha256": "6702d693fbceddcae7ffc74518b6e8d48f3763a6d6efed3015abbaa9b7f3d161"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 7,
+   "team_waits_so_far": 0,
+   "screen_sha256": "f8d8d7a7afc27a1c83db90162292227873abe9c86348cd84c5a7096fc0072565"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 7,
+   "team_waits_so_far": 0,
+   "screen_sha256": "5c5c27142086e256fd5f78e70e5515de03597bff6dd2f1067130c48a9e0738a8"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 8,
+   "team_waits_so_far": 0,
+   "screen_sha256": "5a7304c6735618abf599344c3e77ae5edf75ab211775a7779ff23a6470883b35"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 8,
+   "team_waits_so_far": 0,
+   "screen_sha256": "765b94e7c7f8cc5008e330e0550c38f39f7bedf9688f46d3b1cc1c82858ea9ce"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 9,
+   "team_waits_so_far": 0,
+   "screen_sha256": "92342f6213a60e71f987b3ef1af2b5e26cd6e2bca7e648037860b2a3abaf59c7"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 9,
+   "team_waits_so_far": 0,
+   "screen_sha256": "a8c6e9b668d4744d019673f51cdd73f2ff4bd0ea633f7d78b2908e0ee4add39b"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 10,
+   "team_waits_so_far": 0,
+   "screen_sha256": "2f1856000fe659cd04136c749e9ab02dff5e51f03f05d0dd160c9e183dc0b27c"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 10,
+   "team_waits_so_far": 0,
+   "screen_sha256": "45d5d150247cd0dbb0a3254f66966f1dfc99e7708f867875c0f42420b6d2116e"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 0,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 11,
+   "team_waits_so_far": 0,
+   "screen_sha256": "223495de0dacbd084a7f085823ab9ffd1c5b8f5d0af7c4e15a1f1b03f5860bf4"
+  },
+  {
+   "draw": 221354,
+   "caller": "232A:09A3",
+   "queued": 1,
+   "inside": {
+    "team": 0,
+    "order": 1
+   },
+   "order_waits_so_far": 11,
+   "team_waits_so_far": 0,
+   "screen_sha256": "26b5a05b5345aafdfe939c93d7fb80dccb43c709580e23cb64a8054531d41d19"
+  }
+ ],
+ "loop_keys": [
+  [
+   221354,
+   "space",
+   "2c4f276faebc6a302b4d51e2b4121c57cb262585a1f66b11bbb47fe6ff03948f"
+  ],
+  [
+   221354,
+   "Return",
+   "e240ef4abe52b1da546c608f18db87040e84121504c72fe69a8a9f8d9a1262e9"
+  ],
+  [
+   221354,
+   "Return",
+   "73e263131ca676fd6ebab24d62a2f7d65e0c6817d6a8cd3f51e61aca3fbeeb01"
+  ],
+  [
+   221354,
+   "Return",
+   "7d8e7ab2fb8106357ab4c13b14a3991cb86658f35bf0819926bdfbcca0e48854"
+  ],
+  [
+   221354,
+   "Return",
+   "7d84d63cee115df3aae860dfe53d912e46d4673efb6c7012f9746ef6fe0a0e44"
+  ],
+  [
+   221354,
+   "Return",
+   "7220f7aba8fde73794338262f15f380839a0d0b9e7be6b074c87268ec0364a46"
+  ],
+  [
+   221354,
+   "Return",
+   "83c145d7c8d14e8c481f7f793eef3bb14168439c09a145f31dc417183e4bc3ff"
+  ],
+  [
+   221354,
+   "Return",
+   "f8d8d7a7afc27a1c83db90162292227873abe9c86348cd84c5a7096fc0072565"
+  ],
+  [
+   221354,
+   "Return",
+   "5a7304c6735618abf599344c3e77ae5edf75ab211775a7779ff23a6470883b35"
+  ],
+  [
+   221354,
+   "Return",
+   "92342f6213a60e71f987b3ef1af2b5e26cd6e2bca7e648037860b2a3abaf59c7"
+  ],
+  [
+   221354,
+   "Return",
+   "2f1856000fe659cd04136c749e9ab02dff5e51f03f05d0dd160c9e183dc0b27c"
+  ],
+  [
+   221354,
+   "Return",
+   "223495de0dacbd084a7f085823ab9ffd1c5b8f5d0af7c4e15a1f1b03f5860bf4"
+  ]
+ ]
+}
