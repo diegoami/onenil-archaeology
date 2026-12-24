@@ -597,3 +597,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T666 Is there a squad screen before the kick order](T666.md)
 - [T670 The squad screen's actions and the team's tactics from the main menu (F665)](T670.md)
 - [T671 The week's contract questions answered the other way (F666)](T671.md)
+- [T672 The week's questions answered the other way: the trial box, the former youth and the job offer (F667)](T672.md)
