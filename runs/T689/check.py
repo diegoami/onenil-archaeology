@@ -9,6 +9,7 @@ import argparse
 import importlib.util
 import json
 import sys
+import types
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -23,7 +24,17 @@ def _load(name, path):
     return module
 
 
-BOXES = _load('t689_t685_check', HERE.parent / 'T685/check.py')
+def _private(name, path):
+    """A copy of another checker for this one alone: `tests/conftest.py` (T559) hands every checker that loads a checker the same module object, and this one sets the
+    copy's globals, so a shared copy would draw with whichever task set them last. Executing the source in a module of our own goes round that loader."""
+    module = types.ModuleType(name)
+    module.__file__ = str(path)
+    sys.modules[name] = module
+    exec(compile(path.read_text(), str(path), 'exec'), module.__dict__)
+    return module
+
+
+BOXES = _private('t689_t685_check', HERE.parent / 'T685/check.py')
 STATES = _load('t689_states', HERE / 'states.py')
 FORM = BOXES.FORM
 FORM.STATES, FORM.HERE = STATES, HERE
