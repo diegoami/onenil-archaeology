@@ -19,3 +19,7 @@ No key and Escape at the notice: the same as with a reserve keeper (notice at 90
 ## R in the first half of extra time (from T660's `7E73`)
 
 R at draw 168,450 (minute 59, 1-1). The rest is unwatched: 2-1 at 169,207, 2-2 at 169,567. `7EBE` at 169,748 with its team screen; `8434` at 171,292; the order screen comes and takes T660's twelve keys. `D074` reads 1 at `8434` and 0 at `7EF0`: the shoot-out is watched again. End: 187,654 draws, image `4074a863`, result 2-2, `D0C4`, `D0C5` = 7, 6, `D074`, `D075`, `D1CC` = 1, 1, 0. Draws first differ at 168,450.
+
+## No reserve keeper, the change fork
+
+The keeper (by then at place 11) for place 13, id 2593 (the first fit player of places 12-14; 2591 at place 12 cannot play): the swap is accepted (`D6E2` 1 to 0, `D6E1` 1 to 0), and the squad reads 2582, 2583, 2592, ... 2590, 2593, 2591, 2581: 2593 at place 11, the keeper at place 13, an outfield player at place 1. PLAY GAME is still refused with `has no goalkeeper : hit any key`, 600 key waits; stopped at 90,202, image `7d5a376d`. Not tried: `H` (hire youth player) on the squad screen.
