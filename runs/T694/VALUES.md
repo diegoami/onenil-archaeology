@@ -11,3 +11,11 @@ Draws from the week's start. Squad words are the club's twenty, by place.
 | change keeper (place 11 after the re-sort) for place 14 | accepted; D6E2 1 to 0 | run 4,000 draws on, to 94,202 | `cc6f9c6c` |
 
 D6E0, D6E1 are 1, 1 at the notice and after the change. Squad after the change: 2598, 2583, 2592, 2582, 2584 ... 2593, 2581. Draws first differ from T661 at 83,021.
+
+## No reserve keeper (declared at draw 83,000)
+
+No key and Escape at the notice: the same as with a reserve keeper (notice at 90,202, `has no goalkeeper : hit any key` at every PLAY GAME, 600 key waits), image `58cd3333`.
+
+## R in the first half of extra time (from T660's `7E73`)
+
+R at draw 168,450 (minute 59, 1-1). The rest is unwatched: 2-1 at 169,207, 2-2 at 169,567. `7EBE` at 169,748 with its team screen; `8434` at 171,292; the order screen comes and takes T660's twelve keys. `D074` reads 1 at `8434` and 0 at `7EF0`: the shoot-out is watched again. End: 187,654 draws, image `4074a863`, result 2-2, `D0C4`, `D0C5` = 7, 6, `D074`, `D075`, `D1CC` = 1, 1, 0. Draws first differ at 168,450.
