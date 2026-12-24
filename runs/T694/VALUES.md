@@ -23,3 +23,17 @@ R at draw 168,450 (minute 59, 1-1). The rest is unwatched: 2-1 at 169,207, 2-2 a
 ## No reserve keeper, the change fork
 
 The keeper (by then at place 11) for place 13, id 2593 (the first fit player of places 12-14; 2591 at place 12 cannot play): the swap is accepted (`D6E2` 1 to 0, `D6E1` 1 to 0), and the squad reads 2582, 2583, 2592, ... 2590, 2593, 2591, 2581: 2593 at place 11, the keeper at place 13, an outfield player at place 1. PLAY GAME is still refused with `has no goalkeeper : hit any key`, 600 key waits; stopped at 90,202, image `7d5a376d`. Not tried: `H` (hire youth player) on the squad screen.
+
+## The position keys at the notice's squad page (case with no reserve keeper; key by key from a snapshot at 90,202)
+
+| Keys after Space (message), Space (squad) | Result |
+| --- | --- |
+| `h` | `Cannot hire youths after match has started : hit any key` |
+| Down ×9, `r` / `r r` / `r r r` | place 10 (2590, position 12): 13 / 0 / 1 |
+| `R` / `R R R` on place 1 (2582, position 2) | 1 / 13 (through 0) |
+| Down ×9, `r r R` | 13 |
+| Down ×12, `r` (bench, place 13) | 12 to 13 |
+| Down ×11, `r` (bench, cannot play, 2591) | 13 to 0 |
+| Down ×10, `r` (the keeper) | `Goalkeepers cannot be repositioned : hit any key` |
+| Down ×9, `r r`, Escape, Return | PLAY GAME accepted; 2590 (position 0) sorts to place 1; the match runs |
+| `R R`, Escape, Return | PLAY GAME accepted; 2582 (position 0) at place 1; the match runs |

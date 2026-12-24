@@ -114,7 +114,9 @@ def main():
         p8 = g.far(0xD7BA)
         return {'draw': w.draws - kept['meta']['draws_at_start'], 'squad': squad, 'positions': [g.mem(p8 + 8 * i + 6, 1)[0] if i else None for i in squad[:14]], 'D6E0': [g.rd(0xD6E0, 1), g.rd(0xD6E1, 1)], 'D6E2': g.rd(0xD6E2, 1)}
     for n, key in enumerate(['(none)'] + keys):
-        if key != '(none)':
+        if key == 'R':                                  # shift held: the game converts scancodes itself
+            g.scancodes += [('shift', 0x2A), ('r', 0x13), ('r', 0x93), ('shift', 0xAA)]
+        elif key != '(none)':
             g.press(key)
         if not g.run(max_steps=200_000_000):
             print(n, key, 'no key wait', g.where())
