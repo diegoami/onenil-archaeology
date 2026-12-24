@@ -39,6 +39,8 @@ INS = 'Insert'
 
 STARTS = {
     'week17': ('.cache/oracle/d230502014be7624/week-01-17.1-0', '20492a0d'),
+    'week5': ('.cache/saves/league-one-verified/SAVE1.1-0', 'd17a7abb'),
+    'week23': ('.cache/oracle/c43fd8ffc31a17e5/week-04-23.1-0', '430398f0'),
     'week54': ('.cache/oracle/d8354f5b70de5b7a/week-01-54.1-0', 'b5914eaa'),
     'offer-week13': ('.cache/oracle/T166/abad4b6945c6c9b6/week-04-13.1-0', '4a98e384'),
 }
@@ -115,6 +117,12 @@ scenario('own-no-match', 'week17', visit(*HIRE), ('declare', 'bit-own', 2, True)
 scenario('twice-no-match', 'week17', bit(A, 2, True), cal(18, 1, 0), week())
 # 5c. the same, the draw made certain (declared rating code 255: above 180 + every draw)
 scenario('twice-certain', 'week17', bit(A, 2, True), field('p8', A, 4, 255), field('p8', B, 4, 255), cal(18, 1, 0), week())
+# 5d. the same with other random seeds (declared), so that the draw for him passes in one of them
+for _n, _seed in enumerate((1111, 2222, 3333), 1):
+    scenario(f'twice-seed{_n}', 'week17', bit(A, 2, True), field('p8', A, 4, 255), cal(18, 1, 0), ('declare', 'seed', _seed), week())
+# 5e. the same at two other call-up weeks
+for _name, _start, _week in (('twice-week6', 'week5', 6), ('twice-week24', 'week23', 24)):
+    scenario(_name, _start, bit(A, 2, True), field('p8', A, 4, 255), cal(_week, 1, 0), week())
 # 9b. the same with a longer trial (the list's fourth period), so the youth is still there
 scenario('own4-match', 'week17', visit(*HIRE4), ('declare', 'bit-own', 2, True), week())
 scenario('own4-no-match', 'week17', visit(*HIRE4), ('declare', 'bit-own', 2, True), cal(18, 1, 0), week())
@@ -224,6 +232,11 @@ def declare(G, step):
         g.put(G.order() + there - 1, bytes([club]))
         g.put(G.order() + here - 1, bytes([other]))
         return {'order': {'club': club, 'from_place': here, 'to_place': there, 'other_club': other}}
+    if kind == 'seed':
+        address = g.DS * 16 + 0xDCDA
+        before = g.word_at(address)
+        g.put(address, step[2].to_bytes(2, 'little'))
+        return {'seed_word': True, 'from': before, 'to': step[2]}
     if kind == 'move':
         pid = step[2]
         mine = G.squad(club)
@@ -316,6 +329,13 @@ def run(name, out):
         if open154 and open154[-1][1] == pid:
             row = open154.pop()
             calls.append(row[:5] + [G.player(pid)['rating'], o.w.draws - state['base'] - row[5]])
+    def drawn(g):                               # 6D04's draw for a candidate: rating against 180 + the draw
+        bp, ss = g.reg('bp'), g.reg('ss') * 16
+        entry = g.word_at(ss + bp + 8) * 16 + g.word_at(ss + bp + 6) + 2 * (g.word_at(ss + bp - 2) - 1)
+        pid = g.word_at(entry)
+        calls.append(['6D04', pid, G.flags(pid), g.reg('ax'), g.reg('dx') - 180,
+                      o.w.draws - state['base']])
+    g.code_hook('1B55:6DA0', drawn)
     g.code_hook('1998:154E', rating_in)
     g.code_hook('1998:15F6', rating_out)
 
