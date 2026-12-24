@@ -20,13 +20,16 @@ import harness as h  # noqa: E402
 
 OUT = h.ROOT / '.cache/oracle/T675'
 W11 = h.ROOT / '.cache/oracle/T667/config-long-control-week11.1-0'      # runs/T667/config.py --long: the shipped career after 11 weeks, Watch off
-FRIENDLIES, AUTOSELECT, GAME_STATE, CONFIG_ROW = 4, 5, 144042, 0x0020
+FRIENDLIES, AUTOSELECT, GAME_STATE, CONFIG_ROW, HUMAN = 4, 5, 144042, 0x0020, 130
 # name: (start image, box row to turn off or None, weeks, keys at the captain and taker screens, a declared change)
 JOBS = {
     'friendlies-on': (W11, None, 2, [], None),
     'friendlies-off': (W11, FRIENDLIES, 2, [], None),
+    'free-on': (W11, None, 2, [], 'free'),
+    'free-off': (W11, FRIENDLIES, 2, [], 'free'),
     'autoselect-on': (None, None, 2, [], None),
     'autoselect-off': (None, AUTOSELECT, 2, [], None),
+    'autoselect-off-stray': (None, AUTOSELECT, 2, ['Down', 'Return', 'Down'], None),      # one key more than the screen takes
     'autoselect-off-picks': (None, AUTOSELECT, 2, ['Down', 'Return'], None),
 }
 
@@ -41,7 +44,7 @@ def turn_off(o, row):
     return steps
 
 
-def hooks(o, log):
+def hooks(o, log, free=False):
     g = o.w.g
 
     def stack(n):
@@ -60,9 +63,37 @@ def hooks(o, log):
     def booked(g):
         log('captain-or-taker', mode=stack(2)[1] & 0xFF, club=stack(3)[2] & 0xFF)
 
+    def pair(g):      # 3E63: a pair of the drawn round has passed the level test; [bp-0xA], [bp-0xC] the clubs, [bp+6] the week; the calendar tests follow
+        frame = g.reg('ss') * 16 + g.reg('bp')
+        a, c, week, round_ = (g.word_at(frame + at) for at in (-0xA, -0xC, 6, -8))
+        if HUMAN not in (a, c):
+            return
+        calendar = g.far(0xD7CA)
+        cells = {club: calendar + 0xAE * club + 3 * (week & 0xFF) - 0xB0 for club in (a, c)}
+        marks = {club: g.mem(cell, 1)[0] for club, cell in cells.items()}
+        log('pair-of-the-human', a=a, c=c, week=week & 0xFF, round=round_, calendar=[marks[a], marks[c]])
+        if free:      # declared: the two clubs' week is emptied, so the pairing reaches the friendly's test
+            for club, cell in cells.items():
+                if marks[club]:
+                    log('declared-free', club=club, week=week & 0xFF, was=marks[club])
+                    g.put(cell, bytes(1))
+
+    from unicorn import UC_HOOK_MEM_WRITE
+    address = g.far(0xDCC0) + 0x17      # F423's byte: block [DS:DCC0] offset 0x17
+
+    def written(uc, access, at, size, value, data):
+        frames, bp, ss = [], g.reg('bp'), g.reg('ss') * 16
+        for _ in range(4):      # the far frames above the writer: [bp] the caller's bp, [bp+2] IP, [bp+4] CS
+            caller, ip, cs = (g.word_at(ss + bp + 2 * i) for i in range(3))
+            frames.append(g.image_address(cs, ip))
+            bp = caller
+        log('byte-17-written', where=g.where(), value=value & 0xFF, size=size, frames=frames)
+
+    g.mu.hook_add(UC_HOOK_MEM_WRITE, written, begin=address, end=address)
     g.code_hook('1B55:3D6D', pairing)
+    g.code_hook('1B55:3E63', pair)
     g.code_hook('1B55:3CE5', ask)
-    g.code_hook('1B55:3D66', answered)
+    g.code_hook('1B55:3D69', answered)      # after MOV AL, the routine's answer
     g.code_hook('0AB9:B6BD', booked)
 
 
@@ -80,11 +111,11 @@ def job(name):
     start = o.image()
     if row:
         turn_off(o, row)
-    if change:
-        change(o)
     out['setting_bytes'] = list(o.image()[GAME_STATE + 0xF2:GAME_STATE + 0xF7])
     out['changes_before_the_week'] = h.diff(start, o.image())
-    hooks(o, log)
+    hooks(o, log, change == 'free')
+    state = {}
+
     def delay(g):
         stack = g.reg('ss') * 16 + g.reg('sp')
         screen = g.screen()
@@ -99,8 +130,11 @@ def job(name):
         if what == 'pick':
             facts['private_text'] = text
         log('delay', **facts)
-        if what == 'pick' and picks:
+        if what == 'pick' and picks and state.get('picked') != o.w.draws:      # once a screen: a second queueing would leave keys over for the match
+            state['picked'] = o.w.draws
             g.press(*picks)
+        elif what == 'pick' and picks:
+            pass
         else:
             g.put(stack + 4, bytes(2))
 
