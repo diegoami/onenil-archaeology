@@ -592,6 +592,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T657 What the player's own actions at the main menu do (F652)](T657.md)
 - [T658 Menu actions run in the original: stadium work, market and scout, watch mark, job application (F653)](T658.md)
 - [T662 The cases F652 names as not run (F657)](T662.md)
+- [T667 The main menu's quiet screens and the Game configuration, as runs of the original (F662)](T667.md)
 - [T656 A second watched shoot-out: week 18, eight kicks (F651)](T656.md)
 - [T663 The transfer market's other endings run in the original: refused bids, money, contract terms, full squad, sale (F658)](T663.md)
 - [T666 Is there a squad screen before the kick order](T666.md)
