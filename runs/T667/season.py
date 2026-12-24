@@ -13,9 +13,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import screens  # noqa: E402
+import visits  # noqa: E402
 
-h, OUT = screens.h, screens.OUT
+h, OUT = visits.h, visits.OUT
 GAME_STATE, LAST_WEEK, HISTORY_ROW = 144042, 0x39, 15
 LIST_KEYS = ['Return', 'Up', 'Down', 'Left', 'Right', 'Home', 'End', 'PgUp', 'PgDn']
 # the viewer: Return on the list's record, then its menu (seven items, the last Continue): Down to each item and Return, Escape out of the screen it opens
@@ -27,12 +27,12 @@ def visit(o, keys, start, files):
     steps = []
     h.to_row(o, HISTORY_ROW)
     for key in keys + ['Escape'] * 4:
-        if screens.menu_up(o) and steps:
+        if visits.menu_up(o) and steps:
             break
         step = h.press(o, key)
         written = sorted(n for n, d in o.w.g.files.items() if files.get(n) != h.sha(d))
         files.update({n: h.sha(o.w.g.files[n]) for n in written})
-        step.update({'changed': screens.by_block(h.diff(start, o.image())), 'menu': screens.menu_up(o), 'files_written': written, 'private_text': o.w.g.screen().text()})
+        step.update({'changed': visits.by_block(h.diff(start, o.image())), 'menu': visits.menu_up(o), 'files_written': written, 'private_text': o.w.g.screen().text()})
         steps.append(step)
     return steps
 
@@ -63,13 +63,13 @@ def scenario(o, name, keys):
     files = {n: h.sha(d) for n, d in o.w.g.files.items()}
     out = {'scenario': name, 'steps': visit(o, keys, start, files)}
     end = o.image()
-    out['on_main_menu'] = screens.menu_up(o)
+    out['on_main_menu'] = visits.menu_up(o)
     out['changes'] = h.diff(start, end)
     if out['changes']:
         img, info = o.week()
         out['week'] = {'draws': info['draws'], 'image_sha256': info['image_sha256'], 'changes_from_control': h.diff((OUT / 'control-season.1-0').read_bytes(), img)}
     (OUT / f'season-{name}.json').write_text(json.dumps(out))
-    print(name, 'done', screens.by_block(out['changes']), out['on_main_menu'], sorted({f for s in out['steps'] for f in s['files_written']}), flush=True)
+    print(name, 'done', visits.by_block(out['changes']), out['on_main_menu'], sorted({f for s in out['steps'] for f in s['files_written']}), flush=True)
 
 
 def main():

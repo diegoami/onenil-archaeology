@@ -2,7 +2,7 @@
 """T667: the main menu's rows that should write nothing, from the shipped save with Watch off (T658's harness): open, turn pages, leave; the whole saved image,
 the draws and the files after every key, then a second opening; a week only where a byte stayed changed. At week 1 and again after `LATER` weeks.
 
-    python3 runs/T667/screens.py --run [--only a,b] [--states early,later]     private output in .cache/oracle/T667; takes the capture lock
+    python3 runs/T667/visits.py --run [--only a,b] [--states early,later]     private output in .cache/oracle/T667; takes the capture lock
 """
 import argparse
 import fcntl

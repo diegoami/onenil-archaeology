@@ -66,9 +66,9 @@ PLANS = {
 }
 
 
-def weeks(o, tag, files):
+def weeks(o, tag, files, count=WEEKS):
     out = []
-    for n in range(1, WEEKS + 1):
+    for n in range(1, count + 1):
         try:
             img, info = o.week()
         except Exception as error:
@@ -86,7 +86,8 @@ def weeks(o, tag, files):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--run', action='store_true')
-    ap.parse_args()
+    ap.add_argument('--long', type=int, help='only the control and Friendlies off, this many weeks (config-long<tag>-*)')
+    a = ap.parse_args()
     lock = open(h.ROOT / '.cache/capture.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -112,6 +113,20 @@ def main():
         if status:
             failed.append(name)
 
+    if a.long:
+        for row in (None, 4):
+            tag = 'long-control' if row is None else 'long-friendlies'
+
+            def work(row=row, tag=tag):
+                doc = visit(o, [('to', row), ('key', 'Return'), ('key', 'Escape')]) if row else {'before': settings(o.image()), 'steps': [], 'changes': []}
+                doc['weeks'] = weeks(o, tag, {name: h.sha(data) for name, data in o.w.g.files.items()}, a.long)
+                return doc
+
+            fork(f'weeks-{tag}', work)
+        while children:
+            wait()
+        print('failed', failed)
+        return 1 if failed else 0
     for name, plan in PLANS.items():
         fork(name, lambda plan=plan: visit(o, plan))
     for row in (None, 2, 3, 4, 5):
