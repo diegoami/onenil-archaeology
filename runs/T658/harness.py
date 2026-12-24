@@ -26,6 +26,14 @@ def build(image, watch=0):
         guest.SCAN.setdefault(name, code)
     o = oracle.Oracle(Path(image).read_bytes(), team_policy=POLICY)
     cfg.set_watch(o, watch)
+    play = o.week
+
+    def week():
+        """A week's draws count from its own start: keys pressed at the menu before it may draw, and the oracle would add them to the week."""
+        o.draws_before = o.w.draws
+        return play()
+
+    o.week = week
     return o
 
 

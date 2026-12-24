@@ -177,9 +177,23 @@ def keeper_sold(rec, first='too-few-players', after='no-goalkeeper'):
     return [] if ok else [f'keeper: week {doc["stopped_in_week"]}, {shown}']
 
 
+def own_draws(rec, subtract=True):
+    """A week's own draws are the record's less the visit's; where no byte differs from the control's week they are the control's."""
+    problems = []
+    for name, doc in rec['scenarios'].items():
+        week = doc['week']
+        if not week or week['unlike_control']:
+            continue
+        own = week['draws'] - (sum(s['draws'] for s in doc['steps']) if subtract else 0)
+        control = week.get('control_draws', rec['control_week']['draws'])
+        if own != control:
+            problems.append(f'{name}: {own} draws of its own, the control {control}')
+    return problems
+
+
 def all_problems():
     rec = load()
-    return refused_bids(rec) + money(rec) + gates(rec) + terms(rec) + giving_up(rec) + sale(rec) + keeper_sold(rec)
+    return refused_bids(rec) + money(rec) + gates(rec) + terms(rec) + giving_up(rec) + sale(rec) + keeper_sold(rec) + own_draws(rec)
 
 
 def main():

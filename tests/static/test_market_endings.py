@@ -47,3 +47,7 @@ def test_another_price_or_mark_is_refused():
 def test_a_wrong_answer_to_a_week_without_a_goalkeeper_is_refused():
     assert check.keeper_sold(REC, first='no-goalkeeper')
     assert check.keeper_sold(REC, after='too-few-players')
+
+
+def test_draws_that_keep_the_visits_are_refused():
+    assert check.own_draws(REC, subtract=False)

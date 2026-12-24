@@ -144,10 +144,27 @@ def opening_the_club_browser(rec, while_open=64):
     return [] if got == [while_open, while_open] and not rec['scenarios']['teams-look']['changes'] else [f'teams-look: {got}']
 
 
+def own_draws(rec, menus, subtract=True):
+    """A week's own draws are the record's less the visit's; where the week ends in the control's image they are the control's."""
+    problems = []
+    control = menus['control_week']
+    for name, doc in menus['scenarios'].items():
+        week = doc['week']
+        visit = sum(s['draws'] for s in doc['steps']) if subtract else 0
+        if week['image_sha256'] == control['image_sha256'] and week['draws'] - visit != control['draws']:
+            problems.append(f'{name}: {week["draws"] - visit} draws of its own, the control {control["draws"]}')
+    base = rec['scenarios']['control']['weeks']
+    for name, doc in rec['scenarios'].items():
+        for mine, other in zip(doc['weeks'], base):
+            if mine['image_sha256'] == other['image_sha256'] and mine['draws'] != other['draws']:
+                problems.append(f'{name}: {mine["draws"]} against {other["draws"]} in an image the same')
+    return problems
+
+
 def all_problems():
     rec, menus = load('stadium'), load('menu')
     return (purchase(rec) + nothing_written_without_work(rec) + countdown(rec) + draws_against_control(rec)
-            + quiet_visits(menus) + abandoned_bids(menus) + writes(menus) + opening_the_club_browser(menus))
+            + quiet_visits(menus) + abandoned_bids(menus) + writes(menus) + opening_the_club_browser(menus) + own_draws(rec, menus))
 
 
 def main():
