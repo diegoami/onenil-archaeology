@@ -33,7 +33,8 @@ def main():
         running[week] = subprocess.Popen([sys.executable, '-B', str(HERE / 'run.py'), str(week), '--lock-held'], stdout=log, stderr=log, cwd=ROOT)
         print('started', week, running[week].pid, 'try', tries[week], flush=True)
     while waiting or running:
-        while waiting and len(running) < a.slots:
+        slots = OUT / 'slots'                             # the number side by side can be raised while running, as cores come free
+        while waiting and len(running) < (int(slots.read_text()) if slots.exists() else a.slots):
             start(waiting.pop(0))
         time.sleep(30)
         for week, child in list(running.items()):
