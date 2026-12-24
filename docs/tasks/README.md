@@ -611,3 +611,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T681 A league week's results and the fixture list, as drawn (F676)](T681.md)
 - [T684 The statistics and the player and team histories, as drawn (F679)](T684.md)
 - [T685 The squad list's boxes, as drawn (F680)](T685.md)
+- [T686 The transfer market's list and the scout, as drawn (F681)](T686.md)
