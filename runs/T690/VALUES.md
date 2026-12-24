@@ -1,4 +1,4 @@
-# T690 values (sealed: not in findings/F685.md until onenil has given its own)
+# T690 values
 
 Draws are counted from the week's start. D074, D075, D1CC are bytes of DS. Goals are the week-end result byte, club first.
 
