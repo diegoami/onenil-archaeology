@@ -608,3 +608,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T676 Does a saved view change the next match (F671)](T676.md)
 - [T678 The substitution allowance, to its end (F673)](T678.md)
 - [T679 International duty from the call-up to the return (F674)](T679.md)
+- [T686 The transfer market's list and the scout, as drawn (F681)](T686.md)
