@@ -6,8 +6,8 @@
 A club is abroad when its country (`[DS:D7B6]`, one byte a club) is not the league's (`DS:DCD8`). Scenarios start
 from a corpus save (Watch match switched off) or from a new game made through the original's own prompts (T323's
 harness, from the title screen). Keys at the menu go into the program's queue at `24BC:0C17`. Every write into the
-nationality block `[DS:D7AE]` (the league file's, one byte a player) is noted, and every read of the hired youth's
-byte with the address reading it. A change inside a name is recorded as place, length and digest, never as values."""
+nationality block `[DS:D7AE]` (the league file's, one byte a player) is noted, and every read of it: by address and
+phase (the keys, the save, the week), and separately the reads of the hired youth's byte. A change inside a name is recorded as place, length and digest, never as values."""
 import fcntl
 import hashlib
 import importlib.util
@@ -146,9 +146,8 @@ def run(name, out):
         writes.append([state['phase'], address - base, size, value, g.where()])
 
     def read(uc, access, address, size, value, data):
-        if state['youth'] is not None and address - base <= state['youth'] < address - base + size:
-            key = f"{state['phase']} {g.where()}"
-            reads[key] = reads.get(key, 0) + 1
+        key = (state['phase'], g.where(), address - base, size)
+        reads[key] = reads.get(key, 0) + 1
 
     g.mu.hook_add(UC_HOOK_MEM_WRITE, written, None, base, base + BLOCK - 1)
     g.mu.hook_add(UC_HOOK_MEM_READ, read, None, base, base + BLOCK - 1)
@@ -200,7 +199,13 @@ def run(name, out):
     result['week']['at_end'] = manager(g)
     (out / f'{name}.week').write_bytes(image)
     result['nationality_writes'] = writes
-    result['youth_reads'] = reads
+    block, youth = {}, {}
+    for (phase, where, offset, size), count in reads.items():
+        key = f'{phase} {where}'
+        block[key] = block.get(key, 0) + count
+        if state['youth'] is not None and offset <= state['youth'] < offset + size:
+            youth[key] = youth.get(key, 0) + count
+    result['block_reads'], result['youth_reads'] = block, youth
     if saved is not None:
         T323, declared = new_game()
         fresh = T323.NewGame(declared)
