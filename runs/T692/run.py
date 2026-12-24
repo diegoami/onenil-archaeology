@@ -29,7 +29,7 @@ TRAILER = 'Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Ses
 CAREERS = {'a': {'from': 'T619 week 36 (the image on the Drive)', 'drive': 'T619-week-36-c69d5448.1-0', 'record': ('runs/T619/weeks/week-36-r0001.json', ('entry', 'image_sha256')),
                  'rollovers': 2, 'until_week': 10, 'delays': 'ended at once'},
            'b': {'from': 'T323 set C, the new game at week 0', 'drive': 'oracle/T323/C/week-00-00.1-0', 'record': ('runs/T323/newgame-r0001.jsonl', ('week0', 'image_sha256')),
-                 'rollovers': 1, 'until_week': 1, 'delays': 'as T619'}}
+                 'rollovers': 1, 'until_week': 1, 'delays': 'ended at once'}}
 MOST_STEPS = 200
 # the loop's answers that are not the two ordinary keys are kept with a tag of this task saying which question it was
 TAGS = (('PLAYER CONTRACT', 'contract'), ('TRIAL PERIOD IS NOW', 'trial-over'), ('(y/n)', 'yes-or-no'), ('press esc', 'press-esc'), ('PENALTY SHOOT OUT', 'kick-order'),
@@ -122,7 +122,8 @@ def career_run(career):
         return press(*keys)
     g.press = pressed
     # agreed with the main session on 2026-12-24, after week 37: career a ends every timed delay at once (`n` of `24BC:19A6` := 0 on the stack, as T682; no key, no
-    # byte of the game's data). The proof is T619's own rows: every week to 56 must have its draws and image, or the career stops.
+    # byte of the game's data). The proof is T619's own rows: every week to 56 must have its draws and image, or the career stops. Career b does the same from step 23
+    # (week 23, its first very slow week), after career a's week 41 came out equal to T619's.
     if CAREERS[career]['delays'] == 'ended at once':
         g.code_hook('24BC:19A6', lambda g: g.put(g.reg('ss') * 16 + ((g.reg('sp') + 4) & 0xFFFF), b'\0\0'))
     setting = cfg.set_watch(o, 0)
