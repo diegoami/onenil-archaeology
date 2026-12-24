@@ -620,3 +620,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T690 The weeks after stop watching, and the half-time screen (F685)](T690.md)
 - [T697 The text page at T661's first team screen in play (F692)](T697.md)
 - [T693 The computer's goalkeeper goes out (F688)](T693.md)
+- [T702 A question over the main menu is answered before the week can end](T702.md)
