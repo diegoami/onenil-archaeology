@@ -44,7 +44,9 @@ def apply_job(place):
     return [UP, RETURN, LEFT, PAGE_UP] + [DOWN] * (place - 1) + [RETURN]
 
 
-YOUTH = [SPACE, H, RETURN, RETURN, ESC]         # the squad list, hire: goalkeeper, the first trial period, out
+# the squad list, hire (goalkeeper, the first trial period), INS: the youth's details (they print the country), out
+INSERT = 0x0D
+YOUTH = [SPACE, H, RETURN, RETURN, INSERT, ESC]
 JOB = apply_job(5) + [ord('y'), SPACE, ESC]
 # name: (start, keys)
 SCENARIOS = {
