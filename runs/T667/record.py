@@ -74,6 +74,21 @@ def config_weeks(tag, control):
     return {'before': doc['before'], 'changes': doc['changes'], 'weeks': weeks}
 
 
+def long_weeks():
+    """Friendlies off against the control, over the weeks both forks completed (the long run was stopped inside week 12): the draws from the run's log, the
+    differing bytes from the week images."""
+    draws = {}
+    for line in (OUT / 'long.log').read_text().splitlines():
+        parts = line.split()
+        if len(parts) >= 4 and parts[1] == 'week':
+            draws.setdefault(int(parts[2]), {})[parts[0]] = int(parts[3])
+    out = []
+    for n in sorted(draws):
+        a, b = ((OUT / f'config-long-{tag}-week{n:02d}.1-0').read_bytes() for tag in ('control', 'friendlies'))
+        out.append({'week': n, 'draws': draws[n]['long-friendlies'], 'control_draws': draws[n]['long-control'], 'unlike_control': h.diff(a, b)})
+    return out
+
+
 def config_record():
     plans = {}
     for path in sorted(OUT.glob('config-*.json')):
@@ -83,7 +98,7 @@ def config_record():
         doc = json.loads(path.read_text())
         plans[name] = {'before': doc['before'], 'steps': [{k: s[k] for k in ('key', 'row', 'draws', 'changes', 'settings')} for s in doc['steps']], 'changes': doc['changes']}
     return {'keys': plans, 'weeks': {tag: config_weeks(tag, 'control') for tag in ('control', 'sacking', 'autosave', 'friendlies', 'autoselect')},
-            'long': {tag: config_weeks(tag, 'long-control') for tag in ('long-control', 'long-friendlies')}}
+            'long_friendlies': long_weeks()}
 
 
 def main():
