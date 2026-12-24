@@ -11,6 +11,7 @@
 Records hold the bottom row's text, the keys and digests (rule 13, 14); the screenshots are rendered screens (committed).
 """
 import argparse
+import ast
 import functools
 import hashlib
 import importlib.util
@@ -662,8 +663,8 @@ def raw_lines(name):
 
 def pstr(name, addr):
     text = raw_lines(name).get(addr, '')
-    m = re.fullmatch(r"pstr '(.*)'", text)
-    return m.group(1) if m else None
+    m = re.fullmatch(r"pstr (.*)", text)
+    return ast.literal_eval(m.group(1)) if m else None      # (both quote forms: the generator writes `%r`; T516)
 
 
 def report_table():
