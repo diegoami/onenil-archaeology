@@ -129,6 +129,7 @@ def career_run(career):
     setting = cfg.set_watch(o, 0)
     step = last['step'] if last else 0
     ended = last['seasons_ended'] if last else 0
+    loaded = step + 1                               # the first step played on the image just loaded
     while step < MOST_STEPS:
         step += 1
         before, season, started, mark = o.image()[WEEK], o.image()[SEASON], time.time(), len(o.w.events)
@@ -173,6 +174,10 @@ def career_run(career):
             sys.exit(4)                              # not T619's week: stop and look
         if done(career, record):
             return
+        if not record['draws'] and image[WEEK] == before:
+            # a call that did nothing: seen at career a's step 72, where the running process answered the main menu and saw it again unchanged, while the same image
+            # loaded anew plays the week. Load the image anew; if the first call after a load does nothing too, stop.
+            sys.exit(3 if step == loaded else 5)
         raw, ended = image, record['seasons_ended']
 
 
@@ -201,7 +206,9 @@ def supervise():
                 continue
             del running[c]
             state[c] = code
-            if code not in (0, 3, 4):                # died without a record of why: play again from the last image, a few times
+            if code == 5:                            # a call that did nothing: a new process loads the image
+                running[c] = start(c)
+            elif code not in (0, 3, 4):              # died without a record of why: play again from the last image, a few times
                 failures[c] += 1
                 if failures[c] <= 3:
                     running[c] = start(c)
