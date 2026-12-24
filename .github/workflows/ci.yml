@@ -392,6 +392,8 @@ jobs:
           python3 runs/T638/check.py --check
           python3 runs/T642/check.py --check
           python3 runs/T656/check.py --check
+          python3 runs/T660/check.py --check
+          python3 runs/T661/check.py --check
           python3 runs/T512/check.py --check
           python3 runs/T365/check.py --check
           python3 runs/T368/check.py --check
@@ -505,4 +507,5 @@ jobs:
           python3 runs/T672/check.py --check
           python3 runs/T673/check.py --check
           python3 runs/T674/check.py --check
+          python3 runs/T675/check.py --check
           python3 runs/T676/check.py --check
