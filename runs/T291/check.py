@@ -129,7 +129,7 @@ def diff_state(old, new):
         if len(a) != len(b):
             out[key] = ['length', len(b)]
             continue
-        d = [(i, b[i]) for i in range(len(b)) if a[i] != b[i]]
+        d = [(m.start(), b[m.start()]) for m in re.finditer(rb'[^\x00]', (int.from_bytes(a, 'little') ^ int.from_bytes(b, 'little')).to_bytes(len(a), 'little'))]      # the bytes that differ (the xor is zero elsewhere)
         if d:
             out[key] = d
     return out

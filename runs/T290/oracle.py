@@ -75,7 +75,8 @@ class Scene:
         for name, (s, o, far, kinds, regs) in STUBS.items():
             n = 2 * len(kinds)
             uc.mem_write(linear(s, o), (b'\xca' if far else b'\xc2') + n.to_bytes(2, 'little') if n else (b'\xcb' if far else b'\xc3'))
-        uc.hook_add(unicorn.UC_HOOK_CODE, self._hook)
+        for address in self.at:                             # at the stubs' entries only (a hook on every instruction is slow)
+            uc.hook_add(unicorn.UC_HOOK_CODE, self._hook, begin=address, end=address)
         return uc
 
     def _hook(self, uc, address, size, user):
@@ -84,7 +85,8 @@ class Scene:
             return
         _s, _o, far, kinds, regs = STUBS[name]
         sp = uc.reg_read(X.UC_X86_REG_SP) + (4 if far else 2)
-        words = [int.from_bytes(uc.mem_read(SS_SEG * 16 + sp + 2 * i, 2), 'little') for i in range(len(kinds))][::-1]      # in the order pushed
+        raw = uc.mem_read(SS_SEG * 16 + sp, 2 * len(kinds)) if kinds else b''      # one read for all the words
+        words = [raw[2 * i] | raw[2 * i + 1] << 8 for i in range(len(kinds))][::-1]      # in the order pushed
         logged = [uc.reg_read({'AX': X.UC_X86_REG_AX, 'DX': X.UC_X86_REG_DX}[r]) for r in regs]
         self.calls.append((name,) + tuple(w & 0xFF if k == 'b' else w for w, k in zip(words, kinds)) + tuple(logged))
         script = self.rets.get(name)

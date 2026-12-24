@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from fast_mutants import first_difference
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
@@ -139,7 +140,7 @@ MUTANTS = [     # (a piece of the model's source, its replacement): each is a wr
 
 @pytest.mark.parametrize('old,new', MUTANTS, ids=[str(i) for i in range(len(MUTANTS))])
 def test_a_wrong_rule_is_found(old, new):
-    assert check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
+    assert first_difference(check, mutated_model(old, new), SMALL) != []
 
 
 # ---------------------------------------------------------------- the record

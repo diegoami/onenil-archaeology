@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from fast_mutants import first_difference
 from mutant_cap import mutant_cap
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -202,7 +203,7 @@ def test_a_wrong_rule_is_found(old, new):
     resource.setrlimit(resource.RLIMIT_AS, (mutant_cap(old_limit), old_limit[1]))      # a looping mutant fails with MemoryError, not an OOM kill
     signal.alarm(40)                        # a wrong reading of the quicksort's scans may never end: that too is a rule found wrong
     try:
-        found = check.comparison_problems(model=mutated_model(old, new), cases=SMALL) != []
+        found = first_difference(check, mutated_model(old, new), SMALL) != []
     except (MutantTimeout, MemoryError):    # a runaway mutant: the rule is found wrong (the real rule stays far below the cap)
         found = True
     finally:
