@@ -37,3 +37,7 @@ The keeper (by then at place 11) for place 13, id 2593 (the first fit player of 
 | Down ×10, `r` (the keeper) | `Goalkeepers cannot be repositioned : hit any key` |
 | Down ×9, `r r`, Escape, Return | PLAY GAME accepted; 2590 (position 0) sorts to place 1; the match runs |
 | `R R`, Escape, Return | PLAY GAME accepted; 2582 (position 0) at place 1; the match runs |
+
+## R in the second half of extra time (from T660's `7EBE`)
+
+R at draw 196,120 (minute 75, 1-1). The rest is unwatched with no goal; `8434` at 197,513 with `D074` 1, `7EF0` with `D074` 0; the order screen takes T660's twelve keys; the shoot-out is watched. End: 213,616 draws, image `fd1c80c464d46a704a05bf0531466a5c1f4e8d518ad77205d7cf4b8c634eeb3a`, result 1-1, `D0C4`, `D0C5` = 9, 8, `D074`, `D075`, `D1CC` = 1, 1, 0. Draws first differ at 196,120.
