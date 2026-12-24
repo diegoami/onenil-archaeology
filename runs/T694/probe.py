@@ -44,7 +44,7 @@ class Probe:
         import oracle
         import configuration as cfg
         import snapshot
-        self.name, self.variant, self.limit = name, 'run', limit
+        self.name, self.variant, self.limit, self.single, self.poll_at = name, 'run', limit, False, None
         capture, keep = PROBES[name]
         week, script = SOURCES[capture]
         (image,) = (ROOT / '.cache/oracle/T619/images').glob(f'week-{week:02d}-*.1-0')
@@ -172,6 +172,9 @@ class Probe:
             return
         self.forked, self.key_draw = True, self.draw()
         self.head['notice'] = {'draw': self.draw(), 'state': self.state(), 'squad': self.ks._club(g)['squad'], 'private_text': g.screen().text()}
+        if self.single:                                     # the full run: this process is the variant
+            self.plan = 'change' if self.variant == 'change' else None
+            return
         for variant in os.environ.get('T694_VARIANTS', ' '.join(VARIANTS[self.name])).split():
             pid = os.fork()
             if pid:
@@ -229,12 +232,42 @@ class Probe:
         import snapshot
         stopped = None
         try:
-            img, info = snapshot.play_on(self.o, self.selections, self.meta['start'])
+            if self.resumable():
+                import resume
+                img, info = resume.play(self.o, self.resume_path(), self.selections, self.meta['start'], self.kept_state)
+            else:
+                img, info = snapshot.play_on(self.o, self.selections, self.meta['start'])
         except Enough:
             img, info, stopped = self.o.image(), None, 'limit'
         except Exception as error:
             img, info, stopped = self.o.image(), None, f'{type(error).__name__}: {error}'
         self.write(img, info, stopped)
+
+    KEPT = ('head', 'marks', 'screens_seen', 'forked', 'pressed', 'key_draw', 'ticks_after', 'given_before', 'first_event', 'from_draw', 'variant', 'plan', 'trace', 'poll_at')
+
+    def resumable(self):
+        return not self.limit and (self.name.endswith('extra') or self.single)
+
+    def resume_path(self):
+        return OUT / f'resume-{self.name}-{self.variant}.pkl.gz'
+
+    def kept_state(self):
+        return {'script': self.ks.box, 'entries': self.ks.script, 'meta': self.meta, 'selections': self.selections, 'mine': {k: getattr(self, k, None) for k in self.KEPT}}
+
+    def resume(self):
+        """Go on from this run's own snapshot, if it left one."""
+        import snapshot
+        if not self.resume_path().exists():
+            return False
+        kept = snapshot.restore(self.o, self.resume_path())
+        self.ks.box[:], self.ks.script = kept['script'], kept['entries']
+        self.meta.update(kept['meta'])
+        self.selections[:] = kept['selections']
+        for key, value in kept['mine'].items():
+            setattr(self, key, value)
+        self.o.w.screen_keys = self.unknown
+        print('resumed at draw', self.draw(), flush=True)
+        return True
 
     def sequence(self, first):
         return [[list(e['callers'][:6]), e['n'], e['value']] for e in self.o.w.events[first:] if e['kind'] == 'draw']
@@ -309,6 +342,11 @@ def main():
     probe = Probe(a.name, a.draws)
     if a.name.endswith('extra'):
         probe.poll_at = probe.ks.s['poll'] + 400
+    if os.environ.get('T694_FULL') and a.name.startswith('keeper'):
+        # the full run of one variant: no fork, so that it can be resumed from its own snapshot
+        (probe.variant,) = os.environ['T694_VARIANTS'].split()
+        probe.single = True
+    probe.resume()
     probe.play()
 
 

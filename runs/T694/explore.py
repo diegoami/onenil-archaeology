@@ -83,7 +83,16 @@ def finish():
         unknown.append([ks.draws(), probe.sha(text.encode())])
         return ['space'] if len(unknown) < 40 else None
     w.screen_keys = screen_keys
-    img, info = snapshot.play_on(o, kept['selections'], meta['start'])
+    import resume
+    path = ROOT / '.cache/oracle/T694/resume-way-out.pkl.gz'
+    if path.exists():
+        again = snapshot.restore(o, path)
+        ks.box[:], meta, unknown[:] = again['script'], again['meta'], again['unknown']
+        kept = again
+        squad_draw, squad, positions = again['at_play_game']
+        w.screen_keys = screen_keys
+    img, info = resume.play(o, path, kept['selections'], meta['start'],
+                            lambda: {'script': ks.box, 'meta': meta, 'selections': kept['selections'], 'unknown': unknown, 'at_play_game': [squad_draw, squad, positions]})
     seq = [[list(e['callers'][:6]), e['n'], e['value']] for e in w.events[meta['start']:] if e['kind'] == 'draw']
     out = {'keys': WAY_OUT, 'draw_at_play_game': squad_draw, 'squad_at_play_game': squad, 'positions_at_play_game': positions, 'draws': len(seq),
            'sequence_sha256': probe.sha(json.dumps(seq, separators=(',', ':')).encode()), 'image_sha256': probe.sha(img), 'goals_D0C4_D0C5': [g.rd(0xD0C4, 1), g.rd(0xD0C5, 1)], 'unknown_screens': unknown}
