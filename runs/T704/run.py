@@ -25,6 +25,7 @@ MAIN_ROW, CONFIG_ROW = 0x00E0, 0x0020
 EXTRA_KEYS = {'s': 0x1F, 'h': 0x23, 'f': 0x21, 'u': 0x16, 't': 0x14, 'Home': 0x47, 'End': 0x4F}
 TRAILER = 'Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DzM9LLtrqMvuN2hht45k1W'
 SCRIPT = json.loads((HERE / 'script.json').read_text())
+SCRIPT_SHA = hashlib.sha256((HERE / 'script.json').read_bytes()).hexdigest()
 
 
 def sha(data):
@@ -39,9 +40,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--weeks', type=int, default=80)
     ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--lock-held', action='store_true')
     args = ap.parse_args()
-    lock = open(ROOT / '.cache/capture.lock', 'w')
-    fcntl.flock(lock, fcntl.LOCK_EX)
+    if not args.lock_held:                  # held by this session's other run (T705's parent) when two run side by side
+        lock = open(ROOT / '.cache/capture.lock', 'w')
+        fcntl.flock(lock, fcntl.LOCK_EX)
     import guest
     import oracle
     import configuration as cfg
@@ -62,10 +65,12 @@ def main():
     g = o.w.g
     g.code_hook('24BC:19A6', lambda g: g.put(g.reg('ss') * 16 + ((g.reg('sp') + 4) & 0xFFFF), b'\0\0'))
     cfg.set_watch(o, SCRIPT['start']['watch_match'])
-    start_sha = sha(o.image())
+    start_sha = sha(o.image()) if not last else last['run_start_image_sha256']
     if not last:
         assert start_sha.startswith(SCRIPT['start']['image_sha256_prefix']), start_sha
-    state = {'team': None, 'boxes': [], 'seen': []}
+    state = {'team': None, 'boxes': [], 'seen': [], 'bid_box': False}
+    g.code_hook('06E8:3867', lambda g: state.update(bid_box=True))
+    g.code_hook('06E8:386C', lambda g: state.update(bid_box=False))
     press = g.press
 
     def declared(*keys):
@@ -76,19 +81,17 @@ def main():
             # the week loop knows only its own screens, so the team screen's visit is played here, a key a wait; the last key goes back to the loop
             while team['left']:
                 key = team['left'].pop(0)
-                if args.dry:
-                    team['screens'].append(g.screen().text())
+                team['screens'].append(g.screen().text())
                 team['sent'].append([key, o.w.draws - o.draws_before, g.screen().digest()[:12]])
                 press(key)
                 if team['left'] and not g.run(max_steps=400_000_000):
                     raise RuntimeError(f'no key wait after {key}')
             return
-        if '(y/n)' in text.lower() and state['boxes']:
+        if state['bid_box'] and state['boxes']:
             box = state['boxes'].pop(0)
             box.update(done=True, draws_at=o.w.draws - o.draws_before, screen=screen.digest()[:12])
             state['seen'].append(box)
-            if args.dry:
-                box['private_text'] = text
+            box['private_text'] = text
             return press(*box['keys'])
         return press(*keys)
 
@@ -100,8 +103,7 @@ def main():
         if not g.run(max_steps=400_000_000):
             raise RuntimeError(f'no key wait after {key}')
         sent.append([key, o.w.draws - before, g.screen().digest()[:12]])
-        if args.dry:
-            texts.append(g.screen().text())
+        texts.append(g.screen().text())
 
     def main_menu():
         return 'PLAY NEXT GAME' in g.screen().text()
@@ -133,8 +135,7 @@ def main():
             escapes += 1
         done.update(keys=sent, extra_escapes=escapes, on_main_menu=main_menu(), bytes_changed=diff_count(before, o.image()),
                     image_sha256=sha(o.image()))
-        if args.dry:
-            done['private_text'] = texts
+        done['private_text'] = texts
         return done
 
     step = last['step'] if last else 0
@@ -172,9 +173,11 @@ def main():
         if state['team']:
             t = state['team']
             taken.append({'id': t['id'], 'screen': 'team', 'keys': t['sent'], 'keys_not_sent': len(t['left']),
-                          **({'private_text': t['screens']} if args.dry else {})})
+                          'private_text': t['screens']})
         ended += image[SEASON] != season_before
-        record = {'step': step, 'week_before': week_before, 'week_after': image[WEEK], 'season_before': season_before, 'season_after': image[SEASON],
+        screens_kept = {'actions': {t['id']: t.pop('private_text') for t in taken}, 'boxes': {b['id']: b.pop('private_text', None) for b in state['seen']}}
+        (private / f'screens-{step:02d}.json').write_text(json.dumps(screens_kept))
+        record = {'script_sha256': SCRIPT_SHA, 'run_start_image_sha256': start_sha, 'step': step, 'week_before': week_before, 'week_after': image[WEEK], 'season_before': season_before, 'season_after': image[SEASON],
                   'seasons_ended': ended, 'loaded': bool(last) and step == last['step'] + 1, 'start_image_sha256': before_actions,
                   'image_sha256': sha(image), 'draws': sum(e['kind'] == 'draw' for e in events), 'result': info['result'],
                   'team_selections': info['team_selections'], 'key_waits': sum(e['kind'] == 'screen' for e in events),

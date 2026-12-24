@@ -8,11 +8,14 @@
  "rules": {
   "week": "the n-th week played from the start (the first is 1)",
   "main": "before the week, at the main menu: the bar to `row` (absent: Space from where the bar stands opens the squad), then the keys, one a key wait; if the main menu does not stand after them, Escape up to six times",
-  "team": "the keys replace the loop's own answers from the first wait of that week that shows the team screen; at most one such action a week; a week with no team screen leaves it not done",
-  "box": "the first (Y/N) question in weeks `week` to `until` gets the key, instead of the loop's n",
+  "team": "the first key belongs to the first wait of the team screen before the match; a week without a match of the club leaves the action not done",
+  "box": "the bid's own box only (the key read at 06E8:3867, inside 06E8:36EA), the first time it asks in weeks `week` to `until`, gets the key; every other question gets the loop's usual answer",
   "config": "main menu row 17, Return, the bar to the row given, Return, the bar to Continue, Return",
   "loop": "otherwise the loop's usual answers; timed delays end at once; a question left over the main menu gets n",
-  "result": "an action that cannot be done in its week is a result, not repaired"
+  "result": "an action that cannot be done in its week is a result, not repaired",
+  "keys": "the keys go one a key wait as written; a message box that comes in between uses up the key it meets, and nothing is brought back into step (the Escapes of `main` come after the last key)",
+  "first_listed": "`the first listed player` is the row the bar stands on as the list opens, with no cursor key",
+  "releases": "the second `y` is given even if only one question comes"
  },
  "actions": [
   {
@@ -119,7 +122,7 @@
    "id": 6,
    "week": 4,
    "screen": "box",
-   "what": "accept a bid: the first (Y/N) box from here on",
+   "what": "accept a bid: the bid's box from here on",
    "keys": [
     "y"
    ],
@@ -363,7 +366,7 @@
    "id": 16,
    "week": 13,
    "screen": "config",
-   "what": "change a setting: flip row 2 of Game configuration",
+   "what": "change a setting: flip Sacking (row 2 of Game configuration; row 1 is Watch match)",
    "keys": [
     2
    ]
@@ -617,7 +620,7 @@
    "id": 28,
    "week": 36,
    "screen": "box",
-   "what": "accept a bid: the first (Y/N) box from here on",
+   "what": "accept a bid: the bid's box from here on",
    "keys": [
     "y"
    ],
