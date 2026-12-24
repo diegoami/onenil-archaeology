@@ -29,6 +29,9 @@ def problems(docs=None):
     for name in NAMES[2:]:
         if d[name]['changed_at_the_screen'] or any(w['message'] for w in d[name]['waits']):
             out.append(f'{name}: a byte or a question')
+    panel = json.loads((HERE / 'panel-r0001.json').read_text())['changes']
+    if [row for row, *_ in panel] != [6, 18] or not all(same for *_, same in panel):
+        out.append('the player panel: more than the highlight moving to the seventh item')
     squad = d['release-on-the-squad-page']['waits']
     if squad[1]['screen_sha256'] != squad[2]['screen_sha256']:
         out.append('F on the squad page changed the screen')
