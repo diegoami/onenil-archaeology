@@ -605,3 +605,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T675 Friendlies and Auto player select at their conditions, and the week that seemed to stop (F670)](T675.md)
 - [T661 A scripted watched match: week 8, a substitution after the first goal and two views (F656)](T661.md)
 - [T660 A scripted watched match: week 41, a kick order chosen, 3-2 on penalties (F655)](T660.md)
+- [T676 Does a saved view change the next match (F671)](T676.md)
