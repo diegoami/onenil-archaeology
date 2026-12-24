@@ -609,3 +609,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T678 The substitution allowance, to its end (F673)](T678.md)
 - [T679 International duty from the call-up to the return (F674)](T679.md)
 - [T685 The squad list's boxes, as drawn (F680)](T685.md)
+- [T689 The manager's own list: Return, codes 7 and 8, the squad's keys (F680)](T689.md)
