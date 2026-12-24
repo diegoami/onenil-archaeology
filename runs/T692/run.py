@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T692 (F687): two whole-season careers of the original as references: T619's career carried on to week 1 of season three, and a new game at a club of the second
+"""T692 (F687): two whole-season careers of the original as references: T619's career carried on to week 10 of season three, and a new game at a club of the second
 division (T323's set C) through one season and its end. Watch match off, O13's delay rule, `first-eligible-remaining-v2`, the loop's usual answers, as T619.
 
     python3 runs/T692/run.py                     both careers side by side, restarted when one dies, records committed and pushed every few minutes
@@ -25,11 +25,11 @@ DRIVE = 'onenildrive:'
 POLICY = 'first-eligible-remaining-v2'
 WEEK, SEASON = 144042, 144043                    # R32 +0 the week byte, +1 the season counter (F248, F471)
 TRAILER = 'Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DzM9LQF5qA8oMhRWPuT6j5'
-# where each career starts, and the season counter's rise after which week 1 ends it
+# where each career starts, and the season counter's rise after which the week named ends it
 CAREERS = {'a': {'from': 'T619 week 36 (the image on the Drive)', 'drive': 'T619-week-36-c69d5448.1-0', 'record': ('runs/T619/weeks/week-36-r0001.json', ('entry', 'image_sha256')),
-                 'rollovers': 2},
+                 'rollovers': 2, 'until_week': 10},
            'b': {'from': 'T323 set C, the new game at week 0', 'drive': 'oracle/T323/C/week-00-00.1-0', 'record': ('runs/T323/newgame-r0001.jsonl', ('week0', 'image_sha256')),
-                 'rollovers': 1}}
+                 'rollovers': 1, 'until_week': 1}}
 MOST_STEPS = 200
 # the loop's answers that are not the two ordinary keys are kept with a tag of this task saying which question it was
 TAGS = (('PLAYER CONTRACT', 'contract'), ('TRIAL PERIOD IS NOW', 'trial-over'), ('(y/n)', 'yes-or-no'), ('press esc', 'press-esc'), ('PENALTY SHOOT OUT', 'kick-order'),
@@ -87,7 +87,7 @@ def reference(career, step, record):
 
 
 def done(career, doc):
-    return bool(doc) and doc['seasons_ended'] >= CAREERS[career]['rollovers'] and doc['week_after'] >= 1
+    return bool(doc) and doc['seasons_ended'] >= CAREERS[career]['rollovers'] and CAREERS[career]['until_week'] <= doc['week_after'] < 40
 
 
 def tag_of(text):
