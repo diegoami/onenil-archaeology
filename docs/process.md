@@ -104,3 +104,5 @@ A session skips a number rather than shares one, and never takes another class's
 | the session started on 2026-12-19 for the new-game record | 3 | T323 (F318), T327 (F322), T331, ... | A11: the original's new games, week 0 and weeks 1-4 (runs the original under the capture lock, rule 18) |
 
 The main session still takes no task number: it assigns, integrates and merges (each PR after the owner approves it in the main session), and posts each merged finding on diegoami/onenil#303.
+
+**Sealed values.** [designed: 2026-12-24, agreed with onenil's planning session] When a task's values are to be compared blind, the finding holds only the starts, the keys and the rules. The values go into `runs/T<n>/VALUES.md` and the records beside it, and the finding names that file. When onenil has given its own values, the finding gets its table. Reason: a search for headings in F672 printed its table of runs to the lane that was to predict them.
