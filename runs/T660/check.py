@@ -54,6 +54,15 @@ def problems(read=j):
                f"{sum(q['kick'] == n for q in r['refusals'])} |")
         need(row in finding, f'kick {n} in the table')
     need(score == [2, 3], '112 wins 3-2')
+    run_a = read(ROOT / 'runs/T638/run-A-r0001.json')
+    first = [e for e in run_a['shootout'] if e['at'] == 'kick']
+    named = [x['shooter']['id'] for x in run_a['rows'] if x['kind'] == 'setup-entry' and x['draw'] >= first[0]['draw']]
+    for club in (130, 112):
+        x = [i for e, i in zip(first, named) if e['club'] == club]
+        y = [e['id'] for e in setups if e['club'] == club]
+        for n in range(max(len(x), len(y))):
+            row = f"| {club} | {n + 1} | {x[n] if n < len(x) else '-'} | {y[n] if n < len(y) else '-'} |"
+            need(row in finding, f'the kickers: {row}')
     last = [g for g in r['goal_lists'] if g['at'] == 'last-tick'][-1]
     need([(x['club'], [e['id'] for e in x['entries']]) for x in last['sides']] == [(130, [2586]), (112, [2228])] and r['result_byte'] == 0x11, 'the score of play')
     need(r['tie_calendar']['112']['before'] == [4, 130, 0x11] and r['tie_calendar']['112']['after'] == [4, 130, 0x81], "the winner's flag")
