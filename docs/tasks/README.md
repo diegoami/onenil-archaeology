@@ -598,3 +598,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T670 The squad screen's actions and the team's tactics from the main menu (F665)](T670.md)
 - [T671 The week's contract questions answered the other way (F666)](T671.md)
 - [T672 The week's questions answered the other way: the trial box, the former youth and the job offer (F667)](T672.md)
+- [T673 A human at a club abroad (F668)](T673.md)
+- [T674 Does the reload matter for play at a club abroad (F669)](T674.md)
