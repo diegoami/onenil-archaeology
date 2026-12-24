@@ -218,6 +218,8 @@ def run(name, out):
             order = list(images)
             q['written'] = {f'{a} to {b}': T657.differing(images[a], images[b]) for a, b in zip(order, order[1:])}
             q['image_sha256'] = {k: sha(v) for k, v in images.items()}
+            first, last = state['base'] + q['draws']['entry'], state['base'] + list(q['draws'].values())[-1]
+            q['draw_calls'] = [[e['n'], e['callers'][:4]] for e in o.w.events if e['kind'] == 'draw' and first <= e['i'] < last]
             questions.append(q)
             for k, v in images.items():
                 (out / f'{name}.week{n}.q{len(questions)}.{k}').write_bytes(v)

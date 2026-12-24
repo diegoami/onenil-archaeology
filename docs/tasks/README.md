@@ -591,3 +591,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T657 What the player's own actions at the main menu do (F652)](T657.md)
 - [T658 Menu actions run in the original: stadium work, market and scout, watch mark, job application (F653)](T658.md)
 - [T662 The cases F652 names as not run (F657)](T662.md)
+- [T672 The week's questions answered the other way: the trial box, the former youth and the job offer (F667)](T672.md)
