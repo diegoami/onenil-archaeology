@@ -618,3 +618,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T689 The manager's own list: Return, codes 7 and 8, the squad's keys (F680)](T689.md)
 - [T695 How the screens mark a player who cannot play (F690)](T695.md)
 - [T690 The weeks after stop watching, and the half-time screen (F685)](T690.md)
+- [T697 The text page at T661's first team screen in play (F692)](T697.md)
