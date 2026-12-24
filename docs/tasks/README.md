@@ -591,6 +591,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T641 The stops a watched match makes for the human: the substitution notice, the interval, the kick order, the result screen (F636)](T641.md)
 - [T657 What the player's own actions at the main menu do (F652)](T657.md)
 - [T658 Menu actions run in the original: stadium work, market and scout, watch mark, job application (F653)](T658.md)
+- [T516 Double-quoted strings in the listings read as empty: fix the reader and audit every oracle that uses it (F511)](T516.md)
 - [T662 The cases F652 names as not run (F657)](T662.md)
 - [T667 The main menu's quiet screens and the Game configuration, as runs of the original (F662)](T667.md)
 - [T656 A second watched shoot-out: week 18, eight kicks (F651)](T656.md)
