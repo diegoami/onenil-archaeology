@@ -20,6 +20,7 @@ def make():
     import snapshot
     p = probe.Probe('keeper-none', None)
     p.forked = True                                     # probe.py's own fork at the notice is not wanted here
+    p.key_draw = 10**9
     p.o.w.screen_keys = None                            # a bound method does not pickle
     seen = {'notice': False}
 
@@ -54,9 +55,52 @@ def restored():
     return o, kept
 
 
+WAY_OUT = ['space', 'space'] + ['Down'] * 9 + ['r', 'r', 'Escape', 'Return']     # dismiss the message, the squad, place 10, two steps of its position, back, PLAY GAME
+
+
+def finish():
+    """WAY_OUT from the notice, then the week to its end as the capture's loop and script play it. Private .cache/oracle/T694/keeper-none-way-out.*"""
+    import gzip
+    import keyscript
+    import snapshot
+    o, kept = restored()
+    g, w, meta = o.g, o.w, kept['meta']
+    for key in WAY_OUT:
+        g.press(key)
+        assert g.run(max_steps=200_000_000)
+    squad_draw = w.draws - meta['draws_at_start']
+    club = g.rd(0xDCBA, 1)
+    record = g.far(0xD7C2) + 62 * (club - 1)
+    squad = [g.word_at(record + 2 * k) for k in range(20)]
+    positions = [g.mem(g.far(0xD7BA) + 8 * i + 6, 1)[0] if i else None for i in squad[:14]]
+    ks = keyscript.KeyScript(json.loads((ROOT / probe.SOURCES['T661'][1]).read_text()))
+    ks.box[:] = kept['extra']['script']
+    ks.draws = lambda: w.draws - meta['draws_at_start']
+    ks.install(w)
+    unknown = []
+
+    def screen_keys(sc, text, hi):
+        unknown.append([ks.draws(), probe.sha(text.encode())])
+        return ['space'] if len(unknown) < 40 else None
+    w.screen_keys = screen_keys
+    img, info = snapshot.play_on(o, kept['selections'], meta['start'])
+    seq = [[list(e['callers'][:6]), e['n'], e['value']] for e in w.events[meta['start']:] if e['kind'] == 'draw']
+    out = {'keys': WAY_OUT, 'draw_at_play_game': squad_draw, 'squad_at_play_game': squad, 'positions_at_play_game': positions, 'draws': len(seq),
+           'sequence_sha256': probe.sha(json.dumps(seq, separators=(',', ':')).encode()), 'image_sha256': probe.sha(img), 'goals_D0C4_D0C5': [g.rd(0xD0C4, 1), g.rd(0xD0C5, 1)], 'unknown_screens': unknown}
+    out_path = ROOT / '.cache/oracle/T694/keeper-none-way-out'
+    out_path.with_suffix('.1-0').write_bytes(img)
+    out_path.with_suffix('.json').write_text(json.dumps(out) + '\n')
+    with gzip.open(str(out_path) + '-draws.json.gz', 'wt') as f:
+        json.dump(seq, f)
+    print('done', len(seq), out['image_sha256'][:8], flush=True)
+
+
 def main():
     if sys.argv[1] == 'snapshot':
         make()
+        return
+    if sys.argv[1] == 'finish':
+        finish()
         return
     show = '--show' in sys.argv
     keys = [k for k in sys.argv[2:] if k != '--show']
