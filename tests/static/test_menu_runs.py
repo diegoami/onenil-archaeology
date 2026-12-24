@@ -50,3 +50,7 @@ def test_wrong_write_counts_are_refused():
 
 def test_a_browser_that_writes_nothing_is_refused():
     assert check.opening_the_club_browser(MENU, while_open=0)
+
+
+def test_draws_that_keep_the_visits_are_refused():
+    assert check.own_draws(STADIUM, MENU, subtract=False)
