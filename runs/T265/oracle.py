@@ -64,7 +64,7 @@ class Geometry:
         for a, run in self.runs:
             uc.mem_write(a, bytes(run))
         uc.mem_write(0x24BC * 16 + 0x0D1C, b'\xca\x02\x00')
-        uc.hook_add(unicorn.UC_HOOK_CODE, self._hook)
+        uc.hook_add(unicorn.UC_HOOK_CODE, self._hook, begin=0x24BC * 16 + 0x0D1C, end=0x24BC * 16 + 0x0D1C)      # at the stub only: a hook on every instruction is slow
         return uc
 
     def _hook(self, uc, address, size, user):

@@ -85,9 +85,14 @@ def with_pointers(ds, offsets=None):
     return ds
 
 
+_JUNK = {}
+
+
 def junk_stack(seed):
     """The stack segment before anything is pushed: nonzero junk that depends on the seed (every byte a routine writes then differs from it, unless it writes the same byte)."""
-    return bytearray((a * 37 + seed * 101) % 251 + 1 for a in range(0x10000))
+    if seed not in _JUNK:                       # built once per seed (the generator takes milliseconds); every call gets its own copy
+        _JUNK[seed] = bytes((a * 37 + seed * 101) % 251 + 1 for a in range(0x10000))
+    return bytearray(_JUNK[seed])
 
 
 def place_args(ss, args):
@@ -118,7 +123,8 @@ class Helpers:
         uc.mem_map(0, 0x100000)
         for a, run in self.runs:
             uc.mem_write(a, bytes(run))
-        uc.hook_add(unicorn.UC_HOOK_CODE, self._hook)
+        for seg, off in STUBS:                              # at the entries that can be stubbed or watched only (a hook on every instruction is slow)
+            uc.hook_add(unicorn.UC_HOOK_CODE, self._hook, begin=seg * 16 + off, end=seg * 16 + off)
         return uc
 
     def _stubs(self, uc, routine):
