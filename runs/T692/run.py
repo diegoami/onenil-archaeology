@@ -30,6 +30,10 @@ CAREERS = {'a': {'from': 'T619 week 36 (the image on the Drive)', 'drive': 'T619
                  'rollovers': 2, 'until_week': 10, 'delays': 'ended at once'},
            'b': {'from': 'T323 set C, the new game at week 0', 'drive': 'oracle/T323/C/week-00-00.1-0', 'record': ('runs/T323/newgame-r0001.jsonl', ('week0', 'image_sha256')),
                  'rollovers': 1, 'until_week': 1, 'delays': 'ended at once'}}
+# a2 (2026-12-24, after onenil's comparison): career a again from the end of its step 70. Its step 71 ended with the job question (`01EF:3A21`) still on row 25 over the main
+# menu; the loop took that for the main menu, so the week was unfinished and steps 71 on of `a/` are not a career. Only a2 is played now.
+CAREERS['a2'] = {**CAREERS['a'], 'again': ('a', 70)}
+RUN = ('a2',)
 MOST_STEPS = 200
 # the loop's answers that are not the two ordinary keys are kept with a tag of this task saying which question it was
 TAGS = (('PLAYER CONTRACT', 'contract'), ('TRIAL PERIOD IS NOW', 'trial-over'), ('(y/n)', 'yes-or-no'), ('press esc', 'press-esc'), ('PENALTY SHOOT OUT', 'kick-order'),
@@ -73,7 +77,7 @@ def steps(career):
 
 def reference(career, step, record):
     """T619's own record of the same week or call, where this career covers it again: does the image agree?"""
-    if career != 'a':
+    if career not in ('a', 'a2'):
         return None
     n = 36 + step
     if n <= 56:
@@ -105,12 +109,15 @@ def career_run(career):
     folder.mkdir(exist_ok=True)
     private.mkdir(parents=True, exist_ok=True)
     have = steps(career)
+    again = CAREERS[career].get('again')
+    if again and not have:
+        have = [HERE / again[0] / f'step-{again[1]:03d}.json']
     last = json.loads(have[-1].read_text()) if have else None
     if done(career, last):
         return
     if last:
-        name = f'step-{last["step"]:03d}.1-0'
-        raw = fetch(f'oracle/T692/{career}/{name}', private / name, last['image_sha256'])
+        name, of = f'step-{last["step"]:03d}.1-0', last['career']
+        raw = fetch(f'oracle/T692/{of}/{name}', OUT / of / name, last['image_sha256'])
     else:
         raw = fetch(CAREERS[career]['drive'], private / 'start.1-0', start_digest(career))
     o = oracle.Oracle(raw, team_policy=POLICY)
@@ -134,8 +141,20 @@ def career_run(career):
         step += 1
         before, season, started, mark = o.image()[WEEK], o.image()[SEASON], time.time(), len(o.w.events)
         texts.clear()
+        asked = []
         try:
             image, info = o.week()
+            # a question on the screen is never "the main menu after the week": answer it as everywhere and go on to the menu itself
+            asked = []
+            while '(y/n)' in g.screen().text().lower():
+                if len(asked) == 5:
+                    raise RuntimeError('a question still stands after five answers')
+                asked.append([sum(e['kind'] == 'draw' for e in o.w.events[mark:]), g.screen().digest()[:12], 'n'])
+                g.press('n')
+                o.w.finished = False
+                o.w.play(max_screens=o.w.screen_i + 40)
+                image = o.image()
+                info = {**info, 'image_sha256': sha(image)}
             stopped = None
         except Exception as error:  # noqa: BLE001 - an unknown screen is a find: it is recorded, never answered
             image, info = o.image(), None
@@ -148,7 +167,7 @@ def career_run(career):
         record = {'career': career, 'step': step, 'week_before': before, 'week_after': image[WEEK], 'season_before': season, 'season_after': after,
                   'seasons_ended': ended + (after != season), 'start_image_sha256': sha(raw), 'image_sha256': sha(image),
                   'draws': sum(e['kind'] == 'draw' for e in events), 'delay_stops': sum(e['kind'] == 'delay' for e in events),
-                  'key_waits': len(screens), 'answers': answers, 'team_selections': info['team_selections'] if info else [],
+                  'key_waits': len(screens), 'answers': answers, 'questions_over_the_main_menu': asked, 'team_selections': info['team_selections'] if info else [],
                   'result': info['result'] if info else None, 'stopped': stopped, 'setting': setting['want'], 'policy': POLICY, 'delays': CAREERS[career]['delays'],
                   'code_commit': subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', 'runtime/emul'], cwd=ROOT, text=True).strip(),
                   'seconds': round(time.time() - started)}
@@ -196,7 +215,7 @@ def supervise():
     lock = open(ROOT / '.cache/capture.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
     start = lambda c: subprocess.Popen([sys.executable, __file__, '--career', c], cwd=ROOT, stdout=open(OUT / f'{c}.out', 'a'), stderr=subprocess.STDOUT)
-    running, failures, state = {c: start(c) for c in CAREERS}, {c: 0 for c in CAREERS}, {}
+    running, failures, state = {c: start(c) for c in RUN}, {c: 0 for c in RUN}, {}
     published = time.time()
     while running:
         time.sleep(20)
