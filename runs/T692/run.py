@@ -27,9 +27,9 @@ WEEK, SEASON = 144042, 144043                    # R32 +0 the week byte, +1 the 
 TRAILER = 'Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01DzM9LQF5qA8oMhRWPuT6j5'
 # where each career starts, and the season counter's rise after which the week named ends it
 CAREERS = {'a': {'from': 'T619 week 36 (the image on the Drive)', 'drive': 'T619-week-36-c69d5448.1-0', 'record': ('runs/T619/weeks/week-36-r0001.json', ('entry', 'image_sha256')),
-                 'rollovers': 2, 'until_week': 10},
+                 'rollovers': 2, 'until_week': 10, 'delays': 'ended at once'},
            'b': {'from': 'T323 set C, the new game at week 0', 'drive': 'oracle/T323/C/week-00-00.1-0', 'record': ('runs/T323/newgame-r0001.jsonl', ('week0', 'image_sha256')),
-                 'rollovers': 1, 'until_week': 1}}
+                 'rollovers': 1, 'until_week': 1, 'delays': 'as T619'}}
 MOST_STEPS = 200
 # the loop's answers that are not the two ordinary keys are kept with a tag of this task saying which question it was
 TAGS = (('PLAYER CONTRACT', 'contract'), ('TRIAL PERIOD IS NOW', 'trial-over'), ('(y/n)', 'yes-or-no'), ('press esc', 'press-esc'), ('PENALTY SHOOT OUT', 'kick-order'),
@@ -77,13 +77,16 @@ def reference(career, step, record):
         return None
     n = 36 + step
     if n <= 56:
-        old = json.loads((ROOT / f'runs/T619/weeks/week-{n}-r0001.json').read_text())['entry']['image_sha256']
+        entry = json.loads((ROOT / f'runs/T619/weeks/week-{n}-r0001.json').read_text())['entry']
+        return {'t619_image_sha256': entry['image_sha256'], 't619_draws': entry['oracle_draws'],
+                'equal': (entry['image_sha256'], entry['oracle_draws']) == (record['image_sha256'], record['draws'])}
     else:
         files = sorted((ROOT / 'runs/T619/season').glob(f'call-{n - 56:02d}-r????.json'))
         if not files:
             return None
-        old = json.loads(files[-1].read_text())['image_sha256']
-    return {'t619_image_sha256': old, 'equal': old == record['image_sha256']}
+        call = json.loads(files[-1].read_text())
+    return {'t619_image_sha256': call['image_sha256'], 't619_draws': call['draws'],
+            'equal': (call['image_sha256'], call['draws']) == (record['image_sha256'], record['draws'])}
 
 
 def done(career, doc):
@@ -118,6 +121,10 @@ def career_run(career):
         texts[o.w.screen_i - 1] = g.screen().text()
         return press(*keys)
     g.press = pressed
+    # agreed with the main session on 2026-12-24, after week 37: career a ends every timed delay at once (`n` of `24BC:19A6` := 0 on the stack, as T682; no key, no
+    # byte of the game's data). The proof is T619's own rows: every week to 56 must have its draws and image, or the career stops.
+    if CAREERS[career]['delays'] == 'ended at once':
+        g.code_hook('24BC:19A6', lambda g: g.put(g.reg('ss') * 16 + ((g.reg('sp') + 4) & 0xFFFF), b'\0\0'))
     setting = cfg.set_watch(o, 0)
     step = last['step'] if last else 0
     ended = last['seasons_ended'] if last else 0
@@ -140,7 +147,7 @@ def career_run(career):
                   'seasons_ended': ended + (after != season), 'start_image_sha256': sha(raw), 'image_sha256': sha(image),
                   'draws': sum(e['kind'] == 'draw' for e in events), 'delay_stops': sum(e['kind'] == 'delay' for e in events),
                   'key_waits': len(screens), 'answers': answers, 'team_selections': info['team_selections'] if info else [],
-                  'result': info['result'] if info else None, 'stopped': stopped, 'setting': setting['want'], 'policy': POLICY,
+                  'result': info['result'] if info else None, 'stopped': stopped, 'setting': setting['want'], 'policy': POLICY, 'delays': CAREERS[career]['delays'],
                   'code_commit': subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', 'runtime/emul'], cwd=ROOT, text=True).strip(),
                   'seconds': round(time.time() - started)}
         if stopped:
