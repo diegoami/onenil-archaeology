@@ -38,7 +38,7 @@ What is known:
 
 1. **Depth.** The stack at the entry of `7C3F` is, against the first half: second half -6, both halves of extra time +4
    (`runs/T709/DEPTH.md`, `task/T709-depth-T268`, `f7cb28d5`). With -6 built in, the 57 committed watched weeks and
-   m = 1, 2, 6 stay as they were. It is on the branch (`90d57c99`); extra time's +4 was still to come. Watched extra time was not measured.
+   m = 1, 2, 6 stay as they were. All of it is on the branch (`91c7fd1f`). Watched extra time was not measured.
 2. **`27CE`, and `2BDF` by way B** (`2CA5`, `3DC0`): onenil's values fit the original's
    where compared: lane M
    reports all 4,515 match entries of m = 6 equal in caller, draw and word. **`2F4C`**
@@ -70,7 +70,7 @@ Next: port way A as a rule and not as a typed number, correct `41F8`, finish the
 
 | Branch | Last head seen | What |
 | --- | --- | --- |
-| `task/T252-newgame-frame-word` | `91c7fd1f` (08:19 UTC; may have moved) | above, now with the second half's depth; extra time's +4 being added, gates not reported |
+| `task/T252-newgame-frame-word` | `91c7fd1f` (08:19 UTC; may have moved) | above, now with the second half's depth; extra time's +4 in; see the lane's report |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
 | `task/T204-newgames` | `35dc50b0` | the acceptance run's draft with ten new games; holds `ad5362ac` |
 | `task/T692-blind-weeks` | `b715c988` | onenil's values stored before the original's; a record, never a PR |
@@ -170,4 +170,11 @@ conditions; build first with
   log printed beside it names the real one.
 - No CI and no engine tests have run on this head.
 
-The engine lane's report was not in yet.
+**Engine lane** (lane M), 08:25 UTC: the full report, with commands and input paths, is `docs/handoff/lane-m.md` on onenil
+`task/handoff-lane-m`, `5b05ccf95d7d021a4dbe9d5b73c4f58110d0aed2`; `way-a-experiment.patch` beside it is the experiment above.
+It was written before the owner had the fix finished (O16), so the T252 branch may be further than it says.
+
+- `task/T252-newgame-frame-word`, `91c7fd1f2687156036cb8571eb9a31469f60a5cf`: holds `main`, the dismissal rule and the depth of
+  all four halves. Passed on that head: engine formatting, warnings as errors and release tests in all four crates. Not run on
+  it: the sweeps of new games (last on `6bf94f09`).
+- Still refused there: `27CE`, `2BDF`, `2F4C`, and `497A`, `82DA`, `8302`, `8256`, which no run has met.
