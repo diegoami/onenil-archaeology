@@ -62,6 +62,12 @@ def problems(chains=None, offers=None):
                        ('put a suspended man on the market (S)', 'has an ineligible player')):
         if last[name] != line:
             out.append(f'ways: {name}: {last[name]}')
+    youth = json.loads((HERE / 'youth-r0001.json').read_text())
+    boxes = [e for e in youth['after_the_match'] if 'TRIAL PERIOD' in e[3]]
+    if youth['bar_037E_at_H'] != 1 or youth['youth_page']['wage'] != 40 or [e[2] for e in boxes] != ['Escape'] or youth['end']['youth']['second_list_places']:
+        out.append('youth: not as F696 states')
+    if youth['end']['image_sha256'] != hire.get('played', {}).get('image_sha256') or youth['keys'][4][1] - youth['draws_to_the_refusal'] != 51:
+        out.append('youth: not the same week as ways, or other draws at the hire')
     return out
 
 
