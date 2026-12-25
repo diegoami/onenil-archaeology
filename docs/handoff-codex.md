@@ -50,8 +50,9 @@ What is known:
    listing]. It does not hold (a) at **delay 0** of the watched match, its **fastest** speed (`[D7D2]+2`, F634: 0 to 30; Left
    raises the delay, Right lowers it, so holding Right reaches it): the poll is skipped; (b) without a mouse driver (`DS:F918+7` is 0). An older word then stands. With slot + 34 for way A only,
    m = 93, 176 and 6 equal the original.
-   - Proposed rule: slot + 34 when the delay is above 0, otherwise the engine's own older word [derived, **not checked**]. The
-     check: m = 93's week 1 at delay 0 up to entry 287, about a quarter of an hour.
+   - The rule: slot + 34 when the delay is above 0, otherwise the engine's own older word. [confirmed] at delay 0 for the first
+     way-A entry of m = 93: `010Bh`, equal and blind (archaeology `9b7c5397`, `runs/T709/delay0-m93-r0001.json`; onenil
+     `task/T692-blind-weeks`, `91185107`). A whole week at delay 0 was not played by the original.
    - **O16, the owner, 2026-12-25: onenil always assumes a mouse is present**, as in every run of the original here. To be
      recorded in onenil's `docs/playable-season.md` on the T252 branch.
    - The owner had the fix finished here: at 08:25 UTC lane M was given `41F8`, way A and the full gates, and archaeology the
@@ -73,7 +74,7 @@ Next: port way A as a rule and not as a typed number, correct `41F8`, finish the
 | `task/T252-newgame-frame-word` | `91c7fd1f` (08:19 UTC; may have moved) | above, now with the second half's depth; extra time's +4 in; see the lane's report |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
 | `task/T204-newgames` | `35dc50b0` | the acceptance run's draft with ten new games; holds `ad5362ac` |
-| `task/T692-blind-weeks` | `b715c988` | onenil's values stored before the original's; a record, never a PR |
+| `task/T692-blind-weeks` | `91185107` | onenil's values stored before the original's; a record, never a PR |
 
 Older unmerged branches are not part of this work. Each lane was asked at 07:30 UTC to finish its step, push, and report;
 their reports go in the section at the end.
