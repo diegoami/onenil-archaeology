@@ -28,8 +28,8 @@ Week 1 of five new games was played by the original and compared with values one
 | --- | --- | --- |
 | m = 6 | 192,623, `bc173639` | equal, blind (its way-A `2BDF` word differs, without a consequence in that week) |
 | m = 93 | 182,705, `c9e1ad47` | blind value differed; equal once the original's `3E70h` is put in at the one `2BDF` entry |
-| m = 176 | 201,008, `e795475f` | differs (201,240 with the depth); not yet tried with the `2BDF` rule |
-| m = 1, 2 | running, expected about 08:20-08:40 UTC | stored in `records/T709` |
+| m = 176 | 201,008, `e795475f` | blind value differed; equal with the depth and the `2BDF` way-A rule below (experiment) |
+| m = 1, 2 | running, expected about 08:20-08:40 UTC | stored blind in `records/T709/native-newgame-week1-r0004.json` |
 
 The original's logs: archaeology `task/T709-weeks-T267`, `381f89e906fc5279b658058776ba362c555268e9`, `runs/T709/`.
 
@@ -37,13 +37,15 @@ What is known:
 
 1. **Depth.** The stack at the entry of `7C3F` is, against the first half: second half -6, both halves of extra time +4
    (`runs/T709/DEPTH.md`, `task/T709-depth-T268`, `f7cb28d5`). With -6 built in, the 57 committed watched weeks and
-   m = 1, 2, 6 stay as they were. That correction was not on the branch yet. Watched extra time was not measured.
+   m = 1, 2, 6 stay as they were. Lane M is putting it on the branch, extra time included. Watched extra time was not measured.
 2. **`27CE`, and `2BDF` by way B** (`2CA5`, `3DC0`): onenil's values fit the original's
-   where compared; the entry-by-entry check for m = 6 was asked of lane M and not reported yet. **`2F4C`**
+   where compared: lane M
+   reports all 4,515 match entries of m = 6 equal in caller, draw and word. **`2F4C`**
    (m = 176, twice) and **`48C3`** (m = 6) are right once the depth is applied.
 3. **`2BDF` by way A** (`5D50`, `5DB7`, `734F`): the word is the slot's address + 34 in all four entries seen (m = 93 once,
    m = 176 twice, m = 6 once). It looks like a saved BP. **Which routine writes it is not known**; T267 is replaying m = 93
-   to find it. A pattern of four is not yet a rule.
+   to find it. With slot + 34 put in for way A only, m = 93, 176
+   and 6 all equal the original. A pattern of four is still not a rule until the writer is named.
 
 Next: get the writer, port it as a rule and not as a typed number, put in the depth, run m = 1, 2, 6, 93 and 176 against
 the original, then let the three returns through. The branch also holds the dismissal fix for every club (T712, F702).
