@@ -70,7 +70,7 @@ Next: port way A as a rule and not as a typed number, correct `41F8`, finish the
 | --- | --- | --- |
 | `task/T252-newgame-frame-word` | `91c7fd1f` (08:19 UTC; may have moved) | above, now with the second half's depth; extra time's +4 being added, gates not reported |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
-| `task/T204-newgames` | `67235b54` | the acceptance run's draft with ten new games; holds `ad5362ac` |
+| `task/T204-newgames` | `35dc50b0` | the acceptance run's draft with ten new games; holds `ad5362ac` |
 | `task/T692-blind-weeks` | `b715c988` | onenil's values stored before the original's; a record, never a PR |
 
 Older unmerged branches are not part of this work. Each lane was asked at 07:30 UTC to finish its step, push, and report;
@@ -139,11 +139,11 @@ ONENIL_ORIGINALS=$PWD/.cache ONENIL_EXE=$PWD/.cache/One-Nil96/1-0.EXE ONENIL_RES
   The raster build also needs `ONENIL_DESKTOP_FONT` (`.cache/T51-font/PxPlus_IBM_VGA_8x16.ttf`, fetched by
   `docs/desktop-fidelity/mockups/build.py`).
 
-**Main lane** (`task/T204-newgames`, `67235b54472228218745300957083934cba4cd49`), 07:43 UTC: holds `main` `ad5362ac` and differs
+**Main lane** (`task/T204-newgames`, `35dc50b079af136fbd242f9ad049ad3ef0c5d2f3`), 08:19 UTC; the tests below ran on `67235b54`,
+which lacks only week 31's row and the counts in the draft. It holds `main` `ad5362ac` and differs
 from it only in the window runner, `docs/season/T204.md` and `records/T204/watched-original.json`. Tests of `season`, `campaign`
 and `desktop/faithful`, warnings as errors, the raster build and `check_originals.py` passed. The active season replayed at this
-head: 44 of 44 weeks equal the original's. Outstanding: week 31's row in
-`watched-original.json` (Gate A was told at 08:20), and the ten new games, which wait for the T252 fix.
+head: 44 of 44 weeks equal the original's. Outstanding: the ten new games, which wait for the T252 fix.
 
 Nothing of the acceptance run was started. `docs/season/T204.md` on that branch has the runner's command and the pass
 conditions; build first with
@@ -160,7 +160,7 @@ conditions; build first with
 
 - **The dry runs were made on builds before #537-#542**, and `task/T250-gaps` adds a statement screen with one more key a
   week. Whether the runner answers that screen has not been tried: dry-run it once both branches are on `main`.
-- Watched weeks still without a run of the original: 11-13, 15-19, 21, 23-26, 28-33, 35-39, 41-45, 47-53, 55, 58. A row goes
+- Watched weeks still without a run of the original: 11-13, 15-19, 21, 23-26, 28-30, 32-33, 35-39, 41-45, 47-53, 55, 58. A row goes
   into `watched-original.json` only if it equals `career-r0004`.
 - T204's open Done-when lines: the real-window records (1, 2), the review prompt on #303 (3), formatting (4). The status in
   `docs/playable-season.md` is not updated.
