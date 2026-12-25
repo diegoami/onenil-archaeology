@@ -607,6 +607,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T660 A scripted watched match: week 41, a kick order chosen, 3-2 on penalties (F655)](T660.md)
 - [T677 The stops of a watched match, acted in: R, an injury, extra-time team screens, the result screen (F672)](T677.md)
 - [T676 Does a saved view change the next match (F671)](T676.md)
+- [T680 The last keys of a watched match (F675)](T680.md)
 - [T678 The substitution allowance, to its end (F673)](T678.md)
 - [T679 International duty from the call-up to the return (F674)](T679.md)
 - [T681 A league week's results and the fixture list, as drawn (F676)](T681.md)
@@ -624,3 +625,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T692 Two more whole careers as references (F687)](T692.md)
 - [T700 Two corrections to the screen findings (F682, F676)](T700.md)
 - [T698 Selling and releasing during a watched match (F693)](T698.md)
+- [T694 The goalkeeper who cannot play, and R in extra time (F689)](T694.md)
