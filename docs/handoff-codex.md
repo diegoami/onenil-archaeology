@@ -46,9 +46,14 @@ What is known:
    m = 176 twice, m = 6 once). **The writer is the mouse poll**
    (`task/T709-weeks-T267`, `6a4db3e8`, `writers-m93-e0287-r0001.json`): `24BC:0259` pushes the BP of `24BC:098F` (`INT 33h`),
    called through `1998:00D6` and `0AB9:79ED` from `7B4B`, at the end of each turn of `7A02`'s loop, so before every `5D4D` [by
-   listing]. It does not hold when `[D7D2]+2` is 0 or byte `+7` of `DS:F918` is 0 (presumably no mouse); an older word then
-   stands, unread. With slot + 34 for way A only, m = 93, 176 and 6 equal the original. **To let it through, onenil must assume
-   a mouse is present, as in every run of the original here: a design choice put to the owner at 08:07 UTC; ask for the answer.**
+   listing]. It does not hold (a) at **speed 0** of the watched match (`[D7D2]+2`, F634: 0 to 30, Left and Right during the match): the
+   poll is skipped; (b) without a mouse driver (`DS:F918+7` is 0). An older word then stands. With slot + 34 for way A only,
+   m = 93, 176 and 6 equal the original.
+   - Proposed rule: slot + 34 when the speed is above 0, otherwise the engine's own older word [derived, **not checked**]. The
+     check: m = 93's week 1 at speed 0 up to entry 287, about a quarter of an hour; not started.
+   - **"A mouse is always present", as in every run of the original here, is a design choice put to the owner at 08:07 UTC;
+     ask for the answer.**
+   - Not checked: another path reaching the slot between `7B53` and `5D4D`.
 4. **`41F8` is wrong in one case, on `main` too.** `unset_word` (`engine/src/watched_compiled/compiled.rs`) always writes the
    code segment there. In m = 2, entry 1606 (draw 164,754), the original has `0004h`: by the listing the segment is pushed
    only by the call of `1F33` at `41C3`, skipped when `DS:CF54` is not 0; then the slot holds the result
