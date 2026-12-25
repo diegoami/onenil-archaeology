@@ -627,3 +627,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T698 Selling and releasing during a watched match (F693)](T698.md)
 - [T694 The goalkeeper who cannot play, and R in extra time (F689)](T694.md)
 - [T703 A manager who accepts the job (F696)](T703.md)
+- [T699 What is lost when a game is saved and loaded (F694)](T699.md)
