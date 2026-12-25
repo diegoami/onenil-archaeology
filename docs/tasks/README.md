@@ -638,3 +638,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T710 The board's byte at the dismissal, DS:DD3B (F702)](T710.md)
 - [T712 The bytes of the far pointers the dismissal's ids reach (F702)](T712.md)
 - [T711 A new contract on the proposed terms (F703)](T711.md)
+- [T696 The two other callers: Friendlies from the cup draws, a youth hired abroad (F691)](T696.md)
