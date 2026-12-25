@@ -520,6 +520,7 @@ jobs:
           python3 runs/T687/check.py --check
           python3 runs/T688/check.py --check
           python3 runs/T710/check.py --check
+          python3 runs/T712/check.py --check
           python3 runs/T694/check.py --check
           python3 runs/T690/check.py --check
           python3 runs/T697/check.py --check
@@ -535,5 +536,6 @@ jobs:
           python3 runs/T704/check.py --check
           python3 runs/T699/check.py --check
           python3 runs/T701/check.py --check
+          python3 runs/T711/check.py --check
           python3 runs/T708/rating.py --check
           python3 runs/T691/check.py --check
