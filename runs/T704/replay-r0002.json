@@ -1,0 +1,133 @@
+{
+ "task": "T704",
+ "code": "runs/T704/replay.py",
+ "actions": [
+  {
+   "week": 4,
+   "action": 7,
+   "bar_at_entry": 1,
+   "proof": "image after the action equals the record",
+   "changes": [
+    {
+     "block": "[DS:DE84]",
+     "at": 0,
+     "length": 2,
+     "before": "a7c9",
+     "after": "814e"
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "action": 12,
+   "bar_at_entry": 1,
+   "proof": "image after the action equals the record",
+   "changes": [
+    {
+     "block": "[DS:D7BA]",
+     "at": 28720,
+     "length": 6,
+     "before": "000000000000",
+     "after": "82111c512601"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 53856,
+     "length": 5,
+     "before": "0000000000",
+     "after": "1811111491"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 53862,
+     "length": 2,
+     "before": "0000",
+     "after": "0103"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 8048,
+     "length": 1,
+     "before": "11",
+     "after": "12"
+    },
+    {
+     "block": "[DS:D7D2]",
+     "at": 88,
+     "length": 2,
+     "before": "0000",
+     "after": "060e"
+    },
+    {
+     "block": "[DS:DE84]",
+     "at": 0,
+     "length": 2,
+     "before": "ff7b",
+     "after": "6c82"
+    },
+    {
+     "block": "[DS:D7AA]",
+     "at": 3590,
+     "length": 1,
+     "after_sha256": "e632b7095b0bf32c260fa4c539e9fd7b852d0de454e9be26f24d0d6f91d069d3"
+    }
+   ]
+  },
+  {
+   "week": 27,
+   "action": 24,
+   "bar_at_entry": 1,
+   "proof": "image after the action equals the record",
+   "changes": [
+    {
+     "block": "[DS:D7BA]",
+     "at": 29504,
+     "length": 6,
+     "before": "000000000000",
+     "after": "82111c422c0b"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 55326,
+     "length": 5,
+     "before": "0000000000",
+     "after": "140a0a1411"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 55332,
+     "length": 2,
+     "before": "0000",
+     "after": "0103"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 8048,
+     "length": 1,
+     "before": "12",
+     "after": "13"
+    },
+    {
+     "block": "[DS:D7D2]",
+     "at": 88,
+     "length": 2,
+     "before": "0000",
+     "after": "680e"
+    },
+    {
+     "block": "[DS:DE84]",
+     "at": 0,
+     "length": 2,
+     "before": "7331",
+     "after": "b01a"
+    },
+    {
+     "block": "[DS:D7AA]",
+     "at": 3688,
+     "length": 1,
+     "after_sha256": "333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3"
+    }
+   ]
+  }
+ ]
+}
