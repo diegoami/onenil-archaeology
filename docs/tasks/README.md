@@ -640,3 +640,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T711 A new contract on the proposed terms (F703)](T711.md)
 - [T696 The two other callers: Friendlies from the cup draws, a youth hired abroad (F691)](T696.md)
 - [T714 What stands under the season-end question](T714.md)
+- [T709 The word 1AE2 leaves unwritten (F701)](T709.md)
