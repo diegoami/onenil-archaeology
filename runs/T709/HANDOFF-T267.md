@@ -49,3 +49,9 @@ No snapshot is worth keeping: the weeks' were removed when they ended.
 - **Who writes the word** read at each listed entry, through which callers (the replays).
 - Whether that writer runs on every way to `5D4D` (by listing, once the writer is known). `2BC6` is called from `2CA2` (in `2C84`, from `3DBD` in `3D66`) and from `5D4D` (in `5D1F`, from `5DB4` in `5DA3`, from `734C`).
 - For the way by `3DBD`: `3D66` calls `1F0C` (`3D74`), `35F8` (`3D8C`) and `0AB9:0000` (`3D9D`) before it; the slot lies 46 bytes below `3D66`'s BP by a count from the listing, not run.
+
+## Added 08:08 UTC
+
+- m93 entry 287's writer is answered (`NOTE-way-a-writer.md`, `writers-m93-e0287-r0001.json`). Once a second `2BDF` entry names it (m176 380 is nearest), all replays may stop.
+- The note holds the text for `task/T709-way-a-writer` (from main, after T709's pull request merges), with a pointer line in F634.
+- Open check: way A at watched-match delay 0 (no run made).

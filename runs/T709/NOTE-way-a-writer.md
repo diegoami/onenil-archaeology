@@ -6,3 +6,4 @@
 - [confirmed: listing `1998:00D6`; F634] Byte `+2` of `[DS:D7D2]` is the watched match's speed (0 to 30, Left and Right): the delay after each record. At 0 `00D6` returns at once, without a poll.
 - [derived] So the word is the BP of the mouse poll with a mouse driver and a speed above 0.
 - Open: whether anything between `7B53` and `5D4D` can reach the same depth on another path (none did before entry 287).
+- To add with F701's addition, a dated pointer line in F634: "[derived] (F701) Left and Right do not change only speed or screen: at delay 0 the mouse poll does not run, so way A into `2BDF` reads another word. Not run at delay 0."
