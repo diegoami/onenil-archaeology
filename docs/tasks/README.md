@@ -629,3 +629,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T703 A manager who accepts the job (F696)](T703.md)
 - [T699 What is lost when a game is saved and loaded (F694)](T699.md)
 - [T701 A watched week of onenil's career in the original (F695)](T701.md)
+- [T710 The board's byte at the dismissal, DS:DD3B (F702)](T710.md)
