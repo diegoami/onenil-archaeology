@@ -19,7 +19,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / 'runtime/emul'), str(ROOT / 'runtime/driver'), str(ROOT / 'tools/data')]
 OUT = ROOT / '.cache/oracle/T704'
 SAVE = ROOT / '.cache/One-Nil96/SAVE1.1-0'
-DRIVE = 'onenildrive:oracle/T704/'
+DRIVE = 'onenildrive:oracle/T704/run2/'
 WEEK, SEASON = 144042, 144043
 MAIN_ROW, CONFIG_ROW = 0x00E0, 0x0020
 EXTRA_KEYS = {'s': 0x1F, 'h': 0x23, 'f': 0x21, 'u': 0x16, 't': 0x14, 'Home': 0x47, 'End': 0x4F}
@@ -50,8 +50,8 @@ def main():
     import configuration as cfg
     for name, code in EXTRA_KEYS.items():
         guest.SCAN.setdefault(name, code)
-    private = OUT / ('dry' if args.dry else 'run')
-    folder = private if args.dry else HERE / 'weeks'
+    private = OUT / ('dry' if args.dry else 'run2')
+    folder = private if args.dry else HERE / 'weeks2'
     private.mkdir(parents=True, exist_ok=True)
     folder.mkdir(exist_ok=True)
     have = sorted(folder.glob('week-??.json'))
@@ -96,6 +96,19 @@ def main():
         return press(*keys)
 
     g.press = declared
+    used, play = [], o.w.play
+
+    def checked_play(max_screens, on_boundary=None, **kw):
+        def boundary(week):
+            on_boundary(week)
+            line = next((t.strip() for t in g.screen().text().splitlines() if 'has too many ' in t or 'has no goalkeeper' in t), None)
+            if line is None or not g.scancodes:
+                return
+            if 'goalkeeper' in line or len(used) == 2:
+                raise RuntimeError(f'not covered by RULE P: {line}')
+            used.append(rule_p(o, line))
+        return play(max_screens=max_screens, on_boundary=boundary if on_boundary else None, **kw)
+    o.w.play = checked_play
 
     def one(key, sent, texts):
         before = o.w.draws
@@ -154,13 +167,19 @@ def main():
                           if a['screen'] == 'box' and a['week'] <= step <= a['until']
                           and not any(a['id'] in json.loads(p.read_text())['boxes_done'] for p in folder.glob('week-??.json'))]
         state['seen'] = []
+        used.clear()
         o.draws_before = o.w.draws
         mark = len(o.w.events)
         try:
             image, info = o.week()
         except Exception:
             (private / f'stop-{step:02d}.txt').write_text(json.dumps({'team': state['team'], 'screen': g.screen().text(), 'actions': taken}, indent=1))
-            raise
+            import traceback
+            traceback.print_exc()
+            print('STOPPED in week', step, '- the process waits for', private / 'go.py', flush=True)
+            while not (private / 'go.py').exists():
+                time.sleep(20)
+            exec((private / 'go.py').read_text())          # sets `image` and `info`, on this same machine
         asked = []
         while '(y/n)' in g.screen().text().lower():
             assert len(asked) < 5, 'a question still stands'
@@ -180,7 +199,7 @@ def main():
         record = {'script_sha256': SCRIPT_SHA, 'run_start_image_sha256': start_sha, 'step': step, 'week_before': week_before, 'week_after': image[WEEK], 'season_before': season_before, 'season_after': image[SEASON],
                   'seasons_ended': ended, 'loaded': bool(last) and step == last['step'] + 1, 'start_image_sha256': before_actions,
                   'image_sha256': sha(image), 'draws': sum(e['kind'] == 'draw' for e in events), 'result': info['result'],
-                  'team_selections': info['team_selections'], 'key_waits': sum(e['kind'] == 'screen' for e in events),
+                  'team_selections': info['team_selections'], 'rule_p': list(used), 'key_waits': sum(e['kind'] == 'screen' for e in events),
                   'questions_over_the_main_menu': asked, 'actions': taken, 'boxes': state['seen'],
                   'boxes_done': [b['id'] for b in state['seen']], 'seconds': round(time.time() - started),
                   'code_commit': subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', 'runtime/emul'], cwd=ROOT, text=True).strip()}
@@ -189,7 +208,12 @@ def main():
             handle.write(json.dumps(record, separators=(',', ':')) + '\n')
         print('week', step, record['draws'], [(t['id'], t.get('bytes_changed'), t.get('extra_escapes'), t.get('keys_not_sent')) for t in taken],
               record['boxes_done'], record['seconds'], flush=True)
-        if not args.dry and (step % 5 == 0 or time.time() - published > 900):
+        first = HERE / 'weeks' / f'week-{step:02d}.json'
+        if first.exists() and not args.dry:
+            old = json.loads(first.read_text())
+            assert (old['image_sha256'], old['draws']) == (record['image_sha256'], record['draws']), f'week {step} differs from the first recording'
+            print('week', step, 'equal to the first recording', flush=True)
+        if not args.dry:
             publish(private)
             published = time.time()
     if not args.dry:
@@ -197,9 +221,59 @@ def main():
     print('done', step, 'seasons ended', ended)
 
 
+def rule_p(o, line):
+    """RULE P (agreed for this scripted run): PLAY GAME refused `too many <position>s` after the policy's exchanges. `r` on the first man by place of that position,
+    again while more than three stand on the new one or it is 0; then out, and the loop presses PLAY GAME."""
+    import team_selection as ts
+    g = o.w.g
+    keys = []
+    club = g.rd(0xDCBA + g.mem(g.far(0xD7D2) + 4, 1)[0] - 1, 1)
+
+    def run():
+        if not g.run(max_steps=400_000_000):
+            raise RuntimeError('no key wait during RULE P')
+        return g.screen().text()
+
+    def press(key):
+        g.press(key)
+        keys.append(key)
+        return run()
+
+    def eleven():
+        ids = ts.roster(g, club)[:11]
+        values = ts.player_values(g, ids)
+        return [[i, g.mem(g.far(0xD7BA) + 8 * i + 6, 1)[0], bool(i) and ts.eligible(values[i])] for i in ids]
+
+    def on(position, rows):
+        return sum(p == position and ok for _, p, ok in rows)
+
+    text = run()                                   # the loop's queued key answers the line
+    keys.append("the loop's key for the line")
+    if 'PLAY GAME' not in text or 'has too many ' in text:
+        raise RuntimeError('the line did not give the preparation screen')
+    before = eleven()
+    over = next(j for j in range(1, 14) if on(j, before) > 3)
+    if 'FIRST TEAM' not in press('space'):
+        raise RuntimeError('space did not open the squad page')
+    place = next(k for k, (_, p, ok) in enumerate(eleven(), 1) if p == over and ok)
+    while ts.selected(g) != place:
+        press('Down' if ts.selected(g) < place else 'Up')
+    player, position = eleven()[place - 1][:2]
+    steps = []
+    while not steps or steps[-1] == 0 or on(steps[-1], eleven()) > 3:
+        assert len(steps) < 14, 'no position satisfies RULE P'
+        press('r')
+        steps.append(g.mem(g.far(0xD7BA) + 8 * player + 6, 1)[0])
+    after = eleven()
+    if 'PLAY GAME' not in press('Escape'):
+        raise RuntimeError('Escape did not return to the preparation screen')
+    return {'line_screen': line.split(' has ', 1)[1], 'over_full': over, 'place': place, 'player': player, 'position_before': position, 'positions': steps,
+            'eleven_before': before, 'eleven_after': after, 'keys': keys}
+
+
 def publish(private):
     subprocess.run(['rclone', 'copy', str(private), DRIVE, '--include', '*.1-0'], cwd=ROOT)
-    subprocess.run(['git', 'add', 'runs/T704/weeks'], cwd=ROOT, check=True)
+    subprocess.run(['git', 'add', 'runs/T704/weeks2'], cwd=ROOT, check=True)
     if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT).returncode:
         subprocess.run(['git', 'commit', '-qm', f'T704: records of weeks played\n\n{TRAILER}'], cwd=ROOT, check=True)
         subprocess.run(['git', 'push', '-q'], cwd=ROOT)
