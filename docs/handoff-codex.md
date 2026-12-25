@@ -43,16 +43,19 @@ What is known:
    reports all 4,515 match entries of m = 6 equal in caller, draw and word. **`2F4C`**
    (m = 176, twice) and **`48C3`** (m = 6) are right once the depth is applied.
 3. **`2BDF` by way A** (`5D50`, `5DB7`, `734F`): the word is the slot's address + 34 in all four entries seen (m = 93 once,
-   m = 176 twice, m = 6 once). It looks like a saved BP. **Which routine writes it is not known**; T267 is replaying m = 93
-   to find it. With slot + 34 put in for way A only, m = 93, 176
-   and 6 all equal the original. A pattern of four is still not a rule until the writer is named.
+   m = 176 twice, m = 6 once). **The writer is the mouse poll**
+   (`task/T709-weeks-T267`, `6a4db3e8`, `writers-m93-e0287-r0001.json`): `24BC:0259` pushes the BP of `24BC:098F` (`INT 33h`),
+   called through `1998:00D6` and `0AB9:79ED` from `7B4B`, at the end of each turn of `7A02`'s loop, so before every `5D4D` [by
+   listing]. It does not hold when `[D7D2]+2` is 0 or byte `+7` of `DS:F918` is 0 (presumably no mouse); an older word then
+   stands, unread. With slot + 34 for way A only, m = 93, 176 and 6 equal the original. **To let it through, onenil must assume
+   a mouse is present, as in every run of the original here: a design choice put to the owner at 08:07 UTC; ask for the answer.**
 4. **`41F8` is wrong in one case, on `main` too.** `unset_word` (`engine/src/watched_compiled/compiled.rs`) always writes the
    code segment there. In m = 2, entry 1606 (draw 164,754), the original has `0004h`: by the listing the segment is pushed
    only by the call of `1F33` at `41C3`, skipped when `DS:CF54` is not 0; then the slot holds the result
    of the draw just made at `41A8`, as for `1C00` [confirmed by the run of m = 2: `random(5)` gave 4; F701 at `65fa9065`]. No consequence in
    that week, but it can have one elsewhere. Fix: the segment only when `CF54` is 0, else the draw. Lane M was told at 08:03.
 
-Next: get the writer, port it as a rule and not as a typed number, correct `41F8`, finish the depth, run m = 1, 2, 6, 93 and
+Next: port way A as a rule and not as a typed number, correct `41F8`, finish the depth, run m = 1, 2, 6, 93 and
 176 again against the records, then let the three returns through. The branch also holds the dismissal fix for every club (T712, F702).
 
 ## Branches not on onenil's `main`
