@@ -635,3 +635,5 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T691 Stop watching in week 1, and the week after (F686)](T691.md)
 - [T706 What the seasonal-history viewer leaves behind (F699)](T706.md)
 - [T707 What each screen remembers between two visits (F700)](T707.md)
+- [T710 The board's byte at the dismissal, DS:DD3B (F702)](T710.md)
+- [T712 The bytes of the far pointers the dismissal's ids reach (F702)](T712.md)
