@@ -1,8 +1,8 @@
-# T711 / F703 values (sealed until onenil has stored its own)
+# T711 / F703 values (unsealed after onenil stored its own)
 
 Parts of the finding: (a) `a-r0001`, (b) `b-r0002`, (c) `c-r0002`. `b-r0001` is (b) from S43 and `c-r0001` is (c) from S44; neither is one of the three parts.
 
-(b) is from S44 because at S43 none of the 17 men with a contract screen turns the proposed terms down (`scan-week43-r0001.json`). At S44 (`scan-week44-r0001.json`) place 17 is the only man who does; the other refusals are the chairman's. (c) is from S43 because from S44 the week meets the refusal of PLAY GAME.
+(b) is from S44 because at S43 none of the 16 men with a contract screen turns the proposed terms down (`scan-week43-r0001.json`). At S44 (`scan-week44-r0001.json`) place 17 is the only man who does; the other refusals are the chairman's. (c) is from S43 because from S44 the week meets the refusal of PLAY GAME.
 
 ## a-r0001
 
