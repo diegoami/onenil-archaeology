@@ -621,3 +621,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T697 The text page at T661's first team screen in play (F692)](T697.md)
 - [T693 The computer's goalkeeper goes out (F688)](T693.md)
 - [T692 Two more whole careers as references (F687)](T692.md)
+- [T707 What each screen remembers between two visits (F700)](T707.md)
