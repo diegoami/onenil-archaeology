@@ -74,6 +74,8 @@ def verify(records, decoded, images):
     final = decoded[57]['others']
     assert [(c['club'], c['before'], score(c['result_byte'])) for c in final] == [(17, [6, 69, 18], (3, 5)), (69, [6, 17, 18], (5, 3))], 'the final'
     assert records[56]['image_sha256'] == images['week-57'], '56 to 57'
+    shoot = json.loads((HERE / 'shootout-week-14-r0001.json').read_text())
+    assert shoot['sequence_sha256'] == records[14]['sequence_sha256'] and '0AB9:8408' in shoot['draw'][0] and shoot['index'] < records[14]['draws'], 'the shoot-out draw'
     census = (ROOT / 'runs/T478/census-r0009.json').read_text()
     assert images['week-10'] in census, "week 10 starts from T478's end of week 9"
 
