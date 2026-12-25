@@ -7,8 +7,7 @@ recheck them first. Read `AGENTS.md` and `CLAUDE.md` in both repositories; their
 
 - **Goal**: onenil milestone #303, a playable season. Only Gate F is left (T204, #342), then a review the owner runs.
 - **onenil** `main` is `ad5362acdea4bd1ac17d663d98f7339240e1f5fd`, CI green, no open PR.
-- **onenil-archaeology** `main` was `ce0d9b54892fc6a2b00d8f5f8e5d6c3d65e52ba9`, its CI still running when read.
-  PR 1079 (T714, `651bc0a4`) is open.
+- **onenil-archaeology** `main` is `e26fbd9f` at 07:57 UTC (PR 1079, T714, merged); no open PR.
 - **Shipped save**: 58 weeks run in the real window with Watch match on and off. Watch off, 126 weeks: all 121 weeks that
   have a row of the original equal it. Watch on: 20 of 58 weeks were also played by the original, all equal
   (`career-r0004`; week 27 has no match). Week 31 is still running.
@@ -29,7 +28,8 @@ Week 1 of five new games was played by the original and compared with values one
 | m = 6 | 192,623, `bc173639` | equal, blind (its way-A `2BDF` word differs, without a consequence in that week) |
 | m = 93 | 182,705, `c9e1ad47` | blind value differed; equal once the original's `3E70h` is put in at the one `2BDF` entry |
 | m = 176 | 201,008, `e795475f` | blind value differed; equal with the depth and the `2BDF` way-A rule below (experiment) |
-| m = 1, 2 | running, expected about 08:20-08:40 UTC | stored blind in `records/T709/native-newgame-week1-r0004.json` |
+| m = 1 | 177,340, `0fddc825` (`task/T709-unwritten-word`, `7c869e8b`) | equal, blind |
+| m = 2 | running, expected about 08:20-08:40 UTC | stored blind in `records/T709/native-newgame-week1-r0004.json` |
 
 The original's logs: archaeology `task/T709-weeks-T267`, `381f89e906fc5279b658058776ba362c555268e9`, `runs/T709/`.
 
@@ -80,7 +80,7 @@ Smaller, open: T705 week 31 and F698; F701's text (T709). Known and not built: p
 - Never `git stash`, force-push or rewrite `main`. Name every path in `git add`.
 - No byte of the original game in git; no player names in records or tests (place or id).
 - Run onenil's CI gates locally before pushing (`CLAUDE.md` rule 10).
-- onenil commits its values before the original's result is read. Keep that order for m = 1, 2 and week 31.
+- onenil commits its values before the original's result is read. Keep that order for m = 2 and week 31.
 - The owner's answers O1-O15 are in onenil `docs/playable-season.md`.
 - The owner's email address stays private.
 
