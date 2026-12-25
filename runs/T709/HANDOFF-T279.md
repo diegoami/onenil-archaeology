@@ -9,6 +9,8 @@
 
 ## Running when written (this cloud session's container)
 
+**Since: m01 and m02 have ended** (08:00 UTC); their records are on this branch, their end images `oracle/T709/week1-end-newgame-m01.1-0` and `-m02.1-0`. Only T705 week 31 runs; the T709 rows below are no longer needed.
+
 | Run | Branch and head of the code | Start image (Drive, sha256) | Snapshot (Drive, sha256; state as of about 07:16 UTC) |
 | --- | --- | --- | --- |
 | T705 week 31 | `task/T705-weeks-T279` `66d8bc91f56d555147e1a7c02a901e39825e2907` | `oracle/T705/week-31.1-0` `b30acb0137639b97f6e78f49bead8f25b1f3971aa1030447541e0479c1add041` | `oracle/T705/out-week-31.pkl.gz` `6f330f6dc4af73fdd8de945189ef7ccd55767e0fe90c43625faf2eea27c0e2c5` |
@@ -46,4 +48,4 @@ Each writes `runs/T709/newgame-m0N-r0001.json` itself (addresses, numbers, diges
 
 ## What F701 still lacks
 
-See its "Open" section. In short: the per-byte writers and chains of `27CE`, `2BDF` way 2 and `2F4C`; T268's note on the depths of the ways into `7C3F`; `82DA` and `8302`; m01's and m02's results; checker, test, task file, index and CI lines.
+See its "Open" section. In short: the per-byte writers and chains of `27CE`, `2BDF` way 2 and `2F4C`; T268's note on the depths of the ways into `7C3F`; `82DA` and `8302`; checker, test, task file, index and CI lines.
