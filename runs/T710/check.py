@@ -29,6 +29,8 @@ def problems(read=j):
     need((a['week'], a['person'], a['address'], a['byte'], a['writes_before']) == (58, 130, 'DS:DD3B', 76, 0), 'what 2A94 reads')
     need(r['start_image_sha256'] == t619[0]['start_sha256'] and [c['image_sha256'] for c in r['calls']] == [c['end_sha256'] for c in t619[:2]], 'not T619\'s weeks')
     finding = (ROOT / 'findings/F702.md').read_text()
+    n = read(HERE / 'names-r0001.json')
+    need((len(n['same_in_all_four']), len(n['past_the_name_in_all_four_and_zero'])) == (52, 23) and '52 ids hold the same byte in all four, 23 of them' in finding, 'the names across the league files')
     need(f"draw {a['draws']:,}" in finding and '**no write**' in finding, 'the finding')
     return out
 
