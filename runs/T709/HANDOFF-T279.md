@@ -9,13 +9,13 @@
 
 ## Running when written (this cloud session's container)
 
-| Run | Branch and head of the code | Start image (Drive, sha256) | Snapshot (Drive, sha256 of the copy taken about 07:30 UTC) |
+| Run | Branch and head of the code | Start image (Drive, sha256) | Snapshot (Drive, sha256; state as of about 07:16 UTC) |
 | --- | --- | --- | --- |
 | T705 week 31 | `task/T705-weeks-T279` `66d8bc91f56d555147e1a7c02a901e39825e2907` | `oracle/T705/week-31.1-0` `b30acb0137639b97f6e78f49bead8f25b1f3971aa1030447541e0479c1add041` | `oracle/T705/out-week-31.pkl.gz` `6f330f6dc4af73fdd8de945189ef7ccd55767e0fe90c43625faf2eea27c0e2c5` |
 | T709 m01 | `task/T709-unwritten-word` (this branch) | `oracle/T709/img/newgame-m01.1-0` `09e25c46c432345e3d3a11d910fdb8f9c2c49999019a822de6b2aa23dba66f1f` | `oracle/T709/week-m01.pkl.gz` `44ffa2df9de05d60e21217480d5f72b460d5d770b0459eea5305a1b6ebaaccca` |
 | T709 m02 | the same | `oracle/T709/img/newgame-m02.1-0` `4ffbbadb0a05de1ad0d6c8c461734f2248393cc0503911e4fa047195b8546bfc` | `oracle/T709/week-m02.pkl.gz` `016e399bd30dbcf9fc95190c45df18314cf1b512b70d1980c91dc2c90f9e4ecf` |
 
-Older snapshots of m01 and m02, one each 15 minutes up to about 07:30 UTC, are in `oracle/T709/keep/` (for the writers of rare entries without a run from the start).
+Older snapshots of m01 and m02, one each 15 minutes up to about 07:16 UTC, are in `oracle/T709/keep/` (for the writers of rare entries without a run from the start).
 
 While the container lives the session finishes these runs and pushes each record to the branch above. If a record `runs/T705/week-31-r0001.json` or `runs/T709/newgame-m0N-r0001.json` is missing, resume it.
 
