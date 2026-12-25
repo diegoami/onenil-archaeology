@@ -637,3 +637,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T707 What each screen remembers between two visits (F700)](T707.md)
 - [T710 The board's byte at the dismissal, DS:DD3B (F702)](T710.md)
 - [T712 The bytes of the far pointers the dismissal's ids reach (F702)](T712.md)
+- [T711 A new contract on the proposed terms (F703)](T711.md)
