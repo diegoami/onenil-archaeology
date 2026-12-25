@@ -170,7 +170,11 @@ class Week:
             hi = [t for _, t in screens.highlighted(sc)]
             if "FULL TIME" in text and ("press any key" in low or "any other key to exit" in low):
                 self.board = (text, sc.digest())   # the full-time board (T10: or the watched one): the week's result
-            if "GAME NAME" in text and "PLAY NEXT GAME" in text:
+            if "GAME NAME" in text and "PLAY NEXT GAME" in text and "(y/n)" in low:
+                # T702: a question can stand on the bottom row with the main menu drawn behind it (the job offer, 01EF:3A21, F625). It is not the menu after the
+                # week: it is answered as every yes-or-no question, and the week goes on to the menu itself
+                keys = ["n"]
+            elif "GAME NAME" in text and "PLAY NEXT GAME" in text:
                 if self.started:
                     ev["action"] = "main menu after the week: stop"
                     self.events.append(ev)
