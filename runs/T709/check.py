@@ -93,6 +93,17 @@ def shipped_problems():
     return out
 
 
+def writer_problems(doc=None, hits=None):
+    """m93's entry 287: the last write of the slot is the mouse poll's saved BP."""
+    doc = doc or json.loads((HERE / 'writers-m93-e0287-r0001.json').read_text())
+    hit = (hits or records()['m93']['hits'])[doc['entry'] - 1]
+    last = doc['last_writes'][-1]
+    want = (287, hit['draw'], hit['value'], hit['slot'], '24BC:0259', hit['value'], ['24BC:0C65', '1998:00F1', '0AB9:7A00', '0AB9:7B4E'])
+    got = (doc['entry'], doc['draw'], doc['value'], doc['slot'], last['at'], int(last['data'], 16), last['chain'][:4])
+    out = [] if got == want and last['bp'] == doc['value'] == doc['slot'] + 34 else [f'the writer of m93 entry 287 is not as stated: {got}']
+    return out
+
+
 def counts(docs, ret):
     """The text of a row's runs: `m06 367/367, ...`; a game without the return is left out."""
     parts = []
@@ -114,7 +125,7 @@ def finding_problems(text, docs):
 
 def problems():
     docs = records()
-    return listing_problems() + record_problems(docs) + shipped_problems() + finding_problems(FINDING.read_text(), docs) + check_depth.problems()
+    return listing_problems() + record_problems(docs) + shipped_problems() + finding_problems(FINDING.read_text(), docs) + writer_problems() + check_depth.problems()
 
 
 def main():

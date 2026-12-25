@@ -42,3 +42,9 @@ def test_a_finding_without_a_row_or_with_another_count_is_refused():
     text = check.FINDING.read_text()
     assert check.finding_problems(text.replace('| `82DA` |', '| `82DB` |'), DOCS)
     assert check.finding_problems(text.replace('m06 367/367', 'm06 366/367'), DOCS)
+
+
+def test_another_writer_of_way_a_is_refused():
+    doc = check.json.loads((check.HERE / 'writers-m93-e0287-r0001.json').read_text())
+    doc['last_writes'][-1]['at'] = '24BC:09AC'
+    assert check.writer_problems(doc)
