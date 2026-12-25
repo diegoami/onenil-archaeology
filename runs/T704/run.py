@@ -4,7 +4,7 @@
     python3 runs/T704/run.py [--weeks N] [--dry]     holds `.cache/capture.lock`; needs the private cache
 
 One record a week, append-only: `runs/T704/weeks/week-NN.json`. The private image after each week is kept under `.cache/oracle/T704/` and copied to the owner's Drive; a
-second start resumes from the last one (recorded as `loaded`). `--dry` writes under `.cache` only, pushes nothing and keeps each visit's screens private."""
+second start plays from week 1 again and checks each recorded week (the program's remembered bars are not in the save). `--dry` writes under `.cache` only, pushes nothing and keeps each visit's screens private."""
 import argparse
 import fcntl
 import hashlib
@@ -54,20 +54,14 @@ def main():
     folder = private if args.dry else HERE / 'weeks2'
     private.mkdir(parents=True, exist_ok=True)
     folder.mkdir(exist_ok=True)
-    have = sorted(folder.glob('week-??.json'))
-    if have:
-        last = json.loads(have[-1].read_text())
-        raw = (private / f'week-{last["step"]:02d}.1-0').read_bytes()
-        assert sha(raw) == last['image_sha256']
-    else:
-        last, raw = None, SAVE.read_bytes()
+    # a restart plays from week 1 again: the program remembers its bars (the squad list's among them) outside the save, so a week's image is no start
+    raw = SAVE.read_bytes()
     o = oracle.Oracle(raw, team_policy=SCRIPT['start']['team_policy'])
     g = o.w.g
     g.code_hook('24BC:19A6', lambda g: g.put(g.reg('ss') * 16 + ((g.reg('sp') + 4) & 0xFFFF), b'\0\0'))
     cfg.set_watch(o, SCRIPT['start']['watch_match'])
-    start_sha = sha(o.image()) if not last else last['run_start_image_sha256']
-    if not last:
-        assert start_sha.startswith(SCRIPT['start']['image_sha256_prefix']), start_sha
+    start_sha = sha(o.image())
+    assert start_sha.startswith(SCRIPT['start']['image_sha256_prefix']), start_sha
     state = {'team': None, 'boxes': [], 'seen': [], 'bid_box': False}
     g.code_hook('06E8:3867', lambda g: state.update(bid_box=True))
     g.code_hook('06E8:386C', lambda g: state.update(bid_box=False))
@@ -151,9 +145,7 @@ def main():
         done['private_text'] = texts
         return done
 
-    step = last['step'] if last else 0
-    season0 = last['season_after'] if last else o.image()[SEASON]
-    ended = last['seasons_ended'] if last else 0
+    step, season0, ended = 0, o.image()[SEASON], 0
     published = time.time()
     while step < min(args.weeks, 80) and not (ended and 1 <= o.image()[WEEK] < 40):
         step += 1
@@ -165,7 +157,7 @@ def main():
         state['team'] = {'id': team[0]['id'], 'left': list(team[0]['keys']), 'sent': [], 'screens': []} if team else None
         state['boxes'] = [{'id': a['id'], 'keys': list(a['keys'])} for a in SCRIPT['actions']
                           if a['screen'] == 'box' and a['week'] <= step <= a['until']
-                          and not any(a['id'] in json.loads(p.read_text())['boxes_done'] for p in folder.glob('week-??.json'))]
+                          and not any(a['id'] in json.loads(p.read_text())['boxes_done'] for p in folder.glob('week-??.json') if int(p.stem[5:]) < step)]
         state['seen'] = []
         used.clear()
         o.draws_before = o.w.draws
@@ -197,15 +189,20 @@ def main():
         screens_kept = {'actions': {t['id']: t.pop('private_text') for t in taken}, 'boxes': {b['id']: b.pop('private_text', None) for b in state['seen']}}
         (private / f'screens-{step:02d}.json').write_text(json.dumps(screens_kept))
         record = {'script_sha256': SCRIPT_SHA, 'run_start_image_sha256': start_sha, 'step': step, 'week_before': week_before, 'week_after': image[WEEK], 'season_before': season_before, 'season_after': image[SEASON],
-                  'seasons_ended': ended, 'loaded': bool(last) and step == last['step'] + 1, 'start_image_sha256': before_actions,
+                  'seasons_ended': ended, 'loaded': False, 'start_image_sha256': before_actions,
                   'image_sha256': sha(image), 'draws': sum(e['kind'] == 'draw' for e in events), 'result': info['result'],
                   'team_selections': info['team_selections'], 'rule_p': list(used), 'key_waits': sum(e['kind'] == 'screen' for e in events),
                   'questions_over_the_main_menu': asked, 'actions': taken, 'boxes': state['seen'],
                   'boxes_done': [b['id'] for b in state['seen']], 'seconds': round(time.time() - started),
                   'code_commit': subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', 'runtime/emul'], cwd=ROOT, text=True).strip()}
         (private / f'week-{step:02d}.1-0').write_bytes(image)
-        with open(folder / f'week-{step:02d}.json', 'x') as handle:
-            handle.write(json.dumps(record, separators=(',', ':')) + '\n')
+        kept = folder / f'week-{step:02d}.json'
+        if kept.exists():                  # replayed after a restart: it must be the week recorded
+            old = json.loads(kept.read_text())
+            assert (old['image_sha256'], old['draws']) == (record['image_sha256'], record['draws']), f'week {step} differs on replay'
+        else:
+            with open(kept, 'x') as handle:
+                handle.write(json.dumps(record, separators=(',', ':')) + '\n')
         print('week', step, record['draws'], [(t['id'], t.get('bytes_changed'), t.get('extra_escapes'), t.get('keys_not_sent')) for t in taken],
               record['boxes_done'], record['seconds'], flush=True)
         first = HERE / 'weeks' / f'week-{step:02d}.json'
