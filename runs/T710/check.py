@@ -29,6 +29,14 @@ def problems(read=j):
     need((a['week'], a['person'], a['address'], a['byte'], a['writes_before']) == (58, 130, 'DS:DD3B', 76, 0), 'what 2A94 reads')
     need(r['start_image_sha256'] == t619[0]['start_sha256'] and [c['image_sha256'] for c in r['calls']] == [c['end_sha256'] for c in t619[:2]], 'not T619\'s weeks')
     finding = (ROOT / 'findings/F702.md').read_text()
+    ptr = read(HERE / 'pointers-r0001.json')
+    cold, moved, saved = (ptr[k] for k in ('cold_start_at_the_first_key_wait', 'cold_start_loaded_at_1000h', 'save_loaded'))
+    need((cold['load'], moved['load'], saved['load']) == (0x823, 0x1000, 0x823) and cold['cells'] == saved['cells'], 'the pointers: the two states')
+    need(all(moved['cells'][c]['offset'] == v['offset'] and (moved['cells'][c]['segment'] == v['segment'] if c == 'DD58' else moved['cells'][c]['segment_less_load'] == v['segment_less_load'])
+             for c, v in cold['cells'].items()), 'the pointers: segment = load + constant')
+    for cell, v in saved['cells'].items():
+        if cell != 'DCB6':
+            need(f"**{v['segment'] & 255}, {v['segment'] >> 8}**" in finding, f'the pointers: {cell} in the finding')
     n = read(HERE / 'names-r0001.json')
     need((len(n['same_in_all_four']), len(n['past_the_name_in_all_four_and_zero'])) == (52, 23) and '52 ids hold the same byte in all four, 23 of them' in finding, 'the names across the league files')
     need(f"draw {a['draws']:,}" in finding and '**no write**' in finding, 'the finding')
