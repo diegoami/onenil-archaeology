@@ -45,3 +45,7 @@ R at draw 196,120 (minute 75, 1-1). The rest is unwatched with no goal; `8434` a
 ## The week's end after `r r` (no reserve keeper)
 
 PLAY GAME accepted at draw 90,896. Eleven then: 2590 (position 0, place 1), 2583, 2592, 2582, 2584, 2585, 2586, 2587, 2588, 2589, 2581 (the unfit keeper, place 11). 172,268 draws, image `7ec3cf82cc8e2bc2b41fe47fe12c21f1c98facaad757e0c6a5258579ecbe1957`, result 2-1, `D0C4`, `D0C5` = 1, 2, week 7 to 8. In the end image player 2590's `p8+6` is **0** (12 at the start; first position `p8+7` still 12).
+
+## The week's end with a reserve keeper
+
+The change (place 11 for place 14, id 2598) at draw 90,202; the loop's keys and T661's two later entries (`Down`, `Up`) after. 189,826 draws, image `eb01d9e306801b42f90084afab19a851f88edcd088662cb67b3ae9eefe312f44`, result 2-0, `D0C4`, `D0C5` = 0, 2, week 7 to 8. No further screen waited for the human about the keeper.
