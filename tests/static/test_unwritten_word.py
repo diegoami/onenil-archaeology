@@ -48,3 +48,9 @@ def test_another_writer_of_way_a_is_refused():
     doc = check.json.loads((check.HERE / 'writers-m93-e0287-r0001.json').read_text())
     doc['last_writes'][-1]['at'] = '24BC:09AC'
     assert check.writer_problems(doc)
+
+
+def test_another_word_at_delay_0_is_refused():
+    doc = check.json.loads((check.HERE / 'delay0-m93-r0001.json').read_text())
+    doc['value'] = 0x3E70
+    assert check.delay0_problems(doc)
