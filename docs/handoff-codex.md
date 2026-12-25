@@ -51,9 +51,11 @@ What is known:
    raises the delay, Right lowers it, so holding Right reaches it): the poll is skipped; (b) without a mouse driver (`DS:F918+7` is 0). An older word then stands. With slot + 34 for way A only,
    m = 93, 176 and 6 equal the original.
    - Proposed rule: slot + 34 when the delay is above 0, otherwise the engine's own older word [derived, **not checked**]. The
-     check: m = 93's week 1 at delay 0 up to entry 287, about a quarter of an hour; not started.
-   - **"A mouse is always present", as in every run of the original here, is a design choice put to the owner at 08:07 UTC;
-     ask for the answer.**
+     check: m = 93's week 1 at delay 0 up to entry 287, about a quarter of an hour.
+   - **O16, the owner, 2026-12-25: onenil always assumes a mouse is present**, as in every run of the original here. To be
+     recorded in onenil's `docs/playable-season.md` on the T252 branch.
+   - The owner had the fix finished here: at 08:25 UTC lane M was given `41F8`, way A and the full gates, and archaeology the
+     run at delay 0. Check both branches before doing any of it again.
    - Not checked: another path reaching the slot between `7B53` and `5D4D`.
 4. **`41F8` is wrong in one case, on `main` too.** `unset_word` (`engine/src/watched_compiled/compiled.rs`) always writes the
    code segment there. In m = 2, entry 1606 (draw 164,754), the original has `0004h`: by the listing the segment is pushed
