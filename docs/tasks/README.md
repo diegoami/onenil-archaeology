@@ -625,3 +625,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T692 Two more whole careers as references (F687)](T692.md)
 - [T700 Two corrections to the screen findings (F682, F676)](T700.md)
 - [T698 Selling and releasing during a watched match (F693)](T698.md)
+- [T694 The goalkeeper who cannot play, and R in extra time (F689)](T694.md)
