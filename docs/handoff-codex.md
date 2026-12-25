@@ -88,6 +88,9 @@ Smaller, open: T705 week 31 and F698; F701's text (T709). Known and not built: p
 
 - The private files in `.cache/` of each checkout (`python3 tools/artifacts.py pull`, rclone remote `onenildrive`); see
   `docs/artifacts.md`. Without them the comparisons cannot run, and tests that need them may skip.
+- On the Drive (read 2026-12-25 07:55 UTC): the originals and `.cache/saves`, and under `oracle/` the images the runs used;
+  what resumes week 31, m = 1 and m = 2 is in `oracle/T705` and `oracle/T709`, checked by sha256. Not there: the end images of
+  T705's weeks 40 and 57 (digests are in git), the writer replays (no snapshots), images of T690, T691, T694, T696 and T711.
 - Rust for onenil, Xvfb for the window runs. Runs of the original: `docs/environment.md` here.
 - GitHub may call a branch "dirty" when it has several merge bases although git merges it cleanly; merging `main` plainly
   into the branch cured it on #539.
