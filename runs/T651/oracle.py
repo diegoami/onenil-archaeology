@@ -274,6 +274,10 @@ class Machine:
         ds[0xE0DC:0xE0DE] = struct.pack('<H', 80)
         ds[0xF872:0xF874] = struct.pack('<H', 25)
         ds[0xE0DA] = 1
+        # T708: what `24BC:1EEE`, not run here, does for the draws (F503 rule 7): the seed pointer `DS:DE84` := `DS:A51C`, and the
+        # clock's CX:DX (the fixed time `int21` gives) at `A51C`. Without it every draw ran on the code word at address 0.
+        ds[0xDE84:0xDE88] = struct.pack('<HH', 0xA51C, DS_SEG)
+        ds[0xA51C:0xA520] = struct.pack('<HH', 0x0C1E, 0x1E32)
         uc.mem_write(DS, bytes(ds))
         for address, changed in patches:
             uc.mem_write(address, bytes(changed))
