@@ -632,3 +632,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T708 The draws of T651's harness ran on a wrong seed (F646)](T708.md)
 - [T704 One active season (F697)](T704.md)
 - [T710 The board's byte at the dismissal, DS:DD3B (F702)](T710.md)
+- [T691 Stop watching in week 1, and the week after (F686)](T691.md)
