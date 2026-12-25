@@ -93,5 +93,7 @@ window. Known and not built: printing with F5, the DOS error bar for a missing s
 
 ## Reports from the lanes
 
-The archaeology side is written up in `docs/handoff-archaeology.md` on branch `claude/gallant-keller-xema8r` (announced, not
-pushed yet at the time of writing). The onenil lanes' reports were not in yet.
+**Archaeology** (runs with their resume commands, branches with full heads, what F698 and F701 need, what exists only in a
+container): https://github.com/diegoami/onenil-archaeology/issues/1#issuecomment-8059907623, edited as results land.
+
+The onenil lanes' reports were not in yet.
