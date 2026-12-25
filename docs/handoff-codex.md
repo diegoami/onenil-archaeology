@@ -71,7 +71,7 @@ Next: port way A as a rule and not as a typed number, correct `41F8`, finish the
 
 | Branch | Last head seen | What |
 | --- | --- | --- |
-| `task/T252-newgame-frame-word` | `91c7fd1f` (08:19 UTC; may have moved) | above, now with the second half's depth; extra time's +4 in; see the lane's report |
+| `task/T252-newgame-frame-word` | `c882db0d12a7584fbed93ca4e377229967f76374` (08:52 UTC): **the finished fix**, all callers of T709 let through; full gates, 57 career weeks and sweeps running until about 10:30-11:00 UTC. Before: | above, now with the second half's depth; extra time's +4 in; see the lane's report |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
 | `task/T204-newgames` | `35dc50b0` | the acceptance run's draft with ten new games; holds `ad5362ac` |
 | `task/T692-blind-weeks` | `91185107` | onenil's values stored before the original's; a record, never a PR |
