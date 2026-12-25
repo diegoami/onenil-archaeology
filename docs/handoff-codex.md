@@ -72,7 +72,7 @@ Next: port way A as a rule and not as a typed number, correct `41F8`, finish the
 
 | Branch | Last head seen | What |
 | --- | --- | --- |
-| `task/T252-newgame-frame-word` | `7224dc9ebc3d6963de37b1716baadae4344098c3` (08:54 UTC): **the finished fix**, all callers of T709 let through; full gates pass, the five new games equal the original (committed test), the 57 career weeks unchanged, week 1 of 200 new games stops nowhere; a sweep of 40 seasons still running at 09:23. PR asked of the owner at 09:23. Before: | above, now with the second half's depth; extra time's +4 in; see the lane's report |
+| `task/T252-newgame-frame-word` | `7224dc9ebc3d6963de37b1716baadae4344098c3` (08:54 UTC): **the finished fix**, all callers of T709 let through; full gates pass, the five new games equal the original (committed test), the 57 career weeks unchanged, week 1 of 200 new games stops nowhere; 40 seasons (1,914 weeks, 696 watched matches) stop only at `0AB9:D29E`, in 13 games, where a player would change the line-up. PR asked of the owner at 09:23. Before: | above, now with the second half's depth; extra time's +4 in; see the lane's report |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
 | `task/T204-newgames` | `35dc50b0` | the acceptance run's draft with ten new games; holds `ad5362ac` |
 | `task/T692-blind-weeks` | `91185107` | onenil's values stored before the original's; a record, never a PR |
