@@ -127,4 +127,27 @@ from it only in the window runner, `docs/season/T204.md` and `records/T204/watch
 and `desktop/faithful`, warnings as errors, the raster build and `check_originals.py` passed. The active season replayed at this
 head: 44 of 44 weeks equal the original's. Outstanding: week 31's row, and the ten new games, which wait for the T252 fix.
 
+Nothing of the acceptance run was started. `docs/season/T204.md` on that branch has the runner's command and the pass
+conditions; build first with
+`cargo build --release --locked --features "egui,software,raster" --bin onenil-desktop` in `desktop/faithful`. Use a fresh
+`--work` for each run; `--resume` continues a stopped one; records are never overwritten. Digests from the dry runs:
+
+| Run | Arguments | Expected week images (first 16 digits) | Time |
+| --- | --- | --- | --- |
+| `off`, `off-reload` | `--weeks 126`, with `--reload-at 30` | 4 `8d326ad475b8904a`, 30 `a32cbb3786374296`, 58 `8a08d8fba48fdd5d`, 126 `0bd05f635c548479` | under 4 min each |
+| `on`, `on-reload` | `--watch`, with `--reload-at 30` | 4 `7cc8b1ba31e50ff2`, 30 `b30acb0137639b97`, 58 `19d3c2c1500b376d` | about 7 min each |
+| `newgame` | `--new-game --weeks 4` | 0-4 `b23bfd1e72ff1c9d` `e502e5b54a4eb8ae` `6fa552955566c2d9` `030a77c932ba4186` `d6b4cea16c728893` | not measured |
+| `newgame-MM`, ten | `--new-game --watch --clocks 12:MM,10:MM --club C --weeks 4` | none; reaches week 4, nothing refused | not measured |
+| `active` | the script player, 44 weeks | 44 `ea6952b05d7a2465` | not measured |
+
+- **The dry runs were made on builds before #537-#542**, and `task/T250-gaps` adds a statement screen with one more key a
+  week. Whether the runner answers that screen has not been tried: dry-run it once both branches are on `main`.
+- Watched weeks still without a run of the original: 11-13, 15-19, 21, 23-26, 28-33, 35-39, 41-45, 47-53, 55, 58. A row goes
+  into `watched-original.json` only if it equals `career-r0004`.
+- T204's open Done-when lines: the real-window records (1, 2), the review prompt on #303 (3), formatting (4). The status in
+  `docs/playable-season.md` is not updated.
+- After a stopped week the runner's message may name the wrong reason ("outside the desktop feasibility slice"); the window's
+  log printed beside it names the real one.
+- No CI and no engine tests have run on this head.
+
 The engine lane's report was not in yet.
