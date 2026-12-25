@@ -49,7 +49,7 @@ What is known:
 4. **`41F8` is wrong in one case, on `main` too.** `unset_word` (`engine/src/watched_compiled/compiled.rs`) always writes the
    code segment there. In m = 2, entry 1606 (draw 164,754), the original has `0004h`: by the listing the segment is pushed
    only by the call of `1F33` at `41C3`, skipped when `DS:CF54` is not 0; then the slot holds the result
-   of the draw just made at `41A8`, as for `1C00` [derived, by listing; to check: that draw is 4 in m = 2]. No consequence in
+   of the draw just made at `41A8`, as for `1C00` [confirmed by the run of m = 2: `random(5)` gave 4; F701 at `65fa9065`]. No consequence in
    that week, but it can have one elsewhere. Fix: the segment only when `CF54` is 0, else the draw. Lane M was told at 08:03.
 
 Next: get the writer, port it as a rule and not as a typed number, correct `41F8`, finish the depth, run m = 1, 2, 6, 93 and
