@@ -28,8 +28,8 @@ Week 1 of five new games was played by the original and compared with values one
 | m = 6 | 192,623, `bc173639` | equal, blind (its way-A `2BDF` word differs, without a consequence in that week) |
 | m = 93 | 182,705, `c9e1ad47` | blind value differed; equal once the original's `3E70h` is put in at the one `2BDF` entry |
 | m = 176 | 201,008, `e795475f` | blind value differed; equal with the depth and the `2BDF` way-A rule below (experiment) |
-| m = 1 | 177,340, `0fddc825` (`task/T709-unwritten-word`, `7c869e8b`) | equal, blind |
-| m = 2 | running, expected about 08:20-08:40 UTC | stored blind in `records/T709/native-newgame-week1-r0004.json` |
+| m = 1 | 177,340, `0fddc825` (`task/T709-unwritten-word`, `7c869e8b`) | equal, blind (`records/T709/native-newgame-week1-r0004.json`) |
+| m = 2 | 194,467, `098b379b` (the same branch, `eda5798a`) | equal, blind |
 
 The original's logs: archaeology `task/T709-weeks-T267`, `381f89e906fc5279b658058776ba362c555268e9`, `runs/T709/`.
 
@@ -46,9 +46,13 @@ What is known:
    m = 176 twice, m = 6 once). It looks like a saved BP. **Which routine writes it is not known**; T267 is replaying m = 93
    to find it. With slot + 34 put in for way A only, m = 93, 176
    and 6 all equal the original. A pattern of four is still not a rule until the writer is named.
+4. **`41F8` is wrong in one case, on `main` too.** `unset_word` (`engine/src/watched_compiled/compiled.rs`) always writes the
+   code segment there. In m = 2, entry 1606 (draw 164,754), the original has `0004h`: by the listing the segment is pushed
+   only by the call of `1F33` at `41C3`, skipped when `DS:CF54` is not 0; then an older word stands. No consequence in that
+   week, but it can have one elsewhere. Likely fix: let the engine's own stack stand in that case, checked against `0004h`.
 
-Next: get the writer, port it as a rule and not as a typed number, put in the depth, run m = 1, 2, 6, 93 and 176 against
-the original, then let the three returns through. The branch also holds the dismissal fix for every club (T712, F702).
+Next: get the writer, port it as a rule and not as a typed number, correct `41F8`, finish the depth, run m = 1, 2, 6, 93 and
+176 again against the records, then let the three returns through. The branch also holds the dismissal fix for every club (T712, F702).
 
 ## Branches not on onenil's `main`
 
@@ -80,7 +84,7 @@ Smaller, open: T705 week 31 and F698; F701's text (T709). Known and not built: p
 - Never `git stash`, force-push or rewrite `main`. Name every path in `git add`.
 - No byte of the original game in git; no player names in records or tests (place or id).
 - Run onenil's CI gates locally before pushing (`CLAUDE.md` rule 10).
-- onenil commits its values before the original's result is read. Keep that order for m = 2 and week 31.
+- onenil commits its values before the original's result is read. Keep that order for week 31.
 - The owner's answers O1-O15 are in onenil `docs/playable-season.md`.
 - The owner's email address stays private.
 
@@ -89,7 +93,7 @@ Smaller, open: T705 week 31 and F698; F701's text (T709). Known and not built: p
 - The private files in `.cache/` of each checkout (`python3 tools/artifacts.py pull`, rclone remote `onenildrive`); see
   `docs/artifacts.md`. Without them the comparisons cannot run, and tests that need them may skip.
 - On the Drive (read 2026-12-25 07:55 UTC): the originals and `.cache/saves`, and under `oracle/` the images the runs used;
-  what resumes week 31, m = 1 and m = 2 is in `oracle/T705` and `oracle/T709`, checked by sha256. Not there: the end images of
+  what resumes week 31 is in `oracle/T705`, the new games are in `oracle/T709`. Not there: the end images of
   T705's weeks 40 and 57 (digests are in git), the writer replays (no snapshots), images of T690, T691, T694, T696 and T711.
 - Rust for onenil, Xvfb for the window runs. Runs of the original: `docs/environment.md` here.
 - GitHub may call a branch "dirty" when it has several merge bases although git merges it cleanly; merging `main` plainly
