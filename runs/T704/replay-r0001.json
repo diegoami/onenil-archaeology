@@ -1,0 +1,289 @@
+{
+ "task": "T704",
+ "code": "runs/T704/replay.py",
+ "actions": [
+  {
+   "week": 6,
+   "action": 9,
+   "bar_at_entry": 10,
+   "proof": "image after the action equals the record",
+   "changes": [
+    {
+     "block": "[DS:D7C2]",
+     "at": 8010,
+     "length": 3,
+     "before": "00001d",
+     "after": "1d0a1e"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 8014,
+     "length": 1,
+     "before": "1e",
+     "after": "21"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 8016,
+     "length": 1,
+     "before": "21",
+     "after": "1f"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 8018,
+     "length": 2,
+     "before": "1f0a",
+     "after": "0000"
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "action": 14,
+   "bar_at_entry": 2,
+   "proof": "image after the week equals the record",
+   "changes": [
+    {
+     "block": "[DS:D7BE]",
+     "at": 38936,
+     "length": 1,
+     "before": "01",
+     "after": "41"
+    }
+   ]
+  },
+  {
+   "week": 16,
+   "action": 18,
+   "bar_at_entry": 1,
+   "proof": "image after the action equals the record",
+   "changes": [
+    {
+     "block": "[DS:D7BA]",
+     "at": 2864,
+     "length": 1,
+     "before": "12",
+     "after": "82"
+    },
+    {
+     "block": "[DS:D7BA]",
+     "at": 5432,
+     "length": 6,
+     "before": "000000000000",
+     "after": "12171b9f8b0f"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 5370,
+     "length": 1,
+     "before": "57",
+     "after": "00"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 5372,
+     "length": 1,
+     "before": "6c",
+     "after": "00"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 5382,
+     "length": 2,
+     "before": "0002",
+     "after": "3a00"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 10191,
+     "length": 5,
+     "before": "0000000000",
+     "after": "0614148b11"
+    },
+    {
+     "block": "[DS:D7BE]",
+     "at": 10197,
+     "length": 1,
+     "before": "00",
+     "after": "e8"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 1076,
+     "length": 2,
+     "before": "6601",
+     "after": "a702"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 8020,
+     "length": 2,
+     "before": "0000",
+     "after": "6601"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 8048,
+     "length": 1,
+     "before": "11",
+     "after": "12"
+    },
+    {
+     "block": "[DS:DE84]",
+     "at": 0,
+     "length": 2,
+     "before": "1ff0",
+     "after": "e5fb"
+    },
+    {
+     "block": "[DS:DCC0]",
+     "at": 822,
+     "length": 3,
+     "before": "000000",
+     "after": "660157"
+    },
+    {
+     "block": "[DS:DCC0]",
+     "at": 826,
+     "length": 1,
+     "before": "00",
+     "after": "4d"
+    },
+    {
+     "block": "[DS:DCC4]",
+     "at": 50,
+     "length": 3,
+     "before": "000000",
+     "after": "381409"
+    },
+    {
+     "block": "[DS:DCC4]",
+     "at": 58,
+     "length": 2,
+     "before": "0000",
+     "after": "6ce8"
+    },
+    {
+     "block": "[DS:D7AA]",
+     "at": 679,
+     "length": 1,
+     "after_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 18,
+     "length": 10,
+     "before": "4a1c0a013b170a200b20",
+     "after": "4d660100121f00381409"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 29,
+     "length": 1,
+     "before": "21",
+     "after": "57"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 31,
+     "length": 1,
+     "before": "0f",
+     "after": "6c"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 35,
+     "length": 1,
+     "before": "05",
+     "after": "0f"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 37,
+     "length": 9,
+     "before": "4608006a1a0050a505",
+     "after": "1c0a013b170a200b20"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 47,
+     "length": 1,
+     "before": "30",
+     "after": "21"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 49,
+     "length": 1,
+     "before": "48",
+     "after": "0f"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 53,
+     "length": 4,
+     "before": "00000000",
+     "after": "054a4608"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 58,
+     "length": 2,
+     "before": "0000",
+     "after": "6a1a"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 61,
+     "length": 3,
+     "before": "000000",
+     "after": "50a505"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 65,
+     "length": 1,
+     "before": "00",
+     "after": "30"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 67,
+     "length": 1,
+     "before": "00",
+     "after": "48"
+    },
+    {
+     "block": "[DS:DCE2]",
+     "at": 69,
+     "length": 1,
+     "before": "00",
+     "after": "01"
+    }
+   ]
+  },
+  {
+   "week": 24,
+   "action": 23,
+   "bar_at_entry": 1,
+   "proof": "image after the action equals the record",
+   "changes": [
+    {
+     "block": "[DS:D7C2]",
+     "at": 616,
+     "length": 1,
+     "before": "00",
+     "after": "01"
+    },
+    {
+     "block": "[DS:D7C2]",
+     "at": 740,
+     "length": 1,
+     "before": "00",
+     "after": "01"
+    }
+   ]
+  }
+ ]
+}
