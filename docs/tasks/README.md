@@ -636,3 +636,7 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T706 What the seasonal-history viewer leaves behind (F699)](T706.md)
 - [T707 What each screen remembers between two visits (F700)](T707.md)
 - [T705 Watched weeks of onenil's career, sampled (F698)](T705.md)
+- [T710 The board's byte at the dismissal, DS:DD3B (F702)](T710.md)
+- [T712 The bytes of the far pointers the dismissal's ids reach (F702)](T712.md)
+- [T711 A new contract on the proposed terms (F703)](T711.md)
+- [T696 The two other callers: Friendlies from the cup draws, a youth hired abroad (F691)](T696.md)

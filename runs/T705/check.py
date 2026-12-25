@@ -37,6 +37,8 @@ def line(n, record, d):
         goals = '%d-%d' % score(d['result_byte'])
         if d['after'][2] >> 4 == 8:
             goals += ', won after a level score'
+        elif d['opponent']['after'][2] >> 4 == 8:
+            goals += ', lost after a level score'
         match = f"{KIND[kind]} | {VENUE[flags & 0xF]} | {other} | {goals}"
     else:
         match = 'no match | - | - | -'
@@ -62,7 +64,7 @@ def verify(records, decoded, images):
         assert o['club'] == other and r['ticks_hooked'] > 0, n
         assert score(d['result_byte']) == score(o['result_byte'])[::-1], n
         assert o['before'][:2] == [kind, d['club']] and d['after'][:2] == [kind, other], n
-        assert d['after'][2] & 0xF == flags & 0xF and d['after'][2] >> 4 in (4, 8) and o['after'][2] >> 4 == 4, n
+        assert d['after'][2] & 0xF == flags & 0xF and sorted((d['after'][2] >> 4, o['after'][2] >> 4)) in ([4, 4], [4, 8]), n
         for side, goals in ((d, score(d['result_byte'])), (o, score(o['result_byte']))):
             before, after = side['row_before'], side['row_after']
             if kind:
