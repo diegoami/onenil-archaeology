@@ -18,7 +18,7 @@ recheck them first. Read `AGENTS.md` and `CLAUDE.md` in both repositories; their
 
 `1AE2` reads a stack word it has not written when a man's byte has 20h and the flag at `D1CE` is 0. `main` refuses there
 ("0AB9:7C3F"), so about half of new games would stop somewhere in a watched first season [derived: a sweep]. The fix is
-on onenil `task/T252-newgame-frame-word`, `bdeec63fd3c6301397aa02d5849cb588eb350337`; it still refuses at the returns
+on onenil `task/T252-newgame-frame-word`, `90d57c994092494cd7e398752197bec5999c743c` at 07:53 UTC; it still refuses at the returns
 `27CE`, `2BDF` and `2F4C`.
 
 Week 1 of five new games was played by the original and compared with values onenil had committed beforehand
@@ -37,7 +37,7 @@ What is known:
 
 1. **Depth.** The stack at the entry of `7C3F` is, against the first half: second half -6, both halves of extra time +4
    (`runs/T709/DEPTH.md`, `task/T709-depth-T268`, `f7cb28d5`). With -6 built in, the 57 committed watched weeks and
-   m = 1, 2, 6 stay as they were. Lane M is putting it on the branch, extra time included. Watched extra time was not measured.
+   m = 1, 2, 6 stay as they were. It is on the branch (`90d57c99`); extra time's +4 was still to come. Watched extra time was not measured.
 2. **`27CE`, and `2BDF` by way B** (`2CA5`, `3DC0`): onenil's values fit the original's
    where compared: lane M
    reports all 4,515 match entries of m = 6 equal in caller, draw and word. **`2F4C`**
@@ -54,17 +54,17 @@ the original, then let the three returns through. The branch also holds the dism
 
 | Branch | Last head seen | What |
 | --- | --- | --- |
-| `task/T252-newgame-frame-word` | `bdeec63f` | above; its gates were still running on this head |
+| `task/T252-newgame-frame-word` | `90d57c99` (07:53 UTC; may have moved) | above, now with the second half's depth; extra time's +4 being added, gates not reported |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
 | `task/T204-newgames` | `67235b54` | the acceptance run's draft with ten new games; holds `ad5362ac` |
-| `task/T692-blind-weeks` | `bdd66041` | onenil's values stored before the original's; a record, never a PR |
+| `task/T692-blind-weeks` | `b715c988` | onenil's values stored before the original's; a record, never a PR |
 
 Older unmerged branches are not part of this work. Each lane was asked at 07:30 UTC to finish its step, push, and report;
 their reports go in the section at the end.
 
 ## What is left, in order
 
-1. The T252 fix, `task/T250-gaps`, then `task/T204-newgames`: a PR each, after the owner's yes.
+1. The T252 fix, `task/T250-gaps` (with its view-key gap fixed), then `task/T204-newgames`: a PR each, after the owner's yes.
 2. One formatting commit (`cargo fmt` in `campaign`, `season`, `desktop`), its own PR. It meets the open Done-when line of
    #338, #339, #340 and #511.
 3. Gate F's acceptance run from one commit of `main`: every command and pass condition is in `docs/season/T204.md` on
@@ -99,7 +99,7 @@ container): https://github.com/diegoami/onenil-archaeology/issues/1#issuecomment
 
 **Window lane** (`task/T250-gaps`, `da9e26b8b77e090d5f37b681636a1de950bcd327`), 07:41 UTC:
 
-- **Gap, not fixed**: in a live watched match Up and Down go to the engine and return before the window's `turn_view`
+- **Gap, left for you by the owner's decision of 2026-12-25; fix it before this branch's PR**: in a live watched match Up and Down go to the engine and return before the window's `turn_view`
   (`desktop/faithful/src/controller.rs`, the `is_live()` block), so by reading the picture keeps its view. Stepping the views
   works only on a playback already computed, which is all the test covers. Fix: call `turn_view` there too, with a test. The
   commit text and "Where it stands" in `docs/season/T250.md` claim more than this.
