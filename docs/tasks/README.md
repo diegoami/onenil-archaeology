@@ -629,9 +629,6 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T703 A manager who accepts the job (F696)](T703.md)
 - [T699 What is lost when a game is saved and loaded (F694)](T699.md)
 - [T701 A watched week of onenil's career in the original (F695)](T701.md)
-<<<<<<< HEAD
 - [T708 The draws of T651's harness ran on a wrong seed (F646)](T708.md)
-=======
 - [T710 The board's byte at the dismissal, DS:DD3B (F702)](T710.md)
->>>>>>> f1b23083
 - [T712 The bytes of the far pointers the dismissal's ids reach (F702)](T712.md)
