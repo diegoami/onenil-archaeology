@@ -33,3 +33,19 @@
 | at the first tick (draw 258) | `D0B8`, `D074`, `D075`, `D1CC` all 0, minutes left 91 |
 | ticks | 3751 |
 | statistics drawn at draws (minutes left) | 82809 (45), 163765 (0) |
+
+## Run c: R held, then acted
+
+The statistics are drawn at draws 73615 (45 minutes left, half time), 77969 (43: the held R acts), 78758 (30) and 80547 (0). 1944 ticks.
+
+## Week 2 of run c (no key)
+
+| | c |
+| --- | --- |
+| draws | 182563 |
+| draw sequence sha256 | `04f6af93fd64c38867c7c522a76e1c9d8776373126d9bce392bc56a782fc0f2e` |
+| image sha256 | `bd90b41fbc3989c71c11a447348f1532d4b2a98cf7791b794bdf356873fea5b4` |
+| result byte (for, against) | 48 (0, 3) |
+| at the first tick (draw 258) | `D0B8`, `D074`, `D075`, `D1CC` all 0, minutes left 91 |
+| ticks | 3930 |
+| statistics drawn at draws (minutes left) | 81929 (45), 165443 (0) |
