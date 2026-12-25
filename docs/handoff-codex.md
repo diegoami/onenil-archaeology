@@ -1,0 +1,97 @@
+# Handoff: the playable season, for a session in another tool
+
+Written 2026-12-25, about 07:35 UTC, by the planning session of onenil and onenil-archaeology. Heads and checks move:
+recheck them first. Read `AGENTS.md` and `CLAUDE.md` in both repositories; their rules hold for every client.
+
+## Where it stands
+
+- **Goal**: onenil milestone #303, a playable season. Only Gate F is left (T204, #342), then a review the owner runs.
+- **onenil** `main` is `ad5362acdea4bd1ac17d663d98f7339240e1f5fd`, CI green, no open PR.
+- **onenil-archaeology** `main` was `ce0d9b54892fc6a2b00d8f5f8e5d6c3d65e52ba9`, its CI still running when read.
+  PR 1079 (T714, `651bc0a4`) is open.
+- **Shipped save**: 58 weeks run in the real window with Watch match on and off. Watch off, 126 weeks: all 121 weeks that
+  have a row of the original equal it. Watch on: 20 of 58 weeks were also played by the original, all equal
+  (`career-r0004`; week 27 has no match). Week 31 is still running.
+- **New games with Watch on are not right yet** (next section). It is the one known fault in the match calculation.
+
+## The open fault: `0AB9:1AE2`'s unwritten word (T709, T252)
+
+`1AE2` reads a stack word it has not written when a man's byte has 20h and the flag at `D1CE` is 0. `main` refuses there
+("0AB9:7C3F"), so about half of new games would stop somewhere in a watched first season [derived: a sweep]. The fix is
+on onenil `task/T252-newgame-frame-word`, `bdeec63fd3c6301397aa02d5849cb588eb350337`; it still refuses at the returns
+`27CE`, `2BDF` and `2F4C`.
+
+Week 1 of five new games was played by the original and compared with values onenil had committed beforehand
+(`task/T692-blind-weeks`, `records/T709/`):
+
+| Game | Original: draws, image | onenil |
+| --- | --- | --- |
+| m = 6 | 192,623, `bc173639` | equal, blind (its way-A `2BDF` word differs, without a consequence in that week) |
+| m = 93 | 182,705, `c9e1ad47` | blind value differed; equal once the original's `3E70h` is put in at the one `2BDF` entry |
+| m = 176 | 201,008, `e795475f` | differs (201,240 with the depth); not yet tried with the `2BDF` rule |
+| m = 1, 2 | running, expected about 08:20-08:40 UTC | stored in `records/T709` |
+
+The original's logs: archaeology `task/T709-weeks-T267`, `381f89e906fc5279b658058776ba362c555268e9`, `runs/T709/`.
+
+What is known:
+
+1. **Depth.** The stack at the entry of `7C3F` is, against the first half: second half -6, both halves of extra time +4
+   (`runs/T709/DEPTH.md`, `task/T709-depth-T268`, `f7cb28d5`). With -6 built in, the 57 committed watched weeks and
+   m = 1, 2, 6 stay as they were. That correction was not on the branch yet. Watched extra time was not measured.
+2. **`27CE`, and `2BDF` by way B** (`2CA5`, `3DC0`): onenil's values fit the original's
+   where compared; the entry-by-entry check for m = 6 was asked of lane M and not reported yet. **`2F4C`**
+   (m = 176, twice) and **`48C3`** (m = 6) are right once the depth is applied.
+3. **`2BDF` by way A** (`5D50`, `5DB7`, `734F`): the word is the slot's address + 34 in all four entries seen (m = 93 once,
+   m = 176 twice, m = 6 once). It looks like a saved BP. **Which routine writes it is not known**; T267 is replaying m = 93
+   to find it. A pattern of four is not yet a rule.
+
+Next: get the writer, port it as a rule and not as a typed number, put in the depth, run m = 1, 2, 6, 93 and 176 against
+the original, then let the three returns through. The branch also holds the dismissal fix for every club (T712, F702).
+
+## Branches not on onenil's `main`
+
+| Branch | Last head seen | What |
+| --- | --- | --- |
+| `task/T252-newgame-frame-word` | `bdeec63f` | above; its gates were still running on this head |
+| `task/T250-gaps` | not pushed when written | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date; gates running |
+| `task/T204-newgames` | `e902a9d4` | the acceptance run's draft with ten new games; `ad5362ac` still to be merged into it |
+| `task/T692-blind-weeks` | `bdd66041` | onenil's values stored before the original's; a record, never a PR |
+
+Older unmerged branches are not part of this work. Each lane was asked at 07:30 UTC to finish its step, push, and report;
+their reports go in the section at the end.
+
+## What is left, in order
+
+1. The T252 fix, `task/T250-gaps`, then `task/T204-newgames`: a PR each, after the owner's yes.
+2. One formatting commit (`cargo fmt` in `campaign`, `season`, `desktop`), its own PR. It meets the open Done-when line of
+   #338, #339, #340 and #511.
+3. Gate F's acceptance run from one commit of `main`: every command and pass condition is in `docs/season/T204.md` on
+   `task/T204-newgames`. Dry-run the ten new games first.
+4. The milestone review's prompt on #303. The owner runs the review; no session does.
+
+Smaller, open: T705 week 31 and F698; F701's text (T709); what stands under week 58's save question (T714, F523) in the
+window. Known and not built: printing with F5, the DOS error bar for a missing season file.
+
+## Rules the owner set for this work
+
+- Ask the owner before opening any PR, creating or closing an issue. Each new piece needs its own yes.
+- Merge with a merge commit pinned to the full head sha, after CI is green.
+- Never `git stash`, force-push or rewrite `main`. Name every path in `git add`.
+- No byte of the original game in git; no player names in records or tests (place or id).
+- Run onenil's CI gates locally before pushing (`CLAUDE.md` rule 10).
+- onenil commits its values before the original's result is read. Keep that order for m = 1, 2 and week 31.
+- The owner's answers O1-O15 are in onenil `docs/playable-season.md`.
+- The owner's email address stays private.
+
+## What a machine needs
+
+- The private files in `.cache/` of each checkout (`python3 tools/artifacts.py pull`, rclone remote `onenildrive`); see
+  `docs/artifacts.md`. Without them the comparisons cannot run, and tests that need them may skip.
+- Rust for onenil, Xvfb for the window runs. Runs of the original: `docs/environment.md` here.
+- GitHub may call a branch "dirty" when it has several merge bases although git merges it cleanly; merging `main` plainly
+  into the branch cured it on #539.
+
+## Reports from the lanes
+
+The archaeology side is written up in `docs/handoff-archaeology.md` on branch `claude/gallant-keller-xema8r` (announced, not
+pushed yet at the time of writing). The onenil lanes' reports were not in yet.
