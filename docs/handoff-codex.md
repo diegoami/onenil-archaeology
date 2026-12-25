@@ -56,7 +56,7 @@ the original, then let the three returns through. The branch also holds the dism
 | --- | --- | --- |
 | `task/T252-newgame-frame-word` | `bdeec63f` | above; its gates were still running on this head |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
-| `task/T204-newgames` | `e902a9d4` | the acceptance run's draft with ten new games; `ad5362ac` still to be merged into it |
+| `task/T204-newgames` | `67235b54` | the acceptance run's draft with ten new games; holds `ad5362ac` |
 | `task/T692-blind-weeks` | `bdd66041` | onenil's values stored before the original's; a record, never a PR |
 
 Older unmerged branches are not part of this work. Each lane was asked at 07:30 UTC to finish its step, push, and report;
@@ -122,4 +122,9 @@ ONENIL_ORIGINALS=$PWD/.cache ONENIL_EXE=$PWD/.cache/One-Nil96/1-0.EXE ONENIL_RES
   The raster build also needs `ONENIL_DESKTOP_FONT` (`.cache/T51-font/PxPlus_IBM_VGA_8x16.ttf`, fetched by
   `docs/desktop-fidelity/mockups/build.py`).
 
-The reports of the engine lane and the main lane were not in yet.
+**Main lane** (`task/T204-newgames`, `67235b54472228218745300957083934cba4cd49`), 07:43 UTC: holds `main` `ad5362ac` and differs
+from it only in the window runner, `docs/season/T204.md` and `records/T204/watched-original.json`. Tests of `season`, `campaign`
+and `desktop/faithful`, warnings as errors, the raster build and `check_originals.py` passed. The active season replayed at this
+head: 44 of 44 weeks equal the original's. Outstanding: week 31's row, and the ten new games, which wait for the T252 fix.
+
+The engine lane's report was not in yet.
