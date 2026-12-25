@@ -1,4 +1,4 @@
-# T696 / F691 values (sealed until onenil has stored its own)
+# T696 / F691 values
 
 Youth: player 3700; menu image `95eca02f353d0968f8ba45ac713e2ce7c96ee9edba372285978185756f793c2e`.
 

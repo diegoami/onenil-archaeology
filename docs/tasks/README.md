@@ -634,3 +634,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T710 The board's byte at the dismissal, DS:DD3B (F702)](T710.md)
 - [T691 Stop watching in week 1, and the week after (F686)](T691.md)
 - [T706 What the seasonal-history viewer leaves behind (F699)](T706.md)
+- [T696 The two other callers: Friendlies from the cup draws, a youth hired abroad (F691)](T696.md)
