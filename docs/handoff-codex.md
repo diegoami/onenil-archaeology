@@ -55,7 +55,7 @@ the original, then let the three returns through. The branch also holds the dism
 | Branch | Last head seen | What |
 | --- | --- | --- |
 | `task/T252-newgame-frame-word` | `bdeec63f` | above; its gates were still running on this head |
-| `task/T250-gaps` | not pushed when written | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date; gates running |
+| `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
 | `task/T204-newgames` | `e902a9d4` | the acceptance run's draft with ten new games; `ad5362ac` still to be merged into it |
 | `task/T692-blind-weeks` | `bdd66041` | onenil's values stored before the original's; a record, never a PR |
 
@@ -71,8 +71,7 @@ their reports go in the section at the end.
    `task/T204-newgames`. Dry-run the ten new games first.
 4. The milestone review's prompt on #303. The owner runs the review; no session does.
 
-Smaller, open: T705 week 31 and F698; F701's text (T709); what stands under week 58's save question (T714, F523) in the
-window. Known and not built: printing with F5, the DOS error bar for a missing season file.
+Smaller, open: T705 week 31 and F698; F701's text (T709). Known and not built: printing with F5, the DOS error bar for a missing season file.
 
 ## Rules the owner set for this work
 
@@ -98,4 +97,29 @@ window. Known and not built: printing with F5, the DOS error bar for a missing s
 **Archaeology** (runs with their resume commands, branches with full heads, what F698 and F701 need, what exists only in a
 container): https://github.com/diegoami/onenil-archaeology/issues/1#issuecomment-8059907623, edited as results land.
 
-The onenil lanes' reports were not in yet.
+**Window lane** (`task/T250-gaps`, `da9e26b8b77e090d5f37b681636a1de950bcd327`), 07:41 UTC:
+
+- **Gap, not fixed**: in a live watched match Up and Down go to the engine and return before the window's `turn_view`
+  (`desktop/faithful/src/controller.rs`, the `is_live()` block), so by reading the picture keeps its view. Stepping the views
+  works only on a playback already computed, which is all the test covers. Fix: call `turn_view` there too, with a test. The
+  commit text and "Where it stands" in `docs/season/T250.md` claim more than this.
+- Passed on that head: warnings-as-errors checks of all four crates; release tests of `campaign`, `season` and
+  `desktop/faithful`; the raster and `egui` builds; `check_originals.py` (its data-segment part skipped). Not run: engine
+  tests (engine untouched), CI's Python checks, CI.
+- Unverified: whether a view chosen in a live match reaches the saved file; the statement's place among the week's boxes;
+  week 58's page order (T714) is tested as an order only, not against a run.
+- New for the player: one more key a week, at the statement, as in the original.
+- Formatting commit: only `cargo fmt --manifest-path <crate>/Cargo.toml` for `campaign`, `season`, `desktop/faithful`, from
+  `main` after the other branches are in. On this head `--check` shows differences in `campaign` and `desktop/faithful` only.
+- Page comparisons need `.cache/One-Nil96/{1-0.EXE,1-0.PAL,SAVE1.1-0,ENGL-95.DAT}` and `.cache/saves/*`. **Without the
+  variables or files the tests skip and still say ok**:
+
+```bash
+ONENIL_ORIGINALS=$PWD/.cache ONENIL_EXE=$PWD/.cache/One-Nil96/1-0.EXE ONENIL_RESEARCH=<archaeology checkout> \
+  cargo test --manifest-path desktop/faithful/Cargo.toml --release --locked
+```
+
+  The raster build also needs `ONENIL_DESKTOP_FONT` (`.cache/T51-font/PxPlus_IBM_VGA_8x16.ttf`, fetched by
+  `docs/desktop-fidelity/mockups/build.py`).
+
+The reports of the engine lane and the main lane were not in yet.
