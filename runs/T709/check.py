@@ -93,6 +93,40 @@ def shipped_problems():
     return out
 
 
+def writer_problems(doc=None, hits=None):
+    """The runs of way A's writer (m93's entry 287, m176's 380): the last write of the slot is the mouse poll's saved BP."""
+    out = []
+    for game, entry, stored in (('m93', 287, 'writers-m93-e0287-r0001.json'), ('m176', 380, 'writers-m176-e0380-r0001.json')):
+        one = doc if doc and doc['image'] == game else json.loads((HERE / stored).read_text())
+        hit = (hits or records()[game]['hits'])[one['entry'] - 1]
+        last = one['last_writes'][-1]
+        want = (entry, hit['draw'], hit['value'], hit['slot'], '24BC:0259', hit['value'], ['24BC:0C65', '1998:00F1', '0AB9:7A00', '0AB9:7B4E'])
+        got = (one['entry'], one['draw'], one['value'], one['slot'], last['at'], int(last['data'], 16), last['chain'][:4])
+        if got != want or not last['bp'] == one['value'] == one['slot'] + 34:
+            out.append(f'the writer of {game} entry {entry} is not as stated: {got}')
+    return out
+
+
+def delay0_problems(doc=None, old=None):
+    """m93 at watched speed 0: the same entry reads the older word, with its two writers; the entries before are the delayed week's."""
+    doc = doc or json.loads((HERE / 'delay0-m93-r0001.json').read_text())
+    old = old or records()['m93']['hits']
+    low, high = doc['writer_low'], doc['writer_high']
+    out = []
+    got = (doc['declared_change']['from'], doc['declared_change']['to'], doc['speed_writes'], doc['speed_at_end'], doc['entry'], doc['draw'], doc['slot'], doc['value'])
+    if got != (7, 0, [], 0, 287, 15349, 0x3E4E, 0x010B):
+        out.append(f'delay 0: {got}')
+    for byte, write, at in ((0x0B, low, '0AB9:3908'), (0x01, high, '0AB9:01A6')):
+        offset = 0 if at.endswith('3908') else 1
+        stored = bytes.fromhex(write['data'])[::-1] if write['size'] == 2 else bytes.fromhex(write['data'])
+        if write['at'] != at or stored[offset - write['offset_from_slot']] != byte:
+            out.append(f'delay 0: the byte {byte:02X} was not written at {at}')
+    key = lambda h: (h['draw'], h['from'], h['value'])
+    if [key(h) for h in doc['hits'][:286]] != [key(h) for h in old[:286]] or len(doc['hits']) != 287:
+        out.append('delay 0: entries 1 to 286 are not those of the delayed week')
+    return out
+
+
 def counts(docs, ret):
     """The text of a row's runs: `m06 367/367, ...`; a game without the return is left out."""
     parts = []
@@ -114,7 +148,7 @@ def finding_problems(text, docs):
 
 def problems():
     docs = records()
-    return listing_problems() + record_problems(docs) + shipped_problems() + finding_problems(FINDING.read_text(), docs) + check_depth.problems()
+    return listing_problems() + record_problems(docs) + shipped_problems() + finding_problems(FINDING.read_text(), docs) + writer_problems() + delay0_problems() + check_depth.problems()
 
 
 def main():
