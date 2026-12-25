@@ -94,13 +94,16 @@ def shipped_problems():
 
 
 def writer_problems(doc=None, hits=None):
-    """m93's entry 287: the last write of the slot is the mouse poll's saved BP."""
-    doc = doc or json.loads((HERE / 'writers-m93-e0287-r0001.json').read_text())
-    hit = (hits or records()['m93']['hits'])[doc['entry'] - 1]
-    last = doc['last_writes'][-1]
-    want = (287, hit['draw'], hit['value'], hit['slot'], '24BC:0259', hit['value'], ['24BC:0C65', '1998:00F1', '0AB9:7A00', '0AB9:7B4E'])
-    got = (doc['entry'], doc['draw'], doc['value'], doc['slot'], last['at'], int(last['data'], 16), last['chain'][:4])
-    out = [] if got == want and last['bp'] == doc['value'] == doc['slot'] + 34 else [f'the writer of m93 entry 287 is not as stated: {got}']
+    """The runs of way A's writer (m93's entry 287, m176's 380): the last write of the slot is the mouse poll's saved BP."""
+    out = []
+    for game, entry, stored in (('m93', 287, 'writers-m93-e0287-r0001.json'), ('m176', 380, 'writers-m176-e0380-r0001.json')):
+        one = doc if doc and doc['image'] == game else json.loads((HERE / stored).read_text())
+        hit = (hits or records()[game]['hits'])[one['entry'] - 1]
+        last = one['last_writes'][-1]
+        want = (entry, hit['draw'], hit['value'], hit['slot'], '24BC:0259', hit['value'], ['24BC:0C65', '1998:00F1', '0AB9:7A00', '0AB9:7B4E'])
+        got = (one['entry'], one['draw'], one['value'], one['slot'], last['at'], int(last['data'], 16), last['chain'][:4])
+        if got != want or not last['bp'] == one['value'] == one['slot'] + 34:
+            out.append(f'the writer of {game} entry {entry} is not as stated: {got}')
     return out
 
 
