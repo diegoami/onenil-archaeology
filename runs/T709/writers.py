@@ -21,6 +21,25 @@ ROOT, OUT, sha = WC.ROOT, WC.OUT, WC.sha
 KEPT = 24
 
 
+UP = 2048      # stack bytes kept above BP at each write, for the chain (walked only when an entry is dumped)
+
+
+def walk(g, cs, ip, bp, up, depth=16):
+    """week_chain.chain on a copy of the stack taken at the write: `up` is SS:[BP] onwards."""
+    import listing
+    out, base = [], bp
+    for _ in range(depth):
+        form = listing.frame_form((cs - g.load) & 0xFFFF, ip)
+        at = bp - base
+        if form is None or not bp or at < 0 or at + 6 > len(up):
+            out.append('?')
+            break
+        word = lambda i: int.from_bytes(up[at + i:at + i + 2], 'little')
+        ip, cs, bp = word(2), word(4) if form == 'far' else cs, word(0)
+        out.append(g.image_address(cs, ip))
+    return out
+
+
 class Done(Exception):
     pass
 
@@ -46,8 +65,9 @@ def main():
         for slot, ring in rings.items():
             if address < slot + 2 and address + size > slot:
                 counts[slot] += 1
-                ring.append({'by': by, 'offset_from_slot': address - slot, 'size': size, 'data': data, 'draw': w.draws - meta.get('draws_at_start', w.draws),
-                             'at': g.where(), 'sp': g.reg('sp'), 'bp': g.reg('bp'), 'ss': g.reg('ss'), 'chain': WC.chain(g, 16)})
+                ss, bp = g.reg('ss'), g.reg('bp')
+                ring.append((by, address - slot, size, data, w.draws - meta.get('draws_at_start', w.draws), g.reg('cs'), g.reg('ip'), g.reg('sp'), bp, ss,
+                             g.mem(ss * 16 + bp, min(UP, 0x10000 - bp))))
 
     def guest_write(uc, access, address, size, value, data):
         note(address, size, f'{value & ((1 << 8 * size) - 1):0{2 * size}x}', 'guest')
@@ -75,8 +95,11 @@ def main():
         hit = week['hits'][n - 1]
         got = [w.draws - meta['draws_at_start'], value, (bp - 4) & 0xFFFF, WC.chain(g)]
         assert got == [hit['draw'], hit['value'], hit['slot'], hit['chain']], f'entry {n} differs: {got[:3]}'
+        assert walk(g, g.reg('cs'), g.reg('ip'), bp, g.mem(g.reg('ss') * 16 + bp, UP)) == WC.chain(g, 16), 'the chain from a copy differs'
+        last = [{'by': by, 'offset_from_slot': off, 'size': size, 'data': data, 'draw': draw, 'at': g.image_address(cs, ip), 'sp': sp, 'bp': b, 'ss': s_, 'chain': walk(g, cs, ip, b, up)}
+                for by, off, size, data, draw, cs, ip, sp, b, s_, up in rings[slots[n]]]
         record = {'schema': 'onenil-arch/t709-writers/1', 'image': name, 'start_image_sha256': digest, 'entry': n, 'draw': hit['draw'], 'value': value, 'slot': hit['slot'], 'ss': g.reg('ss'),
-                  'writes_of_the_slot_so_far': counts[slots[n]], 'last_writes': list(rings[slots[n]]),
+                  'writes_of_the_slot_so_far': counts[slots[n]], 'last_writes': last,
                   'harness': {p: sha((ROOT / p).read_bytes()) for p in ('runtime/emul/match.py', 'runtime/emul/guest.py', 'runtime/emul/oracle.py', 'runs/T709/week_chain.py', 'runs/T709/writers.py')}}
         with open(HERE / f'writers-{name}-e{n:04d}-r0001.json', 'x') as f:
             f.write(json.dumps(record, separators=(',', ':')) + '\n')
