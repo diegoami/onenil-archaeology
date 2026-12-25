@@ -72,7 +72,7 @@ Next: port way A as a rule and not as a typed number, correct `41F8`, finish the
 
 | Branch | Last head seen | What |
 | --- | --- | --- |
-| `task/T252-newgame-frame-word` | `7224dc9ebc3d6963de37b1716baadae4344098c3` (08:54 UTC): **the finished fix**, all callers of T709 let through; full gates, 57 career weeks and sweeps running until about 10:30-11:00 UTC. Before: | above, now with the second half's depth; extra time's +4 in; see the lane's report |
+| `task/T252-newgame-frame-word` | `7224dc9ebc3d6963de37b1716baadae4344098c3` (08:54 UTC): **the finished fix**, all callers of T709 let through; full gates pass, the five new games equal the original (committed test), the 57 career weeks unchanged, week 1 of 200 new games stops nowhere; a sweep of 40 seasons still running at 09:23. PR asked of the owner at 09:23. Before: | above, now with the second half's depth; extra time's +4 in; see the lane's report |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
 | `task/T204-newgames` | `35dc50b0` | the acceptance run's draft with ten new games; holds `ad5362ac` |
 | `task/T692-blind-weeks` | `91185107` | onenil's values stored before the original's; a record, never a PR |
@@ -174,7 +174,8 @@ conditions; build first with
 
 **Engine lane** (lane M), 08:25 UTC: the full report, with commands and input paths, is `docs/handoff/lane-m.md` on onenil
 `task/handoff-lane-m`, `5b05ccf95d7d021a4dbe9d5b73c4f58110d0aed2`; `way-a-experiment.patch` beside it is the experiment above.
-It was written before the owner had the fix finished (O16), so the T252 branch may be further than it says.
+It was written before the owner had the fix finished (O16): the branch is now at `7224dc9e`, see the table. Not verified there:
+a watched extra time against the original, and the end of a week at delay 0.
 
 - `task/T252-newgame-frame-word`, `91c7fd1f2687156036cb8571eb9a31469f60a5cf`: holds `main`, the dismissal rule and the depth of
   all four halves. Passed on that head: engine formatting, warnings as errors and release tests in all four crates. Not run on
