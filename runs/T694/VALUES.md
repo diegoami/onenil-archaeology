@@ -41,3 +41,7 @@ The keeper (by then at place 11) for place 13, id 2593 (the first fit player of 
 ## R in the second half of extra time (from T660's `7EBE`)
 
 R at draw 196,120 (minute 75, 1-1). The rest is unwatched with no goal; `8434` at 197,513 with `D074` 1, `7EF0` with `D074` 0; the order screen takes T660's twelve keys; the shoot-out is watched. End: 213,616 draws, image `fd1c80c464d46a704a05bf0531466a5c1f4e8d518ad77205d7cf4b8c634eeb3a`, result 1-1, `D0C4`, `D0C5` = 9, 8, `D074`, `D075`, `D1CC` = 1, 1, 0. Draws first differ at 196,120.
+
+## The week's end after `r r` (no reserve keeper)
+
+PLAY GAME accepted at draw 90,896. Eleven then: 2590 (position 0, place 1), 2583, 2592, 2582, 2584, 2585, 2586, 2587, 2588, 2589, 2581 (the unfit keeper, place 11). 172,268 draws, image `7ec3cf82cc8e2bc2b41fe47fe12c21f1c98facaad757e0c6a5258579ecbe1957`, result 2-1, `D0C4`, `D0C5` = 1, 2, week 7 to 8. In the end image player 2590's `p8+6` is **0** (12 at the start; first position `p8+7` still 12).
