@@ -7,6 +7,7 @@ State: `findings/F698.md` holds ten of the eleven sampled weeks and passes its c
 - **Record**: `runs/T705/week-31-r0001.json` on `task/T705-weeks-T279`, pushed when the run ends.
 - **Start image**: Drive `onenildrive:oracle/T705/week-31.1-0`, sha256 `b30acb0137639b97f6e78f49bead8f25b1f3971aa1030447541e0479c1add041` (in `images.json`).
 - **End image**: Drive `onenildrive:oracle/T705/out-week-31.1-0`, uploaded after the run; its sha256 is the record's `image_sha256`.
+- **The other weeks**, for anyone re-running `decode.py`: start images `oracle/T705/week-NN.1-0`, end images `oracle/T705/out-week-NN.1-0`. Weeks 40 and 57 (end images `out-week-40.1-0` `f156d00c…` and `out-week-57.1-0` `bb2a2064…`, with their `-draws.json.gz`) were copied there on 2026-12-25 and read back by digest.
 - **If the run is lost** (no record on that branch): play it again, `python3 runs/T705/parent.py 31`, with the start image in `.cache/oracle/T705/` (the originals are needed; 4 to 7 hours; snapshots every 15 minutes, a restart goes on). Copy `.cache/oracle/T705/out-week-31.json` to `runs/T705/week-31-r0001.json`.
 
 ## Steps, on `task/T705-watched-sample`
