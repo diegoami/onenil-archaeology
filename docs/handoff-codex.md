@@ -7,7 +7,8 @@ recheck them first. Read `AGENTS.md` and `CLAUDE.md` in both repositories; their
 
 - **Goal**: onenil milestone #303, a playable season. Only Gate F is left (T204, #342), then a review the owner runs.
 - **onenil** `main` is `ad5362acdea4bd1ac17d663d98f7339240e1f5fd`, CI green, no open PR.
-- **onenil-archaeology** `main` is `e26fbd9f` at 07:57 UTC (PR 1079, T714, merged); no open PR.
+- **onenil-archaeology** `main` is `50b9a916` at 09:03 UTC, with F701. In its queue: PR 1081
+  (F698), then `task/T709-way-a-writer` (`2c52241b`: the mouse poll, seen twice, and delay 0). No run of the original is going.
 - **Shipped save**: 58 weeks run in the real window with Watch match on and off. Watch off, 126 weeks: all 121 weeks that
   have a row of the original equal it. Watch on: 21 of 58 weeks were also played by the original, all equal
   (`career-r0004`; week 27 has no match). Week 31 was the last of the sample: 246,688 draws,
@@ -71,7 +72,7 @@ Next: port way A as a rule and not as a typed number, correct `41F8`, finish the
 
 | Branch | Last head seen | What |
 | --- | --- | --- |
-| `task/T252-newgame-frame-word` | `c882db0d12a7584fbed93ca4e377229967f76374` (08:52 UTC): **the finished fix**, all callers of T709 let through; full gates, 57 career weeks and sweeps running until about 10:30-11:00 UTC. Before: | above, now with the second half's depth; extra time's +4 in; see the lane's report |
+| `task/T252-newgame-frame-word` | `7224dc9ebc3d6963de37b1716baadae4344098c3` (08:54 UTC): **the finished fix**, all callers of T709 let through; full gates, 57 career weeks and sweeps running until about 10:30-11:00 UTC. Before: | above, now with the second half's depth; extra time's +4 in; see the lane's report |
 | `task/T250-gaps` | `da9e26b8` | list of events after a match, second leg's line, saved match view, weekly statement, Space on the histories, week 58's question, the pages brought up to date. Local gates passed on this head; merges cleanly with `ad5362ac`, not gated on that merge. **Has a gap, see the lane's report** |
 | `task/T204-newgames` | `35dc50b0` | the acceptance run's draft with ten new games; holds `ad5362ac` |
 | `task/T692-blind-weeks` | `91185107` | onenil's values stored before the original's; a record, never a PR |
@@ -88,7 +89,7 @@ their reports go in the section at the end.
    `task/T204-newgames`. Dry-run the ten new games first.
 4. The milestone review's prompt on #303. The owner runs the review; no session does.
 
-Smaller, open: week 31 into F698 (steps in archaeology's `runs/T705/HANDOFF.md`); F701's text (T709). Known and not built: printing with F5, the DOS error bar for a missing season file.
+Smaller: F698 and F701 are archaeology's PRs above. Known and not built: printing with F5, the DOS error bar for a missing season file.
 
 ## Rules the owner set for this work
 
