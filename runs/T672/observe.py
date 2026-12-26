@@ -62,6 +62,13 @@ scenario('keep-no', 'post-league30', HIRE, [dict(SIGN), {'30CB': [NO]}, {}])
 scenario('keep-yes', 'post-league30', HIRE, [dict(SIGN), {'30CB': [Y] + [RETURN] * 5 + [SPACE]}, {}], 'keep-no')
 scenario('offer-no', 'offer-week13', [], [{'3A21': [NO]}, {}])
 scenario('offer-yes', 'offer-week13', [], [{'3A21': [Y]}, {}], 'offer-no')
+DEFAULT_SCENARIOS = tuple(SCENARIOS)
+STARTS['t704-week8-after-hire'] = (
+    '.cache/oracle/T704/after-action-12.1-0',
+    'd32e5175cd217f363171fd346dd5fc1363b9d7f7d1501272eb41b3f7f97a6e80',
+)
+scenario('t704-trial-retry', 't704-week8-after-hire', [], [{'3B6B': [9, RETURN, SPACE, 10, RETURN, SPACE]}])
+
 
 # routine: (entry, the instructions at which the run is snapshotted after entry, the one that ends it)
 HOOKS = {
@@ -190,6 +197,9 @@ def run(name, out):
     assert sha(raw) == digest, 'not the declared start image'
     o = oracle.Oracle(raw, team_policy=POLICY)
     g = o.w.g
+    if name == 't704-trial-retry':
+        # T704 ends timed delays at once.
+        g.code_hook('24BC:19A6', lambda g: g.put(g.reg('ss') * 16 + ((g.reg('sp') + 4) & 0xFFFF), b'\0\0'))
     watch_was_on = bool(o.image()[T657.WATCH])
     if watch_was_on:
         configuration.set_watch(o, 0)
@@ -324,7 +334,7 @@ def run(name, out):
 
 
 def main():
-    out, stem, names = Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3:] or list(SCENARIOS)
+    out, stem, names = Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3:] or DEFAULT_SCENARIOS
     out.mkdir(parents=True, exist_ok=True)
     lock = open(ROOT / '.cache/capture.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)

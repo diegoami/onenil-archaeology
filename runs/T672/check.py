@@ -34,6 +34,10 @@ UP_KEYS, DOWN_KEYS = (5, 8), (6, 7)
 
 
 def step(code, key, rules):
+    if key in (9, 11):  # Home, PgUp (F648 §2)
+        return 1
+    if key in (10, 12):  # End, PgDn (F648 §2)
+        return 255
     if key in rules['up_keys']:
         return code % 255 + 1
     if key in rules['down_keys']:
@@ -88,6 +92,7 @@ CLAIMS = {
         'trial-low': ('weeks-r0001', [23018, 22636]),
         'offer-no': ('weeks-r0001', [15656, 21430]),
         'offer-yes': ('weeks-r0001', [15666, 21430]),
+        't704-trial-retry': ('weeks-r0004', [21706]),
         'keep-no': ('weeks-r0002', [9267, 10713, 23156]),
         'keep-yes': ('weeks-r0002', [9267, 10717, 23276]),
     },
@@ -97,11 +102,12 @@ CLAIMS = {
         'trial-proposed': (3532, 73, 73, 73),
         'trial-other': (3532, 73, 73, 83),
         'trial-low': (3532, 73, 73, 73),
+        't704-trial-retry': (3590, 39, 38, 255),
         'keep-no': (3872, 58, 62, 62),
         'keep-yes': (3872, 58, 62, 62),
     },
     # the wage shown for a code (2 W[code], F203)
-    'wages': {58: 116, 62: 124, 63: 126, 73: 156, 83: 176},
+    'wages': {1: 2, 39: 78, 255: 38000, 58: 116, 62: 124, 63: 126, 73: 156, 83: 176},
     # the contract of the kept youth: weeks, the wage code, the fee posted
     'contract': (174, 58, 5800),
     'offer': {'old': 130, 'new': 122, 'new_person': 177, 'funds': 496000, 'bytes': 112,
@@ -173,7 +179,7 @@ def text_problems(records):
 
 def load():
     records = {name: json.loads((HERE / f'{name}.json').read_text())
-               for name in ('weeks-r0001', 'weeks-r0002', 'weeks-r0003')}
+               for name in ('weeks-r0001', 'weeks-r0002', 'weeks-r0003', 'weeks-r0004')}
     return records
 
 
@@ -218,6 +224,12 @@ def run_problems(records, claims):
             if c['start_image_sha256'] != s['start_image_sha256'] or \
                     c['weeks'][0]['first_draw'] != s['weeks'][0]['first_draw']:
                 out.append(f'{name}: not from the start of {control}')
+    retry = scenario(records, claims, 't704-trial-retry')
+    t704 = json.loads((ROOT / 'runs/T704/weeks2/week-09.json').read_text())
+    if retry['start_image_sha256'] != t704['actions'][0]['image_sha256']:
+        out.append('T704 trial: start does not match the hire')
+    if retry['weeks'][0]['image_sha256'] != '9bf40bc47fc6e06c27d1a82809ede378864ca4b46ecf70753deb3999faa369af':
+        out.append('T704 trial: the signed week image differs')
     for a, b in claims['same_images']:
         left, right = (scenario(records, claims, n)['weeks'] for n in (a, b))
         if [w['image_sha256'] for w in left] != [w['image_sha256'] for w in right]:
