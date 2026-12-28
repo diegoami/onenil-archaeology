@@ -642,3 +642,4 @@ One line per task: `- [T<nn>](T<nn>.md): <title> (#<issue>).`
 - [T696 The two other callers: Friendlies from the cup draws, a youth hired abroad (F691)](T696.md)
 - [T714 What stands under the season-end question](T714.md)
 - [T709 The word 1AE2 leaves unwritten (F701)](T709.md)
+- [T715 Where the refusal line of PLAY GAME stands on row 25](T715.md)
